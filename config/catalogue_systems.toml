@@ -1,0 +1,865 @@
+version = "catalogue-systems-1"
+
+[sources]
+catalogues = "https://en.wikipedia.org/w/index.php?title=Catalogues_of_classical_compositions&oldid=1346297679"
+opus = "https://en.wikipedia.org/wiki/Opus_number"
+sibelius = "https://en.wikipedia.org/wiki/List_of_compositions_by_Jean_Sibelius"
+
+[[system]]
+key = "opus"
+label = "Op."
+name = "Opus number"
+composers = ["*"]
+prefixes = ["op", "opus", "opp"]
+grammar = "opus"
+verified = true
+source = "opus"
+
+[[system]]
+key = "woo"
+label = "WoO"
+name = "Werk ohne Opuszahl"
+composers = ["*"]
+prefixes = ["WoO"]
+grammar = "plain"
+verified = true
+source = "opus"
+
+[[system]]
+key = "anhang"
+label = "Anh."
+composers = ["*"]
+prefixes = ["Anh"]
+grammar = "plain"
+verified = false
+
+[[system]]
+key = "bwv"
+label = "BWV"
+name = "Bach-Werke-Verzeichnis (Schmieder)"
+composers = ["87", "192"]
+prefixes = ["BWV"]
+grammar = "appendix"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "rv"
+label = "RV"
+name = "Ryom-Verzeichnis"
+composers = ["98"]
+prefixes = ["RV"]
+grammar = "appendix"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "hwv"
+label = "HWV"
+name = "Händel-Werke-Verzeichnis (Baselt)"
+composers = ["67"]
+prefixes = ["HWV"]
+grammar = "appendix"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "kirkpatrick"
+label = "K."
+name = "Kirkpatrick catalogue"
+composers = ["97"]
+prefixes = ["K", "Kk"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "longo"
+label = "L."
+name = "Longo catalogue"
+composers = ["97"]
+prefixes = ["L"]
+grammar = "lettered"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "talbot"
+label = "T."
+name = "Talbot catalogue"
+composers = ["27"]
+prefixes = ["T"]
+grammar = "lettered"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "kochel"
+label = "K."
+name = "Köchel catalogue"
+composers = ["196"]
+prefixes = ["K", "KV"]
+grammar = "kochel"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "hoboken"
+label = "Hob."
+name = "Hoboken-Verzeichnis"
+composers = ["208"]
+prefixes = ["Hob", "HV"]
+grammar = "hoboken"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "hess"
+label = "Hess"
+name = "Hess catalogue"
+composers = ["145"]
+prefixes = ["Hess"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "biamonti"
+label = "Bia"
+name = "Biamonti catalogue"
+composers = ["145"]
+prefixes = ["Bia"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "deutsch"
+label = "D."
+name = "Deutsch catalogue"
+composers = ["183"]
+prefixes = ["D"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "mwv"
+label = "MWV"
+name = "Mendelssohn-Werkverzeichnis (Wehner)"
+composers = ["147"]
+prefixes = ["MWV"]
+grammar = "lettered"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "brown"
+label = "B."
+name = "Brown index"
+composers = ["152"]
+prefixes = ["B"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "kobylanska"
+label = "KK"
+name = "Kobylańska catalogue"
+composers = ["152"]
+prefixes = ["KK"]
+grammar = "roman_slash"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "searle"
+label = "S."
+name = "Searle catalogue"
+composers = ["197"]
+prefixes = ["S"]
+grammar = "plain"
+dotless = true
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "raabe"
+label = "R."
+name = "Raabe catalogue"
+composers = ["197"]
+prefixes = ["R"]
+grammar = "plain"
+dotless = true
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "burghauser"
+label = "B."
+name = "Burghauser catalogue"
+composers = ["189"]
+prefixes = ["B"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "tchaikovsky_handbook"
+label = "TH"
+name = "Tchaikovsky Handbook (Poznansky)"
+composers = ["79"]
+prefixes = ["TH"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "cw_tchaikovsky"
+label = "ČW"
+name = "Tchaikovsky thematic-bibliographical index (Vaidman)"
+composers = ["79"]
+prefixes = ["ČW"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "wab"
+label = "WAB"
+name = "Werkverzeichnis Anton Bruckner"
+composers = ["2"]
+prefixes = ["WAB"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "wwv"
+label = "WWV"
+name = "Wagner Werk-Verzeichnis"
+composers = ["138"]
+prefixes = ["WWV"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "eg"
+label = "EG"
+name = "Grieg thematic-bibliographical catalogue (Fog, Grinde, Norheim)"
+composers = ["162"]
+prefixes = ["EG"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "ratner"
+label = "R."
+name = "Ratner catalogue"
+composers = ["45"]
+prefixes = ["R"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "franck_mohr"
+label = "M."
+name = "Mohr catalogue"
+composers = ["12"]
+prefixes = ["M"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "fwv"
+label = "FWV"
+name = "Franck-Werke-Verzeichnis (Mohr)"
+composers = ["12"]
+prefixes = ["FWV"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "holoman"
+label = "H."
+name = "Holoman catalogue"
+composers = ["175"]
+prefixes = ["H"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "js"
+label = "JS"
+name = "Dahlström catalogue, works without opus number"
+composers = ["186"]
+prefixes = ["JS"]
+grammar = "plain"
+verified = true
+source = "sibelius"
+
+[[system]]
+key = "threlfall_norris"
+label = "TN"
+name = "Threlfall and Norris catalogue"
+composers = ["188"]
+prefixes = ["TN"]
+grammar = "roman_slash"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "wd"
+label = "WD"
+name = "Dean catalogue"
+composers = ["68"]
+prefixes = ["WD"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "moretti_sorrento"
+label = "MS"
+name = "Moretti and Sorrento catalogue"
+composers = ["3"]
+prefixes = ["MS"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "jahns"
+label = "J."
+name = "Jähns catalogue"
+composers = ["168"]
+prefixes = ["J"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "schickling"
+label = "SC"
+name = "Schickling catalogue"
+composers = ["146"]
+prefixes = ["SC"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "lesure"
+label = "L."
+name = "Lesure catalogue"
+composers = ["105"]
+prefixes = ["L"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "marnat"
+label = "MR"
+name = "Marnat catalogue"
+composers = ["57"]
+prefixes = ["MR"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "szollosy"
+label = "Sz."
+name = "Szőllősy index"
+composers = ["125"]
+prefixes = ["Sz"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "somfai"
+label = "BB"
+name = "Somfai catalogue"
+composers = ["125"]
+prefixes = ["BB"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "dille"
+label = "DD"
+name = "Dille catalogue"
+composers = ["125"]
+prefixes = ["DD"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "fp"
+label = "FP"
+name = "Schmidt catalogue"
+composers = ["202"]
+prefixes = ["FP"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "trv"
+label = "TrV"
+name = "Trenner-Verzeichnis"
+composers = ["171"]
+prefixes = ["TrV"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "asow"
+label = "AV"
+name = "Mueller von Asow catalogue"
+composers = ["171"]
+prefixes = ["AV"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "holst_imogen"
+label = "H."
+name = "Imogen Holst catalogue"
+composers = ["75"]
+prefixes = ["H"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "pedarra"
+label = "P."
+name = "Pedarra catalogue"
+composers = ["173"]
+prefixes = ["P"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "kirchmeyer"
+label = "K."
+name = "Kirchmeyer catalogue"
+composers = ["190"]
+prefixes = ["K"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "helm"
+label = "H."
+name = "Helm catalogue"
+composers = ["192"]
+prefixes = ["H"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "wotquenne_cpe"
+label = "Wq."
+name = "Wotquenne catalogue"
+composers = ["192"]
+prefixes = ["Wq"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "sv"
+label = "SV"
+name = "Stattkus-Verzeichnis"
+composers = ["39"]
+prefixes = ["SV"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "buxwv"
+label = "BuxWV"
+name = "Buxtehude-Werke-Verzeichnis"
+composers = ["73"]
+prefixes = ["BuxWV"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "hitchcock"
+label = "H."
+name = "Hitchcock catalogue"
+composers = ["9"]
+prefixes = ["H"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "dounias"
+label = "D."
+name = "Dounias catalogue"
+composers = ["167"]
+prefixes = ["D"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "brainard"
+label = "B."
+name = "Brainard catalogue"
+composers = ["167"]
+prefixes = ["B"]
+grammar = "lettered"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "fs"
+label = "FS"
+name = "Fog and Schousboe catalogue"
+composers = ["52"]
+prefixes = ["FS"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "cnw"
+label = "CNW"
+name = "Catalogue of Carl Nielsen's Works"
+composers = ["52"]
+prefixes = ["CNW"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "poulton"
+label = "P."
+name = "Poulton catalogue"
+composers = ["102"]
+prefixes = ["P"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "busoni_bv"
+label = "BV"
+name = "Busoni-Verzeichnis (Kindermann)"
+composers = ["84"]
+prefixes = ["BV"]
+grammar = "lettered"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "de_larrocha"
+label = "DLR"
+name = "de Larrocha catalogue"
+composers = ["76"]
+prefixes = ["DLR"]
+grammar = "colon_group"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "chafe"
+label = "C."
+name = "Chafe catalogue"
+composers = ["47"]
+prefixes = ["C"]
+grammar = "appendix"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "lwv"
+label = "LWV"
+name = "Lully-Werke-Verzeichnis (Schneider)"
+composers = ["10"]
+prefixes = ["LWV"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "hopkinson"
+label = "H."
+name = "Hopkinson catalogue"
+composers = ["74"]
+prefixes = ["H"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "sachs"
+label = "S."
+name = "Sachs catalogue"
+composers = ["30"]
+prefixes = ["S"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "baytelman"
+label = "B."
+name = "Baytelman catalogue"
+composers = ["216"]
+prefixes = ["B"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "gerard"
+label = "G."
+name = "Gérard catalogue"
+composers = ["66"]
+prefixes = ["G"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "gallego"
+label = "G."
+name = "Gallego catalogue"
+composers = ["37"]
+prefixes = ["G"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "zimmerman"
+label = "Z."
+name = "Zimmerman catalogue"
+composers = ["199"]
+prefixes = ["Z"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "halbreich_martinu"
+label = "H."
+name = "Halbreich catalogue (Martinů)"
+composers = ["11"]
+prefixes = ["H"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "halbreich_honegger"
+label = "H."
+name = "Halbreich catalogue (Honegger)"
+composers = ["200"]
+prefixes = ["H"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "swv"
+label = "SWV"
+name = "Schütz-Werke-Verzeichnis"
+composers = ["191"]
+prefixes = ["SWV"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "twv"
+label = "TWV"
+name = "Telemann-Werke-Verzeichnis (Ruhnke)"
+composers = ["83"]
+prefixes = ["TWV"]
+grammar = "twv"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "jw"
+label = "JW"
+name = "Janáček works catalogue (Simeone, Tyrrell, Němcová)"
+composers = ["96"]
+prefixes = ["JW"]
+grammar = "slash_pair"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "foss"
+label = "R."
+name = "Foss catalogue"
+composers = ["164"]
+prefixes = ["R"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "lane"
+label = "L."
+name = "Lane catalogue"
+composers = ["206"]
+prefixes = ["L"]
+grammar = "plain"
+verified = true
+source = "catalogues"
+
+[[system]]
+key = "unverified_pachelbel_t"
+label = "T."
+composers = ["115"]
+prefixes = ["T"]
+grammar = "plain"
+verified = false
+
+[[system]]
+key = "unverified_villa_lobos_a"
+label = "A."
+composers = ["55"]
+prefixes = ["A"]
+grammar = "plain"
+verified = false
+
+[[system]]
+key = "unverified_byrd_mb"
+label = "MB"
+composers = ["86"]
+prefixes = ["MB"]
+grammar = "plain"
+verified = false
+
+[[system]]
+key = "unverified_gibbons_mb"
+label = "MB"
+composers = ["151"]
+prefixes = ["MB"]
+grammar = "plain"
+verified = false
+
+[[system]]
+key = "unverified_busoni_kiv"
+label = "KiV"
+composers = ["84"]
+prefixes = ["KiV"]
+grammar = "lettered"
+verified = false
+
+[[system]]
+key = "unverified_granados_h"
+label = "H."
+composers = ["76"]
+prefixes = ["H"]
+grammar = "plain"
+verified = false
+
+[[system]]
+key = "unverified_marcello_sf"
+label = "SF"
+composers = ["177", "187"]
+prefixes = ["SF"]
+grammar = "plain"
+verified = false
+
+[[system]]
+key = "unverified_janequin_m"
+label = "M."
+composers = ["23"]
+prefixes = ["M"]
+grammar = "slash_pair"
+verified = false
+
+[[system]]
+key = "unverified_smetana_jb"
+label = "JB"
+composers = ["211"]
+prefixes = ["JB"]
+grammar = "colon_group"
+verified = false
+
+[[system]]
+key = "unverified_gesualdo_w"
+label = "W."
+composers = ["14"]
+prefixes = ["W"]
+grammar = "slash_pair"
+verified = false
+
+[[system]]
+key = "unverified_sweelinck_swwv"
+label = "SwWV"
+composers = ["182"]
+prefixes = ["SwWV"]
+grammar = "plain"
+verified = false
+
+[[system]]
+key = "unverified_antheil_w"
+label = "W."
+composers = ["108"]
+prefixes = ["W"]
+grammar = "plain"
+verified = false
+
+[[system]]
+key = "unverified_gluck_wq"
+label = "Wq."
+composers = ["92"]
+prefixes = ["Wq"]
+grammar = "plain"
+verified = false
+
+[[system]]
+key = "unverified_strauss_jr_rv"
+label = "RV"
+composers = ["165"]
+prefixes = ["RV"]
+grammar = "plain"
+verified = false
+
+[[system]]
+key = "unverified_jc_bach_cw"
+label = "CW"
+composers = ["109"]
+prefixes = ["CW"]
+grammar = "lettered"
+verified = false
+
+[[system]]
+key = "unverified_szymanowski_m"
+label = "M"
+composers = ["49"]
+prefixes = ["M"]
+grammar = "plain"
+dotless = true
+verified = false

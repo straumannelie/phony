@@ -1,0 +1,980 @@
+{
+  "composers": [
+    {
+      "id": "103",
+      "name": "Bax",
+      "complete_name": "Arnold Bax",
+      "birth": "1883-01-01",
+      "death": "1953-01-01",
+      "epoch": "20th Century",
+      "portrait": "https://assets.openopus.org/portraits/92151039-1568084860.jpg"
+    },
+    {
+      "id": "169",
+      "name": "Britten",
+      "complete_name": "Benjamin Britten",
+      "birth": "1913-01-01",
+      "death": "1976-01-01",
+      "epoch": "20th Century",
+      "portrait": "https://assets.openopus.org/portraits/68127201-1568084867.jpg"
+    },
+    {
+      "id": "170",
+      "name": "Copland",
+      "complete_name": "Aaron Copland",
+      "birth": "1900-01-01",
+      "death": "1990-01-01",
+      "epoch": "20th Century",
+      "portrait": "https://assets.openopus.org/portraits/14332690-1568084874.jpg"
+    },
+    {
+      "id": "11",
+      "name": "Martinů",
+      "complete_name": "Bohuslav Martinů",
+      "birth": "1890-01-01",
+      "death": "1959-01-01",
+      "epoch": "20th Century",
+      "portrait": "https://assets.openopus.org/portraits/83538331-1568084922.jpg"
+    },
+    {
+      "id": "46",
+      "name": "Shostakovich",
+      "complete_name": "Dmitri Shostakovich",
+      "birth": "1906-01-01",
+      "death": "1975-01-01",
+      "epoch": "20th Century",
+      "portrait": "https://assets.openopus.org/portraits/61000880-1568084947.jpg"
+    },
+    {
+      "id": "27",
+      "name": "Albinoni",
+      "complete_name": "Tomaso Albinoni",
+      "birth": "1671-01-01",
+      "death": "1751-01-01",
+      "epoch": "Baroque",
+      "portrait": "https://assets.openopus.org/portraits/20001817-1568084856.jpg"
+    },
+    {
+      "id": "47",
+      "name": "Biber",
+      "complete_name": "Heinrich Franz von Biber",
+      "birth": "1644-01-01",
+      "death": "1704-01-01",
+      "epoch": "Baroque",
+      "portrait": "https://assets.openopus.org/portraits/87867069-1568084863.jpg"
+    },
+    {
+      "id": "128",
+      "name": "Couperin",
+      "complete_name": "François Couperin",
+      "birth": "1668-01-01",
+      "death": "1733-01-01",
+      "epoch": "Baroque",
+      "portrait": "https://assets.openopus.org/portraits/14431853-1568084875.jpg"
+    },
+    {
+      "id": "67",
+      "name": "Handel",
+      "complete_name": "George Frideric Handel",
+      "birth": "1685-01-01",
+      "death": "1759-01-01",
+      "epoch": "Baroque",
+      "portrait": "https://assets.openopus.org/portraits/59133744-1568084908.jpg"
+    },
+    {
+      "id": "10",
+      "name": "Lully",
+      "complete_name": "Jean-Baptiste Lully",
+      "birth": "1632-01-01",
+      "death": "1687-01-01",
+      "epoch": "Baroque",
+      "portrait": "https://assets.openopus.org/portraits/70218674-1568084919.jpg"
+    },
+    {
+      "id": "115",
+      "name": "Pachelbel",
+      "complete_name": "Johann Pachelbel",
+      "birth": "1653-01-01",
+      "death": "1706-01-01",
+      "epoch": "Baroque",
+      "portrait": "https://assets.openopus.org/portraits/56262073-1568084928.jpg"
+    },
+    {
+      "id": "97",
+      "name": "Scarlatti",
+      "complete_name": "Domenico Scarlatti",
+      "birth": "1685-01-01",
+      "death": "1757-01-01",
+      "epoch": "Baroque",
+      "portrait": "https://assets.openopus.org/portraits/19391876-1568084943.jpg"
+    },
+    {
+      "id": "65",
+      "name": "Scarlatti, A.",
+      "complete_name": "Alessandro Scarlatti",
+      "birth": "1660-01-01",
+      "death": "1725-01-01",
+      "epoch": "Baroque",
+      "portrait": "https://assets.openopus.org/portraits/61039920-1568084943.jpg"
+    },
+    {
+      "id": "167",
+      "name": "Tartini",
+      "complete_name": "Giuseppe Tartini",
+      "birth": "1692-01-01",
+      "death": "1770-01-01",
+      "epoch": "Baroque",
+      "portrait": "https://assets.openopus.org/portraits/83636030-1568084954.jpg"
+    },
+    {
+      "id": "83",
+      "name": "Telemann",
+      "complete_name": "Georg Philipp Telemann",
+      "birth": "1681-01-01",
+      "death": "1767-01-01",
+      "epoch": "Baroque",
+      "portrait": "https://assets.openopus.org/portraits/19557310-1568084956.jpg"
+    },
+    {
+      "id": "98",
+      "name": "Vivaldi",
+      "complete_name": "Antonio Vivaldi",
+      "birth": "1678-01-01",
+      "death": "1741-01-01",
+      "epoch": "Baroque",
+      "portrait": "https://assets.openopus.org/portraits/64540242-1568084959.jpg"
+    },
+    {
+      "id": "192",
+      "name": "Bach, C.P.E.",
+      "complete_name": "Carl Philipp Emanuel Bach",
+      "birth": "1714-01-01",
+      "death": "1788-01-01",
+      "epoch": "Classical",
+      "portrait": "https://assets.openopus.org/portraits/55051391-1568084858.jpg"
+    },
+    {
+      "id": "208",
+      "name": "Haydn",
+      "complete_name": "Franz Joseph Haydn",
+      "birth": "1732-01-01",
+      "death": "1809-01-01",
+      "epoch": "Classical",
+      "portrait": "https://assets.openopus.org/portraits/21056059-1568084909.jpg"
+    },
+    {
+      "id": "196",
+      "name": "Mozart",
+      "complete_name": "Wolfgang Amadeus Mozart",
+      "birth": "1756-01-01",
+      "death": "1791-01-01",
+      "epoch": "Classical",
+      "portrait": "https://assets.openopus.org/portraits/21459195-1568084925.jpg"
+    },
+    {
+      "id": "145",
+      "name": "Beethoven",
+      "complete_name": "Ludwig van Beethoven",
+      "birth": "1770-01-01",
+      "death": "1827-01-01",
+      "epoch": "Early Romantic",
+      "portrait": "https://assets.openopus.org/portraits/55910756-1568084860.jpg"
+    },
+    {
+      "id": "195",
+      "name": "Berwald",
+      "complete_name": "Franz Berwald",
+      "birth": "1796-01-01",
+      "death": "1868-01-01",
+      "epoch": "Early Romantic",
+      "portrait": "https://assets.openopus.org/portraits/58534608-1568084863.jpg"
+    },
+    {
+      "id": "30",
+      "name": "Hummel",
+      "complete_name": "Johann Nepomuk Hummel",
+      "birth": "1778-01-01",
+      "death": "1837-01-01",
+      "epoch": "Early Romantic",
+      "portrait": "https://assets.openopus.org/portraits/31272918-1568084913.jpg"
+    },
+    {
+      "id": "3",
+      "name": "Paganini",
+      "complete_name": "Niccolò Paganini",
+      "birth": "1782-01-01",
+      "death": "1840-01-01",
+      "epoch": "Early Romantic",
+      "portrait": "https://assets.openopus.org/portraits/66903104-1568084929.jpg"
+    },
+    {
+      "id": "183",
+      "name": "Schubert",
+      "complete_name": "Franz Schubert",
+      "birth": "1797-01-01",
+      "death": "1828-01-01",
+      "epoch": "Early Romantic",
+      "portrait": "https://assets.openopus.org/portraits/91122704-1568084944.jpg"
+    },
+    {
+      "id": "168",
+      "name": "Weber",
+      "complete_name": "Carl Maria von Weber",
+      "birth": "1786-01-01",
+      "death": "1826-01-01",
+      "epoch": "Early Romantic",
+      "portrait": "https://assets.openopus.org/portraits/17859492-1568084960.jpg"
+    },
+    {
+      "id": "84",
+      "name": "Busoni",
+      "complete_name": "Ferruccio Busoni",
+      "birth": "1866-01-01",
+      "death": "1924-01-01",
+      "epoch": "Late Romantic",
+      "portrait": "https://assets.openopus.org/portraits/77100040-1568084868.jpg"
+    },
+    {
+      "id": "105",
+      "name": "Debussy",
+      "complete_name": "Claude Debussy",
+      "birth": "1862-01-01",
+      "death": "1918-01-01",
+      "epoch": "Late Romantic",
+      "portrait": "https://assets.openopus.org/portraits/58875477-1568084877.jpg"
+    },
+    {
+      "id": "52",
+      "name": "Nielsen",
+      "complete_name": "Carl Nielsen",
+      "birth": "1865-01-01",
+      "death": "1931-01-01",
+      "epoch": "Late Romantic",
+      "portrait": "https://assets.openopus.org/portraits/94573742-1568084926.jpg"
+    },
+    {
+      "id": "173",
+      "name": "Respighi",
+      "complete_name": "Ottorino Respighi",
+      "birth": "1879-01-01",
+      "death": "1936-01-01",
+      "epoch": "Late Romantic",
+      "portrait": "https://assets.openopus.org/portraits/94352652-1568084939.jpg"
+    },
+    {
+      "id": "186",
+      "name": "Sibelius",
+      "complete_name": "Jean Sibelius",
+      "birth": "1865-01-01",
+      "death": "1957-01-01",
+      "epoch": "Late Romantic",
+      "portrait": "https://assets.openopus.org/portraits/56825570-1568084947.jpg"
+    },
+    {
+      "id": "49",
+      "name": "Szymanowski",
+      "complete_name": "Karol Szymanowski",
+      "birth": "1882-01-01",
+      "death": "1937-01-01",
+      "epoch": "Late Romantic",
+      "portrait": "https://assets.openopus.org/portraits/77560884-1568084953.jpg"
+    },
+    {
+      "id": "31",
+      "name": "Crumb",
+      "complete_name": "George Crumb",
+      "birth": "1929-01-01",
+      "death": "2022-01-01",
+      "epoch": "Post-War",
+      "portrait": "https://assets.openopus.org/portraits/86849636-1568084876.jpg"
+    },
+    {
+      "id": "102",
+      "name": "Dowland",
+      "complete_name": "John Dowland",
+      "birth": "1563-01-01",
+      "death": "1626-01-01",
+      "epoch": "Renaissance",
+      "portrait": "https://assets.openopus.org/portraits/96529120-1568084886.jpg"
+    },
+    {
+      "id": "14",
+      "name": "Gesualdo",
+      "complete_name": "Carlo Gesualdo",
+      "birth": "1561-01-01",
+      "death": "1613-01-01",
+      "epoch": "Renaissance",
+      "portrait": "https://assets.openopus.org/portraits/11647122-1568084900.jpg"
+    },
+    {
+      "id": "39",
+      "name": "Monteverdi",
+      "complete_name": "Claudio Monteverdi",
+      "birth": "1567-01-01",
+      "death": "1643-01-01",
+      "epoch": "Renaissance",
+      "portrait": "https://assets.openopus.org/portraits/23287146-1568084925.jpg"
+    },
+    {
+      "id": "182",
+      "name": "Sweelinck",
+      "complete_name": "Jan Pieterszoon Sweelinck",
+      "birth": "1562-01-01",
+      "death": "1621-01-01",
+      "epoch": "Renaissance",
+      "portrait": "https://assets.openopus.org/portraits/59245744-1568084952.jpg"
+    },
+    {
+      "id": "175",
+      "name": "Berlioz",
+      "complete_name": "Hector Berlioz",
+      "birth": "1803-01-01",
+      "death": "1869-01-01",
+      "epoch": "Romantic",
+      "portrait": "https://assets.openopus.org/portraits/90617536-1568084862.jpg"
+    },
+    {
+      "id": "2",
+      "name": "Bruckner",
+      "complete_name": "Anton Bruckner",
+      "birth": "1824-01-01",
+      "death": "1896-01-01",
+      "epoch": "Romantic",
+      "portrait": "https://assets.openopus.org/portraits/25478484-1568084868.jpg"
+    },
+    {
+      "id": "189",
+      "name": "Dvořák",
+      "complete_name": "Antonín Dvořák",
+      "birth": "1841-01-01",
+      "death": "1904-01-01",
+      "epoch": "Romantic",
+      "portrait": "https://assets.openopus.org/portraits/32988185-1568084888.jpg"
+    },
+    {
+      "id": "162",
+      "name": "Grieg",
+      "complete_name": "Edvard Grieg",
+      "birth": "1843-01-01",
+      "death": "1907-01-01",
+      "epoch": "Romantic",
+      "portrait": "https://assets.openopus.org/portraits/69318482-1568084907.jpg"
+    },
+    {
+      "id": "197",
+      "name": "Liszt",
+      "complete_name": "Franz Liszt",
+      "birth": "1811-01-01",
+      "death": "1886-01-01",
+      "epoch": "Romantic",
+      "portrait": "https://assets.openopus.org/portraits/60368090-1568084919.jpg"
+    },
+    {
+      "id": "147",
+      "name": "Mendelssohn",
+      "complete_name": "Felix Mendelssohn",
+      "birth": "1809-01-01",
+      "death": "1847-01-01",
+      "epoch": "Romantic",
+      "portrait": "https://assets.openopus.org/portraits/77325243-1568084923.jpg"
+    },
+    {
+      "id": "211",
+      "name": "Smetana",
+      "complete_name": "Bedrich Smetana",
+      "birth": "1824-01-01",
+      "death": "1884-01-01",
+      "epoch": "Romantic",
+      "portrait": "https://assets.openopus.org/portraits/54465619-1568084947.jpg"
+    },
+    {
+      "id": "165",
+      "name": "Strauss Jr",
+      "complete_name": "Johann Strauss Jr",
+      "birth": "1825-01-01",
+      "death": "1899-01-01",
+      "epoch": "Romantic",
+      "portrait": "https://assets.openopus.org/portraits/93853123-1568084951.jpg"
+    },
+    {
+      "id": "79",
+      "name": "Tchaikovsky",
+      "complete_name": "Pyotr Ilyich Tchaikovsky",
+      "birth": "1840-01-01",
+      "death": "1893-01-01",
+      "epoch": "Romantic",
+      "portrait": "https://assets.openopus.org/portraits/32941433-1568084956.jpg"
+    },
+    {
+      "id": "138",
+      "name": "Wagner",
+      "complete_name": "Richard Wagner",
+      "birth": "1813-01-01",
+      "death": "1883-01-01",
+      "epoch": "Romantic",
+      "portrait": "https://assets.openopus.org/portraits/39267138-1568084959.jpg"
+    }
+  ],
+  "works": [
+    {
+      "title": "Cello Concerto in A minor, Wq.170, H.432",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "22951",
+      "genre": "Orchestral",
+      "composer_id": "192"
+    },
+    {
+      "title": "L'incoronazione di Poppea, SV308",
+      "subtitle": "Opera",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "3107",
+      "genre": "Stage",
+      "composer_id": "39"
+    },
+    {
+      "title": "Canon and Gigue in D major, for 3 violins and continuo, T.337, \"Pachelbel's Canon\"",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "1",
+      "recommended": "1",
+      "id": "14083",
+      "genre": "Chamber",
+      "composer_id": "115"
+    },
+    {
+      "title": "24 Caprices for Solo Violin, op. 1, MS25",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "1",
+      "recommended": "1",
+      "id": "210",
+      "genre": "Chamber",
+      "composer_id": "3"
+    },
+    {
+      "title": "Violin Concerto in A major, D.90",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "19189",
+      "genre": "Orchestral",
+      "composer_id": "167"
+    },
+    {
+      "title": "19 Hungarian Rhapsodies, S.244, R.106",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "24218",
+      "genre": "Keyboard",
+      "composer_id": "197"
+    },
+    {
+      "title": "A Child Is Born Unto Us, JS 142",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "21802",
+      "genre": "Vocal",
+      "composer_id": "186"
+    },
+    {
+      "title": "Ancient Airs and Dances, Suite no. 1, P.109",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "19884",
+      "genre": "Orchestral",
+      "composer_id": "173"
+    },
+    {
+      "title": "Clarinet Concerto, FS129, op. 57",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "4518",
+      "genre": "Orchestral",
+      "composer_id": "52"
+    },
+    {
+      "title": "Lachrimae, for lute, P.15",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "12890",
+      "genre": "Chamber",
+      "composer_id": "102"
+    },
+    {
+      "title": "Clarinet Concerto no. 1 in F minor, J.114, op. 73",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "19229",
+      "genre": "Orchestral",
+      "composer_id": "168"
+    },
+    {
+      "title": "3 Pieces, EG 105",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "18078",
+      "genre": "Keyboard",
+      "composer_id": "162"
+    },
+    {
+      "title": "Berceuse élégiaque, op. 42, KiV 252",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "8619",
+      "genre": "Orchestral",
+      "composer_id": "84"
+    },
+    {
+      "title": "Symphony no. 4 in E flat major, WAB 104, \"Romantic\"",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "1",
+      "recommended": "1",
+      "id": "27",
+      "genre": "Orchestral",
+      "composer_id": "2"
+    },
+    {
+      "title": "16 Rosenkranz-Sonaten, C. 90-105, \"Mystery of the Rosary Sonatas\"",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "4129",
+      "genre": "Chamber",
+      "composer_id": "47"
+    },
+    {
+      "title": "Das Rheingold, WWV 86a",
+      "subtitle": "Opera",
+      "searchterms": "Das Rheingold, The Rhinegold",
+      "popular": "1",
+      "recommended": "1",
+      "id": "15755",
+      "genre": "Stage",
+      "composer_id": "138"
+    },
+    {
+      "title": "Le bourgeois gentilhomme, LWV43",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "864",
+      "genre": "Stage",
+      "composer_id": "10"
+    },
+    {
+      "title": "Harold en Italie, H.68, op. 16",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "1",
+      "recommended": "1",
+      "id": "20029",
+      "genre": "Orchestral",
+      "composer_id": "175"
+    },
+    {
+      "title": "4 Czech Dances, Book 1, JB 1:107",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "26288",
+      "genre": "Keyboard",
+      "composer_id": "211"
+    },
+    {
+      "title": "Allegretto in C minor, Hess69",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "16460",
+      "genre": "Keyboard",
+      "composer_id": "145"
+    },
+    {
+      "title": "Ave maris stella, SwWV 193",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "20522",
+      "genre": "Vocal",
+      "composer_id": "182"
+    },
+    {
+      "title": "Trumpet Concerto in E or Eb, WoO1, S.49",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "2339",
+      "genre": "Orchestral",
+      "composer_id": "30"
+    },
+    {
+      "title": "Adoramus te, Christe, motet, W. 9/51",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "1260",
+      "genre": "Vocal",
+      "composer_id": "14"
+    },
+    {
+      "title": "Symphony no. 2 in B flat major, op. 19, M24",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "4239",
+      "genre": "Orchestral",
+      "composer_id": "49"
+    },
+    {
+      "title": "Fantasia in F minor, D.940, op. posth.103",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "1",
+      "recommended": "1",
+      "id": "21133",
+      "genre": "Keyboard",
+      "composer_id": "183"
+    },
+    {
+      "title": "Piano Trio no. 3 in D minor",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "23085",
+      "genre": "Chamber",
+      "composer_id": "195"
+    },
+    {
+      "title": "Sonata in B flat major, K.248, L.S35",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "11258",
+      "genre": "Keyboard",
+      "composer_id": "97"
+    },
+    {
+      "title": "Cello Sonata in D minor, L.135",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "13246",
+      "genre": "Chamber",
+      "composer_id": "105"
+    },
+    {
+      "title": "Rondo for Piano and Orchestra in A major, K.386",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "23651",
+      "genre": "Orchestral",
+      "composer_id": "196"
+    },
+    {
+      "title": "String Quartet no. 1 in G major, K.80",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "23238",
+      "genre": "Chamber",
+      "composer_id": "196"
+    },
+    {
+      "title": "Violin Sonata no. 12 in G major, K.27",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "23572",
+      "genre": "Chamber",
+      "composer_id": "196"
+    },
+    {
+      "title": "Grabmusik, K.42",
+      "subtitle": "Cantata",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "23609",
+      "genre": "Vocal",
+      "composer_id": "196"
+    },
+    {
+      "title": "Piano Concerto in G major, K.107 no. 2",
+      "subtitle": "Arrangement of Johann Christian Bach Sonata Op. 5 no. 3",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "23265",
+      "genre": "Orchestral",
+      "composer_id": "196"
+    },
+    {
+      "title": "Concerto in G for 2 Violins, Viola, and Continuo, T.Si8",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "2188",
+      "genre": "Orchestral",
+      "composer_id": "27"
+    },
+    {
+      "title": "Violin Sonata in F major, MWVQ26",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "16710",
+      "genre": "Chamber",
+      "composer_id": "147"
+    },
+    {
+      "title": "2 Czardas, for piano, S225/R45",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "24014",
+      "genre": "Keyboard",
+      "composer_id": "197"
+    },
+    {
+      "title": "Moderato in Do minore, Torino, Bibl. Nazionale Universitaria, Fondo Foà-Giordano, Ms. 394:ASOT II,",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "5758",
+      "genre": "Keyboard",
+      "composer_id": "65"
+    },
+    {
+      "title": "Ordre 19 in D minor or D",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "14912",
+      "genre": "Keyboard",
+      "composer_id": "128"
+    },
+    {
+      "title": "Songs without Words, Book 1, op. 19b",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "16576",
+      "genre": "Keyboard",
+      "composer_id": "147"
+    },
+    {
+      "title": "Wild with passion, song for high voice and piano",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "19367",
+      "genre": "Vocal",
+      "composer_id": "169"
+    },
+    {
+      "title": "Federico's Little Songs for Children, for soprano, flute, piccolo, alto flute, bass flute, and harp",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "2455",
+      "genre": "Vocal",
+      "composer_id": "31"
+    },
+    {
+      "title": "Rhapsody-Concerto for Viola and Orchestra, H.337",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "1115",
+      "genre": "Orchestral",
+      "composer_id": "11"
+    },
+    {
+      "title": "Clarinet Trio no. 1 in E flat major, Hob.IV:Es1",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "25685",
+      "genre": "Chamber",
+      "composer_id": "208"
+    },
+    {
+      "title": "Baryton Trios no. 107 in D major, Hob.XI107",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "26008",
+      "genre": "Chamber",
+      "composer_id": "208"
+    },
+    {
+      "title": "Giove in Argo, HWV.A14",
+      "subtitle": "Opera",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "6201",
+      "genre": "Stage",
+      "composer_id": "67"
+    },
+    {
+      "title": "Second piano part for Mozart's Piano Sonata in C major, K.545, EG 113c, \"For Beginners\"",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "18018",
+      "genre": "Keyboard",
+      "composer_id": "162"
+    },
+    {
+      "title": "Die Fledermaus, RV.503",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "18858",
+      "genre": "Stage",
+      "composer_id": "165"
+    },
+    {
+      "title": "Overture, Elegy, and Rondo",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "13078",
+      "genre": "Orchestral",
+      "composer_id": "103"
+    },
+    {
+      "title": "Magnificat Fugue, for organ in tone 5, no. 1, T. 153",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "14152",
+      "genre": "Keyboard",
+      "composer_id": "115"
+    },
+    {
+      "title": "Piano Concerto no. 3 in E flat major, op.  post.75",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "7516",
+      "genre": "Orchestral",
+      "composer_id": "79"
+    },
+    {
+      "title": "Symphony no. 11 in G minor, op. 103, \"The Year 1905\"",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "4083",
+      "genre": "Orchestral",
+      "composer_id": "46"
+    },
+    {
+      "title": "Sinfonia in E minor, RV.134",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "11888",
+      "genre": "Orchestral",
+      "composer_id": "98"
+    },
+    {
+      "title": "Overture, suite in A major, for violin, strings and continuo, TWV. 55:A4",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "8259",
+      "genre": "Orchestral",
+      "composer_id": "83"
+    },
+    {
+      "title": "Overture, suite in A minor for 2 Recorders, 2 Oboes, Strings and Continuo, TWV.55:a4",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "0",
+      "id": "8033",
+      "genre": "Orchestral",
+      "composer_id": "83"
+    },
+    {
+      "title": "Symphony no. 3 ",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "0",
+      "recommended": "1",
+      "id": "19549",
+      "genre": "Orchestral",
+      "composer_id": "170"
+    },
+    {
+      "title": "String Quartet no. 12 in F, op. 96, \"American\"",
+      "subtitle": "",
+      "searchterms": "",
+      "popular": "1",
+      "recommended": "1",
+      "id": "22377",
+      "genre": "Chamber",
+      "composer_id": "189"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+import argparse
+from collections.abc import Callable, Sequence
+
+from phony_data import compare, normalize
+from phony_data.catalogue import Registry
+from phony_data.config import load_priority
+from phony_data.jsonio import write_json
+from phony_data.openopus import load_catalogue
+from phony_data.paths import Paths
+
+type Handler = Callable[[argparse.Namespace, Paths], int]
+
+
+def _normalize(args: argparse.Namespace, paths: Paths) -> int:
+    registry = Registry.load(paths.catalogue_registry)
+    catalogue = load_catalogue(paths)
+    outcome = normalize.run(paths, catalogue, registry, args.composer or None, args.force)
+    print(f"normalize: {len(outcome.written)} written, {len(outcome.skipped)} unchanged")
+    return 0
+
+
+def _compare_normalization(args: argparse.Namespace, paths: Paths) -> int:
+    priority = load_priority(paths.priority_composers)
+    result = compare.compare(paths, normalize.load_partitions(paths), priority)
+    reports = paths.stage("reports")
+    write_json(reports / "normalization_comparison.json", result)
+    (reports / "normalization_comparison.md").write_text(compare.render_markdown(result), encoding="utf-8")
+    print(f"Wrote {reports / 'normalization_comparison.md'}")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="phony-data", description="Phony data pipeline")
+    commands = parser.add_subparsers(dest="command", required=True)
+    command = commands.add_parser("normalize", help="Normalization v2 of the Open Opus catalogue")
+    command.add_argument("--composer", action="append", help="Open Opus composer ID (repeatable)")
+    command.add_argument("--force", action="store_true", help="Rewrite even if inputs are unchanged")
+    command.set_defaults(handler=_normalize)
+    command = commands.add_parser("compare-normalization", help="Compare normalization v1 and v2")
+    command.set_defaults(handler=_compare_normalization)
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    handler: Handler = args.handler
+    return handler(args, Paths.discover())

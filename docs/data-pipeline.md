@@ -103,6 +103,23 @@ Per work: verbatim source fields (`source_title`, `subtitle`, `searchterms`, `ge
 
 Numbers are compared through a canonical form that removes whitespace and non-decimal dots, keeps case, strips `posth.` from opus numbers and adds the colon in Hoboken numbers (`XI107` = `XI:107`). A Köchel reference contributes its main number and its alternates; a one-digit item after another (`439b/2`) is a sub-number, not an alternate; `deest` is never an identifier.
 
+### 6.3 MusicBrainz classification (`phony-data classify`, implemented)
+Input: the cached browse pages of one artist (`data/raw/musicbrainz/works/<includes>/<artist>/` when present, else the legacy `data/raw/musicbrainz/pages/<artist>/`). The cache must be complete: one `work-count`, every offset from 0 in steps of 100, and as many distinct works as the count; otherwise the composer is reported `incomplete_cache` and nothing is written. Output `data/build/musicbrainz/classified/<composer_id>.json`, skipped when the pages, the classifier code, the classifier version and the composer's registry systems are unchanged.
+
+Each work gets one class, decided in this order, with the evidence that decided it:
+1. `noise` or `arrangement` when the artist is not credited as composer (`previous attribution` only, an arranger role, or nothing).
+2. `noise` for "catch-all" entities, for derivatives by others (`based on` plus other composers or text authors, without a catalogue reference), and for titles without Latin letters and without a reference.
+3. `arrangement`: `arrangement` or `orchestration` towards another work, an arranger or orchestrator credit, or an arrangement note in the disambiguation. `other_hand` is true when an arranger other than the composer is credited, null when nobody is credited.
+4. `version`: `revision of` or `other version` towards another work, `reconstructed by` or `revised by` another artist, a co-composer, or a completion/edition note. `other_hand` says whether another person intervened.
+5. `part` when the work has a parent. The part type comes from the parent relation attribute (`part of collection` gives `collection_item`; `movement`, `act`, `number`), otherwise from the title structure after the colon (`No. 5`, `III. `, `Act II`, `Scene`, `Part`), otherwise `unknown`. A work without parent and without children whose title has a part structure is an orphan part.
+6. `collection` when at least half of its children are `part of collection`; otherwise `work`.
+
+Derivation links whose target is a catch-all entity are ignored: MusicBrainz sometimes links them in the wrong direction (the canonical *Entführung* K. 384 is recorded as an arrangement of its own catch-all).
+
+Catalogue references come from the title with parenthesised text removed, then from the full title; from the aliases only when the title has none (`reference_source` says which). Aliases carry performance notes ("cadenza: Beethoven, WoO 58") and parentheses refer to other works ("Cadenza … (K. 488), K. 626a/I"). Also kept per work: MusicBrainz `type`, `Key` attribute split like Open Opus keys, composition dates from the composer relation, `fragment` and `doubtful_attribution` flags from the disambiguation, parents (with `in_catalogue`), children ordered by `ordering-key`, other work relations, aliases with locale. Ancestry is followed to depth 3; a part inherits `ancestor_arrangement`, `ancestor_noise` or `ancestor_version_by_other_hand` from any ancestor.
+
+Pilot results (classifier 1.0): Mozart 824 works, 2,964 parts, 3 collections, 873 arrangements, 435 versions, 442 noise; Elgar 167, 355, 3, 214, 23, 39; Khachaturian 137, 275, 1, 32, 4, 16.
+
 ## 7. Data model (target)
 - Identifiers are deterministic UUIDv5 values derived only from source keys (for example `openopus:work:<id>`), never from enrichment results. Every Open Opus entry keeps its identifier forever.
 - Each enriched field carries its source, method and confidence. Sources: `openopus` (verbatim), `openopus_text_rule_v2`, `musicbrainz` (structured field), `musicbrainz_text_rule`, `ensemble_convention`, `manual`.
@@ -115,7 +132,7 @@ Adding a composer requires no re-download of existing catalogues, no reprocessin
 ## 9. Roadmap
 1. Technical base and documentation — done.
 2. Normalization v2 of the whole Open Opus catalogue — done.
-3. Local classification of the MusicBrainz entries already downloaded.
+3. Local classification of the MusicBrainz entries already downloaded — done.
 4. Matching v2.
 5. Targeted pilot extension (Bach, Schubert, Pärt).
 6. Precision measurement and validation.
@@ -175,6 +192,7 @@ uv sync                                    # create .venv with Python 3.14 and d
 uv run phony-data normalize                # normalization v2, all composers (skips unchanged)
 uv run phony-data normalize --composer 196 # one composer
 uv run phony-data compare-normalization    # v1 to v2 comparison report
+uv run phony-data classify                 # classify cached MusicBrainz works of the 55 (skips unchanged)
 uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy
 /usr/bin/python3 scripts/normalize_catalog.py --output-dir /tmp/v1  # v1 regression check (compare with data/normalized/)
 ```

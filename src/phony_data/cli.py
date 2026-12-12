@@ -3,8 +3,10 @@ from collections.abc import Callable, Sequence
 
 from phony_data import compare, normalize
 from phony_data.catalogue import Registry
+from phony_data.composers import load_identities
 from phony_data.config import load_priority
 from phony_data.jsonio import write_json
+from phony_data.musicbrainz import stage as musicbrainz_stage
 from phony_data.openopus import load_catalogue
 from phony_data.paths import Paths
 
@@ -29,6 +31,20 @@ def _compare_normalization(args: argparse.Namespace, paths: Paths) -> int:
     return 0
 
 
+def _classify(args: argparse.Namespace, paths: Paths) -> int:
+    registry = Registry.load(paths.catalogue_registry)
+    identities = load_identities(paths)
+    priority = load_priority(paths.priority_composers)
+    selected = args.composer or list(priority.composer_ids)
+    for composer_id in selected:
+        result = musicbrainz_stage.classify_composer(paths, registry, identities[composer_id], args.force)
+        if result.status in {"written", "unchanged"} and result.summary:
+            print(f"classify {composer_id}: {result.status} {result.summary['classes']}")
+        elif args.composer:
+            print(f"classify {composer_id}: {result.status}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="phony-data", description="Phony data pipeline")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -36,6 +52,10 @@ def build_parser() -> argparse.ArgumentParser:
     command.add_argument("--composer", action="append", help="Open Opus composer ID (repeatable)")
     command.add_argument("--force", action="store_true", help="Rewrite even if inputs are unchanged")
     command.set_defaults(handler=_normalize)
+    command = commands.add_parser("classify", help="Classify cached MusicBrainz works per composer")
+    command.add_argument("--composer", action="append", help="Open Opus composer ID (repeatable)")
+    command.add_argument("--force", action="store_true", help="Rewrite even if inputs are unchanged")
+    command.set_defaults(handler=_classify)
     command = commands.add_parser("compare-normalization", help="Compare normalization v1 and v2")
     command.set_defaults(handler=_compare_normalization)
     return parser

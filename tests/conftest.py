@@ -19,3 +19,9 @@ def registry() -> Registry:
 def openopus_sample() -> dict[str, Any]:
     data: dict[str, Any] = json.loads((FIXTURES / "openopus_sample.json").read_text(encoding="utf-8"))
     return data
+
+
+@pytest.fixture(scope="session")
+def musicbrainz_sample() -> dict[str, Any]:
+    data: dict[str, Any] = json.loads((FIXTURES / "musicbrainz_sample.json").read_text(encoding="utf-8"))
+    return data

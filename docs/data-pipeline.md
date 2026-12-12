@@ -1,0 +1,180 @@
+# Phony — Data pipeline
+
+This document is the reference for the data milestone: sources, stages, data model, decisions and commands. It replaces the handoff of 2026-12-12 (kept in git history, commit `eccbf0f`). Figures marked *measured* were computed on the real files; *estimate* marks projections.
+
+## 1. Mission and principles
+
+Finish the data engineering of Phony V1 before any frontend work: roadmap steps 1 to 14 (section 9). Missing metadata is acceptable. Wrong or invented metadata is not.
+
+- Rich data, simple interface. Robust and maintainable without over-engineering. Data reliability beats speed and coverage.
+- Unknown stays `null`. Every value traces to a source record; nothing is filled from general knowledge of the repertoire.
+- Source fields are never overwritten. When sources disagree, every observation is kept, a displayed value is chosen by documented precedence and the conflict is flagged.
+- Human decisions are versioned in git (`config/`, `decisions/`); machine outputs are reproducible and ignored (`data/`).
+
+## 2. Sources and licences
+
+| Source | Use | Licence notes |
+| --- | --- | --- |
+| Open Opus | Catalogue: 220 composers, 25,195 work entries | Verify its licence and portrait reuse conditions before any public distribution |
+| Wikipedia | Composer biographies | CC BY-SA 4.0; keep the revision link, attribution, licence link and modification notice |
+| Wikidata | Composer identities, dates, MusicBrainz artist IDs | CC0; keep provenance |
+| MusicBrainz | Work identities, hierarchy (movements), catalogue numbers, composition dates, keys | Core data CC0. Annotations, tags, genres and ratings are CC BY-NC-SA 3.0: never ingested |
+
+## 3. Repository layout
+
+| Path | Content | Versioned |
+| --- | --- | --- |
+| `scripts/*.py` | Legacy v1 scripts, frozen (reproducible baseline) | yes |
+| `src/phony_data/` | Pipeline package, one CLI `phony-data` | yes |
+| `tests/` | Tests; fixtures are small extracts of real files with real IDs | yes |
+| `config/priority_composers.toml` | The 55 priority composers, by Open Opus ID | yes |
+| `config/catalogue_systems.toml` | Catalogue-system registry | yes |
+| `decisions/` | Gold labels, match reviews, duplicate decisions | yes |
+| `data/raw/` | Source caches; append-only (new files may be added, existing ones are never edited or deleted) | no |
+| `data/processed/`, `data/normalized/`, `data/enriched/`, `data/musicbrainz/pilot/` | v1 outputs, frozen | no |
+| `data/build/` | All new derived outputs, partitioned per composer | no |
+
+Since caches live only on disk, a dated archive of `data/` is made outside the repository before the bulk download (step 9).
+
+## 4. Baseline audit (v1, measured)
+
+### 4.1 Legacy scripts and files
+- `fetch_openopus.py` downloads Open Opus into `data/raw/openopus_detailed/` (10 epoch files, 219 work files; Mozart, ID 196, comes from `data/raw/mozart_works.json`) and writes `data/processed/`.
+- `normalize_catalog.py` (text rules v1) writes `data/normalized/` (`composers.json` 220, `works.json` 25,195 entries with unique string IDs and valid composer links, `normalization_report.json`, `duplicate_candidates.json`). It is deterministic: re-running it into another directory reproduces the four files byte for byte. This is the v1 regression check.
+- `enrich_composers.py` and `repair_composers.py` produce `data/enriched/composers.json`: 220 of 220 composers matched (190 strict automatic matches, 30 reviewed Wikidata overrides), each with biography, Wikipedia attribution, Wikidata ID and MusicBrainz artist IDs. 13 birth or death year discrepancies between Open Opus and Wikidata are retained, not overwritten. `data/enriched/trial/` is not the full catalogue. `composer_repair_report.json` contains an absolute backup path with the user name: never version it.
+- Four composers carry two MusicBrainz artist IDs: Dowland (102), Lassus (88), Borodin (43), Gounod (29). None is a priority composer; verify which ID is correct before browsing them.
+- `fetch_musicbrainz.py` browsed works for Mozart, Elgar and Khachaturian into `data/raw/musicbrainz/pages/<artist_mbid>/<offset>.json` (70 pages, request `/ws/2/work?artist=<mbid>&limit=100&offset=N&fmt=json&inc=aliases+artist-rels+work-rels`). The fetch needed 109 HTTP requests for 70 pages (39 retries at a 1.15 s interval, cause not logged). `data/musicbrainz/pilot/catalogues/` holds redundant pretty-printed copies; they are not used.
+
+### 4.2 Open Opus text rules v1
+- Coverage over 25,195 entries: form 51.6%, instruments 28.3%, solo instruments 4.6%, key 24.8%, work number 7.2%, catalogue references 47.8%. `composition_year` and `duration_minutes` are null everywhere.
+- Catalogue systems were scoped by composer short name: `H.` listed `Bach`, which is J.S. Bach, so C.P.E. Bach's 296 Helm numbers were lost; `Wq.`, `RV` and `BWV` applied to every composer (Strauss Jr's own `RV` numbers were read as Ryom numbers).
+- About 3,300 catalogue-like tokens were left unparsed. Same letters denote different catalogues (`K.` is Köchel for Mozart, Kirkpatrick for D. Scarlatti and Kirchmeyer for Stravinsky; `L.` is Lesure for Debussy and Longo for Scarlatti). Case is meaningful (31 TWV numbers differ only by case, `55:A4` is not `55:a4`; Hoboken numbers such as `IV:Es1`).
+- About 670 titles contain a tonic without a mode ("in D"); v1 extracted nothing.
+- 3,400 source titles carry stray whitespace; `source_title` keeps the original.
+- Instruments are only those written in the title: a string quartet yields nothing. "alto" (always a voice in this catalogue) was mapped to viola.
+- Duplicate candidates: 204 groups with identical folded title (459 entries); 97 identical on title, subtitle and genre; 50 span two genres (possibly an opera and its suite). 349 groups share an identical reference list within one composer, often distinct pieces of one opus: a shared reference is not evidence of duplication.
+
+### 4.3 MusicBrainz pilot (Mozart 196, Elgar 198, Khachaturian 218)
+- 6,807 works cached (5,541, 801, 465). Parts with a parent: 3,901, 471, 285. Arrangements: 1,213, 238, 38. Top-level originals: 1,099, 200, 143.
+- `parts` forward means the current work is the whole; backward means it is a part. `arrangement` and `orchestration` backward mean the current work derives from the target. Also present: `other version`, `revision of`, `based on`, `medley`, `musical quotation`.
+- Artist relations: `composer` (its `begin`/`end` carry composition dates), `arranger`, `instrument arranger`, `orchestrator`, `reconstructed by`, `revised by`, `previous attribution`, `librettist`, `lyricist`, `translator`, `dedication`, `commissioned`, `premiere`.
+- `parts` attributes over 9,404 relation entries: none 5,517, `movement` 3,049, `number` 690, `part of collection` 78, `act` 70. `ordering-key` and title structure are needed.
+- Hierarchy depth reaches 3. Mozart has 17 multi-parent works and 29 parents outside his browse result.
+- `type` is set on 14% of works; a `Key` attribute on 1,070. No durations, no structured instrumentation. Composition dates on top-level originals: 409 of 1,099, 116 of 200, 122 of 143.
+- Noise exists: pop songs crediting Mozart, "catch-all for arrangements" entries, cadenzas by other composers.
+- The pages were fetched without `series-rels` and `url-rels`.
+
+### 4.4 Matching baseline
+Exact folded title or alias: 125 unique, 32 ambiguous, 628 unmatched out of 785 pilot entries; only 49 unique matches have movements; at least 4 of the 125 point at arrangements. A throwaway prototype matching on catalogue numbers first reached 549 unique (unvalidated).
+
+### 4.5 Hard cases kept as regression fixtures
+Double Köchel numbering (`K.80` against `K. 73f/80`); completions (`K.386`); a number only in a movement title (`K.161` against `K. 141a`); arrangement twins (`K.388`); sloppy number parsing (`K.27` must not hit `K. Anh. H 12,12 / 626b`, `K.42` must not hit `K. 42 (Fr 1771a)`); orphan movements with Italian titles; translated titles (`K.384`); an Open Opus entry that is itself an arrangement (`K.107 no. 2`); items of a collection (Elgar op. 2 no. 1, op. 27a/27b); shared opus with different entities (Elgar op. 12, op. 11); sources disagreeing on key (Khachaturian Symphony no. 2; Trio op. 30); versions (Gayane op. 50 and op. 89); loose titles (Masquerade, The Battle of Stalingrad op. 74/74a, Sonata-Song op. 107).
+
+## 5. Scope decisions (Elie, 2026-12-12)
+- Keep all 220 composers, all 25,195 entries, composer biographies and metadata, and every product feature for every composer.
+- Normalization v2 applies to all entries (local processing, no requests).
+- Deep enrichment through MusicBrainz is limited to the 55 priority composers (`config/priority_composers.toml`; 10,700 entries, 42.5%). The 165 others follow later, one composer at a time.
+- The pilot is extended with J.S. Bach (87), Schubert (183) and Pärt (5). No Renaissance pilot.
+- Durations and premiere dates are postponed. No per-recording requests.
+- Precision target: at least 98% for automatically accepted matches, measured on an independent representative sample. Lower reliable coverage beats high coverage with errors.
+- Duplicates are merged non-destructively. The pipeline is incremental (hard requirement).
+- Metadata priorities: (1) reliable identification, (2) form, (3) instruments and solo instruments, (4) movements, identified and ordered, (5) catalogue references and opus, (6) year or period of composition, (7) key, (8) other.
+
+Near-homonyms not selected: C.P.E. Bach (192), J.C. Bach (109), Alessandro Scarlatti (65), Johann Strauss Jr (165), Webern (6). Fourteen priority composers have no parsed reference (Bruckner and Wagner gained some in v2); for them matching rests on titles.
+
+## 6. Stages
+
+### 6.1 Normalization v2 (`phony-data normalize`, implemented)
+Input `data/processed/`. Output `data/build/normalized/composers/<composer_id>.json`, one partition per composer with the composer record, the normalized works and the `inputs_digest`. A partition is rewritten only when its inputs change: the source records, the rules version, the source code of the rule modules, or the registry systems that apply to that composer.
+
+Per work: verbatim source fields (`source_title`, `subtitle`, `searchterms`, `genre`, `popular`, `recommended`), and text-derived fields stamped with `rules_version`:
+- `catalogue_references`: `system` (registry key), `label`, `number` (verbatim, case preserved, whitespace normalised), `sub_number` (within an opus or catalogue number), `alternates` (Köchel double numbering), `raw`, `verified`.
+- `key`: `tonic` (MusicBrainz style: `C`, `B-flat`, `F-sharp`), `mode` (`major`, `minor` or null), `raw`. English, French, Italian and German phrasing. A tonic without a mode keeps a null mode. Titles with several keys or alternative keys ("in E or Eb") get no key and a `key_rejected` reason.
+- `form`: a lexicon of forms; a descriptor after a comma ("…, song for voice") wins over earlier words; otherwise the earliest form word in the title, then the subtitle.
+- `instruments`: names written in the title, provenance `openopus_text_rule_v2`; plus, for a whitelist of ensembles (string quartet, string trio, piano trio, piano quartet, piano quintet) named without explicit scoring, the conventional instruments with provenance `ensemble_convention` (string trio excluded before the Romantic epochs, where string trios were often for two violins and cello). Proposal subject to Elie's veto at G1.
+- `solo_instruments`: only for works with a concertant word (concerto, concertino, concerto grosso, sinfonia concertante).
+- `work_number`: the number after a form word ("Symphony no. 4"), never an opus sub-number.
+- `search_text`: folded composer names, title, subtitle, search terms, form, key, instruments with French aliases, references in spaced and compact form (`k466`).
+
+`phony-data compare-normalization` writes `data/build/reports/normalization_comparison.{json,md}`: coverage per field for all entries, the 55, the 165 and each epoch, with samples of changed values.
+
+### 6.2 Catalogue-system registry
+`config/catalogue_systems.toml`. Each system has a stable key, a display label, the composers it applies to (`*` for opus, WoO and a bare `Anh.`), literal prefixes, a number grammar (`plain`, `opus`, `appendix`, `lettered`, `slash_pair`, `colon_group`, `roman_slash`, `hoboken`, `twv`, `kochel`), and `verified` with a source. Single-letter prefixes require a dot unless the system is marked `dotless` (Liszt's `S225/R45`). A system is named only when a reliable source confirms what the prefix designates for that composer (Wikipedia's list of catalogues at a fixed revision, or a cited page); otherwise its key starts with `unverified_` and keeps the raw prefix as label. Identity is composer-scoped: two composers never share a system unless it is the same catalogue (BWV covers J.S. Bach and the BWV Anhang works attributed to C.P.E. Bach).
+
+Numbers are compared through a canonical form that removes whitespace and non-decimal dots, keeps case, strips `posth.` from opus numbers and adds the colon in Hoboken numbers (`XI107` = `XI:107`). A Köchel reference contributes its main number and its alternates; a one-digit item after another (`439b/2`) is a sub-number, not an alternate; `deest` is never an identifier.
+
+## 7. Data model (target)
+- Identifiers are deterministic UUIDv5 values derived only from source keys (for example `openopus:work:<id>`), never from enrichment results. Every Open Opus entry keeps its identifier forever.
+- Each enriched field carries its source, method and confidence. Sources: `openopus` (verbatim), `openopus_text_rule_v2`, `musicbrainz` (structured field), `musicbrainz_text_rule`, `ensemble_convention`, `manual`.
+- State per composer: `not_selected`, `selected`, `fetched`, `classified`, `matched`, `validated`, `published`, with counts, dates and pipeline version. Per work, `enrichment_status`: `source_only`, then `matched_auto`, `matched_reviewed`, `ambiguous` or `unmatched`.
+- Duplicates are redirects from one entry to a surviving one, with reason, evidence, decider and date; removing the redirect reverts the merge. User records point at permanent identifiers.
+
+## 8. Incremental pipeline (hard requirement)
+Adding a composer requires no re-download of existing catalogues, no reprocessing of other composers, no database rebuild, no identifier change and no risk to Elie's ratings, notes and discovery records. Adding an ID to the priority list and running one command enriches that composer only. Artifacts are partitioned per composer; a stage is skipped when its inputs and version are unchanged. Database loads are upserts keyed on deterministic identifiers; catalogue tables are separate from user tables; a row that user data may reference is superseded, not deleted. An automated test covers the scenario: enrich one more composer, then assert other composers' outputs are byte-identical, identifiers unchanged and simulated user rows intact.
+
+## 9. Roadmap
+1. Technical base and documentation — done.
+2. Normalization v2 of the whole Open Opus catalogue — done.
+3. Local classification of the MusicBrainz entries already downloaded.
+4. Matching v2.
+5. Targeted pilot extension (Bach, Schubert, Pärt).
+6. Precision measurement and validation.
+7. Comparison of MusicBrainz retrieval strategies.
+8. Request-volume estimate for the 55 composers.
+9. Download and enrichment of the 55 priority catalogues.
+10. Careful duplicate resolution.
+11. Final catalogue for the 220 composers.
+12. PostgreSQL schema, deterministic identifiers, import files.
+13. Real database load test.
+14. Final quality and completeness report.
+15. Start of application development (next milestone).
+
+## 10. Specifications for the remaining steps
+
+### 10.1 MusicBrainz classification (step 3)
+Read the raw pages directly. Classify each work with its evidence: `work` (top-level original), `part` with a part type (`movement`, `act`, `number`, `section`, `unknown`), `collection`, `arrangement`, `version` (revision, other version, completion, reconstruction), `noise`. Extract catalogue references from titles and aliases (same registry), MusicBrainz `type`, `Key` attribute, composition dates from the composer relation, ordered children, aliases with locale, disambiguation. Keep the hierarchy to depth 3; handle multi-parent parts and parents missing from the composer's result without crashing or guessing.
+
+### 10.2 Matching v2 (step 4)
+Candidates come only from the same composer's MusicBrainz catalogue, among works crediting that artist as composer. Tiers: (1) catalogue reference equality (composer-scoped system, number, alternates); (2) opus plus number within the opus; (3) form plus ordinal number plus instrumentation, key as support; (4) title and alias similarity with a strict threshold and a margin over the runner-up. Vetoes: conflicting numbers in the same system, conflicting ordinal numbers, a candidate classified `arrangement`, `noise` or a version by another hand unless the Open Opus entry is itself that arrangement. Key is a soft signal only. A whole work matches a `work` or `collection`; an item of a collection may match a `part` of that collection; nothing matches a `movement` unless the entry is clearly a single movement. Version chains choose the original only when unambiguous, and record the choice. Two Open Opus entries landing on the same MusicBrainz work are flagged for review. Output per entry: status, tier, evidence, remaining candidates, matcher version.
+
+### 10.3 Precision measurement (step 6, again after step 9)
+- Development set: the six pilot composers (196, 198, 218, 87, 183, 5). Rules may be tuned on them; figures are indicative.
+- Independent validation after step 9: a stratified random sample (fixed seed; strata by tier and epoch) from the 49 composers never used for tuning decides which tiers are accepted automatically.
+- Acceptance per tier: the one-sided 95% upper bound of the error rate (exact binomial) is at most 2%: 0 errors in 150 samples, at most 1 in 240, or at most 2 in 315. A failing tier is demoted to review.
+- Labelling by independent verification: a separate pass receives the Open Opus entry and the composer's MusicBrainz candidates without the matcher's answer, finds the right work or concludes there is none, using reliable sources, and records evidence. Disagreements are adjudicated; truly ambiguous cases go to Elie in one batch. Gold labels are versioned in `decisions/`.
+
+### 10.4 Retrieval (steps 5, 7, 8, 9)
+Client requirements: User-Agent `Phony/<version> (<contact>)` with the contact from `PHONY_CONTACT` (environment or `.env`, never versioned); at least 1.2 s between requests; log the HTTP status of every attempt; backoff honouring `Retry-After`; atomic writes; consistency check against `work-count`; a manifest per composer (time, include set, count, pages, complete flag); compressed new cache files keyed by artist ID and include signature; never delete cache. Strategies to compare: API browse with pagination (preferred unless sizing says otherwise), JSON dumps, selective retrieval, cache reuse. One test request decides whether `series-rels` and `url-rels` bring real signal.
+
+### 10.5 Enrichment and conflicts (step 9)
+Form from v2 text rules, MusicBrainz `type` and parsed MusicBrainz titles. Instruments from titles, aliases and disambiguations; a complementary source (Wikidata via MusicBrainz URL relations) only if its measured coverage on the pilot justifies it; no IMSLP scraping. Movements ordered by `ordering-key`, with part type, part-specific title and full title, excluding parts of arrangements or versions by other hands. Composition start and end from the composer relation at the given precision. Key from each source.
+
+### 10.6 Duplicates (step 10)
+Survivor chosen by a deterministic documented rule. Evidence must be combined: the same MusicBrainz work alone triggers review, a shared catalogue reference alone is not evidence. Distinguish true duplicates from arrangements, variants, movements, collections and distinct pieces sharing a reference. When unsure, entries stay distinct. Merges that could affect two user records are never resolved automatically.
+
+### 10.7 Final catalogue and PostgreSQL (steps 11 to 13)
+The final catalogue covers 220 composers and 25,195 entries; works of the 165 other composers are complete at the `source_only` level; every enriched field is nullable. Schema in plain PostgreSQL, compatible with a later move to Supabase: composers, works, work sources and external identifiers, catalogue references, instruments, movements, merge redirects, provenance and enrichment state. User tables belong to the next milestone; their foreign keys and the unique `(user_id, work_id)` constraint are anticipated and created only inside the load test. Import files plus an idempotent loader. The load test verifies counts, foreign keys, uniqueness, an idempotent second load, the incremental scenario, and the sample searches "mozart k466", "dvorak", "elgar violoncelle".
+
+### 10.8 Final report (step 14)
+Coverage per field by epoch and by composer, separately for the 55 and the 165; matches per tier; measured precision with intervals; conflicts between sources; duplicates decided and left open; unresolved lists; known limitations; the commands that reproduce everything.
+
+## 11. Gates
+Stop and ask Elie, in French and briefly, only here:
+- **G0** at the start: the MusicBrainz contact and the network test.
+- **G1** before the bulk download: the v1 to v2 comparison, pilot results on six composers, the strategy comparison, the exact request volume, the ensemble-convention question.
+- **G2** before installing system software (PostgreSQL, Docker or anything system-wide).
+- **G3** for musical judgement: ambiguous matches or duplicates, batched.
+- **G4** at the end: the final report. The frontend starts only after his go.
+
+## 12. Out of scope
+Frontend, Supabase or any cloud resource, durations, premiere dates, recordings, deep enrichment of the 165 other composers, bulk portrait downloads, MusicBrainz tags, genres, ratings and annotations.
+
+## 13. Commands
+```sh
+uv sync                                    # create .venv with Python 3.14 and dev tools
+uv run phony-data normalize                # normalization v2, all composers (skips unchanged)
+uv run phony-data normalize --composer 196 # one composer
+uv run phony-data compare-normalization    # v1 to v2 comparison report
+uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy
+/usr/bin/python3 scripts/normalize_catalog.py --output-dir /tmp/v1  # v1 regression check (compare with data/normalized/)
+```

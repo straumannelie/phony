@@ -6,12 +6,12 @@ from typing import Any, Literal
 from phony_data.catalogue import CatalogueReference, Registry
 from phony_data.musicbrainz.model import MusicBrainzWork, WorkLink, parse_work
 
-CLASSIFIER_VERSION = "musicbrainz_classifier_1.0"
+CLASSIFIER_VERSION = "musicbrainz_classifier_1.1"
 MAX_DEPTH = 3
 
 type WorkClass = Literal["work", "part", "collection", "arrangement", "version", "noise"]
 type PartType = Literal["movement", "act", "number", "section", "collection_item", "unknown"]
-type ReferenceSource = Literal["title", "alias"]
+type ReferenceSource = Literal["title", "disambiguation", "alias"]
 
 ARRANGER_ROLES = frozenset({"arranger", "instrument arranger", "orchestrator"})
 VERSION_ROLES = frozenset({"reconstructed by", "revised by"})
@@ -20,7 +20,10 @@ EXCLUDING_CLASSES = frozenset({"arrangement", "noise"})
 _CATCH_ALL = re.compile(r"catch[- ]?all", re.IGNORECASE)
 _ARRANGEMENT_NOTE = re.compile(r"\barr\.|\barrang|\btranscri|\borch\.|\borchestrat", re.IGNORECASE)
 _COMPLETION_NOTE = re.compile(
-    r"\bcompl\.|\bcomplet(?:ed|ion)\b|\breconstr|\bedition\b|\bed\.\s|\bedited\b", re.IGNORECASE
+    r"\bcompl\.|\bcomplet(?:ed|ion)\b|\breconstr|\belaborat|\bedition\b|\bed\.\s|\bedited\b", re.IGNORECASE
+)
+_COMPLETED_BY = re.compile(
+    r"\b(?:complet(?:ed|ion)|elaborated|reconstructed|reali[sz]ed|finished)\s+by\b", re.IGNORECASE
 )
 _FRAGMENT_NOTE = re.compile(r"\bfragment", re.IGNORECASE)
 _DOUBTFUL_NOTE = re.compile(r"doubtful|spurious|attribut", re.IGNORECASE)
@@ -29,7 +32,7 @@ _PARENTHETICAL = re.compile(r"\([^()]*\)|\[[^\[\]]*\]")
 _ACT_WORDS = r"(?:Act|Akt|Atto|Acte|Aufzug)"
 _TITLE_PART_TYPES: tuple[tuple[PartType, re.Pattern[str]], ...] = (
     ("number", re.compile(r":.*?(?:^|[\s,.(])(?:No|Nr|N)\.?\s*\d", re.IGNORECASE)),
-    ("movement", re.compile(r":\s*(?:[IVXLC]+[a-z]?|\d+[a-z]?)\.\s")),
+    ("movement", re.compile(r":\s*(?:[IVXLC]+[a-z]?|\d+[a-z]?)\.(?:\s|$)")),
     ("act", re.compile(rf":\s*{_ACT_WORDS}\s+[IVX\d]+\.?\s*(?:$|:)", re.IGNORECASE)),
     (
         "section",
@@ -68,31 +71,54 @@ def _part_type(parents: list[WorkLink], title: str) -> tuple[PartType, str]:
     return "unknown", "no_part_signal"
 
 
-def _derivations(work: MusicBrainzWork, link_type: str) -> list[WorkLink]:
-    return [link for link in work.links(link_type, "backward") if not _CATCH_ALL.search(link.disambiguation)]
+def _derivations(work: MusicBrainzWork, link_type: str, known: frozenset[str]) -> list[WorkLink]:
+    return [
+        link
+        for link in work.links(link_type, "backward")
+        if link.work_id in known and not _CATCH_ALL.search(link.disambiguation)
+    ]
 
 
-def decide(work: MusicBrainzWork, artist_id: str, has_reference: bool) -> Decision:
+def _completion_note(work: MusicBrainzWork) -> str | None:
+    if _COMPLETION_NOTE.search(work.disambiguation):
+        return "disambiguation:completion_or_edition"
+    if _COMPLETED_BY.search(work.title) or any(_COMPLETION_NOTE.search(t) for t in _PARENTHETICAL.findall(work.title)):
+        return "title:completion_or_edition"
+    return None
+
+
+def decide(
+    work: MusicBrainzWork,
+    artist_id: str,
+    has_reference: bool,
+    known: frozenset[str],
+    arrangement_like: frozenset[str] = frozenset(),
+) -> Decision:
     roles = work.artist_roles(artist_id)
     note = work.disambiguation
     if "composer" not in roles:
         if "previous attribution" in roles:
             return Decision("noise", None, ("previous_attribution_only",), True)
         if roles & ARRANGER_ROLES:
-            return Decision("arrangement", None, ("artist_is_arranger_not_composer",), True)
+            return Decision("arrangement", None, ("artist_is_arranger_not_composer",), False)
         return Decision("noise", None, ("not_credited_as_composer",), True)
     if _CATCH_ALL.search(note):
         return Decision("noise", None, ("catch_all_entity",), None)
     co_composers = work.others("composer", artist_id)
-    text_authors = work.others("lyricist", artist_id) + work.others("writer", artist_id)
-    if work.links("based on", "backward") and (co_composers or text_authors) and not has_reference:
-        return Decision("noise", None, ("derivative_by_others",), True)
+    completion = _completion_note(work)
+    if co_composers and not has_reference and not completion and not work.links("parts", "backward"):
+        return Decision("noise", None, ("co_composed_without_reference",), True)
     if not _LATIN.search(work.title) and not has_reference:
         return Decision("noise", None, ("non_latin_title_without_reference",), None)
+    shared = (f"co_composer:{_names(co_composers)}",) if co_composers else ()
 
-    arrangement_evidence = [f"arrangement_of:{link.work_id}" for link in _derivations(work, "arrangement")]
-    arrangement_evidence += [f"orchestration_of:{link.work_id}" for link in _derivations(work, "orchestration")]
     arrangers = [a for a in work.artists if a.type in ARRANGER_ROLES]
+    own_signals = bool(arrangers) or bool(_ARRANGEMENT_NOTE.search(note))
+    sources = known if own_signals else known - arrangement_like
+    arrangement_evidence = [f"arrangement_of:{link.work_id}" for link in _derivations(work, "arrangement", sources)]
+    arrangement_evidence += [
+        f"orchestration_of:{link.work_id}" for link in _derivations(work, "orchestration", sources)
+    ]
     if arrangers:
         arrangement_evidence.append(f"arranger:{_names(arrangers)}")
     if _ARRANGEMENT_NOTE.search(note):
@@ -101,32 +127,30 @@ def decide(work: MusicBrainzWork, artist_id: str, has_reference: bool) -> Decisi
         other_hand: bool | None = any(a.artist_id != artist_id for a in arrangers) if arrangers else None
         return Decision("arrangement", None, tuple(arrangement_evidence), other_hand)
 
-    version_evidence = [f"revision_of:{link.work_id}" for link in _derivations(work, "revision of")]
-    version_evidence += [f"other_version_of:{link.work_id}" for link in _derivations(work, "other version")]
+    version_evidence = [f"revision_of:{link.work_id}" for link in _derivations(work, "revision of", known)]
+    version_evidence += [f"other_version_of:{link.work_id}" for link in _derivations(work, "other version", known)]
     hands = [a for a in work.artists if a.type in VERSION_ROLES and a.artist_id != artist_id]
     if hands:
         version_evidence.append(f"edited_by:{_names(hands)}")
-    if co_composers:
-        version_evidence.append(f"co_composer:{_names(co_composers)}")
-    if _COMPLETION_NOTE.search(note):
-        version_evidence.append("disambiguation:completion_or_edition")
+    if completion:
+        version_evidence.append(completion)
     if version_evidence:
-        by_other = bool(hands or co_composers or _COMPLETION_NOTE.search(note))
-        return Decision("version", None, tuple(version_evidence), by_other)
+        by_other = bool(hands or co_composers or completion)
+        return Decision("version", None, (*version_evidence, *shared), by_other)
 
     parents = work.links("parts", "backward")
     if parents:
         part_type, signal = _part_type(parents, work.title)
-        return Decision("part", part_type, (f"parents:{len(parents)}", signal), False)
+        return Decision("part", part_type, (f"parents:{len(parents)}", signal, *shared), False)
     children = work.links("parts", "forward")
     if not children:
         orphan_type, signal = _part_type([], work.title)
         if orphan_type != "unknown":
-            return Decision("part", orphan_type, ("orphan_without_parent", signal), False)
+            return Decision("part", orphan_type, ("orphan_without_parent", signal, *shared), False)
     collected = [c for c in children if "part of collection" in c.attributes]
     if children and 2 * len(collected) >= len(children):
-        return Decision("collection", None, (f"collection_children:{len(collected)}/{len(children)}",), False)
-    return Decision("work", None, ("top_level_composer_credit",), False)
+        return Decision("collection", None, (f"collection_children:{len(collected)}/{len(children)}", *shared), False)
+    return Decision("work", None, ("top_level_composer_credit", *shared), False)
 
 
 def parse_musicbrainz_key(value: str | None) -> dict[str, str | None] | None:
@@ -149,6 +173,7 @@ def _references(
 ) -> tuple[list[CatalogueReference], ReferenceSource | None]:
     sources: tuple[tuple[ReferenceSource, tuple[str, ...]], ...] = (
         ("title", (work.title,)),
+        ("disambiguation", (work.disambiguation,)),
         ("alias", tuple(a.name for a in work.aliases)),
     )
     for source, texts in sources:
@@ -206,7 +231,7 @@ def _ancestry(
             return MAX_DEPTH, flags, True
         for parent in parents:
             decision = decisions[parent]
-            if decision.work_class in EXCLUDING_CLASSES:
+            if decision.work_class in EXCLUDING_CLASSES and decision.other_hand is not False:
                 flags.add(f"ancestor_{decision.work_class}")
             if decision.work_class == "version" and decision.other_hand:
                 flags.add("ancestor_version_by_other_hand")
@@ -220,7 +245,16 @@ def classify_catalogue(
 ) -> list[dict[str, Any]]:
     catalogue = {wid: parse_work(raw) for wid, raw in raw_works.items()}
     references = {wid: _references(work, registry, composer_id) for wid, work in catalogue.items()}
-    decisions = {wid: decide(work, artist_id, bool(references[wid][0])) for wid, work in catalogue.items()}
+    known = frozenset(catalogue)
+    arrangement_like = frozenset(
+        wid
+        for wid, work in catalogue.items()
+        if any(a.type in ARRANGER_ROLES for a in work.artists) or _ARRANGEMENT_NOTE.search(work.disambiguation)
+    )
+    decisions = {
+        wid: decide(work, artist_id, bool(references[wid][0]), known, arrangement_like)
+        for wid, work in catalogue.items()
+    }
     records = []
     for wid in sorted(catalogue):
         work = catalogue[wid]
@@ -238,6 +272,7 @@ def classify_catalogue(
                 "evidence": list(decision.evidence),
                 "other_hand": decision.other_hand,
                 "credited_as_composer": "composer" in work.artist_roles(artist_id),
+                "co_composers": sorted({a.artist_name for a in work.others("composer", artist_id)}),
                 "fragment": bool(_FRAGMENT_NOTE.search(work.disambiguation)),
                 "doubtful_attribution": bool(_DOUBTFUL_NOTE.search(work.disambiguation)),
                 "inherited_flags": sorted(inherited),

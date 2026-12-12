@@ -12,6 +12,7 @@ FORMS: tuple[tuple[str, str], ...] = (
     ("Te Deum", r"te\s+deum"),
     ("Fugue", r"magnificat\s+fugues?"),
     ("Stabat Mater", r"stabat\s+mater"),
+    ("Cadenza", r"cadenz(?:a|as|e)|kadenz(?:en)?"),
     ("Concertino", r"concertin[oi]"),
     ("Sonatina", r"sonatin[ae]|sonatines?"),
     ("Concerto", r"concertos?|concerti|konzert"),

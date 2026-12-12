@@ -19,7 +19,7 @@ from phony_data.rules.instruments import (
 from phony_data.rules.keys import parse_key
 from phony_data.text import clean, fold, soft_fold
 
-RULES_VERSION = "openopus_text_rules_v2.1"
+RULES_VERSION = "openopus_text_rules_v2.2"
 
 FORM_SEARCH_ALIASES: dict[str, str] = {
     "Symphony": "symphonie",

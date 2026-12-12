@@ -45,7 +45,19 @@ def _record(sample: dict[str, Any], registry: Registry, composer_id: str, label:
         (MOZART, "previous_attribution", ("noise", None, True)),
         (MOZART, "pop_song", ("noise", None, None)),
         (MOZART, "entfuhrung_canonical", ("work", None, False)),
-        (MOZART, "arrangement_parent", ("arrangement", None, None)),
+        (MOZART, "arrangement_parent", ("work", None, False)),
+        (MOZART, "arranged_original", ("arrangement", None, False)),
+        (MOZART, "k388_canonical", ("work", None, False)),
+        (MOZART, "k388_quintet", ("arrangement", None, False)),
+        (MOZART, "went_arrangement", ("arrangement", None, True)),
+        (MOZART, "own_arrangement_k41", ("arrangement", None, False)),
+        (MOZART, "variations_with_theme_author", ("work", None, False)),
+        (MOZART, "variations_external_link", ("work", None, False)),
+        (MOZART, "completion_in_title", ("version", None, True)),
+        (MOZART, "orphan_roman_end", ("part", "movement", False)),
+        (MOZART, "reference_in_disambiguation", ("work", None, False)),
+        (ELGAR, "based_on_own_work", ("work", None, False)),
+        (ELGAR, "co_composed_film", ("noise", None, True)),
         (ELGAR, "elgar_cello", ("work", None, False)),
         (ELGAR, "elgar_self_arrangement", ("arrangement", None, False)),
     ],
@@ -73,6 +85,24 @@ def test_derivation_link_to_a_catch_all_is_not_evidence(registry: Registry, musi
     assert "arrangement:backward:fd397e81-e9f6-4e8c-8bdd-d7af964c9488" in record["related"]
 
 
+def test_reference_from_disambiguation_when_title_has_none(
+    registry: Registry, musicbrainz_sample: dict[str, Any]
+) -> None:
+    record = _record(musicbrainz_sample, registry, MOZART, "reference_in_disambiguation")
+    assert record["reference_source"] == "disambiguation"
+    assert [r["number"] for r in record["catalogue_references"]] == ["34"]
+
+
+def test_kochel_numbers_joined_by_plus_are_alternates(registry: Registry, musicbrainz_sample: dict[str, Any]) -> None:
+    record = _record(musicbrainz_sample, registry, MOZART, "kochel_plus")
+    assert [(r["number"], r["alternates"]) for r in record["catalogue_references"]] == [("208", ["102"])]
+
+
+def test_co_composers_are_listed(registry: Registry, musicbrainz_sample: dict[str, Any]) -> None:
+    record = _record(musicbrainz_sample, registry, MOZART, "variations_with_theme_author")
+    assert record["co_composers"] == ["Christian Ernst Graf"]
+
+
 def test_original_keeps_its_source_metadata(registry: Registry, musicbrainz_sample: dict[str, Any]) -> None:
     record = _record(musicbrainz_sample, registry, MOZART, "requiem_original")
     assert record["key"] == {"tonic": "D", "mode": "minor", "raw": "D minor"}
@@ -97,8 +127,8 @@ def test_parenthetical_reference_to_another_work_is_ignored(
 def test_children_inherit_excluding_ancestors(registry: Registry, musicbrainz_sample: dict[str, Any]) -> None:
     classified = _classified(musicbrainz_sample, registry, MOZART)
     labels = musicbrainz_sample["labels"]
-    child = classified[labels["child_of_arrangement"]]
-    assert (child["class"], child["depth"], child["inherited_flags"]) == ("part", 1, ["ancestor_arrangement"])
+    child = classified[labels["child_of_went"]]
+    assert (child["class"], child["depth"], child["inherited_flags"]) == ("arrangement", 1, ["ancestor_arrangement"])
     shared = classified[labels["child_of_version_and_work"]]
     assert {p["id"] for p in shared["parents"]} == {labels["version_parent"], labels["work_parent"]}
     assert shared["inherited_flags"] == ["ancestor_version_by_other_hand"]
@@ -164,10 +194,11 @@ def test_new_cache_takes_precedence_over_legacy(tmp_path: Path, musicbrainz_samp
     target = new_page_path(paths, BASE_INCLUDES, artist, 0)
     target.parent.mkdir(parents=True)
 
-    target.write_bytes(gzip.compress(json.dumps({"work-count": 2, "work-offset": 0, "works": works}).encode()))
+    page = {"work-count": len(works), "work-offset": 0, "works": works}
+    target.write_bytes(gzip.compress(json.dumps(page).encode()))
     cached = load_cached(paths, artist)
     assert cached is not None
-    assert (cached.work_count, cached.complete) == (2, True)
+    assert (cached.work_count, cached.complete) == (len(works), True)
 
 
 def _stage_workspace(tmp_path: Path) -> Paths:
@@ -187,7 +218,7 @@ def test_stage_writes_once_then_skips(tmp_path: Path, registry: Registry, musicb
     first = classify_composer(paths, registry, identity)
     assert first.status == "written"
     assert first.summary is not None
-    assert first.summary["classes"] == {"arrangement": 1, "work": 1}
+    assert first.summary["classes"] == {"arrangement": 1, "noise": 1, "work": 3}
     output = paths.stage("musicbrainz") / "classified" / f"{ELGAR}.json"
     written = output.read_bytes()
     assert classify_composer(paths, registry, identity).status == "unchanged"

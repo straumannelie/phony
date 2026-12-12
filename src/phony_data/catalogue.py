@@ -25,7 +25,7 @@ ALL_COMPOSERS = "*"
 _NUM = r"\d+[a-zA-Z]{0,2}"
 _RANGE = rf"(?:\s*[-–]\s*{_NUM})?"
 _KOCHEL_ITEM = r"(?:Anh\.?\s*(?:[A-Z]\s?)?)?\d+(?:[.,]\d+)?[a-zA-Z]{0,3}|deest"
-_KOCHEL_SEPARATOR = r"\s*/\s*(?:KV?\d?\.?\s*)?"
+_KOCHEL_SEPARATOR = r"\s*[/+]\s*(?:KV?\d?\.?\s*)?"
 
 GRAMMARS: Mapping[str, str] = {
     "plain": rf"{_NUM}{_RANGE}",
@@ -125,12 +125,15 @@ class CatalogueReference:
         )
 
 
+CASE_INSENSITIVE_SYSTEMS = frozenset({"opus", "kochel"})
+
+
 def _squash(value: str) -> str:
     return " ".join(value.replace("–", "-").split())
 
 
 def _kochel_items(body: str) -> list[str]:
-    return [_squash(re.sub(r"^KV?\d?\.?\s*", "", part)) for part in re.split(r"\s*/\s*", body)]
+    return [_squash(re.sub(r"^KV?\d?\.?\s*", "", part)) for part in re.split(r"\s*[/+]\s*", body)]
 
 
 def canonical_number(system: str, number: str) -> str:
@@ -141,6 +144,8 @@ def canonical_number(system: str, number: str) -> str:
         value = re.sub(r"^posth?", "", value)
     if system == "hoboken":
         value = re.sub(r"^([IVX]+[a-z]?):?", r"\1:", value)
+    if system in CASE_INSENSITIVE_SYSTEMS:
+        value = value.lower()
     return value
 
 

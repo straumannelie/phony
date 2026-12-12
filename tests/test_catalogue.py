@@ -180,8 +180,19 @@ def test_sloppy_numbers_do_not_collide(registry: Registry) -> None:
 def test_canonical_numbers() -> None:
     assert canonical_number("hoboken", "XI107") == canonical_number("hoboken", "XI:107") == "XI:107"
     assert canonical_number("opus", "posth.103") == "103"
-    assert canonical_number("kochel", "Anh. C 17.04") == "AnhC17.04"
+    assert canonical_number("kochel", "Anh. C 17.04") == "anhc17.04"
     assert canonical_number("talbot", "So.1") == "So1"
+
+
+def test_opus_and_kochel_letters_ignore_case() -> None:
+    assert canonical_number("opus", "82A") == canonical_number("opus", "82a")
+    assert canonical_number("kochel", "33B") == canonical_number("kochel", "33b")
+    assert canonical_number("twv", "55:A4") != canonical_number("twv", "55:a4")
+
+
+def test_kochel_numbers_joined_by_plus(registry: Registry) -> None:
+    reference = registry.parse("Symphony [no. 52] in C major, K. 208+102", "196")[0]
+    assert (reference.number, reference.alternates) == ("208", ("102",))
 
 
 def test_every_verified_system_names_a_source(registry: Registry) -> None:

@@ -26,7 +26,22 @@
   "child_of_arrangement": "001371cd-63f1-3f01-a9b4-f16d30308223",
   "version_parent": "80ec5946-ddd2-41f5-a6a6-171b134ba134",
   "work_parent": "e678cd87-932e-4af6-a9eb-4b87034631ad",
-  "child_of_version_and_work": "101269d4-d441-4887-ad30-27f60d81590f"
+  "child_of_version_and_work": "101269d4-d441-4887-ad30-27f60d81590f",
+  "arranged_original": "c48c1ad2-bb60-4618-8db4-6b3ad96d8dc4",
+  "own_arrangement_k41": "f1958fed-5e7e-4262-8b30-026575c8605c",
+  "variations_with_theme_author": "f4841a8c-5902-3dc2-b24c-8bace0ae9a17",
+  "completion_in_title": "1cf59c6d-1d9d-3cc9-9fbd-248acb0ec72f",
+  "variations_external_link": "1ecee37a-d6b6-3489-a542-5517c38e59f4",
+  "reference_in_disambiguation": "a2ff08e7-1fcb-4193-ae1e-013073602f88",
+  "orphan_roman_end": "ddc705b8-32ef-4a4d-8ec1-ad29e68f23da",
+  "kochel_plus": "932177bb-141d-47fc-8d47-2dbbdafcec90",
+  "based_on_own_work": "3d4c8405-4cec-489a-b2be-7906f5090a3f",
+  "own_work_source": "0e022240-0155-4ee0-9b1c-d58b4af0a8b7",
+  "co_composed_film": "1005a797-5689-4c28-b40c-d0c2c9e69be9",
+  "went_arrangement": "324fefd9-0c2b-4a19-a5ff-64f15a0a3792",
+  "child_of_went": "32e16ca4-1011-4a17-be86-eae6b9167944",
+  "k388_canonical": "d4abeff1-5db2-470e-968f-f66be99c6049",
+  "k388_quintet": "16bf41b0-ca7f-4e99-b876-588a5f80b3f1"
  },
  "works": {
   "196": [
@@ -5395,6 +5410,2841 @@
     "languages": [
      "zxx"
     ]
+   },
+   {
+    "id": "c48c1ad2-bb60-4618-8db4-6b3ad96d8dc4",
+    "title": "12 Menuette, K. 61d/103",
+    "languages": [
+     "zxx"
+    ],
+    "disambiguation": "for piano",
+    "type": null,
+    "aliases": [
+     {
+      "ended": false,
+      "name": "12 Minuets, K. 103",
+      "locale": "en",
+      "primary": false,
+      "end": null,
+      "type": "Work name",
+      "type-id": "a18cab3f-0ae2-3978-8f75-dd9c09702b25",
+      "begin": null,
+      "sort-name": "12 Minuets, K. 103"
+     }
+    ],
+    "attributes": [],
+    "type-id": null,
+    "relations": [
+     {
+      "ended": false,
+      "direction": "backward",
+      "target-type": "artist",
+      "end": null,
+      "source-credit": "",
+      "attributes": [],
+      "target-credit": "",
+      "attribute-values": {},
+      "attribute-ids": {},
+      "type": "composer",
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "artist": {
+       "id": "b972f589-fb0e-474e-b64a-803b0364fa75",
+       "name": "Wolfgang Amadeus Mozart",
+       "disambiguation": "classical composer",
+       "type": "Person",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "country": "AT",
+       "sort-name": "Mozart, Wolfgang Amadeus"
+      },
+      "begin": null
+     },
+     {
+      "attribute-credits": {},
+      "ended": false,
+      "direction": "backward",
+      "end": null,
+      "target-type": "artist",
+      "source-credit": "",
+      "attributes": [
+       "piano"
+      ],
+      "target-credit": "",
+      "attribute-values": {},
+      "attribute-ids": {
+       "piano": "b3eac5f9-7859-4416-ac39-7154e2e8d348"
+      },
+      "type": "instrument arranger",
+      "type-id": "0084e70a-873e-4f7f-b3ff-635b9e863dae",
+      "artist": {
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "country": "AT",
+       "sort-name": "Mozart, Wolfgang Amadeus",
+       "id": "b972f589-fb0e-474e-b64a-803b0364fa75",
+       "name": "Wolfgang Amadeus Mozart",
+       "type": "Person",
+       "disambiguation": "classical composer"
+      },
+      "begin": null
+     },
+     {
+      "direction": "forward",
+      "target-type": "work",
+      "end": null,
+      "work": {
+       "language": "zxx",
+       "iswcs": [],
+       "type-id": null,
+       "attributes": [],
+       "disambiguation": "",
+       "type": null,
+       "languages": [
+        "zxx"
+       ],
+       "title": "20 Menuette, K. 61d/103",
+       "id": "e3ed40fa-fb9d-416c-adc8-accc12f07ec5"
+      },
+      "ended": false,
+      "target-credit": "",
+      "attribute-values": {},
+      "source-credit": "",
+      "attributes": [],
+      "attribute-ids": {},
+      "type": "arrangement",
+      "begin": null,
+      "type-id": "51975ed8-bbfa-486b-9f28-5947f4370299"
+     },
+     {
+      "begin": null,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ordering-key": 1,
+      "type": "parts",
+      "attribute-ids": {},
+      "target-credit": "",
+      "attribute-values": {},
+      "source-credit": "",
+      "attributes": [],
+      "work": {
+       "language": "zxx",
+       "iswcs": [],
+       "type-id": null,
+       "attributes": [],
+       "type": null,
+       "disambiguation": "for piano",
+       "languages": [
+        "zxx"
+       ],
+       "title": "12 Menuette, K. 61d/103: Menuetto no. 1",
+       "id": "715d5fab-dd82-4de5-a551-759dcccccc57"
+      },
+      "end": null,
+      "target-type": "work",
+      "direction": "forward",
+      "ended": false
+     },
+     {
+      "attribute-ids": {},
+      "type": "parts",
+      "begin": null,
+      "ordering-key": 2,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "direction": "forward",
+      "end": null,
+      "work": {
+       "type-id": null,
+       "attributes": [],
+       "iswcs": [],
+       "language": "zxx",
+       "title": "12 Menuette, K. 61d/103: Menuetto no. 2",
+       "id": "bd8fc2ea-62ab-4be0-a666-e9ea7d057889",
+       "disambiguation": "for piano",
+       "type": null,
+       "languages": [
+        "zxx"
+       ]
+      },
+      "target-type": "work",
+      "ended": false,
+      "target-credit": "",
+      "attribute-values": {},
+      "attributes": [],
+      "source-credit": ""
+     },
+     {
+      "attributes": [],
+      "source-credit": "",
+      "attribute-values": {},
+      "target-credit": "",
+      "ended": false,
+      "direction": "forward",
+      "work": {
+       "id": "7be3a96f-aa97-437e-829a-1321dd89e064",
+       "title": "12 Menuette, K. 61d/103: Menuetto no. 3",
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "for piano",
+       "type": null,
+       "attributes": [],
+       "type-id": null,
+       "iswcs": [],
+       "language": "zxx"
+      },
+      "target-type": "work",
+      "end": null,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ordering-key": 3,
+      "begin": null,
+      "attribute-ids": {},
+      "type": "parts"
+     },
+     {
+      "attributes": [],
+      "source-credit": "",
+      "attribute-values": {},
+      "target-credit": "",
+      "ended": false,
+      "target-type": "work",
+      "work": {
+       "id": "e18384f8-5ed5-43bd-989c-320c76f709a0",
+       "title": "12 Menuette, K. 61d/103: Menuetto no. 4",
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "for piano",
+       "type": null,
+       "attributes": [],
+       "type-id": null,
+       "language": "zxx",
+       "iswcs": []
+      },
+      "end": null,
+      "direction": "forward",
+      "ordering-key": 4,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "begin": null,
+      "type": "parts",
+      "attribute-ids": {}
+     },
+     {
+      "ordering-key": 5,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "begin": null,
+      "type": "parts",
+      "attribute-ids": {},
+      "attributes": [],
+      "source-credit": "",
+      "target-credit": "",
+      "attribute-values": {},
+      "ended": false,
+      "work": {
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "for piano",
+       "type": null,
+       "id": "d230bcc8-57e1-45f0-ab7d-61d688b64191",
+       "title": "12 Menuette, K. 61d/103: Menuetto no. 5",
+       "iswcs": [],
+       "language": "zxx",
+       "attributes": [],
+       "type-id": null
+      },
+      "target-type": "work",
+      "end": null,
+      "direction": "forward"
+     },
+     {
+      "begin": null,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ordering-key": 6,
+      "type": "parts",
+      "attribute-ids": {},
+      "attribute-values": {},
+      "target-credit": "",
+      "attributes": [],
+      "source-credit": "",
+      "work": {
+       "iswcs": [],
+       "language": "zxx",
+       "attributes": [],
+       "type-id": null,
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "for piano",
+       "type": null,
+       "id": "46a23341-76d5-415b-af65-89582e2be6e3",
+       "title": "12 Menuette, K. 61d/103: Menuetto no. 6"
+      },
+      "target-type": "work",
+      "end": null,
+      "direction": "forward",
+      "ended": false
+     },
+     {
+      "ended": false,
+      "direction": "forward",
+      "target-type": "work",
+      "work": {
+       "type-id": null,
+       "attributes": [],
+       "iswcs": [],
+       "language": "zxx",
+       "title": "12 Menuette, K. 61d/103: Menuetto no. 7",
+       "id": "d574509e-9f60-4a40-99b8-72bee824fc53",
+       "type": null,
+       "disambiguation": "for piano",
+       "languages": [
+        "zxx"
+       ]
+      },
+      "end": null,
+      "source-credit": "",
+      "attributes": [],
+      "attribute-values": {},
+      "target-credit": "",
+      "attribute-ids": {},
+      "type": "parts",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ordering-key": 7,
+      "begin": null
+     },
+     {
+      "attributes": [],
+      "source-credit": "",
+      "target-credit": "",
+      "attribute-values": {},
+      "ended": false,
+      "direction": "forward",
+      "work": {
+       "id": "9524a13d-13f4-464c-9aa8-8188ab1b92f6",
+       "title": "12 Menuette, K. 61d/103: Menuetto no. 8",
+       "languages": [
+        "zxx"
+       ],
+       "type": null,
+       "disambiguation": "for piano",
+       "attributes": [],
+       "type-id": null,
+       "language": "zxx",
+       "iswcs": []
+      },
+      "end": null,
+      "target-type": "work",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ordering-key": 8,
+      "begin": null,
+      "attribute-ids": {},
+      "type": "parts"
+     },
+     {
+      "begin": null,
+      "ordering-key": 9,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "attribute-ids": {},
+      "type": "parts",
+      "target-credit": "",
+      "attribute-values": {},
+      "attributes": [],
+      "source-credit": "",
+      "direction": "forward",
+      "work": {
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "for piano",
+       "type": null,
+       "id": "f84d9773-54c5-49b1-94af-0a604f924f0c",
+       "title": "12 Menuette, K. 61d/103: Menuetto no. 9",
+       "iswcs": [],
+       "language": "zxx",
+       "attributes": [],
+       "type-id": null
+      },
+      "target-type": "work",
+      "end": null,
+      "ended": false
+     },
+     {
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ordering-key": 10,
+      "begin": null,
+      "type": "parts",
+      "attribute-ids": {},
+      "source-credit": "",
+      "attributes": [],
+      "attribute-values": {},
+      "target-credit": "",
+      "ended": false,
+      "end": null,
+      "work": {
+       "iswcs": [],
+       "language": "zxx",
+       "attributes": [],
+       "type-id": null,
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "for piano",
+       "type": null,
+       "id": "d07dfcf1-32e9-4326-a94a-1e3ad39ddc31",
+       "title": "12 Menuette, K. 61d/103: Menuetto no. 10"
+      },
+      "target-type": "work",
+      "direction": "forward"
+     },
+     {
+      "work": {
+       "type": null,
+       "disambiguation": "for piano",
+       "languages": [
+        "zxx"
+       ],
+       "title": "12 Menuette, K. 61d/103: Menuetto no. 11",
+       "id": "4557bcf3-1e92-4e32-8069-445de5366aa7",
+       "language": "zxx",
+       "iswcs": [],
+       "type-id": null,
+       "attributes": []
+      },
+      "end": null,
+      "target-type": "work",
+      "direction": "forward",
+      "ended": false,
+      "attribute-values": {},
+      "target-credit": "",
+      "source-credit": "",
+      "attributes": [],
+      "type": "parts",
+      "attribute-ids": {},
+      "begin": null,
+      "ordering-key": 11,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a"
+     },
+     {
+      "attribute-ids": {},
+      "type": "parts",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ordering-key": 12,
+      "begin": null,
+      "ended": false,
+      "direction": "forward",
+      "work": {
+       "type": null,
+       "disambiguation": "for piano",
+       "languages": [
+        "zxx"
+       ],
+       "title": "12 Menuette, K. 61d/103: Menuetto no. 12",
+       "id": "beaea485-05c4-4e35-a047-bdad9aa3a157",
+       "iswcs": [],
+       "language": "zxx",
+       "type-id": null,
+       "attributes": []
+      },
+      "target-type": "work",
+      "end": null,
+      "attributes": [],
+      "source-credit": "",
+      "attribute-values": {},
+      "target-credit": ""
+     }
+    ],
+    "language": "zxx",
+    "iswcs": []
+   },
+   {
+    "type-id": "dad81031-607b-3039-bd5b-80c0f4575272",
+    "relations": [
+     {
+      "attributes": [],
+      "attribute-ids": {},
+      "end": "1767",
+      "target-type": "artist",
+      "begin": "1767",
+      "artist": {
+       "name": "Wolfgang Amadeus Mozart",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "id": "b972f589-fb0e-474e-b64a-803b0364fa75",
+       "country": "AT",
+       "disambiguation": "classical composer",
+       "sort-name": "Mozart, Wolfgang Amadeus",
+       "type": "Person"
+      },
+      "type": "arranger",
+      "source-credit": "",
+      "target-credit": "",
+      "type-id": "d3fd781c-5894-47e2-8c12-86cc0e2c8d08",
+      "attribute-values": {},
+      "ended": true,
+      "direction": "backward"
+     },
+     {
+      "attribute-values": {},
+      "direction": "backward",
+      "ended": false,
+      "target-credit": "",
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "begin": null,
+      "artist": {
+       "sort-name": "Honauer, Leontzi",
+       "disambiguation": "",
+       "type": "Person",
+       "country": "DE",
+       "id": "f013f8bd-f6d0-4589-9730-c3e783732a84",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "name": "Leontzi Honauer"
+      },
+      "source-credit": "",
+      "type": "composer",
+      "attributes": [],
+      "target-type": "artist",
+      "end": null,
+      "attribute-ids": {}
+     },
+     {
+      "end": null,
+      "target-type": "artist",
+      "attribute-ids": {},
+      "attributes": [],
+      "source-credit": "",
+      "type": "composer",
+      "artist": {
+       "sort-name": "Raupach, Hermann",
+       "disambiguation": "",
+       "type": "Person",
+       "id": "034b37be-0ad3-4543-a45a-c167995c1d23",
+       "country": "DE",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "name": "Hermann Raupach"
+      },
+      "begin": null,
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "target-credit": "",
+      "direction": "backward",
+      "ended": false,
+      "attribute-values": {}
+     },
+     {
+      "attribute-values": {},
+      "ended": false,
+      "direction": "forward",
+      "target-credit": "",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "begin": null,
+      "type": "parts",
+      "ordering-key": 1,
+      "source-credit": "",
+      "attributes": [
+       "movement"
+      ],
+      "work": {
+       "type-id": null,
+       "language": "zxx",
+       "id": "b9935e8e-5c0a-3b80-bae4-8a808431cd14",
+       "attributes": [],
+       "iswcs": [],
+       "title": "Concerto for Piano no. 4 in G major, K. 41: I. Allegro",
+       "disambiguation": "",
+       "type": null,
+       "languages": [
+        "zxx"
+       ]
+      },
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "end": null,
+      "target-type": "work"
+     },
+     {
+      "target-credit": "",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "attribute-values": {},
+      "direction": "forward",
+      "ended": false,
+      "attributes": [
+       "movement"
+      ],
+      "end": null,
+      "target-type": "work",
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "work": {
+       "id": "f8977953-e455-399c-a36e-d827922b8ed8",
+       "language": "zxx",
+       "type-id": null,
+       "iswcs": [],
+       "attributes": [],
+       "disambiguation": "",
+       "type": null,
+       "title": "Concerto for Piano no. 4 in G major, K. 41: II. Andante",
+       "languages": [
+        "zxx"
+       ]
+      },
+      "begin": null,
+      "ordering-key": 2,
+      "source-credit": "",
+      "type": "parts"
+     },
+     {
+      "begin": null,
+      "type": "parts",
+      "source-credit": "",
+      "ordering-key": 3,
+      "attributes": [
+       "movement"
+      ],
+      "work": {
+       "type-id": null,
+       "id": "f6125ce6-adb6-3b32-a52a-84f9f6657974",
+       "language": "zxx",
+       "iswcs": [],
+       "attributes": [],
+       "disambiguation": "",
+       "type": null,
+       "title": "Concerto for Piano no. 4 in G major, K. 41: III. Allegro molto",
+       "languages": [
+        "zxx"
+       ]
+      },
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "end": null,
+      "target-type": "work",
+      "attribute-values": {},
+      "ended": false,
+      "direction": "forward",
+      "target-credit": "",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a"
+     }
+    ],
+    "language": "zxx",
+    "id": "f1958fed-5e7e-4262-8b30-026575c8605c",
+    "attributes": [
+     {
+      "value-id": "de4a0e0c-7af9-3476-8f62-1f5c0e05f191",
+      "type-id": "7526c19d-3be4-3420-b6cc-9fb6e49fa1a9",
+      "value": "G major",
+      "type": "Key"
+     }
+    ],
+    "iswcs": [],
+    "title": "Concerto for Piano no. 4 in G major, K. 41",
+    "disambiguation": "",
+    "type": "Concerto",
+    "aliases": [],
+    "languages": [
+     "zxx"
+    ]
+   },
+   {
+    "aliases": [],
+    "attributes": [
+     {
+      "type-id": "7526c19d-3be4-3420-b6cc-9fb6e49fa1a9",
+      "value-id": "de4a0e0c-7af9-3476-8f62-1f5c0e05f191",
+      "value": "G major",
+      "type": "Key"
+     }
+    ],
+    "type-id": null,
+    "relations": [
+     {
+      "begin": null,
+      "artist": {
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "country": "AT",
+       "sort-name": "Mozart, Wolfgang Amadeus",
+       "id": "b972f589-fb0e-474e-b64a-803b0364fa75",
+       "name": "Wolfgang Amadeus Mozart",
+       "type": "Person",
+       "disambiguation": "classical composer"
+      },
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "type": "composer",
+      "attribute-ids": {},
+      "target-credit": "",
+      "attribute-values": {},
+      "attributes": [],
+      "source-credit": "",
+      "end": "1766-03-07",
+      "target-type": "artist",
+      "direction": "backward",
+      "ended": true
+     },
+     {
+      "attribute-ids": {
+       "additional": "0a5341f8-3b1d-4f99-a0c6-26b7f4e42c7f"
+      },
+      "type": "composer",
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "artist": {
+       "sort-name": "Graf, Christian Ernst",
+       "country": "NL",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "disambiguation": "German composer",
+       "type": "Person",
+       "name": "Christian Ernst Graf",
+       "id": "db83fc1e-4cdb-4a75-9ea0-9005fa0f9720"
+      },
+      "begin": null,
+      "ended": false,
+      "direction": "backward",
+      "end": null,
+      "target-type": "artist",
+      "source-credit": "",
+      "attributes": [
+       "additional"
+      ],
+      "attribute-values": {},
+      "target-credit": ""
+     },
+     {
+      "begin": null,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ordering-key": 1,
+      "type": "parts",
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "target-credit": "",
+      "attribute-values": {},
+      "source-credit": "",
+      "attributes": [
+       "movement"
+      ],
+      "target-type": "work",
+      "work": {
+       "disambiguation": "",
+       "type": null,
+       "languages": [
+        "zxx"
+       ],
+       "title": "8 Variations on Chr. E. Graaf: \"Laat ons juichen, Batavieren!\" for Piano in G major, KV 24: Tema. Allegretto",
+       "id": "72955533-310b-39b6-ae37-0bd6dab1a04f",
+       "iswcs": [],
+       "language": "zxx",
+       "type-id": null,
+       "attributes": []
+      },
+      "end": null,
+      "direction": "forward",
+      "ended": false
+     },
+     {
+      "attribute-values": {},
+      "target-credit": "",
+      "source-credit": "",
+      "attributes": [
+       "movement"
+      ],
+      "target-type": "work",
+      "work": {
+       "id": "7e9b7d10-313d-3a62-adeb-fdcedd6f30a1",
+       "title": "8 Variations on Chr. E. Graaf: \"Laat ons juichen, Batavieren!\" for Piano in G major, KV 24: Variation I",
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "",
+       "type": null,
+       "attributes": [],
+       "type-id": null,
+       "language": "zxx",
+       "iswcs": []
+      },
+      "end": null,
+      "direction": "forward",
+      "ended": false,
+      "begin": null,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ordering-key": 2,
+      "type": "parts",
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      }
+     },
+     {
+      "begin": null,
+      "ordering-key": 3,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "type": "parts",
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "target-credit": "",
+      "attribute-values": {},
+      "source-credit": "",
+      "attributes": [
+       "movement"
+      ],
+      "end": null,
+      "work": {
+       "iswcs": [],
+       "language": "zxx",
+       "attributes": [],
+       "type-id": null,
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "",
+       "type": null,
+       "id": "4c68529b-3e88-3750-99c5-453eecc745c2",
+       "title": "8 Variations on Chr. E. Graaf: \"Laat ons juichen, Batavieren!\" for Piano in G major, KV 24: Variation II"
+      },
+      "target-type": "work",
+      "direction": "forward",
+      "ended": false
+     },
+     {
+      "source-credit": "",
+      "attributes": [
+       "movement"
+      ],
+      "attribute-values": {},
+      "target-credit": "",
+      "ended": false,
+      "direction": "forward",
+      "target-type": "work",
+      "work": {
+       "type": null,
+       "disambiguation": "",
+       "languages": [
+        "zxx"
+       ],
+       "title": "8 Variations on Chr. E. Graaf: \"Laat ons juichen, Batavieren!\" for Piano in G major, KV 24: Variation III",
+       "id": "3629fcb4-83c2-3f9b-8a04-d6b8b8829e65",
+       "language": "zxx",
+       "iswcs": [],
+       "type-id": null,
+       "attributes": []
+      },
+      "end": null,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ordering-key": 4,
+      "begin": null,
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "type": "parts"
+     },
+     {
+      "ordering-key": 5,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "begin": null,
+      "type": "parts",
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "source-credit": "",
+      "attributes": [
+       "movement"
+      ],
+      "target-credit": "",
+      "attribute-values": {},
+      "ended": false,
+      "work": {
+       "iswcs": [],
+       "language": "zxx",
+       "attributes": [],
+       "type-id": null,
+       "languages": [
+        "zxx"
+       ],
+       "type": null,
+       "disambiguation": "",
+       "id": "d75916d4-0d22-39a6-bb75-bcbc962fe45b",
+       "title": "8 Variations on Chr. E. Graaf: \"Laat ons juichen, Batavieren!\" for Piano in G major, KV 24: Variation IV"
+      },
+      "target-type": "work",
+      "end": null,
+      "direction": "forward"
+     },
+     {
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "type": "parts",
+      "ordering-key": 6,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "begin": null,
+      "ended": false,
+      "direction": "forward",
+      "target-type": "work",
+      "work": {
+       "type": null,
+       "disambiguation": "",
+       "languages": [
+        "zxx"
+       ],
+       "title": "8 Variations on Chr. E. Graaf: \"Laat ons juichen, Batavieren!\" for Piano in G major, KV 24: Variation V",
+       "id": "ef52971e-df3c-3cb8-a9a8-5ad5192e74d5",
+       "iswcs": [],
+       "language": "zxx",
+       "type-id": null,
+       "attributes": []
+      },
+      "end": null,
+      "source-credit": "",
+      "attributes": [
+       "movement"
+      ],
+      "attribute-values": {},
+      "target-credit": ""
+     },
+     {
+      "direction": "forward",
+      "work": {
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "",
+       "type": null,
+       "id": "1c9ef106-8ead-3d79-8fe7-6c198087a1e7",
+       "title": "8 Variations on Chr. E. Graaf: \"Laat ons juichen, Batavieren!\" for Piano in G major, KV 24: Variation VI",
+       "language": "zxx",
+       "iswcs": [],
+       "attributes": [],
+       "type-id": null
+      },
+      "target-type": "work",
+      "end": null,
+      "ended": false,
+      "attribute-values": {},
+      "target-credit": "",
+      "attributes": [
+       "movement"
+      ],
+      "source-credit": "",
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "type": "parts",
+      "begin": null,
+      "ordering-key": 7,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a"
+     },
+     {
+      "work": {
+       "type": null,
+       "disambiguation": "",
+       "languages": [
+        "zxx"
+       ],
+       "title": "8 Variations on Chr. E. Graaf: \"Laat ons juichen, Batavieren!\" for Piano in G major, KV 24: Variation VII Adagio",
+       "id": "cc95725e-fdca-310c-a2fc-e7a52f363459",
+       "iswcs": [],
+       "language": "zxx",
+       "type-id": null,
+       "attributes": []
+      },
+      "target-type": "work",
+      "end": null,
+      "direction": "forward",
+      "ended": false,
+      "attribute-values": {},
+      "target-credit": "",
+      "source-credit": "",
+      "attributes": [
+       "movement"
+      ],
+      "type": "parts",
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "begin": null,
+      "ordering-key": 8,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a"
+     },
+     {
+      "ended": false,
+      "direction": "forward",
+      "work": {
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "",
+       "type": null,
+       "id": "ae1fba8a-4923-3234-9646-2e70d6082af4",
+       "title": "8 Variations on Chr. E. Graaf: \"Laat ons juichen, Batavieren!\" for Piano in G major, KV 24: Variation VIII Tempo I",
+       "iswcs": [],
+       "language": "zxx",
+       "attributes": [],
+       "type-id": null
+      },
+      "target-type": "work",
+      "end": null,
+      "source-credit": "",
+      "attributes": [
+       "movement"
+      ],
+      "attribute-values": {},
+      "target-credit": "",
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "type": "parts",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ordering-key": 9,
+      "begin": null
+     }
+    ],
+    "iswcs": [],
+    "language": "zxx",
+    "id": "f4841a8c-5902-3dc2-b24c-8bace0ae9a17",
+    "title": "8 Variations on Chr. E. Graaf: \"Laat ons juichen, Batavieren!\" for Piano in G major, KV 24",
+    "languages": [
+     "zxx"
+    ],
+    "disambiguation": "",
+    "type": null
+   },
+   {
+    "aliases": [],
+    "type-id": null,
+    "attributes": [],
+    "languages": [
+     "zxx"
+    ],
+    "iswcs": [],
+    "disambiguation": "",
+    "relations": [
+     {
+      "end": null,
+      "attribute-ids": {},
+      "attributes": [],
+      "ended": false,
+      "artist": {
+       "name": "Wolfgang Amadeus Mozart",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "country": "AT",
+       "disambiguation": "classical composer",
+       "id": "b972f589-fb0e-474e-b64a-803b0364fa75",
+       "type": "Person",
+       "sort-name": "Mozart, Wolfgang Amadeus"
+      },
+      "type": "composer",
+      "source-credit": "",
+      "target-credit": "",
+      "attribute-values": {},
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "begin": null,
+      "target-type": "artist",
+      "direction": "backward"
+     },
+     {
+      "end": null,
+      "attribute-ids": {
+       "additional": "0a5341f8-3b1d-4f99-a0c6-26b7f4e42c7f"
+      },
+      "attributes": [
+       "additional"
+      ],
+      "begin": null,
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "target-type": "artist",
+      "direction": "backward",
+      "artist": {
+       "country": "AT",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "name": "Maximilian Stadler",
+       "id": "38c9fc71-237a-4553-92a5-8b414acfde31",
+       "disambiguation": "",
+       "sort-name": "Stadler, Maximilian",
+       "type": "Person"
+      },
+      "ended": false,
+      "target-credit": "",
+      "attribute-values": {},
+      "type": "composer",
+      "source-credit": ""
+     },
+     {
+      "work": {
+       "languages": [
+        "zxx"
+       ],
+       "attributes": [],
+       "iswcs": [],
+       "type-id": "294ff9f2-3d64-3483-96fb-f362b5fce2a0",
+       "language": "zxx",
+       "title": "Sonata for Violin & Piano no. 29 in A major, K. 385e/402 (Maximilian Stadler completion)",
+       "type": "Sonata",
+       "disambiguation": "",
+       "id": "ee9e8629-438d-4cea-9f2e-03274b613770"
+      },
+      "attribute-ids": {},
+      "attributes": [],
+      "end": null,
+      "type": "parts",
+      "source-credit": "",
+      "target-credit": "",
+      "attribute-values": {},
+      "ended": false,
+      "target-type": "work",
+      "direction": "backward",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "begin": null
+     }
+    ],
+    "id": "1cf59c6d-1d9d-3cc9-9fbd-248acb0ec72f",
+    "title": "Sonata for Violin & Piano no. 37 in A major, K. 385e/402 (Maximilian Stadler completion): I. Andante",
+    "language": "zxx",
+    "type": null
+   },
+   {
+    "type-id": null,
+    "relations": [
+     {
+      "begin": "1781",
+      "artist": {
+       "name": "Wolfgang Amadeus Mozart",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "country": "AT",
+       "id": "b972f589-fb0e-474e-b64a-803b0364fa75",
+       "sort-name": "Mozart, Wolfgang Amadeus",
+       "disambiguation": "classical composer",
+       "type": "Person"
+      },
+      "source-credit": "",
+      "type": "composer",
+      "attributes": [],
+      "target-type": "artist",
+      "end": "1782",
+      "attribute-ids": {},
+      "attribute-values": {},
+      "direction": "backward",
+      "ended": true,
+      "target-credit": "",
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+     },
+     {
+      "begin": null,
+      "source-credit": "",
+      "type": "arrangement",
+      "attributes": [],
+      "end": null,
+      "target-type": "work",
+      "work": {
+       "attributes": [],
+       "iswcs": [],
+       "type-id": null,
+       "language": "zxx",
+       "id": "52b8b3bc-4db4-4a6b-abdb-67031773739f",
+       "languages": [
+        "zxx"
+       ],
+       "title": "12 Variations on French Traditional: \"Ah, vous dirai-je, Maman\" for Piano in C major, K. 300e/265",
+       "type": null,
+       "disambiguation": "catch-all for arrangements"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "direction": "forward",
+      "ended": false,
+      "target-credit": "",
+      "type-id": "51975ed8-bbfa-486b-9f28-5947f4370299"
+     },
+     {
+      "ended": false,
+      "direction": "backward",
+      "attribute-values": {},
+      "type-id": "51975ed8-bbfa-486b-9f28-5947f4370299",
+      "target-credit": "",
+      "type": "arrangement",
+      "source-credit": "",
+      "begin": null,
+      "work": {
+       "type": "Song",
+       "disambiguation": "",
+       "title": "Twinkle, Twinkle, Little Star",
+       "languages": [
+        "eng"
+       ],
+       "id": "eeb28aa4-0cb4-4a1c-bf13-dd25d4236a69",
+       "language": "eng",
+       "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6",
+       "iswcs": [],
+       "attributes": []
+      },
+      "attribute-ids": {},
+      "end": null,
+      "target-type": "work",
+      "attributes": []
+     },
+     {
+      "begin": null,
+      "source-credit": "",
+      "type": "based on",
+      "attributes": [],
+      "target-type": "work",
+      "end": null,
+      "work": {
+       "title": "Ah ! Vous dirai‐je, maman",
+       "type": "Song",
+       "disambiguation": "",
+       "languages": [
+        "fra"
+       ],
+       "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6",
+       "language": "fra",
+       "id": "ae187b2b-310c-4429-a135-de095510e04e",
+       "attributes": [],
+       "iswcs": []
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "direction": "backward",
+      "ended": false,
+      "target-credit": "",
+      "type-id": "6bb1df6b-57f3-434d-8a39-5dc363d2eb78"
+     },
+     {
+      "attributes": [],
+      "attribute-ids": {},
+      "work": {
+       "disambiguation": "",
+       "type": null,
+       "title": "12 Variations on French Traditional: “Ah, vous dirai-je, Maman” for Piano in C major, K. 300e/265: Variation 2",
+       "languages": [
+        "zxx"
+       ],
+       "id": "208255e4-abb8-327b-8fc4-b1d3f04e7db1",
+       "language": "zxx",
+       "type-id": null,
+       "iswcs": [],
+       "attributes": []
+      },
+      "end": null,
+      "target-type": "work",
+      "begin": null,
+      "type": "parts",
+      "source-credit": "",
+      "ordering-key": 3,
+      "target-credit": "",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "attribute-values": {},
+      "ended": false,
+      "direction": "forward"
+     },
+     {
+      "attributes": [],
+      "end": null,
+      "target-type": "work",
+      "attribute-ids": {},
+      "work": {
+       "title": "12 Variations on French Traditional: “Ah, vous dirai-je, Maman” for Piano in C major, K. 300e/265: Variation 12: Allegro",
+       "type": null,
+       "disambiguation": "",
+       "languages": [
+        "zxx"
+       ],
+       "type-id": null,
+       "language": "zxx",
+       "id": "34f6619c-d0f6-3127-8046-51822c23c23c",
+       "attributes": [],
+       "iswcs": []
+      },
+      "begin": null,
+      "ordering-key": 13,
+      "source-credit": "",
+      "type": "parts",
+      "target-credit": "",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "attribute-values": {},
+      "direction": "forward",
+      "ended": false
+     },
+     {
+      "attribute-values": {},
+      "direction": "forward",
+      "ended": false,
+      "target-credit": "",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "begin": null,
+      "source-credit": "",
+      "ordering-key": 12,
+      "type": "parts",
+      "attributes": [],
+      "end": null,
+      "target-type": "work",
+      "attribute-ids": {},
+      "work": {
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "",
+       "type": null,
+       "title": "12 Variations on French Traditional: “Ah, vous dirai-je, Maman” for Piano in C major, K. 300e/265: Variation 11: Adagio",
+       "iswcs": [],
+       "attributes": [],
+       "id": "c82e81bc-abff-338c-8a7e-37295b30e53b",
+       "language": "zxx",
+       "type-id": null
+      }
+     },
+     {
+      "attribute-values": {},
+      "ended": false,
+      "direction": "forward",
+      "target-credit": "",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "begin": null,
+      "type": "parts",
+      "ordering-key": 11,
+      "source-credit": "",
+      "attributes": [],
+      "work": {
+       "type": null,
+       "disambiguation": "",
+       "title": "12 Variations on French Traditional: “Ah, vous dirai-je, Maman” for Piano in C major, K. 300e/265: Variation 10",
+       "languages": [
+        "zxx"
+       ],
+       "id": "1dbd3ae8-3150-3686-b26d-50ffc96b46f7",
+       "language": "zxx",
+       "type-id": null,
+       "iswcs": [],
+       "attributes": []
+      },
+      "attribute-ids": {},
+      "end": null,
+      "target-type": "work"
+     },
+     {
+      "work": {
+       "attributes": [],
+       "iswcs": [],
+       "language": "zxx",
+       "id": "f56b6d60-b390-3d97-9788-1da2b1b2c9a8",
+       "type-id": null,
+       "languages": [
+        "zxx"
+       ],
+       "title": "12 Variations on French Traditional: “Ah, vous dirai-je, Maman” for Piano in C major, K. 300e/265: Variation 9",
+       "disambiguation": "",
+       "type": null
+      },
+      "attribute-ids": {},
+      "target-type": "work",
+      "end": null,
+      "attributes": [],
+      "type": "parts",
+      "ordering-key": 10,
+      "source-credit": "",
+      "begin": null,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "target-credit": "",
+      "ended": false,
+      "direction": "forward",
+      "attribute-values": {}
+     },
+     {
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "target-credit": "",
+      "ended": false,
+      "direction": "forward",
+      "attribute-values": {},
+      "work": {
+       "id": "e315e0a9-0e3a-3f66-b812-296eac426892",
+       "language": "zxx",
+       "type-id": null,
+       "iswcs": [],
+       "attributes": [],
+       "type": null,
+       "disambiguation": "",
+       "title": "12 Variations on French Traditional: “Ah, vous dirai-je, Maman” for Piano in C major, K. 300e/265: Variation 8",
+       "languages": [
+        "zxx"
+       ]
+      },
+      "attribute-ids": {},
+      "target-type": "work",
+      "end": null,
+      "attributes": [],
+      "type": "parts",
+      "source-credit": "",
+      "ordering-key": 9,
+      "begin": null
+     },
+     {
+      "ended": false,
+      "direction": "forward",
+      "attribute-values": {},
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "target-credit": "",
+      "type": "parts",
+      "ordering-key": 7,
+      "source-credit": "",
+      "begin": null,
+      "work": {
+       "disambiguation": "",
+       "type": null,
+       "title": "12 Variations on French Traditional: “Ah, vous dirai-je, Maman” for Piano in C major, K. 300e/265: Variation 6",
+       "languages": [
+        "zxx"
+       ],
+       "id": "d80a5f3f-94b3-376f-a7b3-09cf8a524a8a",
+       "language": "zxx",
+       "type-id": null,
+       "iswcs": [],
+       "attributes": []
+      },
+      "attribute-ids": {},
+      "end": null,
+      "target-type": "work",
+      "attributes": []
+     },
+     {
+      "target-credit": "",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "attribute-values": {},
+      "direction": "forward",
+      "ended": false,
+      "attributes": [],
+      "end": null,
+      "target-type": "work",
+      "work": {
+       "title": "12 Variations on French Traditional: “Ah, vous dirai-je, Maman” for Piano in C major, K. 300e/265: Variation 7: Adagio",
+       "type": null,
+       "disambiguation": "",
+       "languages": [
+        "zxx"
+       ],
+       "language": "zxx",
+       "id": "8643e6d0-6119-3245-b033-25e06c2d7cd1",
+       "type-id": null,
+       "attributes": [],
+       "iswcs": []
+      },
+      "attribute-ids": {},
+      "begin": null,
+      "source-credit": "",
+      "ordering-key": 8,
+      "type": "parts"
+     },
+     {
+      "attributes": [],
+      "attribute-ids": {},
+      "work": {
+       "type": null,
+       "disambiguation": "",
+       "title": "12 Variations on French Traditional: “Ah, vous dirai-je, Maman” for Piano in C major, K. 300e/265: Variation 5",
+       "languages": [
+        "zxx"
+       ],
+       "type-id": null,
+       "id": "06184428-1c0a-3325-9bdc-9ed0ae37cc2a",
+       "language": "zxx",
+       "iswcs": [],
+       "attributes": []
+      },
+      "end": null,
+      "target-type": "work",
+      "begin": null,
+      "type": "parts",
+      "ordering-key": 6,
+      "source-credit": "",
+      "target-credit": "",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "attribute-values": {},
+      "ended": false,
+      "direction": "forward"
+     },
+     {
+      "target-credit": "",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "attribute-values": {},
+      "ended": false,
+      "direction": "forward",
+      "attributes": [],
+      "work": {
+       "id": "d922b3bb-da8e-3e54-ad1d-6cb6b255eeb7",
+       "language": "zxx",
+       "type-id": null,
+       "iswcs": [],
+       "attributes": [],
+       "disambiguation": "",
+       "type": null,
+       "title": "12 Variations on French Traditional: “Ah, vous dirai-je, Maman” for Piano in C major, K. 300e/265: Variation 4",
+       "languages": [
+        "zxx"
+       ]
+      },
+      "attribute-ids": {},
+      "end": null,
+      "target-type": "work",
+      "begin": null,
+      "type": "parts",
+      "ordering-key": 5,
+      "source-credit": ""
+     },
+     {
+      "attribute-values": {},
+      "ended": false,
+      "direction": "forward",
+      "target-credit": "",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "begin": null,
+      "type": "parts",
+      "source-credit": "",
+      "ordering-key": 4,
+      "attributes": [],
+      "attribute-ids": {},
+      "work": {
+       "languages": [
+        "zxx"
+       ],
+       "title": "12 Variations on French Traditional: “Ah, vous dirai-je, Maman” for Piano in C major, K. 300e/265: Variation 3",
+       "disambiguation": "",
+       "type": null,
+       "attributes": [],
+       "iswcs": [],
+       "language": "zxx",
+       "id": "cde7dbc0-09fa-33e7-b1a1-5440507a1d8e",
+       "type-id": null
+      },
+      "end": null,
+      "target-type": "work"
+     },
+     {
+      "attribute-values": {},
+      "ended": false,
+      "direction": "forward",
+      "target-credit": "",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "begin": null,
+      "type": "parts",
+      "ordering-key": 2,
+      "source-credit": "",
+      "attributes": [],
+      "attribute-ids": {},
+      "work": {
+       "language": "zxx",
+       "id": "6a77860c-4a83-3570-b92d-d5d7a9b1b51d",
+       "type-id": null,
+       "attributes": [],
+       "iswcs": [],
+       "title": "12 Variations on French Traditional: “Ah, vous dirai-je, Maman” for Piano in C major, K. 300e/265: Variation 1",
+       "disambiguation": "",
+       "type": null,
+       "languages": [
+        "zxx"
+       ]
+      },
+      "end": null,
+      "target-type": "work"
+     },
+     {
+      "attributes": [],
+      "end": null,
+      "target-type": "work",
+      "work": {
+       "type-id": null,
+       "id": "674d9bb3-bcc3-3e2c-9614-8be67db23e07",
+       "language": "zxx",
+       "iswcs": [],
+       "attributes": [],
+       "disambiguation": "",
+       "type": null,
+       "title": "12 Variations on French Traditional: “Ah, vous dirai-je, Maman” for Piano in C major, K. 300e/265: Tema",
+       "languages": [
+        "zxx"
+       ]
+      },
+      "attribute-ids": {},
+      "begin": null,
+      "source-credit": "",
+      "ordering-key": 1,
+      "type": "parts",
+      "target-credit": "",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "attribute-values": {},
+      "direction": "forward",
+      "ended": false
+     }
+    ],
+    "language": "zxx",
+    "id": "1ecee37a-d6b6-3489-a542-5517c38e59f4",
+    "attributes": [
+     {
+      "type-id": "31048fcc-3dbb-3979-8f85-805afb933e0c",
+      "type": "JASRAC ID",
+      "value": "0O5-6775-4"
+     },
+     {
+      "value-id": "2be62b15-2bb8-3040-a71c-5f467c223755",
+      "type-id": "7526c19d-3be4-3420-b6cc-9fb6e49fa1a9",
+      "value": "C major",
+      "type": "Key"
+     }
+    ],
+    "iswcs": [],
+    "title": "12 Variations on French Traditional: \"Ah, vous dirai-je, Maman\" for Piano in C major, K. 300e/265",
+    "aliases": [
+     {
+      "begin": null,
+      "primary": null,
+      "ended": false,
+      "type": null,
+      "sort-name": "12 Variations on \"Ah, vous dirai-je, Maman\" in C major, K. 265 (300e)",
+      "locale": null,
+      "name": "12 Variations on \"Ah, vous dirai-je, Maman\" in C major, K. 265 (300e)",
+      "type-id": null,
+      "end": null
+     },
+     {
+      "type-id": null,
+      "end": null,
+      "name": "Ah, vous dirai-je, maman, KV 265",
+      "type": null,
+      "ended": false,
+      "sort-name": "Ah, vous dirai-je, maman, KV 265",
+      "locale": null,
+      "begin": null,
+      "primary": null
+     },
+     {
+      "name": "Variations about \"Ah, vous dirai-je, Maman\" KV 265: for Piano solo",
+      "type-id": null,
+      "end": null,
+      "begin": null,
+      "primary": null,
+      "ended": false,
+      "type": null,
+      "sort-name": "Variations about \"Ah, vous dirai-je, Maman\" KV 265: for Piano solo",
+      "locale": null
+     },
+     {
+      "locale": null,
+      "sort-name": "Variations for Piano on \"Ah! Vous dirais-je maman\" in C major, KV 265",
+      "ended": false,
+      "type": null,
+      "primary": null,
+      "begin": null,
+      "end": null,
+      "type-id": null,
+      "name": "Variations for Piano on \"Ah! Vous dirais-je maman\" in C major, KV 265"
+     },
+     {
+      "locale": null,
+      "ended": false,
+      "sort-name": "Variations on \"Ah! vous dirai-je, Maman\", K 265",
+      "type": null,
+      "primary": null,
+      "begin": null,
+      "end": null,
+      "type-id": null,
+      "name": "Variations on \"Ah! vous dirai-je, Maman\", K 265"
+     },
+     {
+      "type-id": null,
+      "end": null,
+      "name": "Variations on \"Ah, vous dirai-je, Maman,\" K.265",
+      "sort-name": "Variations on \"Ah, vous dirai-je, Maman,\" K.265",
+      "ended": false,
+      "type": null,
+      "locale": null,
+      "begin": null,
+      "primary": null
+     },
+     {
+      "begin": null,
+      "primary": null,
+      "sort-name": "Variations on \"Twinkle Twinkle Little Star\"",
+      "ended": false,
+      "type": null,
+      "locale": null,
+      "name": "Variations on \"Twinkle Twinkle Little Star\"",
+      "type-id": null,
+      "end": null
+     }
+    ],
+    "type": null,
+    "disambiguation": "",
+    "languages": [
+     "zxx"
+    ]
+   },
+   {
+    "attributes": [
+     {
+      "value-id": "2be62b15-2bb8-3040-a71c-5f467c223755",
+      "value": "C major",
+      "type": "Key",
+      "type-id": "7526c19d-3be4-3420-b6cc-9fb6e49fa1a9"
+     }
+    ],
+    "id": "a2ff08e7-1fcb-4193-ae1e-013073602f88",
+    "languages": [
+     "lat"
+    ],
+    "title": "Offertorium in Festo S. Benedicti „Scande coeli limina“",
+    "disambiguation": "K. 34",
+    "iswcs": [],
+    "type-id": null,
+    "type": null,
+    "language": "lat",
+    "relations": [
+     {
+      "target-credit": "",
+      "type": "composer",
+      "target-type": "artist",
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "artist": {
+       "sort-name": "Mozart, Wolfgang Amadeus",
+       "disambiguation": "classical composer",
+       "country": "AT",
+       "name": "Wolfgang Amadeus Mozart",
+       "type": "Person",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "id": "b972f589-fb0e-474e-b64a-803b0364fa75"
+      },
+      "source-credit": "",
+      "attribute-ids": {},
+      "direction": "backward",
+      "attribute-values": {},
+      "end": "1767",
+      "begin": "1767",
+      "ended": true,
+      "attributes": []
+     },
+     {
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "source-credit": "",
+      "ordering-key": 2,
+      "target-credit": "",
+      "begin": null,
+      "attributes": [
+       "movement"
+      ],
+      "work": {
+       "iswcs": [],
+       "type-id": null,
+       "type": null,
+       "language": null,
+       "id": "3f043054-6642-366e-b0ba-bebba5abd61e",
+       "attributes": [],
+       "languages": [],
+       "title": "Offertorium in Festo Sti Benedicti for Soprano, Chorus, Orchestra & Organ in C major, K. 34: II. Chorus \"Cara o pignora\". Allegro",
+       "disambiguation": ""
+      },
+      "direction": "forward",
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "type": "parts",
+      "target-type": "work",
+      "ended": false,
+      "attribute-values": {},
+      "end": null
+     },
+     {
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "direction": "forward",
+      "target-type": "work",
+      "type": "parts",
+      "ended": false,
+      "end": null,
+      "attribute-values": {},
+      "source-credit": "",
+      "ordering-key": 1,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "target-credit": "",
+      "attributes": [
+       "movement"
+      ],
+      "begin": null,
+      "work": {
+       "type": null,
+       "language": null,
+       "iswcs": [],
+       "type-id": null,
+       "title": "Offertorium in Festo Sti Benedicti for Soprano, Chorus, Orchestra & Organ in C major, K. 34: I. Aria \"Scanda coeli limina\". Andante",
+       "disambiguation": "",
+       "id": "8f27ac6c-5505-3e0b-b2d6-aae3215502b7",
+       "attributes": [],
+       "languages": []
+      }
+     }
+    ],
+    "aliases": []
+   },
+   {
+    "id": "ddc705b8-32ef-4a4d-8ec1-ad29e68f23da",
+    "title": "Quartet for Piano no. 1 in G minor, K. 478: I.",
+    "languages": [
+     "zxx"
+    ],
+    "type": null,
+    "disambiguation": "original version, rarely recorded",
+    "attributes": [],
+    "aliases": [],
+    "type-id": null,
+    "language": "zxx",
+    "iswcs": [],
+    "relations": [
+     {
+      "attribute-values": {},
+      "target-credit": "",
+      "source-credit": "",
+      "attributes": [],
+      "target-type": "artist",
+      "end": "1785",
+      "direction": "backward",
+      "ended": true,
+      "begin": "1785",
+      "artist": {
+       "sort-name": "Mozart, Wolfgang Amadeus",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "country": "AT",
+       "type": "Person",
+       "disambiguation": "classical composer",
+       "id": "b972f589-fb0e-474e-b64a-803b0364fa75",
+       "name": "Wolfgang Amadeus Mozart"
+      },
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "type": "composer",
+      "attribute-ids": {}
+     },
+     {
+      "type": "revision of",
+      "attribute-ids": {},
+      "type-id": "4d0d6491-3c41-42c6-883f-d6c7e825b052",
+      "begin": null,
+      "ended": false,
+      "work": {
+       "iswcs": [],
+       "language": "zxx",
+       "attributes": [],
+       "type-id": null,
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "revised version, commonly recorded",
+       "type": null,
+       "id": "275b17f7-3575-3810-8c73-d8a2f4b4733a",
+       "title": "Quartet for Piano no. 1 in G minor, K. 478: I. Allegro"
+      },
+      "end": null,
+      "target-type": "work",
+      "direction": "forward",
+      "source-credit": "",
+      "attributes": [],
+      "target-credit": "",
+      "attribute-values": {}
+     }
+    ]
+   },
+   {
+    "relations": [
+     {
+      "target-credit": "",
+      "attribute-values": {},
+      "source-credit": "",
+      "attributes": [],
+      "direction": "backward",
+      "target-type": "artist",
+      "end": "1775",
+      "ended": true,
+      "artist": {
+       "type": "Person",
+       "disambiguation": "classical composer",
+       "id": "b972f589-fb0e-474e-b64a-803b0364fa75",
+       "name": "Wolfgang Amadeus Mozart",
+       "sort-name": "Mozart, Wolfgang Amadeus",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "country": "AT"
+      },
+      "begin": "1775",
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "attribute-ids": {},
+      "type": "composer"
+     },
+     {
+      "ended": false,
+      "direction": "forward",
+      "target-type": "work",
+      "work": {
+       "type": null,
+       "disambiguation": "K. 102",
+       "languages": [
+        "zxx"
+       ],
+       "title": "Symphony [no. 52] in C major, K. 208+102: III. Presto assai",
+       "id": "172648aa-73af-3378-963e-eaec74448499",
+       "language": "zxx",
+       "iswcs": [],
+       "type-id": null,
+       "attributes": []
+      },
+      "end": null,
+      "source-credit": "",
+      "attributes": [
+       "movement"
+      ],
+      "attribute-values": {},
+      "target-credit": "",
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "type": "parts",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ordering-key": 3,
+      "begin": null
+     },
+     {
+      "type": "parts",
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ordering-key": 2,
+      "begin": null,
+      "ended": false,
+      "target-type": "work",
+      "work": {
+       "iswcs": [],
+       "language": "zxx",
+       "type-id": null,
+       "attributes": [],
+       "type": null,
+       "disambiguation": "Il re pastore, K. 208: Aria \"Intendo, amico rio\"",
+       "languages": [
+        "zxx"
+       ],
+       "title": "Symphony [no. 52] in C major, K. 208+102: II. Andantino",
+       "id": "a1984509-972c-3fcb-ba60-9ef96d6ee40a"
+      },
+      "end": null,
+      "direction": "forward",
+      "source-credit": "",
+      "attributes": [
+       "movement"
+      ],
+      "attribute-values": {},
+      "target-credit": ""
+     },
+     {
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ordering-key": 1,
+      "begin": null,
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "type": "parts",
+      "source-credit": "",
+      "attributes": [
+       "movement"
+      ],
+      "attribute-values": {},
+      "target-credit": "",
+      "ended": false,
+      "direction": "forward",
+      "work": {
+       "languages": [
+        "zxx"
+       ],
+       "type": null,
+       "disambiguation": "Il re pastore, K. 208: Overture",
+       "id": "c588b236-aa0c-362d-9a4a-4fda8ecc5181",
+       "title": "Symphony [no. 52] in C major, K. 208+102: I. Molto Allegro",
+       "iswcs": [],
+       "language": "zxx",
+       "attributes": [],
+       "type-id": null
+      },
+      "target-type": "work",
+      "end": null
+     }
+    ],
+    "language": "zxx",
+    "iswcs": [],
+    "aliases": [
+     {
+      "end": null,
+      "type": "Work name",
+      "primary": null,
+      "ended": false,
+      "name": "Symphony no. 48 in C major, K. 213c/102 \"Ouverture zu Il rè pastore\"",
+      "locale": null,
+      "begin": null,
+      "sort-name": "Symphony no. 48 in C major, K. 213c/102 \"Ouverture zu Il rè pastore\"",
+      "type-id": "a18cab3f-0ae2-3978-8f75-dd9c09702b25"
+     },
+     {
+      "end": null,
+      "type": "Work name",
+      "name": "交響曲第52番",
+      "ended": false,
+      "locale": "ja",
+      "primary": false,
+      "begin": null,
+      "sort-name": "交響曲第52番",
+      "type-id": "a18cab3f-0ae2-3978-8f75-dd9c09702b25"
+     }
+    ],
+    "attributes": [
+     {
+      "type": "Key",
+      "type-id": "7526c19d-3be4-3420-b6cc-9fb6e49fa1a9",
+      "value-id": "2be62b15-2bb8-3040-a71c-5f467c223755",
+      "value": "C major"
+     }
+    ],
+    "type-id": "174314aa-0aa4-30cf-96a6-50b281d8d208",
+    "languages": [
+     "zxx"
+    ],
+    "type": "Symphony",
+    "disambiguation": "",
+    "id": "932177bb-141d-47fc-8d47-2dbbdafcec90",
+    "title": "Symphony [no. 52] in C major, K. 208+102"
+   },
+   {
+    "disambiguation": "for wind ensemble, arr. Went",
+    "relations": [
+     {
+      "end": null,
+      "begin": null,
+      "attributes": [],
+      "type": "composer",
+      "ended": false,
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "target-credit": "",
+      "source-credit": "",
+      "artist": {
+       "disambiguation": "classical composer",
+       "id": "b972f589-fb0e-474e-b64a-803b0364fa75",
+       "name": "Wolfgang Amadeus Mozart",
+       "country": "AT",
+       "sort-name": "Mozart, Wolfgang Amadeus",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "type": "Person"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "target-type": "artist",
+      "direction": "backward"
+     },
+     {
+      "artist": {
+       "country": "CZ",
+       "sort-name": "Went, Johann",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "type": "Person",
+       "disambiguation": "",
+       "id": "3d8eed07-b121-40c2-bbcd-98872cd7aa24",
+       "name": "Johann Went"
+      },
+      "attribute-ids": {
+       "wind instruments": "77a0f1d3-f9ec-4055-a6e7-24d7258c21f7"
+      },
+      "attribute-values": {},
+      "direction": "backward",
+      "target-type": "artist",
+      "end": null,
+      "begin": null,
+      "attributes": [
+       "wind instruments"
+      ],
+      "type-id": "0084e70a-873e-4f7f-b3ff-635b9e863dae",
+      "ended": false,
+      "type": "instrument arranger",
+      "source-credit": "",
+      "attribute-credits": {},
+      "target-credit": ""
+     },
+     {
+      "begin": null,
+      "end": null,
+      "source-credit": "",
+      "target-credit": "",
+      "attributes": [],
+      "type-id": "51975ed8-bbfa-486b-9f28-5947f4370299",
+      "ended": false,
+      "type": "arrangement",
+      "direction": "backward",
+      "target-type": "work",
+      "work": {
+       "id": "a8aaa31a-ef6d-4a49-ab9f-e2fdd984c185",
+       "iswcs": [],
+       "title": "Die Entführung aus dem Serail, K. 384",
+       "disambiguation": "",
+       "type": "Opera",
+       "languages": [
+        "deu"
+       ],
+       "type-id": "d8059ee8-cb37-3351-9ca4-23978567339f",
+       "language": "deu",
+       "attributes": []
+      },
+      "attribute-ids": {},
+      "attribute-values": {}
+     },
+     {
+      "target-type": "work",
+      "direction": "forward",
+      "work": {
+       "language": "zxx",
+       "attributes": [],
+       "type": null,
+       "type-id": null,
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "for wind ensemble, arr. Went",
+       "title": "Die Entführung aus dem Serail, K. 384: Hier soll ich dich denn sehen",
+       "iswcs": [],
+       "id": "32e16ca4-1011-4a17-be86-eae6b9167944"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "begin": null,
+      "end": null,
+      "target-credit": "",
+      "source-credit": "",
+      "attributes": [],
+      "type": "parts",
+      "ended": false,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a"
+     },
+     {
+      "target-credit": "",
+      "source-credit": "",
+      "type": "parts",
+      "ended": false,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "attributes": [],
+      "begin": null,
+      "end": null,
+      "work": {
+       "title": "Die Entführung aus dem Serail, K. 384: Ich gehe, doch rate ich dir",
+       "disambiguation": "for wind ensemble, arr. Went",
+       "type": null,
+       "languages": [
+        "zxx"
+       ],
+       "type-id": null,
+       "language": "zxx",
+       "attributes": [],
+       "id": "bff17b1c-017c-4881-b1c3-ec379b1c6d44",
+       "iswcs": []
+      },
+      "target-type": "work",
+      "direction": "forward",
+      "attribute-values": {},
+      "attribute-ids": {}
+     },
+     {
+      "target-type": "work",
+      "direction": "forward",
+      "work": {
+       "title": "Die Entführung aus dem Serail, K. 384: Durch Zärtlichkeit und Schmeichen",
+       "disambiguation": "for wind ensemble, arr. Went",
+       "type-id": null,
+       "languages": [
+        "zxx"
+       ],
+       "type": null,
+       "attributes": [],
+       "language": "zxx",
+       "id": "f3aa2a43-c24c-4ea2-a5bd-7fb71040ca80",
+       "iswcs": []
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "target-credit": "",
+      "source-credit": "",
+      "attributes": [],
+      "type": "parts",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ended": false,
+      "begin": null,
+      "end": null
+     },
+     {
+      "attribute-values": {},
+      "attribute-ids": {},
+      "work": {
+       "title": "Die Entführung aus dem Serail, K. 384: Wenn der Freude Tränen fließen",
+       "disambiguation": "for wind ensemble, arr. Went",
+       "type-id": null,
+       "languages": [
+        "zxx"
+       ],
+       "type": null,
+       "attributes": [],
+       "language": "zxx",
+       "id": "e895a5da-e3e6-44cb-8b0b-eb7eb3cd966e",
+       "iswcs": []
+      },
+      "direction": "forward",
+      "target-type": "work",
+      "end": null,
+      "begin": null,
+      "ended": false,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "type": "parts",
+      "attributes": [],
+      "source-credit": "",
+      "target-credit": ""
+     },
+     {
+      "type": "parts",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ended": false,
+      "attributes": [],
+      "target-credit": "",
+      "source-credit": "",
+      "end": null,
+      "begin": null,
+      "attribute-values": {},
+      "attribute-ids": {},
+      "work": {
+       "iswcs": [],
+       "id": "f7951cfa-8017-46cf-9adb-3648f3af3f6b",
+       "attributes": [],
+       "language": "zxx",
+       "languages": [
+        "zxx"
+       ],
+       "type-id": null,
+       "type": null,
+       "disambiguation": "for wind ensemble, arr. Went",
+       "title": "Die Entführung aus dem Serail, K. 384: Overtura"
+      },
+      "target-type": "work",
+      "direction": "forward"
+     },
+     {
+      "end": null,
+      "begin": null,
+      "attributes": [],
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ended": false,
+      "type": "parts",
+      "source-credit": "",
+      "target-credit": "",
+      "attribute-ids": {},
+      "attribute-values": {},
+      "direction": "forward",
+      "target-type": "work",
+      "work": {
+       "iswcs": [],
+       "id": "a2f9ce41-641e-4de9-96c1-bea91579ca41",
+       "language": "zxx",
+       "attributes": [],
+       "type": null,
+       "languages": [
+        "zxx"
+       ],
+       "type-id": null,
+       "disambiguation": "for wind ensemble, arr. Went",
+       "title": "Die Entführung aus dem Serail, K. 384: Ha, wie will ich triumphieren"
+      }
+     },
+     {
+      "end": null,
+      "begin": null,
+      "ended": false,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "type": "parts",
+      "attributes": [],
+      "source-credit": "",
+      "target-credit": "",
+      "attribute-values": {},
+      "attribute-ids": {},
+      "work": {
+       "id": "b579372d-1348-42e5-acdf-eff043665aac",
+       "iswcs": [],
+       "type": null,
+       "type-id": null,
+       "languages": [
+        "zxx"
+       ],
+       "language": "zxx",
+       "attributes": [],
+       "title": "Die Entführung aus dem Serail, K. 384: Welche Wonne, welche Lust",
+       "disambiguation": "for wind ensemble, arr. Went"
+      },
+      "direction": "forward",
+      "target-type": "work"
+     },
+     {
+      "direction": "forward",
+      "target-type": "work",
+      "work": {
+       "language": "zxx",
+       "attributes": [],
+       "type": null,
+       "languages": [
+        "zxx"
+       ],
+       "type-id": null,
+       "disambiguation": "for wind ensemble, arr. Went",
+       "title": "Die Entführung aus dem Serail, K. 384: Vivat Bacchus, Bacchus lebe",
+       "iswcs": [],
+       "id": "f696b8bf-5949-4ada-9041-9dc2539f3480"
+      },
+      "attribute-ids": {},
+      "attribute-values": {},
+      "source-credit": "",
+      "target-credit": "",
+      "attributes": [],
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "ended": false,
+      "type": "parts",
+      "begin": null,
+      "end": null
+     }
+    ],
+    "title": "Die Entführung aus dem Serail, K. 384",
+    "attributes": [],
+    "language": "zxx",
+    "type-id": null,
+    "type": null,
+    "aliases": [],
+    "languages": [
+     "zxx"
+    ],
+    "iswcs": [],
+    "id": "324fefd9-0c2b-4a19-a5ff-64f15a0a3792"
+   },
+   {
+    "relations": [
+     {
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "attributes": [],
+      "type": "composer",
+      "target-type": "artist",
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "attribute-ids": {},
+      "attribute-values": {},
+      "target-credit": "",
+      "source-credit": "",
+      "direction": "backward",
+      "artist": {
+       "disambiguation": "classical composer",
+       "sort-name": "Mozart, Wolfgang Amadeus",
+       "country": "AT",
+       "id": "b972f589-fb0e-474e-b64a-803b0364fa75",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "type": "Person",
+       "name": "Wolfgang Amadeus Mozart"
+      }
+     },
+     {
+      "artist": {
+       "disambiguation": "",
+       "country": "CZ",
+       "sort-name": "Went, Johann",
+       "type": "Person",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "id": "3d8eed07-b121-40c2-bbcd-98872cd7aa24",
+       "name": "Johann Went"
+      },
+      "attribute-credits": {},
+      "direction": "backward",
+      "target-credit": "",
+      "source-credit": "",
+      "end": null,
+      "ended": false,
+      "attribute-ids": {
+       "wind instruments": "77a0f1d3-f9ec-4055-a6e7-24d7258c21f7"
+      },
+      "attribute-values": {},
+      "type-id": "0084e70a-873e-4f7f-b3ff-635b9e863dae",
+      "attributes": [
+       "wind instruments"
+      ],
+      "type": "instrument arranger",
+      "target-type": "artist",
+      "begin": null
+     },
+     {
+      "target-type": "work",
+      "begin": null,
+      "type-id": "51975ed8-bbfa-486b-9f28-5947f4370299",
+      "attributes": [],
+      "type": "arrangement",
+      "attribute-ids": {},
+      "attribute-values": {},
+      "end": null,
+      "ended": false,
+      "target-credit": "",
+      "source-credit": "",
+      "direction": "backward",
+      "work": {
+       "type": "Aria",
+       "attributes": [],
+       "type-id": "ae801f48-7a7f-3af6-91c7-456f82dae8a9",
+       "id": "39db19a2-6c19-36a4-a61a-e88b57d2cab4",
+       "language": "deu",
+       "disambiguation": "",
+       "languages": [
+        "deu"
+       ],
+       "title": "Die Entführung aus dem Serail, K. 384: Akt I, Szene I. No. 1 Arie \"Hier soll ich dich denn sehen\" (Belmonte)",
+       "iswcs": []
+      }
+     },
+     {
+      "work": {
+       "attributes": [],
+       "type": null,
+       "id": "324fefd9-0c2b-4a19-a5ff-64f15a0a3792",
+       "type-id": null,
+       "language": "zxx",
+       "disambiguation": "for wind ensemble, arr. Went",
+       "title": "Die Entführung aus dem Serail, K. 384",
+       "languages": [
+        "zxx"
+       ],
+       "iswcs": []
+      },
+      "direction": "backward",
+      "target-credit": "",
+      "source-credit": "",
+      "attribute-values": {},
+      "attribute-ids": {},
+      "ended": false,
+      "end": null,
+      "begin": null,
+      "target-type": "work",
+      "type": "parts",
+      "attributes": [],
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a"
+     }
+    ],
+    "aliases": [],
+    "attributes": [],
+    "type": null,
+    "type-id": null,
+    "iswcs": [],
+    "language": "zxx",
+    "id": "32e16ca4-1011-4a17-be86-eae6b9167944",
+    "title": "Die Entführung aus dem Serail, K. 384: Hier soll ich dich denn sehen",
+    "languages": [
+     "zxx"
+    ],
+    "disambiguation": "for wind ensemble, arr. Went"
+   },
+   {
+    "aliases": [],
+    "relations": [
+     {
+      "attribute-ids": {},
+      "attribute-values": {},
+      "end": "1782-07",
+      "ended": true,
+      "target-type": "artist",
+      "begin": "1782-07",
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "attributes": [],
+      "type": "composer",
+      "artist": {
+       "type": "Person",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "id": "b972f589-fb0e-474e-b64a-803b0364fa75",
+       "name": "Wolfgang Amadeus Mozart",
+       "disambiguation": "classical composer",
+       "country": "AT",
+       "sort-name": "Mozart, Wolfgang Amadeus"
+      },
+      "source-credit": "",
+      "target-credit": "",
+      "direction": "backward"
+     },
+     {
+      "work": {
+       "language": "zxx",
+       "id": "16bf41b0-ca7f-4e99-b876-588a5f80b3f1",
+       "type-id": null,
+       "attributes": [],
+       "type": null,
+       "title": "Serenade no. 12 for Winds in C minor, K. 384a/388 \"Nacht musique\"",
+       "languages": [
+        "zxx"
+       ],
+       "iswcs": [],
+       "disambiguation": "for wind quintet"
+      },
+      "target-credit": "",
+      "source-credit": "",
+      "direction": "backward",
+      "attribute-ids": {},
+      "attribute-values": {},
+      "end": null,
+      "ended": false,
+      "target-type": "work",
+      "begin": null,
+      "type-id": "51975ed8-bbfa-486b-9f28-5947f4370299",
+      "type": "arrangement",
+      "attributes": []
+     },
+     {
+      "source-credit": "",
+      "target-credit": "",
+      "direction": "forward",
+      "work": {
+       "title": "Serenade no. 12 for Winds in C minor, K. 384a/388 \"Nacht musique\": IV. Allegro",
+       "languages": [
+        "zxx"
+       ],
+       "iswcs": [],
+       "disambiguation": "",
+       "language": "zxx",
+       "type-id": null,
+       "id": "80cb0648-4181-3158-b1f3-faf7d48f55b5",
+       "attributes": [],
+       "type": null
+      },
+      "ordering-key": 4,
+      "attributes": [
+       "movement"
+      ],
+      "type": "parts",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "begin": null,
+      "target-type": "work",
+      "ended": false,
+      "end": null,
+      "attribute-values": {},
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      }
+     },
+     {
+      "work": {
+       "language": "zxx",
+       "type": null,
+       "attributes": [],
+       "id": "0191f567-d0fc-3221-97d2-92a1a339cb7a",
+       "type-id": null,
+       "title": "Serenade no. 12 for Winds in C minor, K. 384a/388 \"Nacht musique\": III. Minuetto & Trio",
+       "languages": [
+        "zxx"
+       ],
+       "iswcs": [],
+       "disambiguation": ""
+      },
+      "ordering-key": 3,
+      "direction": "forward",
+      "source-credit": "",
+      "target-credit": "",
+      "ended": false,
+      "end": null,
+      "attribute-values": {},
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "type": "parts",
+      "attributes": [
+       "movement"
+      ],
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "begin": null,
+      "target-type": "work"
+     },
+     {
+      "source-credit": "",
+      "target-credit": "",
+      "direction": "forward",
+      "work": {
+       "iswcs": [],
+       "title": "Serenade no. 12 for Winds in C minor, K. 384a/388 \"Nacht musique\": II. Andante",
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "",
+       "language": "zxx",
+       "type": null,
+       "attributes": [],
+       "id": "82deb142-ad7b-310b-9c78-d976d359e2c9",
+       "type-id": null
+      },
+      "ordering-key": 2,
+      "type": "parts",
+      "attributes": [
+       "movement"
+      ],
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "begin": null,
+      "target-type": "work",
+      "ended": false,
+      "end": null,
+      "attribute-values": {},
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      }
+     },
+     {
+      "source-credit": "",
+      "target-credit": "",
+      "direction": "forward",
+      "ordering-key": 1,
+      "work": {
+       "iswcs": [],
+       "title": "Serenade no. 12 for Winds in C minor, K. 384a/388 \"Nacht musique\": I. Allegro",
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "",
+       "language": "zxx",
+       "type-id": null,
+       "id": "e40dbfac-1750-319b-90d8-6e17066dece4",
+       "attributes": [],
+       "type": null
+      },
+      "target-type": "work",
+      "begin": null,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "attributes": [
+       "movement"
+      ],
+      "type": "parts",
+      "attribute-ids": {
+       "movement": "1d05bc4b-9884-4c9f-9f69-616f119047f3"
+      },
+      "attribute-values": {},
+      "end": null,
+      "ended": false
+     }
+    ],
+    "type-id": null,
+    "attributes": [
+     {
+      "type-id": "7526c19d-3be4-3420-b6cc-9fb6e49fa1a9",
+      "value-id": "d3d0b554-d3f4-3995-b995-5113f3771295",
+      "type": "Key",
+      "value": "C minor"
+     }
+    ],
+    "type": null,
+    "iswcs": [],
+    "language": "zxx",
+    "id": "d4abeff1-5db2-470e-968f-f66be99c6049",
+    "languages": [
+     "zxx"
+    ],
+    "title": "Serenade no. 12 for Winds in C minor, K. 384a/388 \"Nacht musique\"",
+    "disambiguation": ""
+   },
+   {
+    "disambiguation": "for wind quintet",
+    "title": "Serenade no. 12 for Winds in C minor, K. 384a/388 \"Nacht musique\"",
+    "languages": [
+     "zxx"
+    ],
+    "id": "16bf41b0-ca7f-4e99-b876-588a5f80b3f1",
+    "language": "zxx",
+    "iswcs": [],
+    "attributes": [
+     {
+      "type-id": "7526c19d-3be4-3420-b6cc-9fb6e49fa1a9",
+      "value-id": "d3d0b554-d3f4-3995-b995-5113f3771295",
+      "type": "Key",
+      "value": "C minor"
+     }
+    ],
+    "type": null,
+    "type-id": null,
+    "relations": [
+     {
+      "direction": "backward",
+      "target-credit": "",
+      "source-credit": "",
+      "artist": {
+       "disambiguation": "classical composer",
+       "country": "AT",
+       "sort-name": "Mozart, Wolfgang Amadeus",
+       "type": "Person",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "id": "b972f589-fb0e-474e-b64a-803b0364fa75",
+       "name": "Wolfgang Amadeus Mozart"
+      },
+      "type": "arranger",
+      "attributes": [],
+      "type-id": "d3fd781c-5894-47e2-8c12-86cc0e2c8d08",
+      "begin": null,
+      "target-type": "artist",
+      "ended": false,
+      "end": null,
+      "attribute-values": {},
+      "attribute-ids": {}
+     },
+     {
+      "source-credit": "",
+      "target-credit": "",
+      "direction": "backward",
+      "artist": {
+       "disambiguation": "classical composer",
+       "country": "AT",
+       "sort-name": "Mozart, Wolfgang Amadeus",
+       "type": "Person",
+       "id": "b972f589-fb0e-474e-b64a-803b0364fa75",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "name": "Wolfgang Amadeus Mozart"
+      },
+      "target-type": "artist",
+      "begin": "1782-07",
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "type": "composer",
+      "attributes": [],
+      "attribute-ids": {},
+      "attribute-values": {},
+      "end": "1782-07",
+      "ended": true
+     },
+     {
+      "direction": "forward",
+      "source-credit": "",
+      "target-credit": "",
+      "work": {
+       "languages": [
+        "zxx"
+       ],
+       "title": "Serenade no. 12 for Winds in C minor, K. 384a/388 \"Nacht musique\"",
+       "iswcs": [],
+       "disambiguation": "",
+       "language": "zxx",
+       "type": null,
+       "attributes": [],
+       "id": "d4abeff1-5db2-470e-968f-f66be99c6049",
+       "type-id": null
+      },
+      "target-type": "work",
+      "begin": null,
+      "type-id": "51975ed8-bbfa-486b-9f28-5947f4370299",
+      "attributes": [],
+      "type": "arrangement",
+      "attribute-ids": {},
+      "attribute-values": {},
+      "end": null,
+      "ended": false
+     },
+     {
+      "type": "parts",
+      "attributes": [],
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "begin": null,
+      "target-type": "work",
+      "ended": false,
+      "end": null,
+      "attribute-values": {},
+      "attribute-ids": {},
+      "target-credit": "",
+      "source-credit": "",
+      "direction": "forward",
+      "work": {
+       "language": "zxx",
+       "type-id": null,
+       "id": "66423268-e72d-4d54-b196-82133daced04",
+       "type": null,
+       "attributes": [],
+       "iswcs": [],
+       "languages": [
+        "zxx"
+       ],
+       "title": "Serenade no. 12 for Winds in C minor, K. 384a/388 \"Nacht musique\": I. Allegro",
+       "disambiguation": "for wind quintet"
+      },
+      "ordering-key": 1
+     },
+     {
+      "direction": "forward",
+      "source-credit": "",
+      "target-credit": "",
+      "work": {
+       "language": "zxx",
+       "type": null,
+       "attributes": [],
+       "type-id": null,
+       "id": "cf36adb7-c064-44d9-a1f2-a85110d0bf6d",
+       "iswcs": [],
+       "languages": [
+        "zxx"
+       ],
+       "title": "Serenade no. 12 for Winds in C minor, K. 384a/388 \"Nacht musique\": II. Andante",
+       "disambiguation": "for wind quintet"
+      },
+      "ordering-key": 2,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "type": "parts",
+      "attributes": [],
+      "target-type": "work",
+      "begin": null,
+      "end": null,
+      "ended": false,
+      "attribute-ids": {},
+      "attribute-values": {}
+     },
+     {
+      "ordering-key": 3,
+      "work": {
+       "iswcs": [],
+       "languages": [
+        "zxx"
+       ],
+       "title": "Serenade no. 12 for Winds in C minor, K. 384a/388 \"Nacht musique\": III. Minuetto & Trio",
+       "disambiguation": "for wind quintet",
+       "language": "zxx",
+       "type-id": null,
+       "id": "af3bfc61-5416-4415-9c86-96447642a46a",
+       "attributes": [],
+       "type": null
+      },
+      "target-credit": "",
+      "source-credit": "",
+      "direction": "forward",
+      "attribute-ids": {},
+      "attribute-values": {},
+      "end": null,
+      "ended": false,
+      "target-type": "work",
+      "begin": null,
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "type": "parts",
+      "attributes": []
+     },
+     {
+      "begin": null,
+      "target-type": "work",
+      "attributes": [],
+      "type": "parts",
+      "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+      "attribute-values": {},
+      "attribute-ids": {},
+      "ended": false,
+      "end": null,
+      "source-credit": "",
+      "target-credit": "",
+      "direction": "forward",
+      "ordering-key": 4,
+      "work": {
+       "languages": [
+        "zxx"
+       ],
+       "title": "Serenade no. 12 for Winds in C minor, K. 384a/388 \"Nacht musique\": IV. Allegro",
+       "iswcs": [],
+       "disambiguation": "for wind quintet",
+       "language": "zxx",
+       "type": null,
+       "attributes": [],
+       "type-id": null,
+       "id": "b2133dc2-2953-4071-b03e-97bd808718b5"
+      }
+     }
+    ],
+    "aliases": []
    }
   ],
   "198": [
@@ -5808,6 +8658,352 @@
     "iswcs": [
      "T-010.054.319-8"
     ]
+   },
+   {
+    "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6",
+    "aliases": [],
+    "iswcs": [],
+    "languages": [
+     "eng"
+    ],
+    "attributes": [],
+    "id": "3d4c8405-4cec-489a-b2be-7906f5090a3f",
+    "disambiguation": "",
+    "relations": [
+     {
+      "begin": "1904",
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "target-type": "artist",
+      "direction": "backward",
+      "artist": {
+       "id": "4e60a56a-514a-4a19-a3cc-49927c96b3cb",
+       "disambiguation": "composer",
+       "sort-name": "Elgar, Edward",
+       "type": "Person",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "country": "GB",
+       "name": "Edward Elgar"
+      },
+      "ended": true,
+      "attribute-values": {},
+      "target-credit": "",
+      "source-credit": "",
+      "type": "composer",
+      "end": "1904",
+      "attribute-ids": {},
+      "attributes": []
+     },
+     {
+      "end": null,
+      "attribute-ids": {},
+      "attributes": [],
+      "artist": {
+       "sort-name": "Shelley, Percy Bysshe",
+       "type": "Person",
+       "id": "ab01fe99-bff7-4bf9-ad46-71eb65a3c298",
+       "disambiguation": "",
+       "country": "GB",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "name": "Percy Bysshe Shelley"
+      },
+      "ended": false,
+      "target-credit": "",
+      "attribute-values": {},
+      "type": "lyricist",
+      "source-credit": "",
+      "begin": null,
+      "type-id": "3e48faba-ec01-47fd-8e89-30e81161661c",
+      "target-type": "artist",
+      "direction": "backward"
+     },
+     {
+      "end": null,
+      "attributes": [],
+      "attribute-ids": {},
+      "work": {
+       "title": "In Moonlight",
+       "language": "zxx",
+       "type": null,
+       "disambiguation": "for cello and orchestra, arr. Julian Milone",
+       "id": "52addc4f-f66b-4a29-ab31-43f5d622d312",
+       "languages": [
+        "zxx"
+       ],
+       "attributes": [],
+       "iswcs": [],
+       "type-id": null
+      },
+      "begin": null,
+      "type-id": "51975ed8-bbfa-486b-9f28-5947f4370299",
+      "direction": "forward",
+      "target-type": "work",
+      "ended": false,
+      "target-credit": "",
+      "attribute-values": {},
+      "source-credit": "",
+      "type": "arrangement"
+     },
+     {
+      "attribute-values": {},
+      "target-credit": "",
+      "source-credit": "",
+      "type": "based on",
+      "ended": false,
+      "target-type": "work",
+      "direction": "backward",
+      "begin": null,
+      "type-id": "6bb1df6b-57f3-434d-8a39-5dc363d2eb78",
+      "work": {
+       "language": "eng",
+       "title": "An Ariette for Music. To a Lady singing to her Accompaniment on the Guitar",
+       "type": "Poem",
+       "disambiguation": "",
+       "id": "1211e2b0-3474-4804-b226-f840a7db25ac",
+       "attributes": [],
+       "languages": [
+        "eng"
+       ],
+       "iswcs": [],
+       "type-id": "66b8026e-7ce8-36f8-a8d5-7c346c7b9a88"
+      },
+      "attribute-ids": {},
+      "attributes": [],
+      "end": null
+     },
+     {
+      "ended": false,
+      "target-credit": "",
+      "attribute-values": {},
+      "type": "based on",
+      "source-credit": "",
+      "begin": null,
+      "type-id": "6bb1df6b-57f3-434d-8a39-5dc363d2eb78",
+      "direction": "backward",
+      "target-type": "work",
+      "work": {
+       "type-id": null,
+       "languages": [
+        "zxx"
+       ],
+       "attributes": [],
+       "iswcs": [],
+       "disambiguation": "for viola and piano",
+       "id": "0e022240-0155-4ee0-9b1c-d58b4af0a8b7",
+       "title": "Canto popolare",
+       "language": "zxx",
+       "type": null
+      },
+      "end": null,
+      "attributes": [],
+      "attribute-ids": {}
+     }
+    ],
+    "type": "Song",
+    "title": "In Moonlight",
+    "language": "eng"
+   },
+   {
+    "disambiguation": "for viola and piano",
+    "title": "Canto popolare",
+    "id": "0e022240-0155-4ee0-9b1c-d58b4af0a8b7",
+    "attributes": [],
+    "languages": [
+     "zxx"
+    ],
+    "aliases": [],
+    "type": null,
+    "relations": [
+     {
+      "end": "1904",
+      "attribute-values": {},
+      "attributes": [],
+      "ended": true,
+      "begin": "1904",
+      "target-type": "artist",
+      "type": "composer",
+      "target-credit": "",
+      "direction": "backward",
+      "attribute-ids": {},
+      "source-credit": "",
+      "artist": {
+       "sort-name": "Elgar, Edward",
+       "disambiguation": "composer",
+       "country": "GB",
+       "name": "Edward Elgar",
+       "type": "Person",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "id": "4e60a56a-514a-4a19-a3cc-49927c96b3cb"
+      },
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+     },
+     {
+      "attributes": [],
+      "ended": false,
+      "begin": null,
+      "work": {
+       "disambiguation": "for violin and piano",
+       "title": "Canto popolare",
+       "attributes": [],
+       "id": "76d22a37-d369-4b74-b5b4-0b78385df580",
+       "languages": [
+        "zxx"
+       ],
+       "type": null,
+       "language": "zxx",
+       "type-id": null,
+       "iswcs": []
+      },
+      "end": null,
+      "attribute-values": {},
+      "attribute-ids": {},
+      "direction": "forward",
+      "source-credit": "",
+      "type-id": "51975ed8-bbfa-486b-9f28-5947f4370299",
+      "target-type": "work",
+      "type": "arrangement",
+      "target-credit": ""
+     },
+     {
+      "target-credit": "",
+      "target-type": "work",
+      "type": "based on",
+      "type-id": "6bb1df6b-57f3-434d-8a39-5dc363d2eb78",
+      "source-credit": "",
+      "attribute-ids": {},
+      "direction": "forward",
+      "attribute-values": {},
+      "end": null,
+      "work": {
+       "languages": [
+        "eng"
+       ],
+       "id": "3d4c8405-4cec-489a-b2be-7906f5090a3f",
+       "attributes": [],
+       "disambiguation": "",
+       "title": "In Moonlight",
+       "type-id": "f061270a-2fd6-32f1-a641-f0f8676d14e6",
+       "iswcs": [],
+       "language": "eng",
+       "type": "Song"
+      },
+      "begin": null,
+      "ended": false,
+      "attributes": []
+     },
+     {
+      "ended": false,
+      "attributes": [],
+      "begin": null,
+      "work": {
+       "attributes": [],
+       "id": "e83e0d9d-9bca-3ea7-96e2-3f7c092706f4",
+       "languages": [
+        "zxx"
+       ],
+       "disambiguation": "",
+       "title": "In the South (Alassio), op. 50",
+       "type-id": "7b72b6c1-0d76-3262-9925-aedfab92ef01",
+       "iswcs": [],
+       "type": "Overture",
+       "language": "zxx"
+      },
+      "attribute-values": {},
+      "end": null,
+      "source-credit": "",
+      "direction": "backward",
+      "attribute-ids": {},
+      "type-id": "6bb1df6b-57f3-434d-8a39-5dc363d2eb78",
+      "target-type": "work",
+      "type": "based on",
+      "target-credit": ""
+     }
+    ],
+    "language": "zxx",
+    "type-id": null,
+    "iswcs": []
+   },
+   {
+    "aliases": [],
+    "type-id": null,
+    "languages": [],
+    "attributes": [],
+    "iswcs": [],
+    "relations": [
+     {
+      "begin": null,
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "direction": "backward",
+      "target-type": "artist",
+      "artist": {
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "country": "GB",
+       "name": "Edward Elgar",
+       "sort-name": "Elgar, Edward",
+       "type": "Person",
+       "id": "4e60a56a-514a-4a19-a3cc-49927c96b3cb",
+       "disambiguation": "composer"
+      },
+      "ended": false,
+      "attribute-values": {},
+      "target-credit": "",
+      "source-credit": "",
+      "type": "composer",
+      "end": null,
+      "attributes": [],
+      "attribute-ids": {}
+     },
+     {
+      "ended": false,
+      "artist": {
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "country": "GB",
+       "name": "Benjamin Wallfisch",
+       "type": "Person",
+       "sort-name": "Wallfisch, Benjamin",
+       "id": "9cba57da-0a50-48d0-8a7b-232e31e196a0",
+       "disambiguation": "English score composer"
+      },
+      "source-credit": "",
+      "type": "composer",
+      "attribute-values": {},
+      "target-credit": "",
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "begin": null,
+      "target-type": "artist",
+      "direction": "backward",
+      "end": null,
+      "attribute-ids": {},
+      "attributes": []
+     },
+     {
+      "target-type": "artist",
+      "direction": "backward",
+      "begin": null,
+      "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+      "target-credit": "",
+      "attribute-values": {},
+      "type": "composer",
+      "source-credit": "",
+      "artist": {
+       "sort-name": "Zimmer, Hans",
+       "type": "Person",
+       "id": "e6de1f3b-6484-491c-88dd-6d619f142abc",
+       "disambiguation": "German score composer",
+       "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+       "country": "US",
+       "name": "Hans Zimmer"
+      },
+      "ended": false,
+      "attribute-ids": {},
+      "attributes": [],
+      "end": null
+     }
+    ],
+    "disambiguation": "",
+    "id": "1005a797-5689-4c28-b40c-d0c2c9e69be9",
+    "language": null,
+    "title": "Home",
+    "type": null
    }
   ]
  }

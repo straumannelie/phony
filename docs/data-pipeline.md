@@ -101,24 +101,49 @@ Per work: verbatim source fields (`source_title`, `subtitle`, `searchterms`, `ge
 ### 6.2 Catalogue-system registry
 `config/catalogue_systems.toml`. Each system has a stable key, a display label, the composers it applies to (`*` for opus, WoO and a bare `Anh.`), literal prefixes, a number grammar (`plain`, `opus`, `appendix`, `lettered`, `slash_pair`, `colon_group`, `roman_slash`, `hoboken`, `twv`, `kochel`), and `verified` with a source. Single-letter prefixes require a dot unless the system is marked `dotless` (Liszt's `S225/R45`). A system is named only when a reliable source confirms what the prefix designates for that composer (Wikipedia's list of catalogues at a fixed revision, or a cited page); otherwise its key starts with `unverified_` and keeps the raw prefix as label. Identity is composer-scoped: two composers never share a system unless it is the same catalogue (BWV covers J.S. Bach and the BWV Anhang works attributed to C.P.E. Bach).
 
-Numbers are compared through a canonical form that removes whitespace and non-decimal dots, keeps case, strips `posth.` from opus numbers and adds the colon in Hoboken numbers (`XI107` = `XI:107`). A Köchel reference contributes its main number and its alternates; a one-digit item after another (`439b/2`) is a sub-number, not an alternate; `deest` is never an identifier.
+Numbers are compared through a canonical form that removes whitespace and non-decimal dots, keeps case (except for opus and Köchel letters), strips `posth.` from opus numbers and adds the colon in Hoboken numbers (`XI107` = `XI:107`). A Köchel reference contributes its main number and its alternates; a one-digit item after another (`439b/2`) is a sub-number, not an alternate; `deest` is never an identifier.
 
 ### 6.3 MusicBrainz classification (`phony-data classify`, implemented)
 Input: the cached browse pages of one artist (`data/raw/musicbrainz/works/<includes>/<artist>/` when present, else the legacy `data/raw/musicbrainz/pages/<artist>/`). The cache must be complete: one `work-count`, every offset from 0 in steps of 100, and as many distinct works as the count; otherwise the composer is reported `incomplete_cache` and nothing is written. Output `data/build/musicbrainz/classified/<composer_id>.json`, skipped when the pages, the classifier code, the classifier version and the composer's registry systems are unchanged.
 
 Each work gets one class, decided in this order, with the evidence that decided it:
-1. `noise` or `arrangement` when the artist is not credited as composer (`previous attribution` only, an arranger role, or nothing).
-2. `noise` for "catch-all" entities, for derivatives by others (`based on` plus other composers or text authors, without a catalogue reference), and for titles without Latin letters and without a reference.
-3. `arrangement`: `arrangement` or `orchestration` towards another work, an arranger or orchestrator credit, or an arrangement note in the disambiguation. `other_hand` is true when an arranger other than the composer is credited, null when nobody is credited.
-4. `version`: `revision of` or `other version` towards another work, `reconstructed by` or `revised by` another artist, a co-composer, or a completion/edition note. `other_hand` says whether another person intervened.
-5. `part` when the work has a parent. The part type comes from the parent relation attribute (`part of collection` gives `collection_item`; `movement`, `act`, `number`), otherwise from the title structure after the colon (`No. 5`, `III. `, `Act II`, `Scene`, `Part`), otherwise `unknown`. A work without parent and without children whose title has a part structure is an orphan part.
+1. When the artist is not credited as composer: `noise` for a `previous attribution` only or no role, `arrangement` with `other_hand` false when the artist is credited as arranger (the composer's own arrangement of someone else's music, such as Mozart's K. 107 after J. C. Bach).
+2. `noise` for "catch-all" entities; for top-level works with another composer credited, no catalogue reference and no completion note (film and pop pieces crediting the composer); for titles without Latin letters and without a reference.
+3. `arrangement`: `arrangement` or `orchestration` towards another work of the same catalogue, an arranger or orchestrator credit, or an arrangement note in the disambiguation. `other_hand` is true when an arranger other than the composer is credited, null when nobody is credited.
+4. `version`: `revision of` or `other version` towards another work of the catalogue, `reconstructed by` or `revised by` another artist, or a completion note ("completion", "compl.", "reconstr", "edition" in the disambiguation or in a parenthesis of the title; "completed/elaborated/reconstructed/realised by" anywhere in the title). `other_hand` is true when another person intervened (including a co-composer).
+5. `part` when the work has a parent. The part type comes from the parent relation attribute (`part of collection` gives `collection_item`; `movement`, `act`, `number`), otherwise from the title structure after the colon (`No. 5`, `III.`, `Act II`, `Scene`, `Part`), otherwise `unknown`. A work without parent and without children whose title has a part structure is an orphan part.
 6. `collection` when at least half of its children are `part of collection`; otherwise `work`.
 
-Derivation links whose target is a catch-all entity are ignored: MusicBrainz sometimes links them in the wrong direction (the canonical *Entführung* K. 384 is recorded as an arrangement of its own catch-all).
+A co-composer alone does not make a version: theme authors of variations (K. 24 on Graaf, K. 25 on a traditional melody), collaborative works (Symphony no. 37 K. 444 with Michael Haydn) and canonical entities completed without a note (K. 402 by Stadler) stay works; `co_composers` lists the names.
 
-Catalogue references come from the title with parenthesised text removed, then from the full title; from the aliases only when the title has none (`reference_source` says which). Aliases carry performance notes ("cadenza: Beethoven, WoO 58") and parentheses refer to other works ("Cadenza … (K. 488), K. 626a/I"). Also kept per work: MusicBrainz `type`, `Key` attribute split like Open Opus keys, composition dates from the composer relation, `fragment` and `doubtful_attribution` flags from the disambiguation, parents (with `in_catalogue`), children ordered by `ordering-key`, other work relations, aliases with locale. Ancestry is followed to depth 3; a part inherits `ancestor_arrangement`, `ancestor_noise` or `ancestor_version_by_other_hand` from any ancestor.
+Some derivation links are not evidence, because MusicBrainz records them in the wrong direction or towards material by others:
+- links to a catch-all entity (the canonical *Entführung* K. 384 is recorded as an arrangement of its own catch-all);
+- links to a work that itself carries an arranger credit or an arrangement note, when the current work carries neither (the canonical Serenade K. 388 is recorded as an arrangement of Mozart's own wind-quintet version);
+- `arrangement`, `orchestration` and version links to works outside the composer's catalogue, when the composer is credited and no arranger is (K. 265 is recorded as an arrangement of the French tune "Ah, vous dirai-je, Maman").
 
-Pilot results (classifier 1.0): Mozart 824 works, 2,964 parts, 3 collections, 873 arrangements, 435 versions, 442 noise; Elgar 167, 355, 3, 214, 23, 39; Khachaturian 137, 275, 1, 32, 4, 16.
+Catalogue references come from the title with parenthesised text removed, then from the full title, then from the disambiguation ("K. 34" for *Scande coeli limina*), then from the aliases (`reference_source` says which). Aliases carry performance notes ("cadenza: Beethoven, WoO 58") and parentheses refer to other works ("Cadenza … (K. 488), K. 626a/I"). Köchel items may be joined by `/` or `+` (`K. 208+102`); opus and Köchel letters compare without case (`op. 82A` = `op. 82a`), other systems keep case. Also kept per work: MusicBrainz `type`, `Key` attribute split like Open Opus keys, composition dates from the composer relation, `fragment` and `doubtful_attribution` flags from the disambiguation, parents (with `in_catalogue`), children ordered by `ordering-key`, other work relations, aliases with locale. Ancestry is followed to depth 3; a part inherits `ancestor_arrangement` (unless the arrangement is the composer's own), `ancestor_noise` or `ancestor_version_by_other_hand` from any ancestor.
+
+Pilot results (classifier 1.1): Mozart 840 works, 2,973 parts, 3 collections, 870 arrangements, 405 versions, 450 noise; Elgar 172, 362, 3, 214, 9, 41; Khachaturian 138, 275, 1, 31, 4, 16.
+
+### 6.4 Matching v2 (`phony-data match`, implemented)
+Inputs: the normalized partition and the classified MusicBrainz works of one composer. Output `data/build/musicbrainz/matched/<composer_id>.json`, skipped when both inputs and the matcher code are unchanged. `phony-data report-matching` writes `data/build/reports/matching.{json,md}`: per-composer counts, tiers, the comparison with the v1 baseline and the review list.
+
+Candidates are the composer's own classified works. Each tier builds a pool; vetoes remove candidates; filters and tie-breaks narrow the rest; the first tier that leaves an answer decides.
+1. `catalogue_reference`: same composer-scoped system, intersecting identifiers (number and alternates), same sub-number.
+2. `number_within_catalogue`: the entry has a sub-number ("op. 10 no. 3"); candidates are children of a work carrying the bare number, numbered in their title ("No. 3") or by `ordering-key` within a collection.
+3. `form_ordinal_scoring`: same form and ordinal ("Symphony no. 3"), instruments equal or unknown on one side.
+4. `form_key_scoring`: same form, same key with mode, same written instruments, and a single survivor. The key only counts together with form and scoring.
+5. `title_similarity`: title and alias variants (catalogue numbers removed; scoring clauses such as ", for small orchestra" removed; the part before the first comma when the rest is only a descriptor, never "suite from", "after", "on", "arranged"); at least 0.92 and 0.1 ahead of the runner-up.
+
+Vetoes: not credited as composer (except the composer's own arrangement found by its own number in tiers 1–2: Mozart's pasticcio concertos K. 37–41 and K. 107, credited to him as arranger); noise; arrangements and versions by another hand, and anything below them, unless the Open Opus entry says it is an arrangement or completion; parts other than collection items for a whole entry (an entry with a sub-number may take numbered or unknown parts, an excerpt any part); conflicting numbers in a shared system or sub-numbers; from tier 3 on, conflicting ordinals or forms.
+
+Filters and tie-breaks, in order: keep the enclosing work over its parts; keep the original over versions of it (version chain); prefer works over own-hand versions over own arrangements; when some candidate has the entry's form or instruments, drop those with a different one; key (one agrees, all others conflict); a title that merely extends another candidate's title, or carries a part suffix after a colon, gives way (tiers 1–2); title similarity at least 0.5 and 0.2 ahead; MusicBrainz duplicates (names at least 0.9 alike, tiers 1–2 only) resolve to the entity with most structure (children and incoming links, then key and dates, then aliases). Otherwise the entry is `ambiguous` with its candidates.
+
+A chosen candidate is withheld when signals contradict it: conflicting ordinal or instruments (keyboard instruments count as one family) leave the entry `ambiguous`; in tiers 1–2, a different form or instrumentation without key or scoring support and with under half of the entry's title words in the candidate's names makes it `unmatched` with `title_mismatch` (Open Opus "Komm, liebe Zither, K.367" would otherwise land on the Idomeneo ballet music). In tiers 3–5 a key conflict also leaves the entry ambiguous. When nothing is chosen, three cases stay visible as `ambiguous`: `reference_in_part_only` (the number exists only on a movement or number of another work: K. 161 inside Symphony no. 50 K. 141a, K. 584 inside Così), `only_other_hand_candidates` (only completions or arrangements by others exist: Erik Smith completions, Süßmayr's K. 412/514), `part_only_candidates`.
+
+Flags on matched entries put them on the review list: `duplicate_landing` (two Open Opus entries on one MusicBrainz work, often Open Opus duplicates such as K. 136 and K. 138), `key_conflict`, `form_differs`, `instrument_conflict`, `reference_unconfirmed` (title match while the entry carries a number the candidate lacks), `version_choice` (the original was kept over a richer own-hand revision, as for K. 550 without and with clarinets).
+
+Pilot result (785 entries, Mozart, Elgar, Khachaturian): 672 matched, 33 ambiguous, 80 unmatched, against 125, 32 and 628 for the v1 exact-title baseline. Of the 125 baseline matches, 115 land on the same work; the 10 others are a catch-all the baseline picked (K. 511), MusicBrainz duplicates resolved differently, K. 584 withheld, K. 550 (version chain) and the Reed completion of Elgar's Étude-Caprice withheld. Precision is not measured yet (step 6).
 
 ## 7. Data model (target)
 - Identifiers are deterministic UUIDv5 values derived only from source keys (for example `openopus:work:<id>`), never from enrichment results. Every Open Opus entry keeps its identifier forever.
@@ -133,7 +158,7 @@ Adding a composer requires no re-download of existing catalogues, no reprocessin
 1. Technical base and documentation — done.
 2. Normalization v2 of the whole Open Opus catalogue — done.
 3. Local classification of the MusicBrainz entries already downloaded — done.
-4. Matching v2.
+4. Matching v2 — done (precision measured in step 6).
 5. Targeted pilot extension (Bach, Schubert, Pärt).
 6. Precision measurement and validation.
 7. Comparison of MusicBrainz retrieval strategies.
@@ -193,6 +218,8 @@ uv run phony-data normalize                # normalization v2, all composers (sk
 uv run phony-data normalize --composer 196 # one composer
 uv run phony-data compare-normalization    # v1 to v2 comparison report
 uv run phony-data classify                 # classify cached MusicBrainz works of the 55 (skips unchanged)
+uv run phony-data match                    # match Open Opus entries to classified works (skips unchanged)
+uv run phony-data report-matching          # matching report with v1 comparison and review list
 uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy
 /usr/bin/python3 scripts/normalize_catalog.py --output-dir /tmp/v1  # v1 regression check (compare with data/normalized/)
 ```

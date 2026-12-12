@@ -25,3 +25,9 @@ def openopus_sample() -> dict[str, Any]:
 def musicbrainz_sample() -> dict[str, Any]:
     data: dict[str, Any] = json.loads((FIXTURES / "musicbrainz_sample.json").read_text(encoding="utf-8"))
     return data
+
+
+@pytest.fixture(scope="session")
+def matching_sample() -> dict[str, Any]:
+    data: dict[str, Any] = json.loads((FIXTURES / "matching_sample.json").read_text(encoding="utf-8"))
+    return data

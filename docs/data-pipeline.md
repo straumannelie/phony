@@ -143,7 +143,7 @@ A chosen candidate is withheld when signals contradict it: conflicting ordinal o
 
 Flags on matched entries put them on the review list: `duplicate_landing` (two Open Opus entries on one MusicBrainz work, often Open Opus duplicates such as K. 136 and K. 138), `key_conflict`, `form_differs`, `instrument_conflict`, `reference_unconfirmed` (title match while the entry carries a number the candidate lacks), `version_choice` (the original was kept over a richer own-hand revision, as for K. 550 without and with clarinets).
 
-Pilot result (785 entries, Mozart, Elgar, Khachaturian): 672 matched, 33 ambiguous, 80 unmatched, against 125, 32 and 628 for the v1 exact-title baseline. Of the 125 baseline matches, 115 land on the same work; the 10 others are a catch-all the baseline picked (K. 511), MusicBrainz duplicates resolved differently, K. 584 withheld, K. 550 (version chain) and the Reed completion of Elgar's Étude-Caprice withheld. Precision is not measured yet (step 6).
+Pilot result (785 entries, Mozart, Elgar, Khachaturian): 672 matched, 32 ambiguous, 81 unmatched, against 125, 32 and 628 for the v1 exact-title baseline. Of the 125 baseline matches, 115 land on the same work; the 10 others are a catch-all the baseline picked (K. 511), MusicBrainz duplicates resolved differently, K. 584 withheld, K. 550 (version chain) and the Reed completion of Elgar's Étude-Caprice withheld. Precision is not measured yet (step 6).
 
 ## 7. Data model (target)
 - Identifiers are deterministic UUIDv5 values derived only from source keys (for example `openopus:work:<id>`), never from enrichment results. Every Open Opus entry keeps its identifier forever.

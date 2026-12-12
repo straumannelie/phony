@@ -30,7 +30,7 @@ def new_page_path(paths: Paths, includes: tuple[str, ...], artist_id: str, offse
 
 
 def manifest_path(paths: Paths, includes: tuple[str, ...], artist_id: str) -> Path:
-    return paths.musicbrainz_cache / signature_directory(includes) / artist_id / "manifest.json"
+    return paths.stage("musicbrainz") / "manifests" / signature_directory(includes) / f"{artist_id}.json"
 
 
 def _legacy_pages(paths: Paths, artist_id: str) -> list[Path]:
@@ -82,6 +82,5 @@ def load_cached(paths: Paths, artist_id: str, includes: tuple[str, ...] = BASE_I
             works[work["id"]] = work
     work_count = max(counts)
     offsets = sorted(p.offset for p in pages)
-    expected = list(range(0, work_count, 100))
-    complete = len(counts) == 1 and offsets == expected and len(works) == work_count
+    complete = len(counts) == 1 and offsets[0] == 0 and len(set(offsets)) == len(offsets) and len(works) == work_count
     return CachedCatalogue(artist_id, includes, works, work_count, len(pages), complete)

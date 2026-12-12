@@ -1,0 +1,221 @@
+version = "priority-1"
+
+[[composer]]
+openopus_id = "87"
+name = "Johann Sebastian Bach"
+
+[[composer]]
+openopus_id = "98"
+name = "Antonio Vivaldi"
+
+[[composer]]
+openopus_id = "67"
+name = "George Frideric Handel"
+
+[[composer]]
+openopus_id = "97"
+name = "Domenico Scarlatti"
+
+[[composer]]
+openopus_id = "27"
+name = "Tomaso Albinoni"
+
+[[composer]]
+openopus_id = "128"
+name = "François Couperin"
+
+[[composer]]
+openopus_id = "196"
+name = "Wolfgang Amadeus Mozart"
+
+[[composer]]
+openopus_id = "208"
+name = "Franz Joseph Haydn"
+
+[[composer]]
+openopus_id = "145"
+name = "Ludwig van Beethoven"
+
+[[composer]]
+openopus_id = "183"
+name = "Franz Schubert"
+
+[[composer]]
+openopus_id = "147"
+name = "Felix Mendelssohn"
+
+[[composer]]
+openopus_id = "152"
+name = "Frédéric Chopin"
+
+[[composer]]
+openopus_id = "129"
+name = "Robert Schumann"
+
+[[composer]]
+openopus_id = "80"
+name = "Johannes Brahms"
+
+[[composer]]
+openopus_id = "197"
+name = "Franz Liszt"
+
+[[composer]]
+openopus_id = "189"
+name = "Antonín Dvořák"
+
+[[composer]]
+openopus_id = "79"
+name = "Pyotr Ilyich Tchaikovsky"
+
+[[composer]]
+openopus_id = "184"
+name = "Max Bruch"
+
+[[composer]]
+openopus_id = "2"
+name = "Anton Bruckner"
+
+[[composer]]
+openopus_id = "77"
+name = "Gustav Mahler"
+
+[[composer]]
+openopus_id = "138"
+name = "Richard Wagner"
+
+[[composer]]
+openopus_id = "162"
+name = "Edvard Grieg"
+
+[[composer]]
+openopus_id = "45"
+name = "Camille Saint-Saëns"
+
+[[composer]]
+openopus_id = "53"
+name = "Gabriel Fauré"
+
+[[composer]]
+openopus_id = "12"
+name = "César Franck"
+
+[[composer]]
+openopus_id = "175"
+name = "Hector Berlioz"
+
+[[composer]]
+openopus_id = "186"
+name = "Jean Sibelius"
+
+[[composer]]
+openopus_id = "188"
+name = "Sergei Rachmaninoff"
+
+[[composer]]
+openopus_id = "181"
+name = "Modest Mussorgsky"
+
+[[composer]]
+openopus_id = "68"
+name = "Georges Bizet"
+
+[[composer]]
+openopus_id = "59"
+name = "Edouard Lalo"
+
+[[composer]]
+openopus_id = "118"
+name = "Nikolai Rimsky-Korsakov"
+
+[[composer]]
+openopus_id = "35"
+name = "Giuseppe Verdi"
+
+[[composer]]
+openopus_id = "3"
+name = "Niccolò Paganini"
+
+[[composer]]
+openopus_id = "168"
+name = "Carl Maria von Weber"
+
+[[composer]]
+openopus_id = "60"
+name = "Gioachino Rossini"
+
+[[composer]]
+openopus_id = "146"
+name = "Giacomo Puccini"
+
+[[composer]]
+openopus_id = "105"
+name = "Claude Debussy"
+
+[[composer]]
+openopus_id = "57"
+name = "Maurice Ravel"
+
+[[composer]]
+openopus_id = "198"
+name = "Edward Elgar"
+
+[[composer]]
+openopus_id = "46"
+name = "Dmitri Shostakovich"
+
+[[composer]]
+openopus_id = "185"
+name = "Sergei Prokofiev"
+
+[[composer]]
+openopus_id = "190"
+name = "Igor Stravinsky"
+
+[[composer]]
+openopus_id = "218"
+name = "Aram Khachaturian"
+
+[[composer]]
+openopus_id = "125"
+name = "Béla Bartók"
+
+[[composer]]
+openopus_id = "217"
+name = "Charles Ives"
+
+[[composer]]
+openopus_id = "202"
+name = "Francis Poulenc"
+
+[[composer]]
+openopus_id = "171"
+name = "Richard Strauss"
+
+[[composer]]
+openopus_id = "104"
+name = "Erik Satie"
+
+[[composer]]
+openopus_id = "150"
+name = "Olivier Messiaen"
+
+[[composer]]
+openopus_id = "75"
+name = "Gustav Holst"
+
+[[composer]]
+openopus_id = "18"
+name = "Alexander Scriabin"
+
+[[composer]]
+openopus_id = "173"
+name = "Ottorino Respighi"
+
+[[composer]]
+openopus_id = "136"
+name = "George Gershwin"
+
+[[composer]]
+openopus_id = "5"
+name = "Arvo Pärt"

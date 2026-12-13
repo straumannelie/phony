@@ -14,7 +14,7 @@ from phony_data.musicbrainz import fetch, precision, traffic
 from phony_data.musicbrainz import report as musicbrainz_report
 from phony_data.musicbrainz import stage as musicbrainz_stage
 from phony_data.musicbrainz.cache import BASE_INCLUDES, signature_directory
-from phony_data.musicbrainz.client import MIN_INTERVAL, Client, load_contact
+from phony_data.musicbrainz.client import MIN_INTERVAL, Client, RequestFailedError, load_contact
 from phony_data.openopus import load_catalogue
 from phony_data.paths import Paths
 
@@ -153,11 +153,17 @@ def _size(args: argparse.Namespace, paths: Paths) -> int:
     client = _client(paths, args.interval)
     target = paths.stage("musicbrainz") / "sizing" / f"{signature_directory(includes)}.json"
     recorded = read_json(target) if target.exists() else {}
+    failed = 0
     for composer_id in _selected(args, paths):
         if composer_id in recorded and not args.refresh:
             continue
         identity = identities[composer_id]
-        sizing = fetch.size(client, identity.artist_id, includes)
+        try:
+            sizing = fetch.size(client, identity.artist_id, includes)
+        except RequestFailedError as failure:
+            print(f"size {composer_id} {identity.name}: failed, {failure}")
+            failed += 1
+            continue
         recorded[composer_id] = {
             "name": identity.name,
             "artist_id": identity.artist_id,
@@ -167,23 +173,29 @@ def _size(args: argparse.Namespace, paths: Paths) -> int:
         }
         print(f"size {composer_id} {identity.name}: {sizing.work_count} works, {sizing.pages} pages")
         write_json(target, dict(sorted(recorded.items(), key=lambda item: int(item[0]))))
-    print(f"{client.requests} requests, final interval {client.min_interval:.1f} s")
-    return 0
+    print(f"{client.requests} requests, {failed} failed, final interval {client.min_interval:.1f} s")
+    return 1 if failed else 0
 
 
 def _fetch(args: argparse.Namespace, paths: Paths) -> int:
     identities = load_identities(paths)
     includes = _includes(args)
     client = _client(paths, args.interval)
+    failed = 0
     for composer_id in _selected(args, paths):
         identity = identities[composer_id]
-        result = fetch.fetch_catalogue(client, paths, identity.artist_id, includes)
+        try:
+            result = fetch.fetch_catalogue(client, paths, identity.artist_id, includes)
+        except RequestFailedError as failure:
+            print(f"fetch {composer_id} {identity.name}: failed, {failure}; run again to resume")
+            failed += 1
+            continue
         print(
             f"fetch {composer_id} {identity.name}: {result.status}, {result.distinct_works}/{result.work_count} works, "
             f"{result.pages_written} pages written, {result.requests} requests"
         )
-    print(f"{client.requests} requests, final interval {client.min_interval:.1f} s")
-    return 0
+    print(f"{client.requests} requests, {failed} failed, final interval {client.min_interval:.1f} s")
+    return 1 if failed else 0
 
 
 def _request_stats(args: argparse.Namespace, paths: Paths) -> int:

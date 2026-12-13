@@ -5,6 +5,7 @@ import pytest
 from phony_data.catalogue import Registry
 from phony_data.musicbrainz.classify import classify_catalogue
 from phony_data.musicbrainz.match import match_catalogue, name_variants, ordinal
+from phony_data.musicbrainz.usage import usage
 from phony_data.normalize import normalize_work
 
 
@@ -122,3 +123,10 @@ def test_version_chain_keeps_the_original_and_flags_a_richer_revision(outcomes: 
     assert record["musicbrainz_id"] == "9b2cef67-a5f8-4132-b928-a728bda34c27"
     assert "version_chain:original_kept_over:724cdab2-00ea-4aa2-b2b4-9d246d3672e0" in record["evidence"]
     assert "version_choice" in record["flags"]
+
+
+def test_rule_usage_counts_real_outcomes(outcomes: dict[str, dict[str, Any]]) -> None:
+    rows = {(r["group"], r["rule"]): r for r in usage({"pilot": outcomes.values()})}
+    assert rows[("tier", "catalogue_reference")]["total"] >= 6
+    assert rows[("fallback", "only_other_hand_candidates (tiers 1-4)")]["total"] >= 1
+    assert rows[("withhold", "title_mismatch")]["total"] >= 1

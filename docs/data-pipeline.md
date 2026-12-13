@@ -155,6 +155,12 @@ Decisions recorded as they were taken (Elie's rules of 2026-12-13):
 - **Packets.** For each sampled entry: the Open Opus title and subtitle, and up to 12 MusicBrainz candidates of the composer, shuffled: every work sharing a catalogue reference (up to 8), then the closest titles; the matcher's choice is always present, so its presence says nothing. Each candidate shows its title, disambiguation, five aliases, parents (selectable), number of children, relations in plain words ("arrangement of: …"), co-composers and whether the composer is credited as composer.
 - **Labelling.** A separate agent pass that never sees the matcher's answer labels each packet with the right MusicBrainz work, `none` (always offered) or `unsure`, and the evidence (catalogue number, key, title; an external source such as the MusicBrainz page, IMSLP or Wikipedia when the packet is not enough). Target definition, also used for the matcher afterwards: the work at the entry's granularity (whole work, number or movement); a generic Open Opus entry denotes the main MusicBrainz entity, not a particular version, revision or arrangement, unless its title names that version. Disagreements between the labeller and the matcher are settled on sources (MusicBrainz page, published work lists, IMSLP, Wikipedia), with the evidence recorded; only true musical dilemmas go to Elie at G3. Gold labels are versioned in `decisions/precision/<name>.json`; `phony-data precision-score` writes `data/build/reports/precision_<name>.json` with errors and the one-sided 95% exact binomial upper bound per tier.
 
+Held-out run with the frozen code (diff against the tag empty for matcher, classifier and rules): Pärt 87 matched / 5 ambiguous / 14 unmatched, Schubert 822 / 9 / 31, Bach 848 / 84 / 49. Matched by tier on the three: catalogue_reference 1 660, title_similarity 87, form_key_scoring 6, form_ordinal_scoring 3, number_within_catalogue 1.
+
+Samples drawn (seed 20261213): `heldout1`, 337 entries: 240 of the 1 660 tier-1 matches (one error allowed within the 2% bound) and every match of the other tiers (87, 6, 3, 1), which are therefore "not certifiable before the validation on the 49". `pilot1`, 60 entries from Mozart, Elgar and Khachaturian (at least 10 per tier), indicative only. Eight independent labelling agents, about 50 packets each.
+
+**Throttling (2026-12-13).** In the first download 91 of 212 requests (43%) got 503, 38 to 48% per one-minute window at 1.2 s spacing. Every 503 whose body was logged reads "The MusicBrainz web server is currently busy", the overload answer, not the rate-limit answer. Widening the interval did not help: at 6 s the rate rose to 78%. Changes: the interval counts from the end of the previous request; each 429/503 widens it by 0.5 s up to 6 s for the rest of the run; the backoff is exponential from 2 s with `Retry-After` as a floor, capped at 120 s, over 8 attempts; the log records the answer's text and the interval; `phony-data request-stats` reports the throttled rate per window.
+
 ## 7. Data model (target)
 - Identifiers are deterministic UUIDv5 values derived only from source keys (for example `openopus:work:<id>`), never from enrichment results. Every Open Opus entry keeps its identifier forever.
 - Each enriched field carries its source, method and confidence. Sources: `openopus` (verbatim), `openopus_text_rule_v2`, `musicbrainz` (structured field), `musicbrainz_text_rule`, `ensemble_convention`, `manual`.
@@ -234,6 +240,7 @@ uv run phony-data size --composer 87       # count a composer's MusicBrainz work
 uv run phony-data fetch --composer 87      # download a composer's works into the raw cache (resumable)
 uv run phony-data precision-sample --name dev1 --composer 87 --total 200 --seed 1  # sample and packets
 uv run phony-data precision-score --name dev1  # score against decisions/precision/dev1.json
+uv run phony-data request-stats --minutes 5    # throttled share of MusicBrainz requests per window
 uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy
 /usr/bin/python3 scripts/normalize_catalog.py --output-dir /tmp/v1  # v1 regression check (compare with data/normalized/)
 ```

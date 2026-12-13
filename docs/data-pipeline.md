@@ -145,6 +145,16 @@ Flags on matched entries put them on the review list: `duplicate_landing` (two O
 
 Pilot result (785 entries, Mozart, Elgar, Khachaturian): 672 matched, 32 ambiguous, 81 unmatched, against 125, 32 and 628 for the v1 exact-title baseline. Of the 125 baseline matches, 115 land on the same work; the 10 others are a catch-all the baseline picked (K. 511), MusicBrainz duplicates resolved differently, K. 584 withheld, K. 550 (version chain) and the Reed completion of Elgar's Étude-Caprice withheld. Precision is not measured yet (step 6).
 
+### 6.5 Pilot extension and precision measurement (steps 5 and 6)
+Decisions recorded as they were taken (Elie's rules of 2026-12-13):
+- **Freeze before new data.** Matcher 1.0 and classifier 1.1, with all rules and thresholds of 6.3 and 6.4, are frozen at git tag `matcher-frozen-pilot` (commit c287d4c) before Bach (87), Schubert (183) and Pärt (5) are downloaded. They are matched with the frozen code and measured before any change. Any later change is measured again on a sample that did not serve for tuning (the 49 other priority composers, 10.3).
+- **Retrieval.** `phony-data size` (one `limit=1` request) then `phony-data fetch` (browse by artist, 100 per page, includes `aliases artist-rels work-rels`). Sizes: Pärt 345 works (4 pages), Schubert 2 852 (29), Bach 8 438 (85). MusicBrainz answered about one request in four with 503; the client's backoff absorbed them.
+- **What counts.** Precision is decided on Bach, Schubert and Pärt only (never used for tuning before measurement). Mozart, Elgar and Khachaturian served to build the rules; their figures are reported separately and are indicative only.
+- **Small tiers.** A tier with fewer than 150 matched entries on the three held-out composers is labelled in full; its bound is reported and the tier is marked "not certifiable before the validation on the 49".
+- **Sample.** `phony-data precision-sample` draws matched entries stratified by tier with a fixed seed: a minimum per tier, the rest proportional. Output `data/build/precision/<name>/sample.json` (with the matcher's answer) and `packets.json` (without it).
+- **Packets.** For each sampled entry: the Open Opus title and subtitle, and up to 12 MusicBrainz candidates of the composer, shuffled: every work sharing a catalogue reference (up to 8), then the closest titles; the matcher's choice is always present, so its presence says nothing. Each candidate shows its title, disambiguation, five aliases, parents (selectable), number of children, relations in plain words ("arrangement of: …"), co-composers and whether the composer is credited as composer.
+- **Labelling.** A separate agent pass that never sees the matcher's answer labels each packet with the right MusicBrainz work, `none` (always offered) or `unsure`, and the evidence (catalogue number, key, title; an external source such as the MusicBrainz page, IMSLP or Wikipedia when the packet is not enough). Target definition, also used for the matcher afterwards: the work at the entry's granularity (whole work, number or movement); a generic Open Opus entry denotes the main MusicBrainz entity, not a particular version, revision or arrangement, unless its title names that version. Disagreements between the labeller and the matcher are settled on sources (MusicBrainz page, published work lists, IMSLP, Wikipedia), with the evidence recorded; only true musical dilemmas go to Elie at G3. Gold labels are versioned in `decisions/precision/<name>.json`; `phony-data precision-score` writes `data/build/reports/precision_<name>.json` with errors and the one-sided 95% exact binomial upper bound per tier.
+
 ## 7. Data model (target)
 - Identifiers are deterministic UUIDv5 values derived only from source keys (for example `openopus:work:<id>`), never from enrichment results. Every Open Opus entry keeps its identifier forever.
 - Each enriched field carries its source, method and confidence. Sources: `openopus` (verbatim), `openopus_text_rule_v2`, `musicbrainz` (structured field), `musicbrainz_text_rule`, `ensemble_convention`, `manual`.
@@ -220,6 +230,10 @@ uv run phony-data compare-normalization    # v1 to v2 comparison report
 uv run phony-data classify                 # classify cached MusicBrainz works of the 55 (skips unchanged)
 uv run phony-data match                    # match Open Opus entries to classified works (skips unchanged)
 uv run phony-data report-matching          # matching report with v1 comparison and review list
+uv run phony-data size --composer 87       # count a composer's MusicBrainz works (one request)
+uv run phony-data fetch --composer 87      # download a composer's works into the raw cache (resumable)
+uv run phony-data precision-sample --name dev1 --composer 87 --total 200 --seed 1  # sample and packets
+uv run phony-data precision-score --name dev1  # score against decisions/precision/dev1.json
 uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy
 /usr/bin/python3 scripts/normalize_catalog.py --output-dir /tmp/v1  # v1 regression check (compare with data/normalized/)
 ```

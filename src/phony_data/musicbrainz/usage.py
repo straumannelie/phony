@@ -55,7 +55,6 @@ RULES: tuple[Rule, ...] = (
     Rule("version_by_scoring", "filter", _evidence("version_by_scoring")),
     Rule("preferred_class", "filter", _evidence("preferred_class")),
     Rule("form_filter", "filter", _evidence("form_filter")),
-    Rule("instrument_filter", "filter", _evidence("instrument_filter")),
     Rule("key", "tie-break", _evidence("tiebreak:key")),
     Rule("extended_titles_dropped", "tie-break", _evidence("extended_titles_dropped")),
     Rule("untailed_title", "tie-break", _evidence("tiebreak:untailed_title")),
@@ -70,7 +69,6 @@ RULES: tuple[Rule, ...] = (
     Rule("insufficient_margin", "withhold", _flag("insufficient_margin")),
     Rule("version_unresolved", "withhold", _flag("version_unresolved")),
     Rule("grouped_entry", "withhold", _flag("grouped_entry")),
-    Rule("reference_elsewhere", "withhold", _flag("reference_elsewhere")),
     Rule("reference_in_part_only", "fallback", _flag("reference_in_part_only")),
     Rule("part_only_candidates", "fallback", _flag("part_only_candidates")),
     Rule("only_other_hand_candidates (tiers 1-4)", "fallback", _flag("only_other_hand_candidates", tiers=EARLY)),
@@ -78,7 +76,6 @@ RULES: tuple[Rule, ...] = (
     Rule("duplicate_landing", "review", _flag("duplicate_landing", "matched")),
     Rule("form_differs", "review", _flag("form_differs", "matched")),
     Rule("key_conflict", "review", _flag("key_conflict", "matched")),
-    Rule("instrument_conflict", "review", _flag("instrument_conflict", "matched")),
     Rule("reference_unconfirmed", "review", _flag("reference_unconfirmed", "matched")),
 )
 

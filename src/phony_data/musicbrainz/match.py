@@ -38,7 +38,6 @@ REVIEW_FLAGS = frozenset(
         "title_mismatch",
         "key_conflict",
         "form_differs",
-        "instrument_conflict",
         "reference_unconfirmed",
     }
 )
@@ -526,9 +525,6 @@ def _filter(resolution: Resolution, entry: Entry, catalogue: Catalogue) -> None:
     _narrow(resolution, [t for t in resolution.remaining if ranks[t.id] == best], "preferred_class")
     if entry.form and any(t.form == entry.form for t in resolution.remaining):
         _narrow(resolution, [t for t in resolution.remaining if t.form in {None, entry.form}], "form_filter")
-    if entry.instruments and any(t.instruments == entry.instruments for t in resolution.remaining):
-        compatible = [t for t in resolution.remaining if not t.instruments or t.instruments == entry.instruments]
-        _narrow(resolution, compatible, "instrument_filter")
 
 
 def _by_key(entry: Entry, remaining: list[Target]) -> Target | None:
@@ -826,7 +822,7 @@ def match_entry(entry: Entry, catalogue: Catalogue) -> Outcome:
     if fallback is not None:
         fallback.rejected = rejected
         return fallback
-    return Outcome("unmatched", None, None, [], ["reference_elsewhere"] if known else [], [], rejected)
+    return Outcome("unmatched", None, None, [], [], [], rejected)
 
 
 def _candidate_json(target: Target, entry: Entry) -> dict[str, Any]:

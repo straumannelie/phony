@@ -4,7 +4,7 @@ import pytest
 
 from phony_data.catalogue import Registry
 from phony_data.musicbrainz.classify import classify_catalogue
-from phony_data.musicbrainz.match import match_catalogue, name_variants, ordinal
+from phony_data.musicbrainz.match import match_catalogue, name_variants, ordinal, renumbered, scoring
 from phony_data.musicbrainz.usage import usage
 from phony_data.normalize import normalize_work
 
@@ -118,11 +118,10 @@ def test_ordinal_ignores_catalogue_sub_numbers(registry: Registry) -> None:
     assert ordinal("Concerto for Piano no. 20 in D minor, K. 466: I. Allegro", ()) == "20"
 
 
-def test_version_chain_keeps_the_original_and_flags_a_richer_revision(outcomes: dict[str, dict[str, Any]]) -> None:
+def test_generic_entry_lands_on_the_main_entity_of_a_version_family(outcomes: dict[str, dict[str, Any]]) -> None:
     record = outcomes["23611"]
-    assert record["musicbrainz_id"] == "9b2cef67-a5f8-4132-b928-a728bda34c27"
-    assert "version_chain:original_kept_over:724cdab2-00ea-4aa2-b2b4-9d246d3672e0" in record["evidence"]
-    assert "version_choice" in record["flags"]
+    assert record["musicbrainz_id"] == "724cdab2-00ea-4aa2-b2b4-9d246d3672e0"
+    assert any(e.startswith("main_entity") for e in record["evidence"])
 
 
 def test_rule_usage_counts_real_outcomes(outcomes: dict[str, dict[str, Any]]) -> None:
@@ -130,3 +129,48 @@ def test_rule_usage_counts_real_outcomes(outcomes: dict[str, dict[str, Any]]) ->
     assert rows[("tier", "catalogue_reference")]["total"] >= 6
     assert rows[("fallback", "only_other_hand_candidates (tiers 1-4)")]["total"] >= 1
     assert rows[("withhold", "title_mismatch")]["total"] >= 1
+
+
+@pytest.mark.parametrize(
+    ("openopus_id", "target"),
+    [
+        ("9359", "d5726f30-10e4-3d86-bee5-1a70d649e31d"),
+        ("10164", "e562bb8c-5981-4665-8d07-6bbbb0429a8d"),
+        ("401", "0be4eeca-1a3a-42b0-bb2a-01fe20c63b91"),
+        ("425", "c78c5b91-dc38-46f7-83c8-e6afe173ae8d"),
+    ],
+)
+def test_versions_follow_the_main_entity_unless_the_title_names_one(
+    outcomes: dict[str, dict[str, Any]], openopus_id: str, target: str
+) -> None:
+    assert outcomes[openopus_id]["musicbrainz_id"] == target
+
+
+@pytest.mark.parametrize(
+    ("openopus_id", "status", "flag"),
+    [
+        ("406", "ambiguous", "version_unresolved"),
+        ("433", "ambiguous", "version_unresolved"),
+        ("9116", "ambiguous", "reference_in_part_only"),
+        ("9295", "unmatched", "grouped_entry"),
+        ("10104", "unmatched", "grouped_entry"),
+    ],
+)
+def test_doubtful_entries_stay_unlinked(
+    outcomes: dict[str, dict[str, Any]], openopus_id: str, status: str, flag: str
+) -> None:
+    record = outcomes[openopus_id]
+    assert (record["status"], record["musicbrainz_id"]) == (status, None)
+    assert flag in record["flags"]
+
+
+def test_scoring_clause_is_normalized() -> None:
+    assert scoring("Stabat Mater, for chorus and string orchestra") == frozenset({"choir", "string", "orchestra"})
+    assert scoring("Serenade for Strings in E minor, op. 20") == frozenset({"string"})
+    assert scoring("Symphony no. 40 in G minor") is None
+
+
+def test_former_bach_numbers_replace_the_decimal_ones(registry: Registry) -> None:
+    references = tuple(registry.parse("Lobt Gott, ihr Christen, allzugleich, BWV 732.1", "87"))
+    assert [r.number for r in renumbered(references, "former BWV 732a")] == ["732a"]
+    assert renumbered(references, "formerly attributed to JS Bach as BWV 732") == references

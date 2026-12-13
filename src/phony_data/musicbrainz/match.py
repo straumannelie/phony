@@ -1,3 +1,4 @@
+import dataclasses
 import re
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterable, Mapping
@@ -12,7 +13,7 @@ from phony_data.rules.instruments import instruments_in
 from phony_data.rules.keys import parse_key
 from phony_data.text import fold, soft_fold
 
-MATCHER_VERSION = "musicbrainz_matcher_1.0"
+MATCHER_VERSION = "musicbrainz_matcher_1.1"
 SIMILARITY_THRESHOLD = 0.92
 SIMILARITY_MARGIN = 0.1
 TIEBREAK_SIMILARITY = 0.5
@@ -46,6 +47,12 @@ _DERIVED = re.compile(r"\barr(?:\.|anged|angement)|\btranscri|\borchestrat|\bcom
 _ORDINAL = re.compile(r"\b(?:no|nr|n)\.?\s*(\d+[a-z]?)\b", re.IGNORECASE)
 _ITEM_NUMBER = re.compile(r"^\W*(?:no|nr|n)\.?\s*(\d+[a-z]?)\b", re.IGNORECASE)
 _SCORING = re.compile(r",?\s+for\s+[^\"“”(]*?(?=,\s*[\"“”']|\s*\(|$)", re.IGNORECASE)
+_KEY_TAIL = re.compile(r"\s+in\s+[a-h]\b.*$")
+_SCORING_WORDS = re.compile(r"[a-z]+")
+_SCORING_STOPWORDS = frozenset({"a", "and", "for", "or", "the", "with"})
+_SCORING_SYNONYMS = {"chorus": "choir", "choru": "choir", "chor": "choir", "coro": "choir"}
+_FORMER_NUMBER = re.compile(r"\bformer(?:ly)?\s+(?:BWV\s+)?(\d+[a-z]?)\b", re.IGNORECASE)
+_RENUMBERED_SYSTEM = "bwv"
 _PARENTHETICAL = re.compile(r"\([^()]*\)|\[[^\[\]]*\]")
 _DERIVATION_WORDS = re.compile(r"\b(?:from|after|on|arr|arranged|arrangement|transcri\w*|based|suite)\b", re.IGNORECASE)
 _EXCLUDING_FLAGS = frozenset({"ancestor_arrangement", "ancestor_noise", "ancestor_version_by_other_hand"})
@@ -119,6 +126,38 @@ def name_variants(text: str, references: Iterable[CatalogueReference]) -> tuple[
     return tuple(dict.fromkeys([folded[0], *(v for v in folded[1:] if _distinctive(v))]))
 
 
+def _singular(word: str) -> str:
+    return word[:-1] if len(word) > 3 and word.endswith("s") and not word.endswith("ss") else word
+
+
+def scoring(text: str, references: Iterable[CatalogueReference] = ()) -> frozenset[str] | None:
+    match = _SCORING.search(_head(_without_references(text, references)))
+    if not match:
+        return None
+    clause = _KEY_TAIL.sub("", fold(match.group(0)))
+    singular = (_singular(w) for w in _SCORING_WORDS.findall(clause))
+    words = {_SCORING_SYNONYMS.get(w, w) for w in singular} - _SCORING_STOPWORDS
+    return frozenset(words) or None
+
+
+def _target_scoring(title: str, disambiguation: str, references: Iterable[CatalogueReference]) -> frozenset[str] | None:
+    if fold(disambiguation).startswith("for "):
+        return scoring(f" {disambiguation}")
+    return scoring(title, references)
+
+
+def renumbered(references: tuple[CatalogueReference, ...], disambiguation: str) -> tuple[CatalogueReference, ...]:
+    match = _FORMER_NUMBER.search(disambiguation)
+    if not match or "attributed" in disambiguation.lower():
+        return references
+    return tuple(
+        dataclasses.replace(r, number=match.group(1), alternates=(), sub_number=None)
+        if r.system == _RENUMBERED_SYSTEM
+        else r
+        for r in references
+    )
+
+
 def _tokens(text: str) -> set[str]:
     return {t for t in text.split() if t not in _STOPWORDS and len(t) > 1}
 
@@ -142,6 +181,7 @@ class Entry:
     instruments: frozenset[str]
     conventional: frozenset[str]
     names: tuple[str, ...]
+    scoring: frozenset[str] | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -167,6 +207,7 @@ class Target:
     derived_from: frozenset[str]
     item_number: str | None
     ordering_keys: Mapping[str, int | None]
+    scoring: frozenset[str] | None = None
 
     @property
     def tailed(self) -> bool:
@@ -196,11 +237,15 @@ def entry_from_normalized(record: Mapping[str, Any]) -> Entry:
         instruments=instruments,
         conventional=conventional,
         names=name_variants(title, references),
+        scoring=scoring(title, references),
     )
 
 
 def target_from_classified(record: Mapping[str, Any]) -> Target:
-    references = tuple(CatalogueReference.from_json(r) for r in record["catalogue_references"])
+    disambiguation = str(record.get("disambiguation") or "")
+    references = renumbered(
+        tuple(CatalogueReference.from_json(r) for r in record["catalogue_references"]), disambiguation
+    )
     title = str(record["title"])
     key = _key_pair(record.get("key"))
     if key is None:
@@ -234,6 +279,7 @@ def target_from_classified(record: Mapping[str, Any]) -> Target:
         derived_from=frozenset(m.group(1) for item in evidence if (m := _DERIVED_EVIDENCE.match(item))),
         item_number=item.group(1).lower() if item else None,
         ordering_keys={p["id"]: p["ordering_key"] for p in record["parents"]},
+        scoring=_target_scoring(title, disambiguation, references),
     )
 
 
@@ -276,6 +322,12 @@ class Catalogue:
 
     def originals(self, target_id: str) -> set[str]:
         return self._closure(target_id, lambda t: t.originals)
+
+    def lineage(self, target_id: str) -> set[str]:
+        return {target_id} | self._closure(target_id, lambda t: t.originals | t.derived_from)
+
+    def related(self, first: str, second: str) -> bool:
+        return bool(self.lineage(first) & self.lineage(second))
 
     def _closure(self, target_id: str, step: Callable[[Target], Iterable[str]]) -> set[str]:
         seen: set[str] = set()
@@ -408,6 +460,8 @@ class Resolution:
     remaining: list[Target]
     evidence: list[str] = field(default_factory=list)
     chosen: Target | None = None
+    blocked: str | None = None
+    mains: frozenset[str] = frozenset()
 
 
 def _narrow(resolution: Resolution, keep: list[Target], label: str) -> None:
@@ -417,18 +471,58 @@ def _narrow(resolution: Resolution, keep: list[Target], label: str) -> None:
         resolution.remaining = keep
 
 
+def _lineages(targets: list[Target], catalogue: Catalogue) -> list[list[Target]]:
+    groups: list[list[Target]] = []
+    for target in targets:
+        joined = [g for g in groups if any(catalogue.related(target.id, other.id) for other in g)]
+        merged = [target, *(t for g in joined for t in g)]
+        groups = [g for g in groups if g not in joined] + [merged]
+    return groups
+
+
+def _main_entity(group: list[Target], catalogue: Catalogue) -> Target:
+    ids = {t.id for t in group}
+    return max(
+        group,
+        key=lambda t: (catalogue.structure(t), not catalogue.originals(t.id) & ids, _rank(t) == 0, t.id),
+    )
+
+
+def _choose_versions(resolution: Resolution, entry: Entry, catalogue: Catalogue) -> None:
+    if entry.derived or len(resolution.remaining) < 2:
+        return
+    groups = [g for g in _lineages(resolution.remaining, catalogue) if len(g) > 1]
+    if entry.scoring:
+        exact = [t for t in resolution.remaining if t.scoring == entry.scoring]
+        if len(exact) == 1:
+            chosen = exact[0]
+            resolution.mains = frozenset({chosen.id})
+            family = {t.id for g in groups if chosen in g for t in g}
+            stated = {t.id for t in resolution.remaining if t.scoring}
+            keep = [t for t in resolution.remaining if t.id not in family | stated or t is chosen]
+            _narrow(resolution, keep, "version_by_scoring")
+            return
+        if not exact and any(t.scoring for t in resolution.remaining):
+            resolution.blocked = "version_unresolved"
+            return
+    if not groups:
+        return
+    members = {t.id for g in groups for t in g}
+    mains = frozenset(_main_entity(g, catalogue).id for g in groups)
+    resolution.mains = mains
+    _narrow(resolution, [t for t in resolution.remaining if t.id not in members or t.id in mains], "main_entity")
+
+
 def _filter(resolution: Resolution, entry: Entry, catalogue: Catalogue) -> None:
     if entry.kind == "whole":
         ids = {t.id for t in resolution.remaining}
         _narrow(resolution, [t for t in resolution.remaining if not catalogue.ancestors(t.id) & ids], "kept_enclosing")
-    ids = {t.id for t in resolution.remaining}
-    originals = [t for t in resolution.remaining if not catalogue.originals(t.id) & ids]
-    for derived in resolution.remaining:
-        if derived not in originals:
-            resolution.evidence.append(f"version_chain:original_kept_over:{derived.id}")
-    _narrow(resolution, originals, "version_chain")
-    best = min(_rank(t) for t in resolution.remaining)
-    _narrow(resolution, [t for t in resolution.remaining if _rank(t) == best], "preferred_class")
+    _choose_versions(resolution, entry, catalogue)
+    if resolution.blocked:
+        return
+    ranks = {t.id: 0 if t.id in resolution.mains else _rank(t) for t in resolution.remaining}
+    best = min(ranks.values())
+    _narrow(resolution, [t for t in resolution.remaining if ranks[t.id] == best], "preferred_class")
     if entry.form and any(t.form == entry.form for t in resolution.remaining):
         _narrow(resolution, [t for t in resolution.remaining if t.form in {None, entry.form}], "form_filter")
     if entry.instruments and any(t.instruments == entry.instruments for t in resolution.remaining):
@@ -466,6 +560,8 @@ def _by_structure(remaining: list[Target], catalogue: Catalogue) -> Target | Non
 def resolve(candidates: list[Target], entry: Entry, catalogue: Catalogue, tier: int) -> Resolution:
     resolution = Resolution(sorted(candidates, key=lambda t: t.id))
     _filter(resolution, entry, catalogue)
+    if resolution.blocked:
+        return resolution
     if len(resolution.remaining) == 1:
         resolution.chosen = resolution.remaining[0]
         return resolution
@@ -523,11 +619,6 @@ def _blocking(tier: int) -> frozenset[str]:
     return frozenset({"key_conflict", "instrument_conflict"})
 
 
-def _richer_version_dropped(chosen: Target, eligible: list[Target], catalogue: Catalogue) -> bool:
-    versions = [t for t in eligible if chosen.id in catalogue.originals(t.id)]
-    return any(catalogue.structure(t) > catalogue.structure(chosen) for t in versions)
-
-
 def _decide(entry: Entry, tier: int, pool: list[Target], catalogue: Catalogue, evidence: list[str]) -> Outcome | None:
     eligible, rejected = [], []
     for target in pool:
@@ -542,7 +633,8 @@ def _decide(entry: Entry, tier: int, pool: list[Target], catalogue: Catalogue, e
     evidence = evidence + resolution.evidence
     chosen = resolution.chosen
     if chosen is None:
-        return Outcome("ambiguous", tier, None, evidence, ["several_candidates"], resolution.remaining, rejected)
+        flag = resolution.blocked or "several_candidates"
+        return Outcome("ambiguous", tier, None, evidence, [flag], resolution.remaining, rejected)
     signals = _signals(entry, chosen)
     evidence.extend(s for s in signals if s == "key_agrees")
     flags = [s for s in signals if s != "key_agrees"]
@@ -555,8 +647,6 @@ def _decide(entry: Entry, tier: int, pool: list[Target], catalogue: Catalogue, e
         flags.append("reference_unconfirmed")
     if _own_arrangement(chosen):
         evidence.append("own_arrangement")
-    if _richer_version_dropped(chosen, eligible, catalogue):
-        flags.append("version_choice")
     others = [t for t in resolution.remaining if t is not chosen]
     if _blocking(tier) & set(flags):
         return Outcome("ambiguous", tier, None, evidence, flags, [chosen, *others], rejected)
@@ -658,6 +748,9 @@ def _tier_five(entry: Entry, catalogue: Catalogue) -> Outcome | None:
         return None
     resolution = Resolution([t for _, t in scored])
     _filter(resolution, entry, catalogue)
+    if resolution.blocked:
+        candidates = sorted(resolution.remaining, key=lambda t: t.id)
+        return Outcome("ambiguous", 5, None, resolution.evidence, [resolution.blocked], candidates, [])
     ranked = sorted(((similarity(entry, t), t.id, t) for t in resolution.remaining), reverse=True)
     evidence = [f"similarity:{ranked[0][0]:.3f}", *resolution.evidence]
     runner_up = ranked[1][0] if len(ranked) > 1 else 0.0
@@ -683,14 +776,40 @@ _BUILDERS: tuple[tuple[int, Callable[[Entry, Catalogue], tuple[list[Target], lis
 )
 
 
+def grouped_references(entry: Entry, chosen: Target, catalogue: Catalogue) -> list[CatalogueReference]:
+    systems = {r.system for r in entry.references if any(_same_reference(r, theirs) for theirs in chosen.references)}
+    return [
+        r
+        for r in entry.references
+        if r.system in systems
+        and not any(_same_reference(r, theirs) and r.sub_number == theirs.sub_number for theirs in chosen.references)
+        and not any(catalogue.related(chosen.id, t.id) for t in catalogue.sharing(r))
+    ]
+
+
+def _known_reference(entry: Entry, catalogue: Catalogue) -> bool:
+    for reference in entry.references:
+        for target in catalogue.sharing(reference):
+            reason = veto(entry, target, 1)
+            if shares_reference(entry, target) and (reason is None or reason.startswith("part_type:")):
+                return True
+    return False
+
+
 def match_entry(entry: Entry, catalogue: Catalogue) -> Outcome:
     rejected: list[tuple[Target, str]] = []
     fallback: Outcome | None = None
+    known = _known_reference(entry, catalogue)
     for tier, build in _BUILDERS:
+        if known and tier > 2:
+            break
         pool, evidence = build(entry, catalogue)
         if not pool:
             continue
         outcome = _decide(entry, tier, pool, catalogue, evidence)
+        if outcome is not None and outcome.target is not None and grouped_references(entry, outcome.target, catalogue):
+            candidates = [outcome.target, *outcome.candidates]
+            return Outcome("unmatched", tier, None, outcome.evidence, ["grouped_entry"], candidates, rejected)
         if outcome is not None:
             outcome.rejected = rejected + outcome.rejected
             return outcome
@@ -698,14 +817,14 @@ def match_entry(entry: Entry, catalogue: Catalogue) -> Outcome:
         rejected.extend(vetoed)
         if fallback is None:
             fallback = _fallback(entry, tier, vetoed, catalogue)
-    outcome = _tier_five(entry, catalogue)
+    outcome = None if known else _tier_five(entry, catalogue)
     if outcome is not None:
         outcome.rejected = rejected + outcome.rejected
         return outcome
     if fallback is not None:
         fallback.rejected = rejected
         return fallback
-    return Outcome("unmatched", None, None, [], [], [], rejected)
+    return Outcome("unmatched", None, None, [], ["reference_elsewhere"] if known else [], [], rejected)
 
 
 def _candidate_json(target: Target, entry: Entry) -> dict[str, Any]:

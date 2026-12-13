@@ -482,8 +482,9 @@ def _lineages(targets: list[Target], catalogue: Catalogue) -> list[list[Target]]
 
 def _main_entity(group: list[Target], catalogue: Catalogue) -> Target:
     ids = {t.id for t in group}
+    versions = [t for t in group if t.work_class != "arrangement"] or group
     return max(
-        group,
+        versions,
         key=lambda t: (catalogue.structure(t), not catalogue.originals(t.id) & ids, _rank(t) == 0, t.id),
     )
 
@@ -783,6 +784,7 @@ def grouped_references(entry: Entry, chosen: Target, catalogue: Catalogue) -> li
         for r in entry.references
         if r.system in systems
         and not any(_same_reference(r, theirs) and r.sub_number == theirs.sub_number for theirs in chosen.references)
+        and catalogue.sharing(r)
         and not any(catalogue.related(chosen.id, t.id) for t in catalogue.sharing(r))
     ]
 

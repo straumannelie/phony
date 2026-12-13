@@ -1,13 +1,17 @@
 import argparse
 from collections.abc import Callable, Sequence
+from datetime import UTC, datetime
 
 from phony_data import compare, normalize
 from phony_data.catalogue import Registry
 from phony_data.composers import load_identities
 from phony_data.config import load_priority
 from phony_data.jsonio import read_json, write_json
+from phony_data.musicbrainz import fetch
 from phony_data.musicbrainz import report as musicbrainz_report
 from phony_data.musicbrainz import stage as musicbrainz_stage
+from phony_data.musicbrainz.cache import BASE_INCLUDES, signature_directory
+from phony_data.musicbrainz.client import Client, load_contact
 from phony_data.openopus import load_catalogue
 from phony_data.paths import Paths
 
@@ -73,6 +77,49 @@ def _report_matching(args: argparse.Namespace, paths: Paths) -> int:
     return 0
 
 
+def _includes(args: argparse.Namespace) -> tuple[str, ...]:
+    return (*BASE_INCLUDES, *(args.include or []))
+
+
+def _client(paths: Paths) -> Client:
+    return Client(load_contact(paths.root), paths.stage("logs") / "musicbrainz_requests.jsonl")
+
+
+def _size(args: argparse.Namespace, paths: Paths) -> int:
+    identities = load_identities(paths)
+    includes = _includes(args)
+    client = _client(paths)
+    target = paths.stage("musicbrainz") / "sizing" / f"{signature_directory(includes)}.json"
+    recorded = read_json(target) if target.exists() else {}
+    for composer_id in args.composer:
+        identity = identities[composer_id]
+        sizing = fetch.size(client, identity.artist_id, includes)
+        recorded[composer_id] = {
+            "name": identity.name,
+            "artist_id": identity.artist_id,
+            "work_count": sizing.work_count,
+            "pages": sizing.pages,
+            "checked_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        }
+        print(f"size {composer_id} {identity.name}: {sizing.work_count} works, {sizing.pages} pages")
+    write_json(target, dict(sorted(recorded.items(), key=lambda item: int(item[0]))))
+    return 0
+
+
+def _fetch(args: argparse.Namespace, paths: Paths) -> int:
+    identities = load_identities(paths)
+    includes = _includes(args)
+    client = _client(paths)
+    for composer_id in args.composer:
+        identity = identities[composer_id]
+        result = fetch.fetch_catalogue(client, paths, identity.artist_id, includes)
+        print(
+            f"fetch {composer_id} {identity.name}: {result.status}, {result.distinct_works}/{result.work_count} works, "
+            f"{result.pages_written} pages written, {result.requests} requests"
+        )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="phony-data", description="Phony data pipeline")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -91,6 +138,14 @@ def build_parser() -> argparse.ArgumentParser:
     command = commands.add_parser("report-matching", help="Matching report with baseline comparison and review list")
     command.add_argument("--composer", action="append", help="Open Opus composer ID (repeatable)")
     command.set_defaults(handler=_report_matching)
+    for name, handler, text in (
+        ("size", _size, "Count a composer's MusicBrainz works with one request each"),
+        ("fetch", _fetch, "Download a composer's MusicBrainz works into the raw cache (resumable)"),
+    ):
+        command = commands.add_parser(name, help=text)
+        command.add_argument("--composer", action="append", required=True, help="Open Opus composer ID (repeatable)")
+        command.add_argument("--include", action="append", help="Extra MusicBrainz include, e.g. url-rels")
+        command.set_defaults(handler=handler)
     command = commands.add_parser("compare-normalization", help="Compare normalization v1 and v2")
     command.set_defaults(handler=_compare_normalization)
     return parser

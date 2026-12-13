@@ -1,0 +1,486 @@
+{
+  "sample": "pilot1",
+  "definition": "docs/data-pipeline.md section 6.5 (target definition, version rule)",
+  "labels": [
+    {
+      "composer_id": "196",
+      "openopus_id": "23131",
+      "label": "7383541d-0401-4aa6-962c-bf7c3c451afd",
+      "evidence": "Whole-work entity of Serenade no. 9 K. 320 'Posthorn' (parent of the 7 movements).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23136",
+      "label": "95557a03-c668-3619-ab8f-74a141f277dc",
+      "evidence": "Original Fantasia no. 4 in C minor K. 475; 03db160b is Grieg's two-piano arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23141",
+      "label": "c225a2bb-ee9f-4ea5-9a00-f8a4259e8263",
+      "evidence": "Original Piano Concerto no. 24 K. 491; other K. 491 entities are Hummel/Lachner arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23148",
+      "label": "8e52eff8-32ea-3a3f-acd1-b1d242fe5964",
+      "evidence": "Church Sonata no. 2 in B-flat, K. 41i/68 for 2 violins, bass and organ; matches number, key, scoring.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23167",
+      "label": "7aa84711-0df4-3d6f-bcf5-30812cfb4f49",
+      "evidence": "Te Deum in C major K. 66b/141, whole work (parent of 4 sections).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23188",
+      "label": "80962aed-b2ee-483e-abc4-e2bad772c0b9",
+      "evidence": "Piano Concerto no. 16 in D major K. 451, whole work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23200",
+      "label": "5fd685aa-1b10-4ae7-b0fe-ec172d55b1ab",
+      "evidence": "Flute and Harp Concerto K. 297c/299, whole work; 071a671e is a catch-all for arrangements of a movement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23214",
+      "label": "57f35a3f-1f6d-3ed0-940b-b6e2885de715",
+      "evidence": "Horn Concerto no. 4 K. 495 original; 4097832e is catch-all for arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23218",
+      "label": "1ffed4bd-1ee9-32c2-bfd1-84a84425f4d0",
+      "evidence": "Aria for soprano and orchestra K. 577 'Al desio di chi t'adora'; b6c4f5dc is an arrangement by someone else, f8486253 a catch-all arrangement entity.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23267",
+      "label": "17e07a8a-181c-3b5f-acd4-bf7373029b12",
+      "evidence": "Contredanse for orchestra in B-flat major K. 73g/123 = K. 123.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23281",
+      "label": "14b1ddad-4559-4c31-9da6-36f42effd601",
+      "evidence": "Oboe Concerto in C major K. 314/271k, whole work; fe45e206 is the flute version in D.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23283",
+      "label": "672de28e-4930-3701-9afc-7227b1cd9a25",
+      "evidence": "Rondo in A minor K. 511 original; b414864d is a catch-all for arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23292",
+      "label": "c6f72384-4f88-32b9-847b-a58a3caddb6c",
+      "evidence": "March for orchestra in D major K. 320c/445 = K. 445.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23293",
+      "label": "32a8c980-3b89-4cd8-94b7-f4cee7d1eb30",
+      "evidence": "String Quartet no. 8 in F major K. 168, whole work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23308",
+      "label": "6e375188-ebe7-3e07-be29-b4c7654b3814",
+      "evidence": "6 Variations on 'Salve tu, Domine' K. 416e/398, whole work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23391",
+      "label": "29534067-7c55-3837-bc08-6c86769c2261",
+      "evidence": "Recitative and aria K. 73d/79 'O temerario Arbace... Per quel paterno amplesso'; K. 79 = K. 73d.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23416",
+      "label": "429e0a4a-ec22-42a1-9bd4-afebfcb58476",
+      "evidence": "Contrapuntal Study in B minor (Ach Gott vom Himmel sieh darein), K. 620b.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23417",
+      "label": "968c2003-bfda-4880-b90b-5e91efd8ac1f",
+      "evidence": "Sonata for piano 4 hands in F major K. 497, whole work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23444",
+      "label": "4633e14c-252b-4188-a213-f9370dc29b92",
+      "evidence": "Violin Sonata in F major K. 547 'For Beginners', whole work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23500",
+      "label": "bb18ea71-c763-4425-95fd-9a16bc8da068",
+      "evidence": "Piano Trio no. 6 in G major K. 564, whole work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23523",
+      "label": "d520808a-830d-4fd0-a3dc-c450907df785",
+      "evidence": "Violin Sonata in B-flat major K. 8, whole work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23525",
+      "label": "fdd00d19-25eb-4c20-8e55-8f02c233727b",
+      "evidence": "Divertimento no. 10 in F K. 247 'Lodronische Nachtmusik' for 2 horns and strings, whole work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23577",
+      "label": "2e313d4c-5a2e-4a9d-bcac-563453222b04",
+      "evidence": "Symphony no. 9 in C major K. 75a/73, whole work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23610",
+      "label": "f334182c-42f7-4808-9576-6c73efe2c632",
+      "evidence": "Eine kleine Nachtmusik K. 525 original; 0e1515c9 is catch-all for arrangements, 38313b8f piano arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23615",
+      "label": "cd64052b-e1b4-311f-a9f1-fca31aef2b62",
+      "evidence": "8 Variations on 'Dieu d'amour' K. 374c/352, whole work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23623",
+      "label": "b8a24dbe-1e9b-4e7f-8fa8-808da12ce4de",
+      "evidence": "Symphony no. 13 in F major K. 112, whole work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23629",
+      "label": "d180cb96-0471-4626-bf85-d8083df7272e",
+      "evidence": "Clarinet Concerto K. 622 original; 3f7650f0 is catch-all for arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23683",
+      "label": "8f64173a-57c6-4630-b038-60f7d45f3c11",
+      "evidence": "Lo sposo deluso K. 424a/430 main (fragment) entity; other candidates are Erik Smith completion numbers or orchestrations of single numbers.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23715",
+      "label": "29428bfd-dc13-3175-b43b-4c66e485cf6c",
+      "evidence": "Andante in C major for flute and orchestra K. 285e/315 original; others are arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23717",
+      "label": "16778d83-8d27-3343-8917-313e47a0811f",
+      "evidence": "Main Exsultate, jubilate K. 158a/165 entity; 59bc85c2 is the Salzburg revision, not named by Open Opus.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23792",
+      "label": "f5860b09-ac3f-4bab-91b2-012e8375b2ba",
+      "evidence": "Oboe Quartet K. 368b/370 original; 385d2d95 is catch-all for arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23805",
+      "label": "53b2287b-e013-4c53-8498-6ab35c5de503",
+      "evidence": "Piano Sonata no. 8 in A minor K. 300d/310 original; e75da58a is catch-all for arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "196",
+      "openopus_id": "23857",
+      "label": "c90217ab-cd07-3fb7-a98f-d5a7cc5d99ce",
+      "evidence": "Aria for soprano K. 73c/88 'Fra cento affanni'; K. 88 = K. 73c.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "198",
+      "openopus_id": "24374",
+      "label": "3705577e-ec90-4272-9e1c-b8ac863ff87c",
+      "evidence": "Four Part-Songs, op. 53, whole set (4 children).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "198",
+      "openopus_id": "24380",
+      "label": "8696b81b-f168-4303-88c8-6f77e1d4c56b",
+      "evidence": "Exact title match 'Queen Mary's Song'.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "198",
+      "openopus_id": "24384",
+      "label": "61bc51b3-3703-4ba3-89f4-c177ac4a63d9",
+      "evidence": "Exact title match 'Weary Wind of the West'.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "198",
+      "openopus_id": "24390",
+      "label": "d0742953-6e6c-4fe0-9bab-c7c23ad65f6d",
+      "evidence": "Beau Brummel (incidental music) parent entity; 9f54f4f5 is only its Minuet.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "198",
+      "openopus_id": "24395",
+      "label": "5e622af8-ccac-4cc3-ba66-1be3e6129b55",
+      "evidence": "Vesper Voluntaries op. 14, whole set (8 children).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "198",
+      "openopus_id": "24411",
+      "label": "0711439d-0143-4db7-b799-5dd889b95500",
+      "evidence": "Le drapeau belge, op. 79.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "198",
+      "openopus_id": "24418",
+      "label": "9353a317-81ad-42a5-abba-129d75050a5e",
+      "evidence": "Nursery Suite, whole work (8 children).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "198",
+      "openopus_id": "24453",
+      "label": "d343a5a0-b2b2-4adf-84da-d54cf4b9fee8",
+      "evidence": "Exact title match 'Echo's Dance' (piece from The Sanguine Fan).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "198",
+      "openopus_id": "24466",
+      "label": "688f6039-da19-44c3-9a31-7e26270f274b",
+      "evidence": "Cantique op. 3 (MB titles it op. 3 no. 1); only op. 3 candidate.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "198",
+      "openopus_id": "24470",
+      "label": "63d3591d-5e58-4143-8111-3852b420ec72",
+      "evidence": "Organ Sonata in G major op. 28 original; 293d38c1 is Jacob's orchestration.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "198",
+      "openopus_id": "24477",
+      "label": "0e039b29-92bf-42ad-a725-ad49a81ff896",
+      "evidence": "Sérénade lyrique (for orchestra); only candidate with this title, no arrangement relation.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "198",
+      "openopus_id": "24504",
+      "label": "8a8e2b90-e4aa-42cc-99e6-35bb123f05a7",
+      "evidence": "Title match 'As I laye a-thynkynge' (spelling variant).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "198",
+      "openopus_id": "24538",
+      "label": "1b863c23-0c72-4b6e-badf-c76a2435b335",
+      "evidence": "Romance op. 62 for bassoon and orchestra (the original, has arrangements); others are arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "198",
+      "openopus_id": "28094",
+      "label": "ecf25ca3-7819-4fdf-9b8c-c323580bfd0e",
+      "evidence": "Open Opus subtitle names the Payne completion; ecf25ca3 is the Payne elaboration of Symphony no. 3 (alias Symphony no. 3 op. 88).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "218",
+      "openopus_id": "27203",
+      "label": "197aec7a-05b9-4067-98bb-6019ec518897",
+      "evidence": "Dance Suite for orchestra op. 32, whole work (5 dances).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "218",
+      "openopus_id": "27208",
+      "label": "bea7668f-0d9a-4a1b-80c7-c8c3c6da0521",
+      "evidence": "Sonata-Monologue for violin solo.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "218",
+      "openopus_id": "27209",
+      "label": "aa1c1ce0-5d39-4e59-bf38-3b9b32347b6f",
+      "evidence": "Violin Concerto in D minor op. 46 original; others are arrangements (flute, violin-piano) or a cadenza.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "218",
+      "openopus_id": "27213",
+      "label": "c8728f5c-70b4-43bf-96ac-c5be95753092",
+      "evidence": "Piano Sonata in E-flat major op. 95, whole work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "218",
+      "openopus_id": "27216",
+      "label": "5910bfb5-ff4f-4728-a518-f51a4130f9ba",
+      "evidence": "Cello Concerto in E minor op. 65, whole work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "218",
+      "openopus_id": "27219",
+      "label": "6bef8c2d-9684-42d7-b06e-d4cd690cea1c",
+      "evidence": "Concerto-Rhapsody for piano and orchestra in D-flat op. 102 original; 16e16ec4 is two-piano arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "218",
+      "openopus_id": "27221",
+      "label": "3f60b2c9-bd23-411a-86d6-826cf7cbeb95",
+      "evidence": "Symphony no. 3 in C major 'Simfoniya-poema' op. 67.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "218",
+      "openopus_id": "27222",
+      "label": "b731e8a7-8b08-434b-96a8-364a96cd6418",
+      "evidence": "Third Suite from Spartacus op. 82C, whole suite.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "218",
+      "openopus_id": "27225",
+      "label": "76dc7239-b442-4238-9c13-8c3cf14df2bf",
+      "evidence": "Concerto-Rhapsody in D minor for cello and orchestra op. 99 original; 30f1cafe is cello-piano arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "218",
+      "openopus_id": "27236",
+      "label": "44309282-9b79-4019-b1a1-7fac9d4d69e7",
+      "evidence": "Fourth Suite from Spartacus op. 82d, whole suite.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "218",
+      "openopus_id": "27238",
+      "label": "a63b3dca-97f6-4140-ad3f-f847a4be4391",
+      "evidence": "Song-Poem op. 19 'In Honor of Ashugs'.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "218",
+      "openopus_id": "27240",
+      "label": "aad799c6-930c-41ae-af1e-2c170cd0293d",
+      "evidence": "Sonata-Fantasy in C major for cello solo op. 104.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "218",
+      "openopus_id": "27252",
+      "label": "002ff6af-6806-4cfc-bcc9-514fd6ecb896",
+      "evidence": "Concerto-Rhapsody for violin and orchestra in B-flat minor op. 96.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    }
+  ]
+}

@@ -1,0 +1,2728 @@
+{
+  "sample": "heldout1",
+  "definition": "docs/data-pipeline.md section 6.5 (target definition, version rule)",
+  "labels": [
+    {
+      "composer_id": "5",
+      "openopus_id": "342",
+      "label": "877638d7-68d9-4278-b230-a568b88d1981",
+      "evidence": "Only candidate titled Statuit ei Dominus.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "343",
+      "label": "6f05ef39-2e14-4de5-98e9-253f0e7a500e",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "346",
+      "label": "74ec50f5-b1a3-421a-baa9-b8cf820f343d",
+      "evidence": "Exact title match (Cantique des degrès).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "347",
+      "label": "0eaa8d80-0cef-4f56-b752-08986aafcd3f",
+      "evidence": "Only Arbos entity; the original recorder/triangles version is the work itself.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "351",
+      "label": "f05770bd-644a-4986-9cb2-4afaf47208ae",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "352",
+      "label": "none",
+      "evidence": "Open Opus names the violin, 2 violas and cello version; MB only has choir (main), string orchestra, string quartet and cellos entities. The string quartet entity (2 vn, va, vc) has different scoring, but MB may lump the chamber string version into it.",
+      "sources": [
+        "https://musicbrainz.org/work/6761d09f-fda1-492e-9df1-f11eabacc542"
+      ],
+      "labelled_by": "independent_agent+adjudication",
+      "adjudication": "Adjudicated: MusicBrainz has no entity for the violin, 2 violas and cello scoring; the string quartet entity (2 vn, va, vc) and the choir original are different scorings."
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "354",
+      "label": "da3999e4-c531-415f-81d7-8db9dce033e9",
+      "evidence": "Open Opus names the cello-ensemble version (4, 8 or 12 cellos); MB entity 'for cello ensemble, 1982' matches.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "355",
+      "label": "d6177bc0-68ff-4f8f-8a4d-6efa7d125c09",
+      "evidence": "Open Opus names the soloists/chorus/orchestra version; MB 'for soprano, alto, choir and string orchestra' matches, not the soprano and 8 cellos original.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "358",
+      "label": "0e2906c9-c4e6-41c4-bd27-f2e44630ce8c",
+      "evidence": "Exact title and scoring match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "359",
+      "label": "ab9f17e3-e8f0-3d6c-8109-d16db42989c8",
+      "evidence": "Title match (alias Bogoróditse Dyévo).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "360",
+      "label": "33d200cb-4750-3fb8-82fa-8762bfc2f43a",
+      "evidence": "Main entity (alias Cantus in Memory of Benjamin Britten); the other candidate is a marimba arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "361",
+      "label": "25ff53c9-db61-480f-8f08-5fc18e76a6ce",
+      "evidence": "Whole work entity (5 children).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "362",
+      "label": "73501775-41fc-44b8-954a-5c2b2d5494a4",
+      "evidence": "Whole work entity, not a movement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "363",
+      "label": "88a0fcf6-ea05-4ecb-8e0b-e5565d0ed295",
+      "evidence": "Whole work entity (11 children).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "364",
+      "label": "cb1af5b3-7b4d-4b2a-af98-bc8026d86c86",
+      "evidence": "Generic title; main entity (treble and piano original with arrangements attached).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "365",
+      "label": "b47ab96c-bc84-449e-a58f-baf799f41bb3",
+      "evidence": "Exact title match; Kleine Litanei is a different work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "366",
+      "label": "71a2f257-7c95-3f34-8aec-cd1c3ae8c327",
+      "evidence": "Open Opus names the strings and percussion version; MB 'for string orchestra and percussion, 1991' matches.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "368",
+      "label": "9d39a0f7-468a-4b1f-b2a8-498d5426c109",
+      "evidence": "Exact title match, choir and string orchestra.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "370",
+      "label": "67b7d3b4-0a09-47f9-9730-c108976d804b",
+      "evidence": "Whole work entity (concerto, 10 children).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "371",
+      "label": "6518b330-3afb-332e-ab1a-13ef7351c66b",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "372",
+      "label": "ee9a472b-d9bd-4f0e-a0b9-49de507ec02b",
+      "evidence": "Generic title; main entity (choir original) to which arrangements attach.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "373",
+      "label": "7d693a79-10d5-4089-ba74-8ca77364ccd8",
+      "evidence": "Whole work entity, not a movement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "374",
+      "label": "901620be-3f19-3c6e-9897-3e8a83483c38",
+      "evidence": "Main entity (alias Solfeggio, mixed choir); others are arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "375",
+      "label": "6803e645-ba01-4a8f-823a-ff9f6d100e07",
+      "evidence": "Whole work entity.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "376",
+      "label": "20035176-c042-4e90-93cc-385af95affc3",
+      "evidence": "Exact scoring match (choir and organ).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "377",
+      "label": "0e63e073-6d3e-45fb-8bcc-3dff204a0ffe",
+      "evidence": "MB 'Mein Weg' is annotated as not the organ work and carries the string orchestra and percussion recordings.",
+      "sources": [
+        "https://musicbrainz.org/work/0e63e073-6d3e-45fb-8bcc-3dff204a0ffe"
+      ],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "378",
+      "label": "f272a965-cefc-4d17-b64d-8e6bf4a1f8db",
+      "evidence": "Exact scoring match (string orchestra).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "379",
+      "label": "7d888ca5-d3d2-459e-a465-0b107b508b8c",
+      "evidence": "Generic title; main entity (four-part music) to which arrangements attach.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "380",
+      "label": "a1559700-5f43-43e9-b1bd-171e874253c5",
+      "evidence": "Only Te Deum entity.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "381",
+      "label": "3548ebcb-199f-45d1-8722-4fc68f7b1103",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "382",
+      "label": "a15bfd38-9668-4810-b97b-fa3428afe591",
+      "evidence": "Main entity; the other is a catch-all for arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "383",
+      "label": "71a2f257-7c95-3f34-8aec-cd1c3ae8c327",
+      "evidence": "Open Opus names the strings and percussion version; MB 'for string orchestra and percussion, 1991' matches.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "384",
+      "label": "1fbb1e95-1345-4310-b4b7-b9596391bebe",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "385",
+      "label": "b83b2d5f-9935-4651-8e7a-164e5d68e42f",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "387",
+      "label": "be973896-7cc9-4c44-9afb-17c923cb702b",
+      "evidence": "Generic title; original entity, the other is the 2019 revision.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "388",
+      "label": "b5fbb7b7-4c91-33c5-8716-bdb4a62ace10",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "389",
+      "label": "8c57d6b4-6322-4437-86cd-878e81c0ae0a",
+      "evidence": "Whole work entity, not a movement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "390",
+      "label": "82c3bbb1-b260-464d-a5c0-527ed8dfc10b",
+      "evidence": "Open Opus names the string orchestra version; MB 'for string orchestra' matches.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "391",
+      "label": "48a417bc-46dc-4362-84f0-c94aae8711a8",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "392",
+      "label": "db7a5968-a862-3c5b-bcc7-57fb6829423a",
+      "evidence": "Exact scoring match (violin, string orchestra and percussion, 1992).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "393",
+      "label": "17f56e79-49a4-408c-8617-f96625a17766",
+      "evidence": "Exact title match (organ original).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "394",
+      "label": "e9a81627-bf3d-4778-81ff-ef5ac8fa54db",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "395",
+      "label": "93a03aef-e691-3b40-8420-ec67f74a9479",
+      "evidence": "Generic title; main entity (choir original) to which other versions attach.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "396",
+      "label": "8c57d6b4-6322-4437-86cd-878e81c0ae0a",
+      "evidence": "Whole work entity, not a movement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "397",
+      "label": "772b1130-7cd3-3504-99e9-4957119890cf",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "400",
+      "label": "637ddd68-68e0-31be-806f-9f63f05f6ec5",
+      "evidence": "Exact title and scoring match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "401",
+      "label": "0be4eeca-1a3a-42b0-bb2a-01fe20c63b91",
+      "evidence": "Open Opus names the choir and string orchestra version; MB 'for choir and string orchestra, 2008' matches.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "402",
+      "label": "34572108-198a-3c18-aab6-d6473ffda38e",
+      "evidence": "Exact scoring match (male choir, percussion, organ); the other is the chamber orchestra revision.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "403",
+      "label": "122fcb04-dce0-43b1-89d1-e230e0003569",
+      "evidence": "Main entity; the other is a catch-all for arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "405",
+      "label": "656496cd-a2ce-4ae1-afad-882a70082b25",
+      "evidence": "Only Trisagion candidate; the work is originally for string orchestra.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "406",
+      "label": "d899d9de-d064-4398-96ae-f13f6a60780f",
+      "evidence": "Open Opus names the cello and piano version; this candidate is the Fratres version for cello and piano.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "409",
+      "label": "36f88c69-bfa7-4ee3-bf38-7a64bc17df26",
+      "evidence": "Only Credo candidate.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "411",
+      "label": "0bd6aa6f-ae7b-4d83-945a-9a945f1b7a90",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "412",
+      "label": "6745afc7-1b75-475d-a165-b172f0d8e27a",
+      "evidence": "Only Miserere candidate.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "413",
+      "label": "b5fb5d1b-cc7b-470b-85e2-f21c139cfe3b",
+      "evidence": "Mozart-Adagio (piano trio, based on Mozart); only matching candidate.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "416",
+      "label": "c66b98a5-8a6d-4e2a-ae0b-ce0c70d28149",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "417",
+      "label": "f34a784d-aa94-3d5a-880b-2384cd4a6a53",
+      "evidence": "Original Stabat Mater for SAT and string trio; the other two are a version and an arrangement of it.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_compositions_by_Arvo_P%C3%A4rt"
+      ],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "418",
+      "label": "573ad45e-5345-38b5-8850-503596652117",
+      "evidence": "The Beatitudes for mixed choir and organ is the original; the other is the arrangements catch-all.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "420",
+      "label": "5d18111d-da31-401a-8a53-5c1568898145",
+      "evidence": "Open Opus names the wind octet and percussion version; this candidate is that version.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "421",
+      "label": "c345dedb-7caa-3088-aff0-489a279e8a4c",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "422",
+      "label": "914919ea-b715-344e-a38d-10cc92bcb390",
+      "evidence": "Whole Tabula rasa concerto (2 movements as children).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "423",
+      "label": "a4d177d6-c240-4995-a4f0-1616f01cb741",
+      "evidence": "Whole In principio work (5 movements as children).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "424",
+      "label": "1c9c57c6-551d-446c-a89a-9d6c42eedf0c",
+      "evidence": "Only Beatus Petronius candidate.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "425",
+      "label": "c78c5b91-dc38-46f7-83c8-e6afe173ae8d",
+      "evidence": "Open Opus names the violin and piano version (1980); this candidate is that version.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "426",
+      "label": "90a9a872-3ac5-4f73-ad3b-4ca6ea73a067",
+      "evidence": "Open Opus names the string quartet version; this candidate is that version.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "427",
+      "label": "6f72c375-3090-40a1-bdeb-6633383cba5f",
+      "evidence": "Original Littlemore Tractus (choir and organ, 2001); the Kaljuste choir-and-orchestra entity is an arrangement.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_compositions_by_Arvo_P%C3%A4rt"
+      ],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "428",
+      "label": "218ed96b-8aa7-4b9b-975b-62b5abcbb5c8",
+      "evidence": "Original is for voices or choir and organ or ensemble (1976/84); this is the main entity with the voice-and-organ entity attached as other version. Disambiguation mentions ensemble rather than organ, so somewhat doubtful.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_compositions_by_Arvo_P%C3%A4rt"
+      ],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "429",
+      "label": "0eaa8d80-0cef-4f56-b752-08986aafcd3f",
+      "evidence": "Only Arbos candidate.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "430",
+      "label": "c8630190-f0a7-4e52-a4e1-ac0e26789143",
+      "evidence": "Whole work, alias Variations for the Healing of Arinushka.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "431",
+      "label": "dc478132-6f42-4b0f-a70d-0898c2c2b1ad",
+      "evidence": "Whole Symphony No. 3.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "432",
+      "label": "9149d004-c3ba-45b8-bd29-51f56c9b22a2",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "433",
+      "label": "none",
+      "evidence": "Open Opus names the trombone and chamber orchestra version; candidates are only the vocal versions (voice and organ; SATB and ensemble).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "435",
+      "label": "de72b95e-b676-4d68-9371-bb7e9f9acc3f",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "437",
+      "label": "51448b40-3728-39ae-8698-59e984611d2e",
+      "evidence": "'For strings' read as the 1991 string orchestra version; a string quartet version (1990) also exists, so mildly ambiguous.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_compositions_by_Arvo_P%C3%A4rt"
+      ],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "440",
+      "label": "34572108-198a-3c18-aab6-d6473ffda38e",
+      "evidence": "Original De profundis (1980, male choir, percussion, organ); the chamber orchestra entity is a revision of it.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_compositions_by_Arvo_P%C3%A4rt"
+      ],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "441",
+      "label": "c0d23124-ad7b-458e-9894-df03c04ff520",
+      "evidence": "Whole Missa syllabica.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "442",
+      "label": "a5f4b6a3-3407-4555-9907-185d5b662a67",
+      "evidence": "Open Opus names choir and orchestra; this is the 2010 version for choir and string orchestra.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_compositions_by_Arvo_P%C3%A4rt"
+      ],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "443",
+      "label": "31995c79-8065-3fb8-aafc-453b26ce31ca",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "444",
+      "label": "660ba9f4-5b54-4259-be0f-b1d2b58ddf24",
+      "evidence": "Only Salve Regina candidate; original is for chorus and organ (2001).",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_compositions_by_Arvo_P%C3%A4rt"
+      ],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "445",
+      "label": "354c7179-3903-3723-88ff-323ed5e9c374",
+      "evidence": "Fratres for chamber ensemble is the 1977 original version; the parent work represents it, the 2007 chamber orchestra entity is a later arrangement.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_compositions_by_Arvo_P%C3%A4rt"
+      ],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "446",
+      "label": "6ea32350-e17c-474a-8cbd-1638ca7f9aba",
+      "evidence": "Whole Symphony No. 2.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "447",
+      "label": "eac5bc29-c89b-3921-8ca3-abec9fa40175",
+      "evidence": "Magnificat for mixed choir a cappella, the original; other is the arrangements catch-all.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "5",
+      "openopus_id": "448",
+      "label": "f4d6af76-21a5-4b0e-9d75-f8084609e80a",
+      "evidence": "Exact title match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9058",
+      "label": "76acd9c0-4757-3d75-b63c-24f8fc13c11a",
+      "evidence": "Choralsatz BWV 389 \"Nun lob, mein Seel, den Herren\"; BWV 390 is a different setting.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9063",
+      "label": "4bb74b31-955c-32de-8b04-988332f5a3e8",
+      "evidence": "Main BWV 610 chorale prelude entity; others are arrangements or the motet BWV 227.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9069",
+      "label": "d02ca930-778f-3f91-89e8-c184c7d7c6a8",
+      "evidence": "Main BWV 657 chorale prelude entity; other BWV 657 entries are arrangement catch-alls.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9081",
+      "label": "9340de87-7bee-4958-b8e1-54db3046863e",
+      "evidence": "Whole cantata BWV 92 entity (9 children); others are movements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9082",
+      "label": "52d43690-2123-4a86-852b-b96b079bb790",
+      "evidence": "Whole cantata BWV 57 entity (8 children); others are movements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9085",
+      "label": "4569b13c-da56-4a3a-86bb-cf6c1939b3c9",
+      "evidence": "Whole cantata BWV 207a entity (11 children); others are movements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9087",
+      "label": "658d5bd6-b284-4a48-a7be-49f4b7d6683b",
+      "evidence": "Choralsatz BWV 278 \"Christ lag in Todesbanden\"; other candidates are BWV 4, 625, 695, 718 or Pachelbel.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9098",
+      "label": "b37b3609-3871-4637-972f-0a5801a1e73d",
+      "evidence": "Whole cantata BWV 182 entity (8 children); others are movements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9105",
+      "label": "ef655d40-d63f-3c80-8d26-b27c5174266d",
+      "evidence": "Choralsatz BWV 318 main entity; 21c4289d is its arrangement catch-all; BWV 600/703/724 are different works.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9111",
+      "label": "9042ac09-54ec-4d5b-ab68-efc6677ef752",
+      "evidence": "Choralsatz BWV 257 \"Wär Gott nicht mit uns diese Zeit\"; BWV 14 is the cantata.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9116",
+      "label": "bb5e9a04-9990-3e02-98e6-f2083136f5a1",
+      "evidence": "Entry names only the Prelude of WTC II no. 9 in E major BWV 878, so it maps to the Prelude part, not the Prelude and Fugue pair.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9118",
+      "label": "2a0727cf-c6f0-431e-8fcf-7f3029677cfb",
+      "evidence": "Canon super Fa Mi, a 7, BWV 1078: exact title and number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9168",
+      "label": "d47cd854-5c95-39b3-a374-b9b1b38c6f5d",
+      "evidence": "Choralsatz BWV 384 matches; BWV 489 is a different setting (Geistliches Lied).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9191",
+      "label": "5579d9b9-b9d5-406f-83f5-dc082deef319",
+      "evidence": "Original cello suite BWV 1009 entity; 62e5dd81 is the marimba arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9209",
+      "label": "563ee27c-e85d-409e-8082-0e1208aad053",
+      "evidence": "Whole cantata BWV 100 entity (6 children); BWV 98/99 are other cantatas.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9226",
+      "label": "f08018d8-fe8e-4190-8f66-4c6d8bb96127",
+      "evidence": "BWV 997.1 (former BWV 997) is the main entity, with the lute version BWV 997.2 attached to it as an arrangement; \"for Lute\" is the conventional genre name of BWV 997, not an explicit version marker. Slightly doubtful: the BWV 997.2 lute version (parent fd7bed9a-a415-40b3-b851-0a53cd7261c0) is the alternative.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9227",
+      "label": "c01040a1-72c7-4290-8a4c-d2c68ad9314d",
+      "evidence": "Whole cantata BWV 64 entity (8 children); others are movements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9242",
+      "label": "8768bb9e-fe20-4f74-92e7-af79271fd31e",
+      "evidence": "Main BWV 1018 sonata entity (4 children); 24ed4820 is the arrangement catch-all.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9254",
+      "label": "086cdb32-3893-45ef-b930-398738ec26de",
+      "evidence": "Main organ Präludium und Fuge e-Moll BWV 548 entity; others are Reger/Feinberg/Liszt arrangements, movements, or BWV 533.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9261",
+      "label": "28e769cf-185a-4764-8a18-1c431c03bfa1",
+      "evidence": "Whole cantata BWV 214 entity (9 children); others are movements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9269",
+      "label": "3bb42ad9-99ba-39a3-9200-b0404dc8b120",
+      "evidence": "Allein Gott in der Höh sei Ehr, BWV 717: exact catalogue match; other candidates are BWV 662/664/675/711/715/716 or Walther.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9271",
+      "label": "608cd8e3-92cd-4b67-8bba-4b69733406bc",
+      "evidence": "Magnificat in C major, BWV Anh. 30: exact title and number (MusicBrainz credits Pietro Torri, consistent with the Anhang attribution).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9276",
+      "label": "b1485673-7ea4-4049-ac78-b7dc347f616e",
+      "evidence": "Keyboard Concerto no. 3 in D minor after Marcello, BWV 974: whole-work entity of Bach's transcription; BWV 596 is a different concerto.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9278",
+      "label": "a6f28c2a-4ce3-39fb-ac64-25bb5add1956",
+      "evidence": "Gelobet seist du, Jesu Christ, BWV 697: exact catalogue match; BWV 604/722/723/314/91 are different works.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9292",
+      "label": "959b0d3b-8d54-4f53-a90d-1618b7476beb",
+      "evidence": "Whole cantata BWV 74 entity (8 children); BWV 59 shares the title but is a different cantata.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9295",
+      "label": "none",
+      "evidence": "The entry groups three separate chorale preludes (BWV 604, 697, 722); MusicBrainz has each separately but no entity for the group, and no single candidate is the grouped work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9298",
+      "label": "e2cd1ded-2731-37ff-99c0-00b9004b3439",
+      "evidence": "Herr Jesu Christ, du höchstes Gut, BWV 1114: exact title and number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9307",
+      "label": "70d87e82-f20f-34b7-92e0-409aa345e490",
+      "evidence": "Main BWV 625 organ chorale prelude entity; other BWV 625 entries are arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9312",
+      "label": "5ce8c0ed-44aa-41bc-a2c1-a38f884c36e2",
+      "evidence": "Whole cantata BWV 63 entity (8 children); others are movements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9314",
+      "label": "82b9ae17-0f61-3f35-a568-99c451c4e548",
+      "evidence": "Motet Fürchte dich nicht, BWV 228: exact number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9321",
+      "label": "22cd132d-a063-48fe-8c71-240efbdd451e",
+      "evidence": "Whole cantata BWV 129 entity (5 children); others are movements or arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9323",
+      "label": "9df55303-640f-4f3f-912b-90f1278bb50b",
+      "evidence": "\"Cantata no. 145\" designates the whole cantata BWV 145 (opening with the chorale \"Auf, mein Herz, des Herren Tag\", also titled \"Ich lebe, mein Herze\"); 9df55303 is the whole-cantata entity, 9956122c only the opening chorale.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9332",
+      "label": "d4b7e3a9-f6f6-311b-af1b-53ef4272d88c",
+      "evidence": "Choralbearbeitung BWV 681, alias \"Fughetta super Wir glauben all an einen Gott, BWV 681\": exact catalogue match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9334",
+      "label": "7e3af618-fadc-46b0-b992-51ea002d8729",
+      "evidence": "Whole cantata BWV 140 entity (7 children); others are movements, BWV 645 or arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9339",
+      "label": "d729ebbf-c2d5-3193-a698-96ef50541fa6",
+      "evidence": "Original Schübler chorale BWV 645 entity; all other BWV 645 entries are arrangements/orchestrations of it.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9340",
+      "label": "f71e7eae-add0-3bf8-97ec-6968a90f8e56",
+      "evidence": "Main BWV 721 entity; other BWV 721 entries are arrangements; BWV 305 is a different setting.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9345",
+      "label": "46dad3d7-54f1-45ab-8a7a-338b31611793",
+      "evidence": "Entry has no BWV number, unlike Open Opus's Choralsatz entries (which carry their BWV), so it most plausibly is the uncatalogued organ chorale \"Es spricht der Unweisen Mund, BWV deest (Emans 69)\" rather than Choralsatz BWV 308. Doubtful: inferred from the missing number, not confirmed by a source.",
+      "sources": [
+        "https://en.wikipedia.org/wiki/List_of_organ_compositions_by_Johann_Sebastian_Bach"
+      ],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9349",
+      "label": "28328832-3d78-3f22-8185-c59e8c407cca",
+      "evidence": "Alle Menschen müssen sterben, BWV 1117: exact catalogue match; BWV 643 and 262 are different works.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9352",
+      "label": "e15affd4-d342-427f-9424-6cbcf516ac27",
+      "evidence": "Freu dich sehr, o meine Seele, BWV Anh. 52: exact catalogue match; Anh. 53 is a different work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9356",
+      "label": "3a99f42a-ed83-354b-987c-2ba9620d5b08",
+      "evidence": "BWV 630 chorale prelude, main entity; the other BWV 630 entries are an arrangement catch-all and a piano arrangement, BWV 630a is a variant.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9359",
+      "label": "d5726f30-10e4-3d86-bee5-1a70d649e31d",
+      "evidence": "BWV 732.2 is explicitly the former BWV 732; BWV 732.1 is the former 732a early version.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9364",
+      "label": "a5058c10-1d60-44a1-921c-e1c6c2a168fb",
+      "evidence": "Whole cantata BWV 12 with 7 children; other BWV 12 entries are movements or arrangement catch-alls.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9369",
+      "label": "a1b59971-5057-38a8-b9e0-1edbb319b603",
+      "evidence": "Choralbearbeitung BWV 685 matches the title and number; BWV 684 is the other setting of the same chorale.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9374",
+      "label": "540ae683-fc15-3f6b-86e1-32eff31572c8",
+      "evidence": "Fugue after Albinoni in A major, BWV 950 matches catalogue number and key.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9382",
+      "label": "bb17c9dc-62c3-4748-b8a9-8bf3040a420d",
+      "evidence": "Whole cantata BWV 69a; BWV 69 is a distinct later version with its own number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9393",
+      "label": "69a390a5-736d-37e8-baa4-3b9ea5395aec",
+      "evidence": "Fuge a-Moll BWV 947 main entity; 75bb8a4c is the arrangement catch-all.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9398",
+      "label": "adc5a751-7fc9-4ab4-be63-c978a2bd362f",
+      "evidence": "Choralsatz BWV 407 'O wir armen Sünder' matches number and title.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9413",
+      "label": "31d8dd5e-590d-47b1-829c-3fda506d3bc5",
+      "evidence": "Canon Trias Harmonica a 8, BWV 1072 matches number and title.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9414",
+      "label": "82ce7ee4-4041-321c-98c9-6d326018ba4b",
+      "evidence": "BWV 628 main entity; BWV 628a/628b are separately numbered variants and 9657fd0c is a piano 4-hands arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9420",
+      "label": "2f7b1809-2a77-380e-adac-7aec41dc9683",
+      "evidence": "Canzona BWV 588 main entity; 686a71a2 is the arrangement catch-all.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9423",
+      "label": "f9402b66-e011-3db8-ba78-4c1c879ded83",
+      "evidence": "Geistliches Lied BWV 495 matches; BWV 405/406 are chorale settings with other numbers.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9424",
+      "label": "a11b562a-a72b-3322-986e-f23103daacdd",
+      "evidence": "BWV 686 main entity; BWV 687 is a different setting, other BWV 686 entries are arrangements/orchestration.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9426",
+      "label": "f637813d-42f0-409d-b942-96cabd1de795",
+      "evidence": "Choralsatz BWV 335 matches; 9e777155 is an arrangement and BWV 750 is a different work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9437",
+      "label": "60052ae8-56e0-3b5b-97a7-e2c4bc7c27ec",
+      "evidence": "Catalogue number BWV 395 matches; MusicBrainz titles it by the tune name 'O Welt, ich muß dich lassen', the melody of 'O Welt, sieh hier dein Leben' (BWV 393/394 are other settings).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9448",
+      "label": "6b891031-4f39-38a7-8ba1-cc89c17e449b",
+      "evidence": "BWV 730 main entity; 2dec628c is Reger's piano arrangement, BWV 731/633/634/754 are other settings.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9454",
+      "label": "dea8df6b-811e-4c7d-a5be-4b4f5c8aa157",
+      "evidence": "Choralsatz BWV 429 matches number; BWV 428/430 are other settings.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9479",
+      "label": "f4333f74-0cb3-3ee0-8ad2-0a0d1aa205f1",
+      "evidence": "Geistliches Lied BWV 505 'Vergiß mein nicht' matches.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9502",
+      "label": "3ac58155-23ee-4737-81dc-ffc7336663d6",
+      "evidence": "Whole Flute Sonata in E-flat major BWV 1031 (3 children); others are movements or arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9512",
+      "label": "283a5089-69c5-3f7c-a1b4-22eb0103fa52",
+      "evidence": "Choralsatz BWV 387 'Nun freut euch, Gottes Kinder all' matches (Open Opus title has a typo).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9517",
+      "label": "fc6e5f75-aadb-3758-8e5c-a736ca1023a7",
+      "evidence": "BWV 615 main entity; other BWV 615 entries are arrangements (Busoni, Richter, catch-all).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9547",
+      "label": "66fb28c7-56dc-31ad-b573-950f2fe1a326",
+      "evidence": "Prelude of WTC II no. 19 in A major, BWV 888, as a movement; entry names the prelude only. 098279e8 lacks book/BWV.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9551",
+      "label": "67cb4182-1462-381f-a235-0d60b72e6504",
+      "evidence": "Little prelude in G minor BWV 929 from 9 kleine Präludien; BWV 929 is that prelude (trio-texture).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9578",
+      "label": "2016b681-af04-30d5-9c05-11773502a613",
+      "evidence": "Main entity of BWV 998 (original for lute or keyboard); 1cd3a070 is the arrangement catch-all, 62f7c153 Busoni.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9593",
+      "label": "81466481-d692-3bd5-8ebf-7464b2bc5c08",
+      "evidence": "BWV 747 matches; BWV 620/620a are different settings.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9595",
+      "label": "1de8f180-3baa-3eca-9994-83fc24d497c1",
+      "evidence": "BWV 757 matches; BWV 1110 is a different setting of the same chorale.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9603",
+      "label": "025276a0-300c-3b61-9ed9-a1fe14efe01c",
+      "evidence": "Fugue movement of WTC II no. 16 in G minor BWV 885; entry names the fugue only.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9605",
+      "label": "none",
+      "evidence": "Entry is a single Adagio movement of a D minor oboe concerto (likely BWV 1059R, possibly Marcello/BWV 974); only the whole BWV 1059R concerto (c25fa2fd) is a candidate, wrong granularity and identity not certain.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9611",
+      "label": "0fbe5471-f1cf-3139-ad30-411dd4507171",
+      "evidence": "Choralsatz BWV 266 matches number and title.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9612",
+      "label": "3e62a521-47a8-3ebc-94da-5fdcc871e918",
+      "evidence": "Choralsatz BWV 339 matches; BWV 73 is the cantata of the same name.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9625",
+      "label": "10af1b4a-1013-4f30-9dee-18b9da53845b",
+      "evidence": "Main BWV 536 entity with its two movements; 74ae04ef is d'Albert's piano arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9629",
+      "label": "7031bd90-b425-421f-b41d-211a76e56359",
+      "evidence": "Main BWV 903 entity; others are movements or arrangements (Reger, Busoni).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9642",
+      "label": "c7faccbb-4aca-4d23-8dd9-be523410257d",
+      "evidence": "Oboe d'amore Concerto in A major BWV 1055R whole work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9644",
+      "label": "none",
+      "evidence": "Entry bundles three chorale preludes (BWV 631, 632, 634); no candidate represents the combination (each exists separately: f2d361b1, 166c128e, 7b66d002).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9645",
+      "label": "c290609a-606a-4090-9702-9de9502e67bb",
+      "evidence": "Whole Suite A-Dur BWV 832 (5 children).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9646",
+      "label": "ab8d1f99-d431-37da-bb5f-4cb109704e80",
+      "evidence": "Geistliches Lied BWV 485 matches; BWV 123 is the cantata.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9659",
+      "label": "32b9332b-2eb4-3d0c-aac0-f99bf50a962f",
+      "evidence": "Main motet BWV 227 entity; 05f291a2 is the arrangement catch-all, 4115e272 an English translation.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9662",
+      "label": "7d0e3e95-dc3b-3b22-bd9c-6425cfdde0bb",
+      "evidence": "Motet BWV 225 main entity; BWV 190 is a cantata with the same incipit.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9676",
+      "label": "182eb147-4c3b-46d8-9ce7-f0c66bb01621",
+      "evidence": "Whole cantata BWV 153 (9 children).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9703",
+      "label": "none",
+      "evidence": "Title 'Sonata in G minor' with no catalogue number is too generic: Bach has several G minor sonatas (BWV 1001, 1029, 1030b, 1020 now CPE Bach); cannot decide.",
+      "sources": [],
+      "labelled_by": "independent_agent+adjudication",
+      "adjudication": "Adjudicated: Open Opus gives no catalogue number or scoring; Bach has several G minor chamber sonatas (BWV 1029, 1030b, 1020 now given to C. P. E. Bach), so the entry cannot be identified and must stay unmatched."
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9717",
+      "label": "0b24a887-2b83-372c-9eda-eb7238c960e9",
+      "evidence": "Choralsatz BWV 326 matches; BWV 130 is the cantata and BWV Anh. 31 a different item.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9722",
+      "label": "11a61f1d-5e9f-3656-b1d8-b8a845097e4c",
+      "evidence": "Präludium G-Dur BWV 568 main entity; 155ab33a is the arrangement catch-all.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9726",
+      "label": "0f917156-e719-3681-925d-c48cac21bdf0",
+      "evidence": "Choralsatz BWV 269 'Aus meines Herzens Grunde' matches.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9735",
+      "label": "aae3bff6-174f-378a-93ce-d50f9112febf",
+      "evidence": "BWV 601 chorale prelude matches; 5833dc3a is a piano 4-hands arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9745",
+      "label": "b49ceaf2-add3-3059-bd96-2e9dfae85a12",
+      "evidence": "BWV 726 matches number and title.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9761",
+      "label": "0d39ad76-fb32-4d7b-815c-e4fbdba59ea9",
+      "evidence": "Only Bach-original BWV 247 entity (BWV 247.1, 1731 lost version), to which the reconstructions (Koopman, Heighes, Gomme) are linked as other versions and 247.2 as revision; no separate overall work entity exists. Doubtful: it is a specific version.",
+      "sources": [
+        "https://musicbrainz.org/work/0d39ad76-fb32-4d7b-815c-e4fbdba59ea9"
+      ],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9783",
+      "label": "4cb70d82-a46a-441f-b396-654e59cb204e",
+      "evidence": "Choralsatz BWV 336 matches.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9805",
+      "label": "aa43fb56-f149-4a44-85f1-ea4cca667da0",
+      "evidence": "Whole Oster-Oratorium BWV 249 (11 children).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9808",
+      "label": "4fd4787e-ad66-3026-ad9a-35ff0d0986f7",
+      "evidence": "Choralsatz BWV 1122 matches number and title.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9818",
+      "label": "c9eb6c18-18ff-367a-9147-d0f368aa918f",
+      "evidence": "Choralsatz BWV 383 'Mitten wir im Leben sind' matches title and BWV number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9820",
+      "label": "2cba0e44-08b7-3c80-8f6d-33fb1b5c46f3",
+      "evidence": "Choralsatz BWV 307 is the original; 5707ef00 is the Kempff piano arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9839",
+      "label": "e5be3ff9-8b76-37fa-a428-6451ca2553d9",
+      "evidence": "Organ chorale BWV 611; other same-title candidates are Richter/Kurtag arrangements or cantata BWV 121.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9848",
+      "label": "45afb3b2-18ac-4187-bc72-beb1b1c194ba",
+      "evidence": "Main Matthäus-Passion BWV 244 entity (type Oratorio); the 1841 version entity is attached to it as other version.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9860",
+      "label": "879b772f-6e26-41cc-b20a-9747ed09559c",
+      "evidence": "Whole cantata BWV 134a, parent of the listed movements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9875",
+      "label": "85da3806-fd52-4556-917f-e6c55eab1e3c",
+      "evidence": "Whole cantata BWV 106, parent of the listed movements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9876",
+      "label": "bf1ed84e-19db-4832-a85e-520246990212",
+      "evidence": "Whole aria BWV 1127 (parent of the strophes).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9880",
+      "label": "598b2b95-df06-45f2-8068-7af211a97388",
+      "evidence": "Original Trio Sonata BWV 1039; 51ffe4d6 is the catch-all for arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9885",
+      "label": "a021ba1b-2ff2-3f6a-ae7d-7af9659b343c",
+      "evidence": "Capriccio in E major BWV 993 original; 67464854 is the arrangements catch-all.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9889",
+      "label": "1fbbe4b9-1b14-3d86-8a0c-4968a00b8e1d",
+      "evidence": "Organ chorale BWV 739 matches number and title.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9920",
+      "label": "none",
+      "evidence": "No candidate is a BWV deest Prelude in C major; C-major preludes present carry other BWV numbers (939, 943, 567, 545, 846, 870a).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9923",
+      "label": "cbd51d4d-e7b2-4b87-aecd-4192ee88857d",
+      "evidence": "Whole cantata BWV 157, parent of the listed movements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9961",
+      "label": "9add5c80-cde8-3248-ab20-c4f8cf63d544",
+      "evidence": "Entry names only the Prelude of WTC II no. 6 BWV 875; this is that part (not the Busoni edition).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9962",
+      "label": "a86749bc-d939-3a92-98c7-b561901ad48f",
+      "evidence": "Whole Toccata in E minor BWV 914, parent of the sections.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9975",
+      "label": "b8096edb-e05e-359c-9aeb-d8a6d8cf947d",
+      "evidence": "Choralsatz BWV 396 matches title and number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "9976",
+      "label": "f780b125-cf72-46c1-af35-a0e57b36af42",
+      "evidence": "Englische Suite Nr. 2 BWV 807, type Suite, member of the English Suites collection with arrangement links; 49f0be68 looks like a duplicate/arrangement-container (one child marked arr. guitar).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10000",
+      "label": "175b59b4-27cf-3311-84f0-cfbba29b0dbd",
+      "evidence": "Choralsatz BWV 361 'Jesu, meines Herzens Freud' matches number and title.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10021",
+      "label": "8addc05b-0fb7-4124-ac95-35c61e96a63a",
+      "evidence": "Whole cantata BWV 103, parent of the movements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10033",
+      "label": "a1e32893-134b-4ee2-802a-0ee899b3e789",
+      "evidence": "Viola da gamba sonata BWV 1028 original; 6542b50a is the arrangements catch-all.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10036",
+      "label": "c14dd4aa-ce27-3242-947e-1232eaed33a5",
+      "evidence": "Choralsatz BWV 346 'Ich dank dir, Gott, für deine Wohltat' matches number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10038",
+      "label": "448b3710-22b8-4369-94f2-ae0fd5a78e56",
+      "evidence": "Whole cantata BWV 185, parent of the movements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10039",
+      "label": "320d6eea-7b08-37a2-95fe-04adde47831e",
+      "evidence": "Original BWV 711 (has arrangements); other BWV 711 candidates are arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10046",
+      "label": "b5c87ec1-a205-30a8-a81d-059ce02ccb0d",
+      "evidence": "Choralsatz BWV 376 matches; BWV 375 is a different setting.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10064",
+      "label": "a72a9402-e11e-3aad-b12b-316a003a4962",
+      "evidence": "Trio d-Moll BWV 583 original; f2ad695c is the arrangements catch-all.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10070",
+      "label": "6cbc3a85-3b96-3982-9806-28345d82e598",
+      "evidence": "Orgelbüchlein In dulci jubilo BWV 608 original; b529794e is the arrangements catch-all.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10073",
+      "label": "a31f4009-ffcb-4195-95fc-28a9a5088e97",
+      "evidence": "Whole cantata BWV 211 (alias Coffee Cantata).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10081",
+      "label": "f14dd91e-27fa-3317-8ddd-decdfc2b1d68",
+      "evidence": "Fuge h-Moll BWV 579 original (the Corelli fugue); a8fcc964 is the arrangements catch-all.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10089",
+      "label": "afd1a98a-43fb-49fe-b716-01612b98297f",
+      "evidence": "Englische Suite Nr. 3 BWV 808 main entity; ac56d131 is a 2-guitar arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10101",
+      "label": "d6b4b987-f791-3fb6-abcb-2bf1e9e9da75",
+      "evidence": "Whole Christ ist erstanden BWV 627, parent of the three verses.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10104",
+      "label": "none",
+      "evidence": "Entry combines two distinct works (BWV 620 and BWV 621); candidates exist for each separately (c330f537, 66145f9d) but none represents the pair.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10105",
+      "label": "43016f57-c472-4398-8f74-e816cbf14ac1",
+      "evidence": "Whole Präludium und Fughetta G-Dur BWV 902, parent of both parts.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10113",
+      "label": "8b1b897c-5a9f-35b4-89bc-f3508c09b6f9",
+      "evidence": "Organ chorale BWV 665 original; Busoni/Feinberg entries are arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10120",
+      "label": "1e051499-4b36-3e18-b396-f883162fc96c",
+      "evidence": "Organ chorale BWV 654 main version (654a is the earlier version).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10125",
+      "label": "e1fdaaad-8103-3969-bf8c-a22173a7c6c5",
+      "evidence": "Entry names only the Fugue of WTC II no. 6 BWV 875; this is that part.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10132",
+      "label": "2e609821-7714-3b7e-b30c-0a33619332fc",
+      "evidence": "BWV 1104 matches title and number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10140",
+      "label": "fa32b3c6-073d-46c3-8692-93dea2f1f96d",
+      "evidence": "Choralsatz BWV 285 matches title and number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10160",
+      "label": "2fc5f337-e5f6-41d0-9c91-95d42908f2ba",
+      "evidence": "Whole Weihnachts-Oratorium BWV 248 (alias Christmas Oratorio), parent of the movements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10164",
+      "label": "e562bb8c-5981-4665-8d07-6bbbb0429a8d",
+      "evidence": "Parent 'Die Kunst der Fuge, BWV 1080' (listed as parent of the Contrapuncti) is the main work; 28111fd2 is the 1742 autograph version BWV 1080.1.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10177",
+      "label": "f3d67aea-e3b0-38a6-9e68-9adeaf5aecb8",
+      "evidence": "Choralbearbeitung BWV 670 matches; BWV 673 is a different setting.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10199",
+      "label": "8b855aae-e69c-3adc-b99f-a836324c444f",
+      "evidence": "Schübler chorale BWV 649 original; other BWV 649 entries are arrangements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10206",
+      "label": "a0092d45-f36f-4b32-9937-d0bae7cb4c1d",
+      "evidence": "Whole Sonate D-Dur BWV 963, parent of the movements.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10231",
+      "label": "281e848b-277f-4c7a-a175-13dce5d0ef75",
+      "evidence": "Fantasie und Fuge a-Moll BWV 904 original; 5be9db62 is the arrangements catch-all.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "87",
+      "openopus_id": "10240",
+      "label": "3c3d2be3-9f18-4dda-b981-7d1662ce3668",
+      "evidence": "Whole Präludium und Fughetta F-Dur BWV 901, parent of both parts.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20528",
+      "label": "2a73a70b-3d37-45c1-8211-757a2938cbd3",
+      "evidence": "D. 227 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20541",
+      "label": "f76c85d6-9c2f-4e7d-96b4-8fcc14063192",
+      "evidence": "D. 254 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20545",
+      "label": "d0699d54-f51b-4382-80ed-01a8af56ca45",
+      "evidence": "Whole Symphony No. 9 D. 944.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20549",
+      "label": "223698b9-0605-3469-a7bc-357fb7dbc763",
+      "evidence": "Whole Fantasie D. 934, op. 159.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20562",
+      "label": "39191adb-2999-327a-9d55-f3a195cc0af3",
+      "evidence": "D. 587 match (D. 245/283/338 are other settings).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20571",
+      "label": "953966bd-cedf-41eb-a824-f50e9e4e2bc7",
+      "evidence": "D. 287 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20573",
+      "label": "4da17e26-02af-45ee-9144-a6fa2ad3926b",
+      "evidence": "D. 107 original song; the other is a string quartet arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20578",
+      "label": "b5853a69-aac9-42d7-aa27-35918f54f977",
+      "evidence": "D. 751 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20581",
+      "label": "261ac501-825c-465d-8b50-d89e5dccf19d",
+      "evidence": "D. 524 match (D. 588 is a different Alpenjäger).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20583",
+      "label": "6b231ce0-5e45-4328-8f87-dab82c14c2f6",
+      "evidence": "Whole Sonata no. 4 D. 537, op. 164.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20586",
+      "label": "3286add5-9d54-40d5-a82e-9c0084d0d930",
+      "evidence": "D. 310b match (D. 310a is the first version).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20599",
+      "label": "a0e76a3e-0e4c-4721-abba-39bfc4744361",
+      "evidence": "Whole set D. 780, op. 94.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20613",
+      "label": "aaed851f-81cb-4a2c-ad66-933a1e44ae3e",
+      "evidence": "D. 97 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20619",
+      "label": "c5566d65-281b-4cb9-9bf5-c5968a7b1d59",
+      "evidence": "Whole set D. 599, op. 75.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20625",
+      "label": "3529cd5c-5507-3401-a519-4c5cce7f20ec",
+      "evidence": "D. 301 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20639",
+      "label": "c3936cfd-7013-4ab3-bac7-f336515f4fc5",
+      "evidence": "Exact title and D. 699 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20641",
+      "label": "b034ec03-61f2-4ff3-85ce-40b364f1f31c",
+      "evidence": "Whole set '3 Deutsche Tänze, D. 971' (3 children); the others are single numbers or different D. numbers.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20645",
+      "label": "c80770b9-1b1c-3e9b-9f7a-8062f3706853",
+      "evidence": "D. 510 'Vedi quanto adoro' is the aria from Metastasio's Didone abbandonata; the candidate 'Didone abbandonata, D. 510' carries the same D. number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20660",
+      "label": "53a960dc-9be3-47e1-ad0e-3ac9147fae23",
+      "evidence": "Exact match: Overture in G minor, D. 668.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20662",
+      "label": "a35b0c11-98aa-4a27-8105-f7ef33090e47",
+      "evidence": "Fantasie for Piano in C minor, D. 2e: same key and D. number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20674",
+      "label": "3a025f18-e345-432c-b0ea-4659e9626cbc",
+      "evidence": "Erlafsee, D. 586: exact title and D. number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20685",
+      "label": "04a12d27-1b9f-45c3-bfeb-f4086592cc63",
+      "evidence": "Phidile, D. 500: exact title and D. number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20700",
+      "label": "4519cc66-e6ea-4cb0-868b-f98d20d87c71",
+      "evidence": "Die Allmacht, D. 875a matches the D. number (D. 852 is the solo song).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20719",
+      "label": "11eb6959-0c8e-46b0-81e2-e384f63525aa",
+      "evidence": "Der Taucher D. 77 is the main entity; D. 111 is attached to it as the other version. The Open Opus entry names both versions, so the whole-work entity is D. 77.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20723",
+      "label": "97c1440d-6782-369c-bf94-a644eca8557a",
+      "evidence": "Whole set '12 Ländler, D. 790' (12 children).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20726",
+      "label": "0b90ff93-0486-325f-a5e7-95ffb6bf69ae",
+      "evidence": "Jägers Abendlied, D. 368 (D. 215 is the other setting).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20735",
+      "label": "bdcd5b9e-9139-4938-81ed-8daead2ae459",
+      "evidence": "Salve Regina in B-flat major, D. 106: key and D. number match (D. 386 is a different setting).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20736",
+      "label": "74e13b31-3ad6-4b8a-b87f-9a59018234c2",
+      "evidence": "Zum Punsche, D. 492: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20737",
+      "label": "4b471879-54a8-4d45-b9a5-468cdb892895",
+      "evidence": "Der Herbstabend, D. 405: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20744",
+      "label": "ce066d81-2e63-4bfb-92d3-6221dee11608",
+      "evidence": "Wer die steile Sternenbahn, D. 63: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20745",
+      "label": "d28191d4-f8d5-4689-88d7-e26d33eb077d",
+      "evidence": "Original song Ellens Gesang II, D. 838; the other candidate is Brahms's orchestration.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20749",
+      "label": "f584b586-29cf-4da2-89fd-0d348f2a08e9",
+      "evidence": "Whole work String Quartet no. 8 in B-flat major, D. 112 (4 children).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20751",
+      "label": "cc9c7eb0-cc29-49ad-ad80-30bdc9fc664d",
+      "evidence": "Leichenphantasie, D. 7: same work and D. number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20769",
+      "label": "76c7dc17-6b0c-465c-a24e-0bd686c25a53",
+      "evidence": "Minuet in A minor, D 277a: key and D. number match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20770",
+      "label": "1609cfdc-0e1f-411a-84e0-bed88cf42afc",
+      "evidence": "Der Geistertanz, D. 494 (the fourth setting); the other D. numbers are earlier settings.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20785",
+      "label": "ced2c0f9-2943-452a-a85d-c54f86e592da",
+      "evidence": "Die Nacht, D. 983C, op. 17 no. 4: exact catalogue match, the main entity with arrangements. b957d30f 'Die Nacht, D. 983 no. 4' under '4 Gesänge, D. 983' looks like a duplicate MusicBrainz entity of the same piece.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20788",
+      "label": "6dca3e5e-867b-4397-b647-d9bd7d8ec092",
+      "evidence": "Der Abend, D. 108: exact match (D. 221 is a different song).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20794",
+      "label": "0ebe841b-363c-408f-8b57-cdc0e5460163",
+      "evidence": "Widerhall, D. 428: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20822",
+      "label": "502719a7-dfc7-4442-afdc-b397a312a890",
+      "evidence": "Cora an die Sonne, D. 263: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20825",
+      "label": "25664c57-2958-4885-b65a-2fffd05f02ef",
+      "evidence": "Augenlied, D. 297: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20826",
+      "label": "10691dd4-bc59-3c18-a310-3aef2ada1147",
+      "evidence": "Erster Verlust, D. 226: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20829",
+      "label": "60df5b8a-0999-41d4-87e5-356c1d10a553",
+      "evidence": "Frisch atmet des Morgens lebendiger Hauch, D. 67: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20848",
+      "label": "1c93ceae-3eb8-41d9-9a76-e21ce746a139",
+      "evidence": "Sprache der Liebe, D. 410: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20863",
+      "label": "ab074f6e-1e15-4859-b0db-6fea742d727c",
+      "evidence": "Whole work: Sonata for Violin and Piano in A minor, op. 137 no. 2, D. 385.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20867",
+      "label": "3fab9010-4abc-46a1-baf3-9f27efd50db5",
+      "evidence": "Die frühen Gräber, D. 290: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20874",
+      "label": "69cfa890-3570-4f5d-8a98-16d97120d3b7",
+      "evidence": "Erinnerungen, D. 424: exact match (D. 98 is a different song).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20882",
+      "label": "f61b5394-ef8c-4681-aafc-577ebed7190d",
+      "evidence": "Morgenlied, D. 685: exact D. number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20889",
+      "label": "f9c87435-d96a-4315-aa65-783a2b56c5d1",
+      "evidence": "Abschied von der Erde, D. 829: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20925",
+      "label": "10762634-6366-42a3-bcde-527209709e29",
+      "evidence": "Der Blumenbrief, D. 622: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20932",
+      "label": "afd69eeb-d95b-47ab-a7ce-865865e2837f",
+      "evidence": "Harfenspieler I, D. 325: same D. number (the 1815 setting of 'Wer sich der Einsamkeit ergibt'; D. 478 is the later op. 12 setting).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20934",
+      "label": "03cd2876-1ded-405f-b9f6-a793a7846d71",
+      "evidence": "Original song Die Götter Griechenlands, D. 677; the other candidate is van Dijk's arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20943",
+      "label": "fb88d3c6-7b20-4b95-936e-995258bd2beb",
+      "evidence": "Hektors Abschied, D. 312: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20951",
+      "label": "be545605-cb3b-4a08-9cdc-ec18c0427b74",
+      "evidence": "Der Entfernten, D. 350 (D. 331 is a different setting).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20953",
+      "label": "ff57becf-e308-4e3b-b19e-deed4d577bd0",
+      "evidence": "Huldigung, D. 240: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20955",
+      "label": "e5758155-66a5-4f99-bd4c-b4fa87f9b48c",
+      "evidence": "Idens Schwanenlied, D. 317: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20969",
+      "label": "d024c5fc-7811-41cb-a2f3-43d9d4d0e93f",
+      "evidence": "Evangelium Johannes, D. 607: same D. number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20970",
+      "label": "dc1c9355-32c3-3021-9c0b-a18c9cf4d8ae",
+      "evidence": "Gott der Weltschöpfer, op. 112 no. 2, D. 986: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20972",
+      "label": "6e42804b-3dfd-3103-87a3-3587f441db88",
+      "evidence": "Whole work: Rondo for violin and piano in B minor, op. 70, D. 895 'Rondeau brillant'.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20975",
+      "label": "6c486963-4d30-35cc-a45d-7bfd61ac99bd",
+      "evidence": "Main entity for String Quartet no. 12 in C minor, D. 703 'Quartettsatz'. The arrangement catch-all, the Newbould completion and the single movements are not chosen. Open Opus names the work as a whole.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "20993",
+      "label": "a228742a-527b-49f6-8778-68f36cacd981",
+      "evidence": "Die Schatten, D. 50: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21002",
+      "label": "70f530e4-c2cd-4217-a934-4f2ed0c535d2",
+      "evidence": "Das Marienbild, D. 623: exact match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21005",
+      "label": "3376fb40-6b63-4244-89ac-a51f6d6895ac",
+      "evidence": "Whole work: Symphony no. 5 in B-flat major, D. 485.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21011",
+      "label": "f15d16e0-33d1-41e9-ab2b-95f8e12865bc",
+      "evidence": "Original song Nachtstück, op. 36 no. 2, D. 672; the other candidate is the Brahms/Draheim orchestration.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21014",
+      "label": "1d472b4a-159f-3bda-8c73-68461d5939a1",
+      "evidence": "Das Abendrot, D. 627 (D. 236 is a different song).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21020",
+      "label": "c68907b3-d4b1-450d-9c50-d28d4c3c67d2",
+      "evidence": "Title and D. 652 match exactly.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21037",
+      "label": "c8bed923-7bf5-4a7f-b580-ef3497d4095d",
+      "evidence": "D. 435 is the opera Die Bürgschaft; no. 13 Räuberlied is the numbered item named, and this candidate is that part.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21046",
+      "label": "5cd4fb5d-9c69-43e3-af80-eb4c23a34b37",
+      "evidence": "Title and D. 892 match; the other relation is an orchestration attached to it.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21048",
+      "label": "5860cd7d-cf07-48de-88f2-17177dd1ea7f",
+      "evidence": "Whole sonata D. 958 maps to the parent work entity, not a movement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21050",
+      "label": "e1331829-2ccb-4461-8d7b-d3f44eecd942",
+      "evidence": "10 Variations in F major, D. 156 match exactly.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21051",
+      "label": "c1595e9f-7f23-4c22-954d-d01f713a0418",
+      "evidence": "Title and D. 194 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21104",
+      "label": "5cf6ad43-d1f5-4c48-9bb6-a7775c6d7194",
+      "evidence": "Title and D. 508 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21109",
+      "label": "67af1a1e-7f59-4055-a01d-1f190594dd67",
+      "evidence": "Title and D. 266 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21120",
+      "label": "db29b72d-dea6-4f0f-a960-9c28b8a7bd9d",
+      "evidence": "Original flute-and-piano variations D. 802 (whole work, parent of the movements); the Ferdinand David version is an arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21121",
+      "label": "1b266641-1640-4162-b935-e9bdd6ddc246",
+      "evidence": "D. 338 matches (D. 245 and D. 283/587 are other settings).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21129",
+      "label": "ed1047ca-9c13-454b-b628-762144fda8a1",
+      "evidence": "Andante in C major, D. 29 matches exactly.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21137",
+      "label": "bd2df344-8e27-4b19-8af8-2ed1954e738d",
+      "evidence": "Title and D. 442 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21147",
+      "label": "cecca425-f51b-3802-887b-97c89aa7534d",
+      "evidence": "Title and D. 300 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21167",
+      "label": "65329851-eb00-4381-8301-76f28d77c312",
+      "evidence": "Title and D. 258 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21173",
+      "label": "d34b890e-4ce5-4b06-a86e-5735aee06080",
+      "evidence": "Open Opus gives no D. number; the only candidate titled Schlachtlied is D. 912 (Schlachtgesang D. 443 is a different title).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21189",
+      "label": "238d2408-fe7c-48ed-9327-9476d01ec1ae",
+      "evidence": "Wiegenlied D. 867 matches the given catalogue number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21191",
+      "label": "63ae9aec-e962-4fe7-a5bf-7402f7d8d978",
+      "evidence": "Das Grab D. 569 matches; D. 330 and D. 377 are other settings.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21200",
+      "label": "112ee059-f948-4578-81ab-12d773092b58",
+      "evidence": "Title and D. 715 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21204",
+      "label": "cc5b19d2-b12c-4f40-8ada-c048c504a099",
+      "evidence": "Title and D. 60 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21205",
+      "label": "538a6629-1e41-35e9-9013-6c502ba96360",
+      "evidence": "Gruppe aus dem Tartarus D. 583 (the second setting; D. 396 is the first); orchestrations by Reger/Brahms excluded.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21207",
+      "label": "10a30cad-11e7-4472-b16b-86fad41802ed",
+      "evidence": "Whole set D. 857 maps to the parent with 2 children.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21211",
+      "label": "83d6396e-183c-48c7-9426-37bc9b841bad",
+      "evidence": "Frühlingslied D. 243 matches.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21247",
+      "label": "65a117e3-e01b-4457-8f87-0a3f6102bdd3",
+      "evidence": "Title and D. 109 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21251",
+      "label": "29a8605c-a333-466e-ad2b-cd792d468f1a",
+      "evidence": "Title and D. 344 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21252",
+      "label": "5061b100-8b85-47d1-850f-4be2b211e61f",
+      "evidence": "Title and D. 495 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21255",
+      "label": "cc0d6199-f43f-4f54-8258-9c67f3a50405",
+      "evidence": "Title and D. 149 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21263",
+      "label": "c1d4a2ce-4168-4830-9b3e-afa3b3a621f6",
+      "evidence": "Chor der Engel 'Christ ist erstanden' is D. 440; candidate title is its incipit with the same D. number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21264",
+      "label": "ad52c108-eb80-43d3-9634-9179091642eb",
+      "evidence": "2 Scherzos, D. 593 whole work matches.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21265",
+      "label": "e0ee530b-7f87-4ca1-bc7a-6a5b622d82ba",
+      "evidence": "Overture in E minor D. 648 original; the Busoni piano version is an arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21267",
+      "label": "883473a5-586b-4db6-bfde-190fd10d39e7",
+      "evidence": "Das Zügenglöcklein D. 871 original; Liszt's Sterbeglöcklein is an arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21274",
+      "label": "efe4faa9-f2b9-47fd-8a10-a0f03c49ab07",
+      "evidence": "Title and D. 826 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21280",
+      "label": "993c768a-45f7-47a9-94f6-c533d5c79ccc",
+      "evidence": "Salve Regina in B-flat major D. 386 matches (D. 106 is a different work).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21288",
+      "label": "7fb7c5f1-2d48-4e7d-a90f-09f0270859ad",
+      "evidence": "Overture in D major D. 26 original; Busoni version is an arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21289",
+      "label": "0928f5fb-1cbe-34de-9ead-adc62834500d",
+      "evidence": "Der Jüngling am Bache D. 638 matches (D. 30 and D. 192 are earlier settings).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21290",
+      "label": "66bbe1bc-b4e0-4d25-b4d7-09f24f203ee3",
+      "evidence": "Title and D. 806 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21296",
+      "label": "1158485f-8c91-42c0-93a1-193d53c01bad",
+      "evidence": "Title and D. 100 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21301",
+      "label": "d2680fdb-0091-4897-93ac-fe2932f198c2",
+      "evidence": "Title and D. 632 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21303",
+      "label": "c678a637-3a86-437f-a5fc-ce6c575a0ddc",
+      "evidence": "Title and D. 455 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21345",
+      "label": "094685fe-e2f3-4d59-b5f1-23ad79351a14",
+      "evidence": "Whole set D. 365 maps to the parent with 36 children; the 15-dance selection is an arrangement.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21347",
+      "label": "58217862-e283-4ebc-ac0d-b77106f1647c",
+      "evidence": "An die Sonne D. 272 matches (D. 270 is the first setting, D. 439 another).",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21348",
+      "label": "270965bd-97d1-4733-8f9a-f77b52eec190",
+      "evidence": "Tantum ergo D. 739 matches.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21366",
+      "label": "9fc862b6-d953-4814-a686-3c2ab5c180a2",
+      "evidence": "Konzertstück for violin and orchestra in D major, D. 345 matches exactly.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21368",
+      "label": "fea6645b-6c92-42c8-a894-70357b58a278",
+      "evidence": "An Rosa I, D. 315 matches exactly.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21384",
+      "label": "529baccd-8ec5-4639-8846-f733fa1b13fd",
+      "evidence": "Begräbnislied D. 168 ('Nun lasst uns den Leib begraben') matches the D. number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21386",
+      "label": "9e860eba-5cbc-4ff1-a86f-ddb27e44b645",
+      "evidence": "Opera entity Der Graf von Gleichen (whole work), not the Act 1 number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21388",
+      "label": "7e4e8a85-f998-429a-a3d1-58f11243c6a7",
+      "evidence": "Title and D. 596 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21395",
+      "label": "8745995a-5da2-4918-8cf9-d85249edecfe",
+      "evidence": "Hymne IV, D. 662 matches.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21397",
+      "label": "f2a4830a-dc06-3922-8fa1-a24829cd542c",
+      "evidence": "Im Frühling D. 882, the Song entity to which arrangements are attached; b3f9d444 'Im Frühling D 882' looks like an untyped duplicate of the same work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21405",
+      "label": "ef2aa1d0-3570-3ff9-875b-863d8f94e84b",
+      "evidence": "Title and D. 905 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21406",
+      "label": "8359b0a3-365d-4cee-b122-a235a530db8b",
+      "evidence": "Exact title and D. 842 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21407",
+      "label": "4cf2b820-21a4-45b0-b85a-7daaafbe8599",
+      "evidence": "Whole-symphony entity for D. 200 (4 children); other candidates are movements or other symphonies.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21408",
+      "label": "5a5c5566-4cfe-3f38-b20d-bf528c898428",
+      "evidence": "Exact title and D. 752 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21425",
+      "label": "1ebf9488-92d2-4ca9-a556-9802ba0788e0",
+      "evidence": "Exact title and D. 322 match.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21426",
+      "label": "d89a8038-8b37-45b0-8a21-37ba8145a8bb",
+      "evidence": "Sehnsucht, D. 52 matches catalogue number; other Sehnsucht songs have different D. numbers.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21427",
+      "label": "b65f5b34-71dc-43ce-83c6-ad7345f51982",
+      "evidence": "Der Morgenstern, D. 172 matches; D. 203 is a different work.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21434",
+      "label": "7432706a-39a8-4ca9-b672-60d26de1bd16",
+      "evidence": "2 Ländler in E-flat major, D. 980b: exact title, key and number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21437",
+      "label": "ec58f899-f436-3d4e-9856-fbdb2087c243",
+      "evidence": "Hänflings Liebeswerbung, D. 552: exact title and number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21439",
+      "label": "c55d3bbd-b18f-3409-9096-d4e904337b07",
+      "evidence": "Das Weinen, D. 926: exact title and number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    },
+    {
+      "composer_id": "183",
+      "openopus_id": "21453",
+      "label": "0eeba7db-f4b3-465d-8d51-87245a0cf1ab",
+      "evidence": "Der Weiberfreund, D. 271: exact title and number.",
+      "sources": [],
+      "labelled_by": "independent_agent"
+    }
+  ]
+}

@@ -159,6 +159,23 @@ Held-out run with the frozen code (diff against the tag empty for matcher, class
 
 Samples drawn (seed 20261213): `heldout1`, 337 entries: 240 of the 1 660 tier-1 matches (one error allowed within the 2% bound) and every match of the other tiers (87, 6, 3, 1), which are therefore "not certifiable before the validation on the 49". `pilot1`, 60 entries from Mozart, Elgar and Khachaturian (at least 10 per tier), indicative only. Eight independent labelling agents, about 50 packets each.
 
+**Precision of the frozen matcher (2026-12-13).** Gold labels: `decisions/precision/heldout1.json` (337) and `pilot1.json` (60). All 29 disagreements were settled in favour of the labeller after checking the MusicBrainz records; two `unsure` labels were adjudicated to `none` (Summa for violin, 2 violas and cello: no such entity; Bach "Sonata in G minor" without number or scoring: not identifiable).
+
+| Tier | Held-out errors / labelled | 95% upper bound | Status |
+|---|---|---|---|
+| catalogue_reference | 5 / 240 (of 1 660) | 4.3% | fails |
+| title_similarity | 16 / 87 (all) | 26.6% | fails; not certifiable before the 49 |
+| form_key_scoring | 5 / 6 (all) | 99% | fails; not certifiable before the 49 |
+| form_ordinal_scoring | 3 / 3 (all) | 100% | fails; not certifiable before the 49 |
+| number_within_catalogue | 0 / 1 (all) | 95% | not certifiable before the 49 |
+
+Pilot composers (used for tuning, indicative): 0 errors in 60, which shows how much the rules were fitted to them. Error families on the held-out set:
+1. Versions named by scoring (16, Pärt, plus one Schubert): Open Opus lists versions such as "Fratres, for cello and piano"; the matcher strips the scoring clause and lands on the main entity, against the version rule.
+2. Catalogue reference found only on a part (5, Bach): "Prélude no. 9 en Mi majeur, BWV 878" names a movement of a Prelude and Fugue; tier 1 vetoes the part, then tiers 3 and 4 match a different work without any number ("Preludio E-Dur").
+3. Open Opus entries grouping several works (3, Bach): "BWV 604; 697; 722" lands on the first work.
+4. Main entity versus version (2, Bach): BWV 1080 landed on the 1742 autograph (BWV 1080.1) instead of the main "Die Kunst der Fuge"; BWV 732 landed on BWV 732.1 (formerly 732a) instead of 732.2 (formerly 732).
+5. Under-specified entries matched on form and key (3, Bach): "Sonata in G minor", "Prelude in C major, BWV deest" (landed on BWV 870a), and a single Adagio landing on the whole oboe concerto BWV 1059R.
+
 **Throttling (2026-12-13).** In the first download 91 of 212 requests (43%) got 503, 38 to 48% per one-minute window at 1.2 s spacing. Every 503 whose body was logged reads "The MusicBrainz web server is currently busy", the overload answer, not the rate-limit answer. Widening the interval did not help: at 6 s the rate rose to 78%. Changes: the interval counts from the end of the previous request; each 429/503 widens it by 0.5 s up to 6 s for the rest of the run; the backoff is exponential from 2 s with `Retry-After` as a floor, capped at 120 s, over 8 attempts; the log records the answer's text and the interval; `phony-data request-stats` reports the throttled rate per window.
 
 ## 7. Data model (target)

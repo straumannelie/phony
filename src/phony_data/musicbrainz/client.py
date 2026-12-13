@@ -18,7 +18,8 @@ MAX_INTERVAL = 6.0
 INTERVAL_STEP = 0.5
 THROTTLED = frozenset({429, 503})
 REASON_LENGTH = 160
-MAX_ATTEMPTS = 6
+MAX_ATTEMPTS = 8
+MAX_BACKOFF = 120.0
 BASE_BACKOFF = 2.0
 TIMEOUT = 60.0
 RETRYABLE = frozenset({429, 500, 502, 503, 504})
@@ -142,7 +143,7 @@ class Client:
             if response is not None and response.status in THROTTLED:
                 self.min_interval = min(self.max_interval, self.min_interval + INTERVAL_STEP)
             delay = _retry_after(response.headers) if response else None
-            backoff = delay if delay is not None else BASE_BACKOFF * 2 ** (attempt - 1)
+            backoff = min(MAX_BACKOFF, max(delay or 0.0, BASE_BACKOFF * 2 ** (attempt - 1)))
             detail = error or (reason(response.body) if response else None)
             self._log(self._record(url, attempt, status, detail, started=started, backoff=backoff))
             if attempt < MAX_ATTEMPTS:

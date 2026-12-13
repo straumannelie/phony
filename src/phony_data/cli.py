@@ -154,6 +154,8 @@ def _size(args: argparse.Namespace, paths: Paths) -> int:
     target = paths.stage("musicbrainz") / "sizing" / f"{signature_directory(includes)}.json"
     recorded = read_json(target) if target.exists() else {}
     for composer_id in _selected(args, paths):
+        if composer_id in recorded and not args.refresh:
+            continue
         identity = identities[composer_id]
         sizing = fetch.size(client, identity.artist_id, includes)
         recorded[composer_id] = {
@@ -225,6 +227,7 @@ def build_parser() -> argparse.ArgumentParser:
         command.add_argument("--priority", action="store_true", help="All priority composers")
         command.add_argument("--include", action="append", help="Extra MusicBrainz include, e.g. url-rels")
         command.add_argument("--interval", type=float, default=MIN_INTERVAL, help="Starting seconds between requests")
+        command.add_argument("--refresh", action="store_true", help="size: request again composers already sized")
         command.set_defaults(handler=handler)
     command = commands.add_parser("precision-sample", help="Draw a stratified sample of matches and labelling packets")
     command.add_argument("--name", required=True, help="Sample name, e.g. dev1")

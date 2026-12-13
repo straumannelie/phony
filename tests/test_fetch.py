@@ -120,6 +120,7 @@ def test_throttling_widens_the_interval_and_logs_the_reason(tmp_path: Path, moza
     client = _client(tmp_path, server)
     client.get_json(browse_url("artist", BASE_INCLUDES, 0, 1))
     assert client.min_interval == pytest.approx(2.2)
+    assert server.time.sleeps[:2] == [2.0, 4.0]
     log = [json.loads(line) for line in (tmp_path / "requests.jsonl").read_text(encoding="utf-8").splitlines()]
     assert "allowable rate limit" in log[0]["error"]
     assert [entry["interval_s"] for entry in log] == [1.7, 2.2, 2.2]

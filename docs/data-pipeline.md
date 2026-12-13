@@ -126,6 +126,8 @@ Catalogue references come from the title with parenthesised text removed, then f
 Pilot results (classifier 1.1): Mozart 840 works, 2,973 parts, 3 collections, 870 arrangements, 405 versions, 450 noise; Elgar 172, 362, 3, 214, 9, 41; Khachaturian 138, 275, 1, 31, 4, 16.
 
 ### 6.4 Matching v2 (`phony-data match`, implemented)
+This section describes matcher 1.0 as frozen at git tag `matcher-frozen-pilot`; 6.6 lists what matcher 1.1 changed (main entity instead of the version chain, scoring rule, grouped entries, authoritative references, removed rules).
+
 Inputs: the normalized partition and the classified MusicBrainz works of one composer. Output `data/build/musicbrainz/matched/<composer_id>.json`, skipped when both inputs and the matcher code are unchanged. `phony-data report-matching` writes `data/build/reports/matching.{json,md}`: per-composer counts, tiers, the comparison with the v1 baseline and the review list.
 
 Candidates are the composer's own classified works. Each tier builds a pool; vetoes remove candidates; filters and tie-breaks narrow the rest; the first tier that leaves an answer decides.
@@ -170,13 +172,89 @@ Samples drawn (seed 20261213): `heldout1`, 337 entries: 240 of the 1 660 tier-1 
 | number_within_catalogue | 0 / 1 (all) | 95% | not certifiable before the 49 |
 
 Pilot composers (used for tuning, indicative): 0 errors in 60, which shows how much the rules were fitted to them. Error families on the held-out set:
-1. Versions named by scoring (16, Pärt, plus one Schubert): Open Opus lists versions such as "Fratres, for cello and piano"; the matcher strips the scoring clause and lands on the main entity, against the version rule.
+1. Versions named by scoring (15, Pärt): Open Opus lists versions such as "Fratres, for cello and piano"; the matcher strips the scoring clause and lands on the main entity, against the version rule. One Schubert entry ("Die Nacht, D. 983c") missed MusicBrainz "D. 983C" because Deutsch numbers keep their case, and landed by title on another "Die Nacht".
 2. Catalogue reference found only on a part (5, Bach): "Prélude no. 9 en Mi majeur, BWV 878" names a movement of a Prelude and Fugue; tier 1 vetoes the part, then tiers 3 and 4 match a different work without any number ("Preludio E-Dur").
 3. Open Opus entries grouping several works (3, Bach): "BWV 604; 697; 722" lands on the first work.
 4. Main entity versus version (2, Bach): BWV 1080 landed on the 1742 autograph (BWV 1080.1) instead of the main "Die Kunst der Fuge"; BWV 732 landed on BWV 732.1 (formerly 732a) instead of 732.2 (formerly 732).
 5. Under-specified entries matched on form and key (3, Bach): "Sonata in G minor", "Prelude in C major, BWV deest" (landed on BWV 870a), and a single Adagio landing on the whole oboe concerto BWV 1059R.
 
 **Throttling (2026-12-13).** In the first download 91 of 212 requests (43%) got 503, 38 to 48% per one-minute window at 1.2 s spacing. Every 503 whose body was logged reads "The MusicBrainz web server is currently busy", the overload answer, not the rate-limit answer. Widening the interval did not help: at 6 s the rate rose to 78%. Changes: the interval counts from the end of the previous request; each 429/503 widens it by 0.5 s up to 6 s for the rest of the run; the backoff is exponential from 2 s with `Retry-After` as a floor, capped at 120 s, over 8 attempts; the log records the answer's text and the interval; `phony-data request-stats` reports the throttled rate per window.
+
+### 6.6 Matcher 1.1 (decisions after the held-out measurement, 2026-12-13)
+These changes were tuned on the held-out set, which therefore no longer certifies anything; every tier is measured again on a sample of the 49 other priority composers (10.3).
+- **Version rule (Elie, rule 3).** Works linked by revision, other-version, arrangement or orchestration form a lineage. A generic Open Opus entry takes the lineage's main entity: the member with most structure (children plus incoming links), then the original, then a work over a version; an arrangement is never the main entity. This replaces the "keep the original" filter and the `version_choice` flag. Applied: K. 550 now lands on 724cdab2 (2nd version, with clarinets, the entity carrying the arrangements) instead of the first version; BWV 1080 on "Die Kunst der Fuge" (e562bb8c) instead of the 1742 autograph; K. 80, K. 345, BWV 4, 21, 58, 66, 245 and 815 likewise on their main entity. A version entity is not penalised as a class once it is the main entity.
+- **Version named by scoring.** An Open Opus scoring clause (", for cello and piano") is reduced to its words (singular, "chorus" = "choir", without "and/for/or/the/with"); a candidate's scoring comes from a disambiguation starting with "for", else from its title. Exactly one equal candidate: it is chosen (Fratres for violin and piano, for string quartet, for violin, string orchestra and percussion; Psalom for string orchestra; Stabat Mater for choir and string orchestra). None equal while some candidate states a scoring: `version_unresolved`, ambiguous (Fratres for cello and piano or for strings and percussion, Summa for strings, the trombone version of An den Wassern zu Babel, which MusicBrainz lacks). This withholds a few entries a reader would call generic (Mozart K. 375 "Serenade for Winds", sextet and octet versions; Elgar op. 34, op. 43, op. 11): a missing link is preferred to a doubtful one.
+- **Bach renumbering.** A MusicBrainz disambiguation "former BWV X" replaces the decimal BWV³ number by X for matching ("BWV 732.1, former BWV 732a" answers to BWV 732a; BWV 732.2 to BWV 732). "Formerly attributed to …" is ignored.
+- **Grouped entries.** An Open Opus entry naming several works of the same catalogue ("BWV 604; 697; 722", "D. 600; D. 610") stays unlinked (`grouped_entry`) when the chosen work lacks one of the numbers and MusicBrainz holds that number on an unrelated work. Numbers MusicBrainz does not know do not count (D. 2e and D. 993 name one fantasia).
+- **References are authoritative.** When the entry's catalogue reference is carried by one of the composer's own MusicBrainz works or parts, form, scoring and title tiers (3 to 5) are not tried: "Prélude no. 9 en Mi majeur, BWV 878" stays `reference_in_part_only` instead of landing on an unnumbered "Preludio E-Dur".
+- **Removed (rule 4).** `instrument_filter` (made redundant by the scoring rule, 0 uses), the `instrument_conflict` review flag (unreachable: the conflict always withholds) and the `reference_elsewhere` flag (unreachable). Kept although rare: tier 2 `number_within_catalogue` (1 use; needed where collection items carry no opus number, as in many Chopin or Beethoven sets), `sub_number_conflict` (6 uses in tiers 1 to 4, counted by instrumentation), the tier-5 `ordinal_conflict` and `form_conflict` vetoes (4 and 57 uses, invisible in the output because tier-5 rejections are not stored), `tailed_titles_dropped` (0 uses; for orphan movements, frequent in Handel and Vivaldi).
+- **Known limits.** Versions named without "for" ("L'Abbé Agathon, soloists, chorus and orchestra") still land on the main entity. Deutsch numbers keep their case, so Open Opus "D. 983c" misses MusicBrainz "D. 983C" and lands by title with `reference_unconfirmed` (review). Entries without number matched on form and key alone (Bach "Sonata in G minor") are wrong more often than right; see the acceptance policy.
+- **Open Opus inconsistencies.** "Vor deinen Thron tret ich hiermit, BWV 668a" and "Wenn wir in höchsten Nöten sein, BWV 668" carry swapped numbers; the matcher follows the numbers. Listed for G3.
+
+Effect on the gold sets (tuning data now, indicative): held-out 29 errors → 5 wrong, 17 withheld, 7 corrected, 4 correct answers withheld; pilot 60/60 unchanged. Remaining held-out errors: L'Abbé Agathon (tier 5, clean), Die Nacht (tier 5, review), three Bach tier-4 entries (two clean, one review).
+
+**Provisional acceptance policy (until the validation on the 49).** A link is automatic when the entry is matched, carries no review flag, and comes from tier 1, 2 or 5. Tiers 3 and 4 always go to review (8 of 9 wrong on the held-out set before the changes, 2 of 3 still wrong after). On the six composers: 2 734 entries, 2 284 automatic links, 268 entries to review, the rest unmatched.
+
+Rule usage on the six composers (matcher 1.1, entries where the rule applied; vetoes counted from stored rejections, tiers 1 to 4):
+
+| Group | Rule | Total | Mozart | Elgar | Khachaturian | Bach | Schubert | Pärt |
+|---|---|---|---|---|---|---|---|---|
+| tier | catalogue_reference | 2356 | 548 | 79 | 4 | 898 | 823 | 4 |
+| tier | number_within_catalogue | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
+| tier | form_ordinal_scoring | 4 | 0 | 1 | 2 | 0 | 1 | 0 |
+| tier | form_key_scoring | 19 | 0 | 0 | 8 | 9 | 2 | 0 |
+| tier | title_similarity | 168 | 1 | 50 | 11 | 15 | 3 | 88 |
+| veto | not_credited_as_composer | 44 | 7 | 1 | 0 | 35 | 1 | 0 |
+| veto | noise | 511 | 118 | 9 | 0 | 352 | 32 | 0 |
+| veto | ancestor_noise | 10 | 3 | 0 | 0 | 7 | 0 | 0 |
+| veto | arrangement | 487 | 84 | 19 | 2 | 303 | 79 | 0 |
+| veto | version_by_other_hand | 36 | 25 | 2 | 0 | 5 | 4 | 0 |
+| veto | ancestor_arrangement | 15 | 2 | 2 | 0 | 9 | 2 | 0 |
+| veto | ancestor_version_by_other_hand | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
+| veto | part_type | 779 | 355 | 35 | 8 | 242 | 136 | 3 |
+| veto | reference_conflict | 13 | 1 | 0 | 0 | 8 | 4 | 0 |
+| veto | sub_number_conflict | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| veto | ordinal_conflict | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| veto | form_conflict | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| exception | own_arrangement | 29 | 11 | 0 | 0 | 14 | 0 | 4 |
+| filter | kept_enclosing | 46 | 17 | 2 | 1 | 20 | 6 | 0 |
+| filter | main_entity | 64 | 15 | 8 | 0 | 31 | 4 | 6 |
+| filter | version_by_scoring | 12 | 1 | 2 | 0 | 1 | 1 | 7 |
+| filter | preferred_class | 22 | 5 | 1 | 0 | 11 | 4 | 1 |
+| filter | form_filter | 16 | 10 | 0 | 0 | 3 | 3 | 0 |
+| tie-break | key | 1 | 0 | 0 | 0 | 0 | 1 | 0 |
+| tie-break | extended_titles_dropped | 151 | 7 | 0 | 0 | 144 | 0 | 0 |
+| tie-break | untailed_title | 10 | 4 | 0 | 0 | 6 | 0 | 0 |
+| tie-break | tailed_titles_dropped | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| tie-break | title_similarity | 25 | 6 | 1 | 1 | 17 | 0 | 0 |
+| tie-break | musicbrainz_duplicates | 10 | 3 | 2 | 0 | 5 | 0 | 0 |
+| withhold | title_mismatch | 4 | 1 | 1 | 2 | 0 | 0 | 0 |
+| withhold | ordinal_conflict | 7 | 7 | 0 | 0 | 0 | 0 | 0 |
+| withhold | instrument_conflict | 2 | 1 | 0 | 0 | 1 | 0 | 0 |
+| withhold | key_conflict | 2 | 1 | 0 | 1 | 0 | 0 | 0 |
+| withhold | several_candidates | 19 | 4 | 0 | 1 | 10 | 4 | 0 |
+| withhold | insufficient_margin | 18 | 0 | 0 | 2 | 11 | 0 | 5 |
+| withhold | version_unresolved | 18 | 1 | 4 | 0 | 0 | 0 | 13 |
+| withhold | grouped_entry | 20 | 0 | 0 | 0 | 19 | 1 | 0 |
+| fallback | reference_in_part_only | 60 | 3 | 0 | 0 | 54 | 3 | 0 |
+| fallback | part_only_candidates | 4 | 0 | 0 | 0 | 3 | 1 | 0 |
+| fallback | only_other_hand_candidates (tiers 1-4) | 18 | 8 | 0 | 0 | 10 | 0 | 0 |
+| fallback | only_other_hand_candidates (tier 5) | 7 | 0 | 4 | 0 | 3 | 0 | 0 |
+| review | duplicate_landing | 50 | 18 | 4 | 0 | 6 | 18 | 4 |
+| review | form_differs | 41 | 12 | 1 | 0 | 24 | 4 | 0 |
+| review | key_conflict | 4 | 2 | 1 | 0 | 0 | 1 | 0 |
+| review | reference_unconfirmed | 4 | 1 | 1 | 0 | 0 | 2 | 0 |
+
+### 6.7 Retrieval strategy and volume (steps 7 and 8)
+- **Sizing** (`phony-data size --priority`): the 55 priority composers hold 80 019 MusicBrainz works in 827 pages of 100. Six are cached and complete (Mozart, Elgar, Khachaturian, Bach, Schubert, Pärt). The 49 others: **61 577 works, 639 page requests**. Largest: Handel 55 pages, Vivaldi 45, Haydn 40, Beethoven 31, Verdi 25.
+- **Extra includes test** (one request, Bach page 0, `series-rels url-rels`): 37 of 100 works belong to a catalogue series carrying the number as a structured attribute (e.g. series "Bach-Werke-Verzeichnis", number "BWV Anh. 74"), an independent source of catalogue numbers; `url-rels` bring IMSLP (21), bach-digital work-list entries (7), Wikidata (4) and AllMusic links, useful for enrichment, not for matching. Same pages, so no extra request; only larger answers.
+- **Strategies compared.**
+  - API browse by artist, 100 per page (current code, resumable, per-composer manifests): 639 requests for the 49; at the observed 1.8 attempts per success about 1 150 HTTP calls, between about 15 minutes (quiet server) and 2 hours (busy server, 6 s spacing plus backoff).
+  - JSON dumps (data.metabrainz.org, latest 2026-12-12): `work.tar.xz` is 661 MB compressed, one download, no rate limit, every work of every composer at one date; needs new streaming code, many GB once decompressed, and a check that its relationships match the API's.
+  - Selective retrieval per Open Opus entry: one search per entry, several thousand requests and weaker evidence; rejected.
+  - Cache reuse: the six cached composers are kept as they are.
+  - Recommendation: API browse with `aliases artist-rels work-rels series-rels url-rels` for the 49 (no extra request), resumable, preferably at a quiet hour; JSON dumps as fallback if the busy rate stays near 50%, and for any later extension to the 165 other composers.
+- **Spacing retained (rule 5).** Every logged 503 reads "server busy"; the throttled share did not fall with spacing (43% at 1.2 s from request start, 56% at 1.2 to 2.9 s, 48% at 3 to 4.9 s, 49% at 5 to 6 s over 320 requests), so it reflects MusicBrainz load, not our rate. Retained for the bulk download: start at 1.2 s between the end of one request and the next (MusicBrainz allows one per second), plus 0.5 s per 429/503 up to 6 s for the rest of the run, exponential backoff 2 s to 120 s with `Retry-After` as a floor, 8 attempts, a failed composer skipped and resumed on the next run. `phony-data request-stats` gives the rate per window.
 
 ## 7. Data model (target)
 - Identifiers are deterministic UUIDv5 values derived only from source keys (for example `openopus:work:<id>`), never from enrichment results. Every Open Opus entry keeps its identifier forever.
@@ -192,10 +270,10 @@ Adding a composer requires no re-download of existing catalogues, no reprocessin
 2. Normalization v2 of the whole Open Opus catalogue — done.
 3. Local classification of the MusicBrainz entries already downloaded — done.
 4. Matching v2 — done (precision measured in step 6).
-5. Targeted pilot extension (Bach, Schubert, Pärt).
-6. Precision measurement and validation.
-7. Comparison of MusicBrainz retrieval strategies.
-8. Request-volume estimate for the 55 composers.
+5. Targeted pilot extension (Bach, Schubert, Pärt) — done (6.5).
+6. Precision measurement and validation — measured on the held-out composers (6.5); matcher 1.1 (6.6) to be validated on the 49.
+7. Comparison of MusicBrainz retrieval strategies — done (6.7).
+8. Request-volume estimate for the 55 composers — done (6.7).
 9. Download and enrichment of the 55 priority catalogues.
 10. Careful duplicate resolution.
 11. Final catalogue for the 220 composers.
@@ -253,7 +331,7 @@ uv run phony-data compare-normalization    # v1 to v2 comparison report
 uv run phony-data classify                 # classify cached MusicBrainz works of the 55 (skips unchanged)
 uv run phony-data match                    # match Open Opus entries to classified works (skips unchanged)
 uv run phony-data report-matching          # matching report with v1 comparison and review list
-uv run phony-data size --composer 87       # count a composer's MusicBrainz works (one request)
+uv run phony-data size --priority          # count each priority composer's MusicBrainz works (one request each, resumable)
 uv run phony-data fetch --composer 87      # download a composer's works into the raw cache (resumable)
 uv run phony-data precision-sample --name dev1 --composer 87 --total 200 --seed 1  # sample and packets
 uv run phony-data precision-score --name dev1  # score against decisions/precision/dev1.json

@@ -19,6 +19,7 @@ from phony_data.musicbrainz.client import (
     user_agent,
 )
 from phony_data.musicbrainz.fetch import fetch_catalogue, size
+from phony_data.musicbrainz.traffic import windows
 from phony_data.paths import Paths
 
 CONTACT = "phony-tests@example.org"
@@ -97,7 +98,7 @@ def test_requests_are_spaced_and_logged(tmp_path: Path, mozart_works: list[dict[
     client = _client(tmp_path, server)
     client.get_json(browse_url("artist", BASE_INCLUDES, 0, 1))
     client.get_json(browse_url("artist", BASE_INCLUDES, 1, 1))
-    assert server.time.sleeps == [0.9]
+    assert server.time.sleeps == [1.2]
     assert all(headers["User-Agent"] == user_agent(CONTACT) for _, headers in server.calls)
     log = [json.loads(line) for line in (tmp_path / "requests.jsonl").read_text(encoding="utf-8").splitlines()]
     assert [entry["status"] for entry in log] == [200, 200]
@@ -111,6 +112,27 @@ def test_retry_after_is_honoured(tmp_path: Path, mozart_works: list[dict[str, An
     assert 7.0 in server.time.sleeps
     log = [json.loads(line) for line in (tmp_path / "requests.jsonl").read_text(encoding="utf-8").splitlines()]
     assert [(entry["status"], entry["backoff_s"]) for entry in log] == [(503, 7.0), (200, None)]
+
+
+def test_throttling_widens_the_interval_and_logs_the_reason(tmp_path: Path, mozart_works: list[dict[str, Any]]) -> None:
+    busy = Response(503, {"Retry-After": "1"}, b"<html> Your requests are exceeding the allowable rate limit </html>")
+    server = FakeMusicBrainz(mozart_works, FakeTime(), failures=[busy, busy])
+    client = _client(tmp_path, server)
+    client.get_json(browse_url("artist", BASE_INCLUDES, 0, 1))
+    assert client.min_interval == pytest.approx(2.2)
+    log = [json.loads(line) for line in (tmp_path / "requests.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert "allowable rate limit" in log[0]["error"]
+    assert [entry["interval_s"] for entry in log] == [1.7, 2.2, 2.2]
+    assert windows(log, 5)[0]["throttled"] == 2
+
+
+def test_interval_never_exceeds_its_ceiling(tmp_path: Path, mozart_works: list[dict[str, Any]]) -> None:
+    busy = Response(503, {"Retry-After": "0"}, b"")
+    server = FakeMusicBrainz(mozart_works, FakeTime(), failures=[busy] * 5)
+    client = _client(tmp_path, server)
+    client.max_interval = 2.0
+    client.get_json(browse_url("artist", BASE_INCLUDES, 0, 1))
+    assert client.min_interval == 2.0
 
 
 def test_client_errors_are_not_retried(tmp_path: Path, mozart_works: list[dict[str, Any]]) -> None:

@@ -1,4 +1,5 @@
 import argparse
+import json
 from collections.abc import Callable, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -9,11 +10,11 @@ from phony_data.catalogue import Registry
 from phony_data.composers import load_identities
 from phony_data.config import load_priority
 from phony_data.jsonio import read_json, write_json
-from phony_data.musicbrainz import fetch, precision
+from phony_data.musicbrainz import fetch, precision, traffic
 from phony_data.musicbrainz import report as musicbrainz_report
 from phony_data.musicbrainz import stage as musicbrainz_stage
 from phony_data.musicbrainz.cache import BASE_INCLUDES, signature_directory
-from phony_data.musicbrainz.client import Client, load_contact
+from phony_data.musicbrainz.client import MIN_INTERVAL, Client, load_contact
 from phony_data.openopus import load_catalogue
 from phony_data.paths import Paths
 
@@ -130,17 +131,29 @@ def _includes(args: argparse.Namespace) -> tuple[str, ...]:
     return (*BASE_INCLUDES, *(args.include or []))
 
 
-def _client(paths: Paths) -> Client:
-    return Client(load_contact(paths.root), paths.stage("logs") / "musicbrainz_requests.jsonl")
+def _requests_log(paths: Paths) -> Path:
+    return paths.stage("logs") / "musicbrainz_requests.jsonl"
+
+
+def _client(paths: Paths, interval: float) -> Client:
+    return Client(load_contact(paths.root), _requests_log(paths), min_interval=interval)
+
+
+def _selected(args: argparse.Namespace, paths: Paths) -> list[str]:
+    if args.priority:
+        return list(load_priority(paths.priority_composers).composer_ids)
+    if not args.composer:
+        raise SystemExit("Give --composer or --priority")
+    return list(args.composer)
 
 
 def _size(args: argparse.Namespace, paths: Paths) -> int:
     identities = load_identities(paths)
     includes = _includes(args)
-    client = _client(paths)
+    client = _client(paths, args.interval)
     target = paths.stage("musicbrainz") / "sizing" / f"{signature_directory(includes)}.json"
     recorded = read_json(target) if target.exists() else {}
-    for composer_id in args.composer:
+    for composer_id in _selected(args, paths):
         identity = identities[composer_id]
         sizing = fetch.size(client, identity.artist_id, includes)
         recorded[composer_id] = {
@@ -151,20 +164,36 @@ def _size(args: argparse.Namespace, paths: Paths) -> int:
             "checked_at": datetime.now(UTC).isoformat(timespec="seconds"),
         }
         print(f"size {composer_id} {identity.name}: {sizing.work_count} works, {sizing.pages} pages")
-    write_json(target, dict(sorted(recorded.items(), key=lambda item: int(item[0]))))
+        write_json(target, dict(sorted(recorded.items(), key=lambda item: int(item[0]))))
+    print(f"{client.requests} requests, final interval {client.min_interval:.1f} s")
     return 0
 
 
 def _fetch(args: argparse.Namespace, paths: Paths) -> int:
     identities = load_identities(paths)
     includes = _includes(args)
-    client = _client(paths)
-    for composer_id in args.composer:
+    client = _client(paths, args.interval)
+    for composer_id in _selected(args, paths):
         identity = identities[composer_id]
         result = fetch.fetch_catalogue(client, paths, identity.artist_id, includes)
         print(
             f"fetch {composer_id} {identity.name}: {result.status}, {result.distinct_works}/{result.work_count} works, "
             f"{result.pages_written} pages written, {result.requests} requests"
+        )
+    print(f"{client.requests} requests, final interval {client.min_interval:.1f} s")
+    return 0
+
+
+def _request_stats(args: argparse.Namespace, paths: Paths) -> int:
+    log = _requests_log(paths)
+    records = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines() if line.strip()]
+    since = datetime.fromisoformat(args.since) if args.since else None
+    rows = traffic.windows(records, args.minutes, since)
+    write_json(paths.stage("reports") / "musicbrainz_requests.json", {"minutes": args.minutes, "windows": rows})
+    for row in rows:
+        print(
+            f"{row['window_start']}  {row['requests']:4d} requests  {row['throttled']:4d} throttled "
+            f"({row['throttled_rate']:.0%})  interval max {row['interval_max_s']}"
         )
     return 0
 
@@ -192,8 +221,10 @@ def build_parser() -> argparse.ArgumentParser:
         ("fetch", _fetch, "Download a composer's MusicBrainz works into the raw cache (resumable)"),
     ):
         command = commands.add_parser(name, help=text)
-        command.add_argument("--composer", action="append", required=True, help="Open Opus composer ID (repeatable)")
+        command.add_argument("--composer", action="append", help="Open Opus composer ID (repeatable)")
+        command.add_argument("--priority", action="store_true", help="All priority composers")
         command.add_argument("--include", action="append", help="Extra MusicBrainz include, e.g. url-rels")
+        command.add_argument("--interval", type=float, default=MIN_INTERVAL, help="Starting seconds between requests")
         command.set_defaults(handler=handler)
     command = commands.add_parser("precision-sample", help="Draw a stratified sample of matches and labelling packets")
     command.add_argument("--name", required=True, help="Sample name, e.g. dev1")
@@ -205,6 +236,12 @@ def build_parser() -> argparse.ArgumentParser:
     command = commands.add_parser("precision-score", help="Score a sample against gold labels in decisions/precision")
     command.add_argument("--name", required=True, help="Sample name")
     command.set_defaults(handler=_precision_score)
+    command = commands.add_parser(
+        "request-stats", help="Throttling rate of logged MusicBrainz requests per time window"
+    )
+    command.add_argument("--minutes", type=int, default=5, help="Window length in minutes")
+    command.add_argument("--since", help="ISO time; ignore earlier requests")
+    command.set_defaults(handler=_request_stats)
     command = commands.add_parser("compare-normalization", help="Compare normalization v1 and v2")
     command.set_defaults(handler=_compare_normalization)
     return parser

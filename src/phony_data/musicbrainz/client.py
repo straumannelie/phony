@@ -14,6 +14,10 @@ from phony_data import __version__
 
 API = "https://musicbrainz.org/ws/2"
 MIN_INTERVAL = 1.2
+MAX_INTERVAL = 6.0
+INTERVAL_STEP = 0.5
+THROTTLED = frozenset({429, 503})
+REASON_LENGTH = 160
 MAX_ATTEMPTS = 6
 BASE_BACKOFF = 2.0
 TIMEOUT = 60.0
@@ -73,6 +77,11 @@ def browse_url(artist_id: str, includes: tuple[str, ...], offset: int, limit: in
     return f"{API}/work?{query}"
 
 
+def reason(body: bytes) -> str | None:
+    text = " ".join(body.decode("utf-8", errors="replace").split())
+    return text[:REASON_LENGTH] or None
+
+
 def _retry_after(headers: Mapping[str, str]) -> float | None:
     for name, value in headers.items():
         if name.lower() == "retry-after":
@@ -91,6 +100,7 @@ class Client:
     clock: Callable[[], float] = time.monotonic
     sleep: Callable[[float], None] = time.sleep
     min_interval: float = MIN_INTERVAL
+    max_interval: float = MAX_INTERVAL
     requests: int = 0
     _last: float | None = field(default=None, repr=False)
 
@@ -99,7 +109,6 @@ class Client:
             remaining = self.min_interval - (self.clock() - self._last)
             if remaining > 0:
                 self.sleep(remaining)
-        self._last = self.clock()
 
     def _log(self, record: dict[str, Any]) -> None:
         self.log_path.parent.mkdir(parents=True, exist_ok=True)
@@ -121,6 +130,7 @@ class Client:
                 response = self.transport(url, headers)
             except (urllib.error.URLError, TimeoutError, ConnectionError) as failure:
                 error = type(failure).__name__
+            self._last = self.clock()
             self.requests += 1
             status = response.status if response else None
             if response is not None and response.status == 200:
@@ -129,9 +139,12 @@ class Client:
             if response is not None and response.status not in RETRYABLE:
                 self._log(self._record(url, attempt, status, None, started=started, backoff=None))
                 raise RequestFailedError(f"MusicBrainz answered {response.status} for {url}")
+            if response is not None and response.status in THROTTLED:
+                self.min_interval = min(self.max_interval, self.min_interval + INTERVAL_STEP)
             delay = _retry_after(response.headers) if response else None
             backoff = delay if delay is not None else BASE_BACKOFF * 2 ** (attempt - 1)
-            self._log(self._record(url, attempt, status, error, started=started, backoff=backoff))
+            detail = error or (reason(response.body) if response else None)
+            self._log(self._record(url, attempt, status, detail, started=started, backoff=backoff))
             if attempt < MAX_ATTEMPTS:
                 self.sleep(backoff)
         raise RequestFailedError(f"MusicBrainz request failed after {MAX_ATTEMPTS} attempts: {url}")
@@ -147,4 +160,5 @@ class Client:
             "error": error,
             "duration_ms": round((self.clock() - started) * 1000),
             "backoff_s": backoff,
+            "interval_s": self.min_interval,
         }

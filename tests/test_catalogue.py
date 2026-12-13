@@ -188,6 +188,8 @@ def test_opus_and_kochel_letters_ignore_case() -> None:
     assert canonical_number("opus", "82A") == canonical_number("opus", "82a")
     assert canonical_number("kochel", "33B") == canonical_number("kochel", "33b")
     assert canonical_number("twv", "55:A4") != canonical_number("twv", "55:a4")
+    assert canonical_number("hoboken", "IV:Es1") != canonical_number("hoboken", "IV:es1")
+    assert canonical_number("deutsch", "936A") != canonical_number("deutsch", "936a")
 
 
 def test_kochel_numbers_joined_by_plus(registry: Registry) -> None:

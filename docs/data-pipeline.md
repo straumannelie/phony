@@ -82,6 +82,19 @@ Double Köchel numbering (`K.80` against `K. 73f/80`); completions (`K.386`); a 
 
 Near-homonyms not selected: C.P.E. Bach (192), J.C. Bach (109), Alessandro Scarlatti (65), Johann Strauss Jr (165), Webern (6). Fourteen priority composers have no parsed reference (Bruckner and Wagner gained some in v2); for them matching rests on titles.
 
+## 5b. Lighter V1 (Elie, 2026-12-15, answers at G1)
+The data milestone is cut down to reach the application quickly. This section overrides older plans where they differ.
+1. **Matcher frozen.** Matcher 1.1 is tagged `matcher-1.1` and no longer changes, except for a real bug (crash or massive systematic error), followed by a new check.
+2. **Download.** The 49 remaining priority composers are downloaded with `aliases artist-rels work-rels series-rels url-rels`.
+3. **Export contract for the app** (section 6.8): composers, works split by composer, a search index, a redirect table for merged duplicates. A work's permanent identifier is its Open Opus ID. Every enriched field is nullable from the start (movements, composition, form, key, instruments, alternative titles). The export folder is generated and ignored by git.
+4. **Link acceptance.** Only tier 1 (catalogue reference) without a review flag is linked. Other tiers are not linked; there is no review queue, but their candidates are kept in a file for later. Quick check: 100 random tier-1 links among the 49, verified on the MusicBrainz records; at most 2 errors means accepted. Otherwise restrict to numbers confirmed by a MusicBrainz series and check again; if that fails too, stop and ask Elie. No statistical bound.
+5. **Enrichment of linked works only:** ordered movements; composition date or period; MusicBrainz work type for the form; key (if sources contradict, the field stays empty and the conflict is recorded); instruments from titles and the ensemble convention (validated as it is); MusicBrainz alternative titles for search; structured catalogue numbers from series; IMSLP and Wikidata links stored but not used. Nothing else, no additional source.
+6. **BWV 668 / 668a** are not linked (Open Opus swaps their numbers).
+7. **Duplicates.** Merge only groups with a distinctive title (catalogue number or proper name), identical on title, subtitle and genre, without contrary evidence. Generic titles ("Toccata for keyboard") are excluded. A merge is a reversible redirect; nothing is deleted.
+8. **Overrides.** `decisions/overrides.toml`, versioned and applied as the last step: link, unlink, merge, unmerge, set a field with its source.
+9. **Dropped for V1:** formal precision measurement (10.3), new rules, Wikidata instrumentation, PostgreSQL (moved to the Supabase step), detailed report.
+10. **Then:** classification and matching of the 49, the check of item 4, enrichment, a new export, and a short report in a README section (counts, coverage per field for the 55 and the 165, check result, known limits, commands). Stop there; the frontend starts in a new session.
+
 ## 6. Stages
 
 ### 6.1 Normalization v2 (`phony-data normalize`, implemented)

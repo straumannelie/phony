@@ -1,6 +1,6 @@
 # Phony
 
-Private, mobile-first classical-music discovery journal (Letterboxd-like) for Elie. Current milestone: data engineering (`docs/data-pipeline.md`, roadmap section 9). The frontend milestone (`docs/product.md`) starts only after Elie's go at gate G4.
+Private, mobile-first classical-music discovery journal (Letterboxd-like) for Elie. Current milestone: data engineering, cut down to a lighter V1 on 2026-12-15 (`docs/data-pipeline.md` section 5b overrides older plans). The frontend milestone (`docs/product.md`) starts in a new session after the V1 export and README report.
 
 ## Non-negotiable rules
 - Talk to Elie in French. Code, docs, commit messages and application data in English.
@@ -12,6 +12,12 @@ Private, mobile-first classical-music discovery journal (Letterboxd-like) for El
 - No secrets, personal configuration or absolute home paths in git. The MusicBrainz contact comes from `PHONY_CONTACT` (environment or the ignored `.env`).
 - No external side effects: no push, no cloud project, no deployment, no sign-up. Ask before installing system-level software.
 - Report honestly which checks ran and their results.
+
+## Lighter V1 (2026-12-15)
+- Matcher 1.1 is frozen at tag `matcher-1.1`; change it only for a real bug, then check again.
+- Only tier-1 links without a review flag are accepted; other candidates are kept in a file, unlinked.
+- The app reads the generated export (contract in `docs/data-pipeline.md` 6.8); a work's permanent ID is its Open Opus ID; enriched fields are nullable.
+- Human corrections go to `decisions/overrides.toml`, applied last.
 
 ## Gates (stop and ask, briefly, in French)
 G1 before the bulk MusicBrainz download; G2 before installing system software (PostgreSQL, Docker…); G3 for musical judgement calls, batched; G4 final report before any frontend work.

@@ -1,0 +1,1801 @@
+# One nationality per composer for the app export (docs/data-pipeline.md 6.8).
+# value: an English demonym. source: wikipedia_first_sentence (adjective of the first sentence of the
+# Wikipedia biography) or wikidata_description, checked against Wikidata citizenships (evidence).
+# status: clear (sources agree), to_decide (proposal, exported as null until Elie decides), decided.
+
+[[composer]]
+id = "108"
+name = "George Antheil"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American avant-garde composer, pianist, author and inventor (1900–1959); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "19"
+name = "Samuel Barber"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer (1910-1981); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "125"
+name = "Béla Bartók"
+nationality = "Hungarian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Hungarian; Wikidata description: Hungarian composer and pianist (1881–1945); citizenships: Hungary, United States"
+status = "clear"
+
+[[composer]]
+id = "103"
+name = "Arnold Bax"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English; Wikidata description: English composer, poet, and author (1883–1953); citizenships: United Kingdom"
+status = "clear"
+
+[[composer]]
+id = "210"
+name = "Alban Berg"
+nationality = "Austrian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Austrian; Wikidata description: Austrian composer (1885–1935); citizenships: Cisleithania, Austria"
+status = "clear"
+
+[[composer]]
+id = "135"
+name = "Leonard Bernstein"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American conductor and composer (1918–1990); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "106"
+name = "Ernest Bloch"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Swiss-born American; Wikidata description: American composer (1880-1959); citizenships: Switzerland, United States"
+status = "to_decide"
+note = "Wikipedia \"Swiss-born American\", Wikidata description \"American\"; nationality by adoption, as the sources put it"
+
+[[composer]]
+id = "153"
+name = "Joly Braga Santos"
+nationality = "Portuguese"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Portuguese; Wikidata description: Portuguese composer (1924-1988); citizenships: Portugal"
+status = "clear"
+
+[[composer]]
+id = "169"
+name = "Benjamin Britten"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English; Wikidata description: English composer, conductor, and pianist (1913-1976); citizenships: United Kingdom"
+status = "clear"
+
+[[composer]]
+id = "159"
+name = "Camargo Guarnieri"
+nationality = "Brazilian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Brazilian; Wikidata description: Brazilian composer (1907–1993); citizenships: Brazil"
+status = "clear"
+
+[[composer]]
+id = "174"
+name = "Carlos Chávez"
+nationality = "Mexican"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Mexican; Wikidata description: Mexican composer (1899-1978); citizenships: Mexico"
+status = "clear"
+
+[[composer]]
+id = "170"
+name = "Aaron Copland"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer, composition teacher, writer, and conductor (1900-1990); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "91"
+name = "Maurice Duruflé"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer and organist; citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "37"
+name = "Manuel de Falla"
+nationality = "Spanish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Spanish; Wikidata description: Spanish composer (1876–1946); citizenships: Spain"
+status = "clear"
+
+[[composer]]
+id = "136"
+name = "George Gershwin"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer and pianist (1898–1937); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "32"
+name = "Alberto Ginastera"
+nationality = "Argentine"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Argentine; Wikidata description: Argentine composer (1916-1983); citizenships: Argentina"
+status = "clear"
+
+[[composer]]
+id = "99"
+name = "Percy Grainger"
+nationality = "Australian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Australian-born; Wikidata description: Australian-born composer, arranger and pianist (1882–1961); citizenships: Australia, United States"
+status = "to_decide"
+note = "Wikipedia and Wikidata \"Australian-born\" only; citizenships Australia and United States"
+
+[[composer]]
+id = "42"
+name = "Howard Hanson"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer, conductor, educator and music theorist (1896–1981); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "201"
+name = "Roy Harris"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer (1898-1979); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "154"
+name = "Paul Hindemith"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German and American; Wikidata description: German composer (1895–1963); citizenships: Germany, West Germany, United States"
+status = "to_decide"
+note = "Wikipedia \"German and American\", Wikidata description \"German\"; the first-named and the description agree"
+
+[[composer]]
+id = "158"
+name = "Vagn Holmboe"
+nationality = "Danish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Danish; Wikidata description: Danish composer (1909-1996); citizenships: Kingdom of Denmark"
+status = "clear"
+
+[[composer]]
+id = "200"
+name = "Arthur Honegger"
+nationality = "Swiss"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Swiss; Wikidata description: Swiss composer (1892-1955); citizenships: Switzerland, France"
+status = "clear"
+
+[[composer]]
+id = "122"
+name = "Jacques Ibert"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer; citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "217"
+name = "Charles Ives"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American modernist composer (1874–1954); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "63"
+name = "Dmitry Kabalevsky"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Soviet; Wikidata description: composer, conductor (music), pianist, music teacher; citizenships: Russian Empire, Russian Socialist Federative Soviet Republic, Soviet Union"
+status = "to_decide"
+note = "Wikipedia \"Soviet\"; citizenships Russian Empire, Russian SFSR, Soviet Union; Soviet is a state, not a nationality"
+
+[[composer]]
+id = "218"
+name = "Aram Khachaturian"
+nationality = "Armenian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Soviet Armenian; Wikidata description: Soviet Armenian composer (1903–1978); citizenships: Soviet Union"
+status = "to_decide"
+note = "Wikipedia and Wikidata description \"Soviet Armenian\"; citizenship Soviet Union"
+
+[[composer]]
+id = "34"
+name = "Zoltán Kodály"
+nationality = "Hungarian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Hungarian; Wikidata description: Hungarian composer, ethnomusicologist, pedagogue (1882–1967); citizenships: Hungary"
+status = "clear"
+
+[[composer]]
+id = "7"
+name = "Erich Wolfgang Korngold"
+nationality = "Austrian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Austrian; Wikidata description: Austrian-born American composer and conductor (1897–1957); citizenships: Austria, United States"
+status = "to_decide"
+note = "Wikipedia \"Austrian\"; Wikidata description \"Austrian-born American\""
+
+[[composer]]
+id = "119"
+name = "Fernando Lopes-Graça"
+nationality = "Portuguese"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Portuguese; Wikidata description: Portuguese composer (1906–1994); citizenships: Portugal"
+status = "clear"
+
+[[composer]]
+id = "11"
+name = "Bohuslav Martinů"
+nationality = "Czech"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Czech; Wikidata description: Czech composer (1890–1959); citizenships: United States, Cisleithania, Czechoslovakia"
+status = "clear"
+
+[[composer]]
+id = "150"
+name = "Olivier Messiaen"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer, organist and ornithologist (1908–1992); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "64"
+name = "Francisco Mignone"
+nationality = "Brazilian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Brazilian; Wikidata description: Brazilian composer (1897–1986); citizenships: Brazil"
+status = "clear"
+
+[[composer]]
+id = "121"
+name = "Darius Milhaud"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer (1892–1974); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "164"
+name = "Ernest Moeran"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Anglo-Irish; Wikidata description: English composer (1894-1950); citizenships: United Kingdom"
+status = "to_decide"
+note = "Wikipedia \"Anglo-Irish\", Wikidata description \"English\"; citizenship United Kingdom"
+
+[[composer]]
+id = "93"
+name = "Carl Orff"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer (1895–1982); citizenships: German Reich, Germany"
+status = "clear"
+
+[[composer]]
+id = "40"
+name = "Astor Piazzolla"
+nationality = "Argentine"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Argentine; Wikidata description: Argentine tango composer, bandoneon player and arranger; citizenships: Argentina"
+status = "clear"
+
+[[composer]]
+id = "202"
+name = "Francis Poulenc"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer and pianist (1899–1963); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "185"
+name = "Sergei Prokofiev"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Russian; Wikidata description: Russian and Soviet pianist, composer and conductor (1891–1953); citizenships: Russian Empire, Soviet Union"
+status = "to_decide"
+note = "Wikipedia \"Russian\", Wikidata description \"Russian and Soviet\""
+
+[[composer]]
+id = "215"
+name = "Joaquín Rodrigo"
+nationality = "Spanish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Spanish; Wikidata description: Spanish composer, best known for his Concierto de Aranjuez (1901–1999); citizenships: Spain"
+status = "clear"
+
+[[composer]]
+id = "62"
+name = "Arnold Schoenberg"
+nationality = "Austrian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Austrian and American; Wikidata description: Austrian-Jewish American composer (1874-1951); citizenships: Austria, United States, Austria–Hungary, Germany"
+status = "to_decide"
+note = "Wikipedia \"Austrian and American\", Wikidata description \"Austrian-Jewish American\"; first-named"
+
+[[composer]]
+id = "24"
+name = "William Schuman"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer and arts administrator (1910-1992); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "46"
+name = "Dmitri Shostakovich"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Soviet-era Russian; Wikidata description: Soviet composer and pianist (1906-1975); citizenships: Russian Empire, Soviet Union"
+status = "to_decide"
+note = "Wikipedia \"Soviet-era Russian\", Wikidata description \"Soviet\""
+
+[[composer]]
+id = "190"
+name = "Igor Stravinsky"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Russian; Wikidata description: Russian, French, and American composer (1882–1971); citizenships: France, Russian Empire, United States, Switzerland"
+status = "clear"
+
+[[composer]]
+id = "13"
+name = "Michael Tippett"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English; Wikidata description: English composer (1905-1996); citizenships: United Kingdom"
+status = "clear"
+
+[[composer]]
+id = "22"
+name = "Edgard Varèse"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French and American; Wikidata description: French composer (1883-1965); citizenships: France"
+status = "to_decide"
+note = "Wikipedia \"French and American\"; Wikidata description \"French\" and citizenship France only"
+
+[[composer]]
+id = "55"
+name = "Heitor Villa-Lobos"
+nationality = "Brazilian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Brazilian; Wikidata description: Brazilian composer (1887–1959); citizenships: Brazil"
+status = "clear"
+
+[[composer]]
+id = "44"
+name = "William Walton"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English; Wikidata description: English composer (1902–1983); citizenships: United Kingdom"
+status = "clear"
+
+[[composer]]
+id = "6"
+name = "Anton Webern"
+nationality = "Austrian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Austrian; Wikidata description: Austrian composer and conductor; citizenships: Austria"
+status = "clear"
+
+[[composer]]
+id = "131"
+name = "Kurt Weill"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German-born American; Wikidata description: German composer (1900–1950); citizenships: Germany, United States"
+status = "to_decide"
+note = "Wikipedia \"German-born American\" (Wikidata description \"German\"); same reading as Bloch"
+
+[[composer]]
+id = "149"
+name = "John Adams"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer (born 1947); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "130"
+name = "Thomas Adès"
+nationality = "British"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: British; Wikidata description: British composer, pianist and conductor; citizenships: United Kingdom"
+status = "clear"
+
+[[composer]]
+id = "144"
+name = "John Corigliano"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer (born 1938); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "81"
+name = "Michael Daugherty"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer, pianist, and teacher; citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "27"
+name = "Tomaso Albinoni"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer and violinist (1671–1751); citizenships: Republic of Venice"
+status = "clear"
+
+[[composer]]
+id = "87"
+name = "Johann Sebastian Bach"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer (1685–1750); citizenships: Duchy of Saxe-Eisenach, Holy Roman Empire"
+status = "clear"
+
+[[composer]]
+id = "47"
+name = "Heinrich Franz von Biber"
+nationality = "Austrian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Czech-Austrian; Wikidata description: Bohemian-Austrian composer and violinist (1644–1704); citizenships: -"
+status = "to_decide"
+note = "Wikipedia \"Czech-Austrian\", Wikidata description \"Bohemian-Austrian\"; no citizenship; common part Austrian"
+
+[[composer]]
+id = "73"
+name = "Dietrich Buxtehude"
+nationality = "Danish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Danish; Wikidata description: Danish-German organist and composer (1637–1707); citizenships: Germany, Kingdom of Denmark"
+status = "to_decide"
+note = "Wikipedia \"Danish\", Wikidata description \"Danish-German\"; citizenships Denmark and Germany"
+
+[[composer]]
+id = "9"
+name = "Marc-Antoine Charpentier"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French Baroque; Wikidata description: 17th-century French composer; citizenships: Kingdom of France"
+status = "clear"
+
+[[composer]]
+id = "139"
+name = "Arcangelo Corelli"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian violinist and composer (1653–1713); citizenships: Papal States"
+status = "clear"
+
+[[composer]]
+id = "128"
+name = "François Couperin"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French Baroque; Wikidata description: French Baroque composer, organist and harpsichordist (1668–1733); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "58"
+name = "Girolamo Frescobaldi"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer (1583–1643); citizenships: Duchy of Ferrara, Papal States"
+status = "clear"
+
+[[composer]]
+id = "67"
+name = "George Frideric Handel"
+nationality = "German-British"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German-British Baroque; Wikidata description: German-British Baroque composer (1685–1759); citizenships: Brandenburg-Prussia, Kingdom of Great Britain, Holy Roman Empire"
+status = "to_decide"
+note = "Wikipedia and Wikidata description both \"German-British\"; citizenships Brandenburg-Prussia and Great Britain"
+
+[[composer]]
+id = "10"
+name = "Jean-Baptiste Lully"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian-French; Wikidata description: Italian-born French composer (1632–1687); citizenships: Kingdom of France, Grand Duchy of Tuscany"
+status = "to_decide"
+note = "Wikipedia \"Italian-French\", Wikidata description \"Italian-born French\"; citizenship Kingdom of France"
+
+[[composer]]
+id = "204"
+name = "Marin Marais"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer and viol player (1656–1728); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "177"
+name = "Benedetto Marcello"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer, writer, advocate, magistrate, and teacher (1686–1739); citizenships: Republic of Venice"
+status = "clear"
+
+[[composer]]
+id = "187"
+name = "Alessandro Marcello"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer; citizenships: Republic of Venice"
+status = "clear"
+
+[[composer]]
+id = "115"
+name = "Johann Pachelbel"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer, organist and teacher; citizenships: Germany"
+status = "clear"
+
+[[composer]]
+id = "113"
+name = "Giovanni Battista Pergolesi"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian Baroque; Wikidata description: Italian composer, violinist and organist (1710–1736); citizenships: Papal States"
+status = "clear"
+
+[[composer]]
+id = "199"
+name = "Henry Purcell"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English; Wikidata description: English composer (1659–1695); citizenships: Kingdom of England"
+status = "clear"
+
+[[composer]]
+id = "178"
+name = "Jean-Philippe Rameau"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer and music theorist (1683–1764); citizenships: Kingdom of France"
+status = "clear"
+
+[[composer]]
+id = "97"
+name = "Domenico Scarlatti"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer, son of Alessandro Scarlatti; citizenships: Kingdom of Spain, Kingdom of Naples"
+status = "clear"
+
+[[composer]]
+id = "65"
+name = "Alessandro Scarlatti"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer (1660–1725); citizenships: -"
+status = "to_decide"
+note = "Wikipedia and Wikidata description \"Italian\"; no Wikidata citizenship"
+
+[[composer]]
+id = "167"
+name = "Giuseppe Tartini"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer and violinist (1692-1770); citizenships: Republic of Venice"
+status = "clear"
+
+[[composer]]
+id = "83"
+name = "Georg Philipp Telemann"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German Baroque; Wikidata description: German composer; citizenships: Holy Roman Empire"
+status = "clear"
+
+[[composer]]
+id = "98"
+name = "Antonio Vivaldi"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer and violinist (1678–1741); citizenships: Republic of Venice"
+status = "clear"
+
+[[composer]]
+id = "192"
+name = "Carl Philipp Emanuel Bach"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer (1714–1788); citizenships: Germany"
+status = "clear"
+
+[[composer]]
+id = "109"
+name = "Johann Christian Bach"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer (1735–1782); citizenships: Electorate of Saxony, Kingdom of Great Britain"
+status = "clear"
+
+[[composer]]
+id = "66"
+name = "Luigi Boccherini"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer and cellist (1743–1805); citizenships: Republic of Lucca"
+status = "clear"
+
+[[composer]]
+id = "206"
+name = "Karl Ditters von Dittersdorf"
+nationality = "Austrian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Austrian; Wikidata description: Austrian composer, violinist and silvologist; citizenships: -"
+status = "to_decide"
+note = "Wikipedia and Wikidata description \"Austrian\"; no Wikidata citizenship"
+
+[[composer]]
+id = "92"
+name = "Christoph Willibald von Gluck"
+nationality = "German"
+source = "wikidata_description"
+evidence = "Wikipedia: -; Wikidata description: opera composer (1714–1787); citizenships: Kingdom of Bohemia, Archduchy of Austria"
+status = "to_decide"
+note = "No adjective in either source; Wikipedia: born in the Upper Palatinate, raised in Bohemia; citizenships Bohemia and Archduchy of Austria"
+
+[[composer]]
+id = "208"
+name = "Franz Joseph Haydn"
+nationality = "Austrian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Austrian; Wikidata description: Austrian composer (1732–1809); citizenships: Holy Roman Empire"
+status = "clear"
+
+[[composer]]
+id = "196"
+name = "Wolfgang Amadeus Mozart"
+nationality = "Austrian"
+source = "wikidata_description"
+evidence = "Wikipedia: Classical; Wikidata description: Austrian composer of the Classical period (1756–1791); citizenships: Prince-Archbishopric of Salzburg"
+status = "to_decide"
+note = "Wikipedia first sentence has no nationality; Wikidata description \"Austrian\"; citizenship Prince-Archbishopric of Salzburg"
+
+[[composer]]
+id = "143"
+name = "Antonio Salieri"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer and teacher (1750–1825); citizenships: Republic of Venice, Austrian Empire"
+status = "clear"
+
+[[composer]]
+id = "209"
+name = "Carl Stamitz"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer of partial Czech ancestry; citizenships: Germany"
+status = "clear"
+
+[[composer]]
+id = "145"
+name = "Ludwig van Beethoven"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer (1770-1827); citizenships: Electorate of Cologne, Austrian Empire"
+status = "clear"
+
+[[composer]]
+id = "51"
+name = "Vincenzo Bellini"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian opera composer (1801–1835); citizenships: Kingdom of Sicily"
+status = "clear"
+
+[[composer]]
+id = "195"
+name = "Franz Berwald"
+nationality = "Swedish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Swedish Romantic; Wikidata description: Swedish composer; citizenships: Sweden"
+status = "clear"
+
+[[composer]]
+id = "120"
+name = "Luigi Cherubini"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian Classical and Romantic; Wikidata description: Italian Classical and Romantic composer (1760–1842); citizenships: France, Grand Duchy of Tuscany, United Kingdom"
+status = "clear"
+
+[[composer]]
+id = "89"
+name = "Gaetano Donizetti"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian opera composer (1797–1848); citizenships: Kingdom of Lombardy–Venetia"
+status = "clear"
+
+[[composer]]
+id = "74"
+name = "John Field"
+nationality = "Irish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Irish; Wikidata description: Irish pianist, composer, and teacher (1782-1837); citizenships: Ireland, Kingdom of Ireland, Russian Empire"
+status = "clear"
+
+[[composer]]
+id = "30"
+name = "Johann Nepomuk Hummel"
+nationality = "Austrian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Austrian; Wikidata description: Austrian composer and pianist (1778–1837); citizenships: -"
+status = "to_decide"
+note = "Wikipedia and Wikidata description \"Austrian\"; no Wikidata citizenship"
+
+[[composer]]
+id = "3"
+name = "Niccolò Paganini"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian violinist and composer (1782–1840); citizenships: Republic of Genoa"
+status = "clear"
+
+[[composer]]
+id = "60"
+name = "Gioachino Rossini"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian opera composer (1792–1868); citizenships: Kingdom of Italy, Papal States"
+status = "clear"
+
+[[composer]]
+id = "183"
+name = "Franz Schubert"
+nationality = "Austrian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Austrian; Wikidata description: Austrian composer (1797–1828); citizenships: Austrian Empire, Archduchy of Austria"
+status = "clear"
+
+[[composer]]
+id = "212"
+name = "Fernando Sor"
+nationality = "Spanish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Spanish; Wikidata description: Spanish classical guitarist and composer (1778-1839); citizenships: Spain"
+status = "clear"
+
+[[composer]]
+id = "166"
+name = "Louis Spohr"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer, violinist and conductor; citizenships: Duchy of Brunswick"
+status = "clear"
+
+[[composer]]
+id = "168"
+name = "Carl Maria von Weber"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German Romantic composer (1786–1826); citizenships: Prince-Bishopric of Lübeck"
+status = "clear"
+
+[[composer]]
+id = "216"
+name = "Isaac Albéniz"
+nationality = "Spanish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Spanish; Wikidata description: Spanish composer (1860-1909); citizenships: Spain"
+status = "clear"
+
+[[composer]]
+id = "84"
+name = "Ferruccio Busoni"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer, pianist, and conductor (1866–1924); citizenships: Kingdom of Italy"
+status = "clear"
+
+[[composer]]
+id = "105"
+name = "Claude Debussy"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French classical composer (1862–1918); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "8"
+name = "Frederick Delius"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English; Wikidata description: English composer (1862–1934); citizenships: United Kingdom"
+status = "clear"
+
+[[composer]]
+id = "112"
+name = "Ernst von Dohnányi"
+nationality = "Hungarian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Hungarian; Wikidata description: Hungarian conductor, composer, and pianist (1877–1960); citizenships: Hungary"
+status = "clear"
+
+[[composer]]
+id = "116"
+name = "Paul Dukas"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer (1865–1935); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "198"
+name = "Edward Elgar"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English; Wikidata description: English composer (1857-1934); citizenships: United Kingdom"
+status = "clear"
+
+[[composer]]
+id = "38"
+name = "George Enescu"
+nationality = "Romanian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Romanian; Wikidata description: Romanian composer and violinist (1881–1955); citizenships: Romania, France"
+status = "clear"
+
+[[composer]]
+id = "53"
+name = "Gabriel Fauré"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer, organist, pianist and teacher (1845–1924); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "179"
+name = "Alexander Glazunov"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Russian; Wikidata description: Russian composer, music teacher and conductor (1865-1936); citizenships: Russian Empire, Soviet Union"
+status = "clear"
+
+[[composer]]
+id = "85"
+name = "Reinhold Glière"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Russian and Soviet; Wikidata description: Soviet Ukrainian composer (1875–1956); citizenships: Russian Empire, Soviet Union"
+status = "to_decide"
+note = "Wikipedia \"Russian and Soviet\", Wikidata description \"Soviet Ukrainian\"; the two disagree"
+
+[[composer]]
+id = "76"
+name = "Enrique Granados"
+nationality = "Spanish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Spanish and Catalan; Wikidata description: Spanish pianist and composer (1867–1916); citizenships: Spain"
+status = "to_decide"
+note = "Wikipedia \"Spanish and Catalan\", Wikidata description \"Spanish\"; citizenship Spain"
+
+[[composer]]
+id = "94"
+name = "Victor Herbert"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer (1859–1924); citizenships: United Kingdom of Great Britain and Ireland, United States"
+status = "clear"
+
+[[composer]]
+id = "75"
+name = "Gustav Holst"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English; Wikidata description: British composer (1874–1934); citizenships: United Kingdom of Great Britain and Ireland, United Kingdom"
+status = "to_decide"
+note = "Wikipedia \"English\", Wikidata description \"British\"; Elgar and Vaughan Williams are English in this table"
+
+[[composer]]
+id = "15"
+name = "Engelbert Humperdinck"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer (1854–1921); citizenships: Germany"
+status = "clear"
+
+[[composer]]
+id = "96"
+name = "Leoš Janáček"
+nationality = "Czech"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Czech; Wikidata description: Czech composer (1854–1928); citizenships: Austrian Empire, Czechoslovakia"
+status = "clear"
+
+[[composer]]
+id = "148"
+name = "Scott Joplin"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer, musician, pianist (1867/68-1917); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "194"
+name = "Ruggero Leoncavallo"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer (1857–1919); citizenships: Kingdom of Italy"
+status = "clear"
+
+[[composer]]
+id = "114"
+name = "Edward MacDowell"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer (1860–1908); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "77"
+name = "Gustav Mahler"
+nationality = "Austrian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Austro-Bohemian Romantic; Wikidata description: Austrian late-Romantic composer (1860–1911); citizenships: Austrian Empire, Cisleithania"
+status = "to_decide"
+note = "Wikipedia \"Austro-Bohemian\", Wikidata description \"Austrian\"; citizenships Austrian Empire, Cisleithania"
+
+[[composer]]
+id = "69"
+name = "Pietro Mascagni"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer known for operas (1863–1945); citizenships: Kingdom of Italy"
+status = "clear"
+
+[[composer]]
+id = "52"
+name = "Carl Nielsen"
+nationality = "Danish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Danish; Wikidata description: Danish composer (1865–1931); citizenships: Kingdom of Denmark"
+status = "clear"
+
+[[composer]]
+id = "146"
+name = "Giacomo Puccini"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian opera composer (1858–1924); citizenships: Kingdom of Italy, Grand Duchy of Tuscany"
+status = "clear"
+
+[[composer]]
+id = "188"
+name = "Sergei Rachmaninoff"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Russian; Wikidata description: Russian composer, pianist and conductor (1873–1943); citizenships: Russian Empire, United States"
+status = "clear"
+
+[[composer]]
+id = "57"
+name = "Maurice Ravel"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer (1875–1937); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "72"
+name = "Max Reger"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer, pianist and conductor (1873-1916); citizenships: Kingdom of Bavaria"
+status = "clear"
+
+[[composer]]
+id = "173"
+name = "Ottorino Respighi"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer, musicologist and conductor; citizenships: Kingdom of Italy"
+status = "clear"
+
+[[composer]]
+id = "140"
+name = "Albert Roussel"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer (1869–1937); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "104"
+name = "Erik Satie"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer and pianist (1866-1925); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "160"
+name = "Franz Schmidt"
+nationality = "Austrian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Austro-Hungarian; Wikidata description: Austrian composer, cellist and pianist (1874-1939); citizenships: Austria"
+status = "to_decide"
+note = "Wikipedia \"Austro-Hungarian\", Wikidata description \"Austrian\"; citizenship Austria"
+
+[[composer]]
+id = "18"
+name = "Alexander Scriabin"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Russian; Wikidata description: Russian composer and pianist (1872–1915); citizenships: Russian Empire"
+status = "clear"
+
+[[composer]]
+id = "186"
+name = "Jean Sibelius"
+nationality = "Finnish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Finnish; Wikidata description: Finnish composer (1865–1957); citizenships: Finland, Grand Duchy of Finland"
+status = "clear"
+
+[[composer]]
+id = "4"
+name = "Wilhelm Stenhammar"
+nationality = "Swedish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Swedish; Wikidata description: Swedish composer, pianist and conductor (1871–1927); citizenships: Sweden"
+status = "clear"
+
+[[composer]]
+id = "171"
+name = "Richard Strauss"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer and orchestra director (1864–1949); citizenships: Germany"
+status = "clear"
+
+[[composer]]
+id = "33"
+name = "Josef Suk"
+nationality = "Czech"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Czech; Wikidata description: Czech composer and violinist (1874-1935); citizenships: Czechoslovakia"
+status = "clear"
+
+[[composer]]
+id = "49"
+name = "Karol Szymanowski"
+nationality = "Polish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Polish; Wikidata description: Polish composer (1882–1937); citizenships: Russian Empire, Second Polish Republic"
+status = "clear"
+
+[[composer]]
+id = "36"
+name = "Ralph Vaughan Williams"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English; Wikidata description: English composer (1872-1958); citizenships: United Kingdom"
+status = "clear"
+
+[[composer]]
+id = "141"
+name = "Eugene Ysaÿe"
+nationality = "Belgian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Belgian; Wikidata description: Belgian violinist, composer and conductor; citizenships: Belgium"
+status = "clear"
+
+[[composer]]
+id = "25"
+name = "Alexander von Zemlinsky"
+nationality = "Austrian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Austrian; Wikidata description: Austrian Jewish composer, conductor, teacher  and art collector (1871-1942); citizenships: Austria–Hungary"
+status = "clear"
+
+[[composer]]
+id = "82"
+name = "Guillaume Dufay"
+nationality = "French"
+source = "wikidata_description"
+evidence = "Wikipedia: -; Wikidata description: composer of the Renaissance (1397–1474); citizenships: Kingdom of France"
+status = "to_decide"
+note = "Wikipedia: \"variously described as French or Franco-Flemish\"; citizenship Kingdom of France"
+
+[[composer]]
+id = "220"
+name = "Léonin"
+nationality = "French"
+source = "wikidata_description"
+evidence = "Wikipedia: -; Wikidata description: French 12th-century composer associated with polyphony in Notre Dame; citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "157"
+name = "Guillaume de Machaut"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: Medieval French composer and poet (c. 1300–1377); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "219"
+name = "Pérotin"
+nationality = "French"
+source = "wikidata_description"
+evidence = "Wikipedia: -; Wikidata description: French composer; citizenships: Kingdom of France"
+status = "clear"
+
+[[composer]]
+id = "20"
+name = "Malcolm Arnold"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English; Wikidata description: English composer and conductor (1921–2006); citizenships: United Kingdom"
+status = "clear"
+
+[[composer]]
+id = "180"
+name = "Milton Babbitt"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer (1916–2011); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "133"
+name = "Luciano Berio"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer (1925–2003); citizenships: Italy, Kingdom of Italy"
+status = "clear"
+
+[[composer]]
+id = "48"
+name = "Harrison Birtwistle"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English; Wikidata description: English composer (1934–2022); citizenships: United Kingdom"
+status = "clear"
+
+[[composer]]
+id = "132"
+name = "Pierre Boulez"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer, conductor and writer (1925–2016); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "56"
+name = "John Cage"
+nationality = "American"
+source = "wikidata_description"
+evidence = "Wikipedia: -; Wikidata description: American avant-garde composer (1912-1992); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "163"
+name = "Elliott Carter"
+nationality = "American"
+source = "wikidata_description"
+evidence = "Wikipedia: -; Wikidata description: American composer (1908-2012); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "31"
+name = "George Crumb"
+nationality = "American"
+source = "wikidata_description"
+evidence = "Wikipedia: -; Wikidata description: American composer (1929-2022); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "110"
+name = "Henri Dutilleux"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer; citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "95"
+name = "Philip Glass"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer (born 1937); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "16"
+name = "Henryk Górecki"
+nationality = "Polish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Polish; Wikidata description: Polish composer (1933–2010); citizenships: Poland"
+status = "clear"
+
+[[composer]]
+id = "70"
+name = "Morton Gould"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer, conductor, arranger, and pianist (1913–1996); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "172"
+name = "Sofia Gubaidulina"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Soviet and Russian; Wikidata description: Soviet and Russian composer (1931–2025); citizenships: Soviet Union, Russia"
+status = "to_decide"
+note = "Wikipedia and Wikidata description \"Soviet and Russian\"; citizenships Soviet Union and Russia"
+
+[[composer]]
+id = "155"
+name = "Hans Werner Henze"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer (1926–2012); citizenships: Germany"
+status = "clear"
+
+[[composer]]
+id = "26"
+name = "György Ligeti"
+nationality = "Hungarian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Hungarian; Wikidata description: Hungarian composer (1923-2006); citizenships: Hungary, Austria"
+status = "clear"
+
+[[composer]]
+id = "142"
+name = "Witold Lutoslawski"
+nationality = "Polish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Polish; Wikidata description: Polish composer and conductor (1913-1994); citizenships: Poland"
+status = "clear"
+
+[[composer]]
+id = "111"
+name = "Luigi Nono"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer (1924-1990); citizenships: Italy, Kingdom of Italy"
+status = "clear"
+
+[[composer]]
+id = "5"
+name = "Arvo Pärt"
+nationality = "Estonian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Estonian; Wikidata description: Estonian composer (born 1935); citizenships: Soviet Union, Estonia, Austria"
+status = "clear"
+
+[[composer]]
+id = "203"
+name = "Krzysztof Penderecki"
+nationality = "Polish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Polish; Wikidata description: Polish composer and conductor (1933–2020); citizenships: Poland"
+status = "clear"
+
+[[composer]]
+id = "100"
+name = "Einojuhani Rautavaara"
+nationality = "Finnish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Finnish; Wikidata description: Finnish composer (1928–2016); citizenships: Finland"
+status = "clear"
+
+[[composer]]
+id = "176"
+name = "Steve Reich"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer (born 1936); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "90"
+name = "Wolfgang Rihm"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer and teacher (1952–2024); citizenships: Germany"
+status = "clear"
+
+[[composer]]
+id = "107"
+name = "Ned Rorem"
+nationality = "American"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: American; Wikidata description: American composer and diarist (1923–2022); citizenships: United States"
+status = "clear"
+
+[[composer]]
+id = "137"
+name = "Alfred Schnittke"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Soviet-era Russian; Wikidata description: Soviet-born Russian composer (1934–1998); citizenships: Soviet Union, Russia"
+status = "to_decide"
+note = "Wikipedia \"Soviet-era Russian\", Wikidata description \"Soviet-born Russian\""
+
+[[composer]]
+id = "101"
+name = "Karlheinz Stockhausen"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer (1928–2007); citizenships: Germany"
+status = "clear"
+
+[[composer]]
+id = "213"
+name = "Toru Takemitsu"
+nationality = "Japanese"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Japanese; Wikidata description: Japanese composer and writer on aesthetics and music theory (1930–1996); citizenships: Japan, Empire of Japan"
+status = "clear"
+
+[[composer]]
+id = "17"
+name = "Iannis Xenakis"
+nationality = "Greek-French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Romanian-born Greek-French; Wikidata description: Greek-French composer, architect and engineer (1922–2001); citizenships: Greece, France"
+status = "to_decide"
+note = "Wikipedia \"Romanian-born Greek-French\", Wikidata description \"Greek-French\"; citizenships Greece and France"
+
+[[composer]]
+id = "86"
+name = "William Byrd"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English Renaissance; Wikidata description: English composer (ca. 1540-1623); citizenships: Kingdom of England"
+status = "clear"
+
+[[composer]]
+id = "50"
+name = "Josquin Des Prez"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: composer of the Renaissance (c. 1450–1521); citizenships: Habsburg Netherlands, France"
+status = "clear"
+
+[[composer]]
+id = "102"
+name = "John Dowland"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English Renaissance; Wikidata description: English Renaissance composer, lutenist, and singer (1563–1626); citizenships: Kingdom of England"
+status = "clear"
+
+[[composer]]
+id = "14"
+name = "Carlo Gesualdo"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Napoletan noble, composer and murderer (1566–1613); citizenships: Kingdom of Naples"
+status = "to_decide"
+note = "Wikipedia \"Italian\", Wikidata description \"Napoletan\"; citizenship Kingdom of Naples"
+
+[[composer]]
+id = "151"
+name = "Orlando Gibbons"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English; Wikidata description: English composer, virginalist and organist (1583-1625); citizenships: Kingdom of England"
+status = "clear"
+
+[[composer]]
+id = "23"
+name = "Clément Janequin"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer; citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "88"
+name = "Orlande de Lassus"
+nationality = "Franco-Flemish"
+source = "wikidata_description"
+evidence = "Wikipedia: -; Wikidata description: Franco-Flemish composer (1532–1594); citizenships: Habsburg Netherlands"
+status = "to_decide"
+note = "Wikipedia first sentence has none; Wikidata description \"Franco-Flemish\"; citizenship Habsburg Netherlands"
+
+[[composer]]
+id = "39"
+name = "Claudio Monteverdi"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian composer, string player, choirmaster, and priest (1567–1643); citizenships: Republic of Venice"
+status = "clear"
+
+[[composer]]
+id = "28"
+name = "Jacob Obrecht"
+nationality = "Flemish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Flemish; Wikidata description: Flemish composer; citizenships: Burgundian Netherlands"
+status = "to_decide"
+note = "Wikipedia and Wikidata description \"Flemish\"; citizenship Burgundian Netherlands"
+
+[[composer]]
+id = "117"
+name = "Johannes Ockeghem"
+nationality = "Franco-Flemish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Franco-Flemish; Wikidata description: Franco-Flemish composer; citizenships: Kingdom of France"
+status = "to_decide"
+note = "Wikipedia and Wikidata description \"Franco-Flemish\"; citizenship Kingdom of France"
+
+[[composer]]
+id = "214"
+name = "Giovanni Pierluigi da Palestrina"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian Renaissance composer (c. 1525–1594); citizenships: Papal States, Italy"
+status = "clear"
+
+[[composer]]
+id = "78"
+name = "Michael Praetorius"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer, organist, and music theorist; citizenships: Brunswick-Lüneburg"
+status = "clear"
+
+[[composer]]
+id = "191"
+name = "Heinrich Schütz"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer and organist (1585–1672); citizenships: Germany, Electorate of Saxony"
+status = "clear"
+
+[[composer]]
+id = "182"
+name = "Jan Pieterszoon Sweelinck"
+nationality = "Dutch"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Dutch; Wikidata description: Dutch composer, organist, and pedagogue in the Renaissance-Baroque eras; citizenships: Dutch Republic"
+status = "clear"
+
+[[composer]]
+id = "126"
+name = "Thomas Tallis"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English; Wikidata description: English composer; citizenships: Kingdom of England"
+status = "clear"
+
+[[composer]]
+id = "54"
+name = "John Taverner"
+nationality = "English"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: English; Wikidata description: English Renaissance composer and organist; citizenships: Kingdom of England"
+status = "clear"
+
+[[composer]]
+id = "205"
+name = "Tomás Luis de Victoria"
+nationality = "Spanish"
+source = "wikidata_description"
+evidence = "Wikipedia: -; Wikidata description: Spanish composer (c. 1548 – 1611); citizenships: Spain"
+status = "clear"
+
+[[composer]]
+id = "21"
+name = "Mily Balakirev"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Russian; Wikidata description: Russian composer, pianist, and conductor (1837–1910); citizenships: Russian Empire"
+status = "clear"
+
+[[composer]]
+id = "175"
+name = "Hector Berlioz"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French Romantic; Wikidata description: French composer and conductor (1803–1869); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "68"
+name = "Georges Bizet"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer (1838–1875); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "43"
+name = "Alexander Borodin"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Russian Romantic; Wikidata description: Russian composer, doctor and chemist (1833–1887); citizenships: Russian Empire"
+status = "clear"
+
+[[composer]]
+id = "80"
+name = "Johannes Brahms"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer (1833–1897); citizenships: Hamburg, Germany"
+status = "clear"
+
+[[composer]]
+id = "184"
+name = "Max Bruch"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German Romantic; Wikidata description: German romantic composer and conductor (1838-1920); citizenships: Germany"
+status = "clear"
+
+[[composer]]
+id = "2"
+name = "Anton Bruckner"
+nationality = "Austrian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Austrian; Wikidata description: Austrian composer (1824-1896); citizenships: Austrian Empire, Cisleithania"
+status = "clear"
+
+[[composer]]
+id = "123"
+name = "Emmanuel Chabrier"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French Romantic; Wikidata description: French Romantic composer and pianist; citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "61"
+name = "Ernest Chausson"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French Romantic; Wikidata description: French composer (1855–1899); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "152"
+name = "Frédéric Chopin"
+nationality = "Polish"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Polish; Wikidata description: Polish composer and pianist (1810–1849); citizenships: France, Russian Empire, Duchy of Warsaw, Congress Poland"
+status = "clear"
+
+[[composer]]
+id = "71"
+name = "César Cui"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Russian; Wikidata description: Russian composer and army officer; citizenships: Russian Empire"
+status = "clear"
+
+[[composer]]
+id = "127"
+name = "Vincent d'Indy"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer and teacher; citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "193"
+name = "Léo Delibes"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French Romantic; Wikidata description: French composer (1836–1891); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "189"
+name = "Antonín Dvořák"
+nationality = "Czech"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Czech; Wikidata description: Czech composer (1841–1904); citizenships: Kingdom of Bohemia, Cisleithania"
+status = "clear"
+
+[[composer]]
+id = "12"
+name = "César Franck"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French Romantic; Wikidata description: Belgian-French composer and organist (1822–1890); citizenships: United Kingdom of the Netherlands, Belgium, France"
+status = "to_decide"
+note = "Wikipedia \"French\", Wikidata description \"Belgian-French\"; citizenships Netherlands, Belgium, France"
+
+[[composer]]
+id = "156"
+name = "Mikhail Ivanovich Glinka"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Russian; Wikidata description: Russian composer (1804–1857); citizenships: Russian Empire"
+status = "clear"
+
+[[composer]]
+id = "1"
+name = "Karl Goldmark"
+nationality = "Hungarian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Hungarian and Austrian; Wikidata description: Hungarian-born Viennese composer (1830–1915); citizenships: Hungary"
+status = "to_decide"
+note = "Wikipedia \"Hungarian and Austrian\", Wikidata description \"Hungarian-born Viennese\"; citizenship Hungary"
+
+[[composer]]
+id = "207"
+name = "Antonio Carlos Gomes"
+nationality = "Brazilian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Brazilian; Wikidata description: Brazilian composer (1836–1896); citizenships: Brazil"
+status = "clear"
+
+[[composer]]
+id = "29"
+name = "Charles Gounod"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer (1818–1893); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "162"
+name = "Edvard Grieg"
+nationality = "Norwegian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Norwegian; Wikidata description: Norwegian composer and pianist (1843–1907); citizenships: Norway"
+status = "clear"
+
+[[composer]]
+id = "59"
+name = "Edouard Lalo"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer; citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "197"
+name = "Franz Liszt"
+nationality = "Hungarian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Hungarian; Wikidata description: Hungarian romantic composer and virtuoso pianist (1811-1886); citizenships: Kingdom of Hungary, Austrian Empire, Austria–Hungary"
+status = "clear"
+
+[[composer]]
+id = "124"
+name = "Jules Massenet"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer (1842–1912); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "147"
+name = "Felix Mendelssohn"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer, pianist, organist and conductor of Jewish descent (1809-1847); citizenships: Kingdom of Saxony, Hamburg"
+status = "clear"
+
+[[composer]]
+id = "181"
+name = "Modest Mussorgsky"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Russian; Wikidata description: Russian composer (1839–1881); citizenships: Russian Empire"
+status = "clear"
+
+[[composer]]
+id = "134"
+name = "Jacques Offenbach"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German-born French; Wikidata description: German-born French composer (1819–1880); citizenships: France, Kingdom of Prussia"
+status = "to_decide"
+note = "Wikipedia and Wikidata description \"German-born French\"; citizenships France and Prussia"
+
+[[composer]]
+id = "118"
+name = "Nikolai Rimsky-Korsakov"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Russian; Wikidata description: Russian composer (1844–1908); citizenships: Russian Empire"
+status = "clear"
+
+[[composer]]
+id = "45"
+name = "Camille Saint-Saëns"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French composer, organist, conductor and pianist (1835–1921); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "129"
+name = "Robert Schumann"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer, pianist and critic (1810–1856); citizenships: Kingdom of Saxony"
+status = "clear"
+
+[[composer]]
+id = "211"
+name = "Bedrich Smetana"
+nationality = "Czech"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Czech; Wikidata description: Czech composer; citizenships: Austrian Empire, Austria–Hungary"
+status = "clear"
+
+[[composer]]
+id = "165"
+name = "Johann Strauss Jr"
+nationality = "Austrian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Austrian; Wikidata description: Austrian composer (1825-1899); citizenships: Austrian Empire, Cisleithania"
+status = "clear"
+
+[[composer]]
+id = "79"
+name = "Pyotr Ilyich Tchaikovsky"
+nationality = "Russian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Russian; Wikidata description: Russian composer (1840–1893); citizenships: Russian Empire"
+status = "clear"
+
+[[composer]]
+id = "35"
+name = "Giuseppe Verdi"
+nationality = "Italian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Italian; Wikidata description: Italian opera composer (1813–1901); citizenships: Kingdom of Italy"
+status = "clear"
+
+[[composer]]
+id = "138"
+name = "Richard Wagner"
+nationality = "German"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: German; Wikidata description: German composer (1813–1883); citizenships: Kingdom of Saxony"
+status = "clear"
+
+[[composer]]
+id = "41"
+name = "Charles-Marie Widor"
+nationality = "French"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: French; Wikidata description: French organist and composer (1844–1937); citizenships: France"
+status = "clear"
+
+[[composer]]
+id = "161"
+name = "Hugo Wolf"
+nationality = "Austrian"
+source = "wikipedia_first_sentence"
+evidence = "Wikipedia: Austrian; Wikidata description: Austrian composer (1860–1903); citizenships: Austria–Hungary, Austrian Empire"
+status = "clear"

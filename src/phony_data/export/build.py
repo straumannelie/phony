@@ -10,6 +10,7 @@ from phony_data.config import load_priority
 from phony_data.export.duplicates import Redirect, duplicate_redirects
 from phony_data.export.enrich import load_series_systems, series_references, work_fields
 from phony_data.export.links import LinkDecision, accepted, decide_links, series_confirmed
+from phony_data.export.nationalities import load_nationalities
 from phony_data.export.overrides import Overrides, load_overrides
 from phony_data.jsonio import digest_json, read_json, write_compact_json, write_json
 from phony_data.musicbrainz.cache import load_best
@@ -42,6 +43,10 @@ class ExportResult:
 
 def overrides_path(paths: Paths) -> Path:
     return paths.decisions / "overrides.toml"
+
+
+def nationalities_path(paths: Paths) -> Path:
+    return paths.decisions / "composer_nationalities.toml"
 
 
 def export_directory(paths: Paths) -> Path:
@@ -195,6 +200,7 @@ def build_export(paths: Paths, registry: Registry) -> ExportResult:
     for work_id, record in works.items():
         if record["redirect_to"] is None:
             search_rows.append([work_id, record["composer_id"], record["title"], _search_text(by_id[work_id], record)])
+    nationalities = load_nationalities(nationalities_path(paths), (c["id"] for c in composers_source))
     directory = export_directory(paths)
     composers = []
     for source in composers_source:
@@ -207,6 +213,7 @@ def build_export(paths: Paths, registry: Registry) -> ExportResult:
                 "birth_year": source.get("birth_year"),
                 "death_year": source.get("death_year"),
                 "epoch": source["epoch"],
+                "nationality": nationalities[source["id"]].exported if source["id"] in nationalities else None,
                 "portrait": source.get("portrait"),
                 "priority": source["id"] in priority,
                 "entries": len(own),

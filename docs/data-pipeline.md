@@ -34,7 +34,7 @@ Finish the data engineering of Phony V1 before any frontend work: roadmap steps 
 | `data/processed/`, `data/normalized/`, `data/enriched/`, `data/musicbrainz/pilot/` | v1 outputs, frozen | no |
 | `data/build/` | All new derived outputs, partitioned per composer | no |
 
-Since caches live only on disk, a dated archive of `data/` is made outside the repository before the bulk download (step 9).
+Caches live only on disk. A dated archive of `data/` outside the repository was planned before the bulk download and was not made; the raw cache is append-only, so an archive made now still holds every page.
 
 ## 4. Baseline audit (v1, measured)
 
@@ -92,7 +92,7 @@ The data milestone is cut down to reach the application quickly. This section ov
 6. **BWV 668 / 668a** are not linked (Open Opus swaps their numbers).
 7. **Duplicates.** Merge only groups with a distinctive title (catalogue number or proper name), identical on title, subtitle and genre, without contrary evidence. Generic titles ("Toccata for keyboard") are excluded. A merge is a reversible redirect; nothing is deleted.
 8. **Overrides.** `decisions/overrides.toml`, versioned and applied as the last step: link, unlink, merge, unmerge, set a field with its source.
-9. **Dropped for V1:** formal precision measurement (10.3), new rules, Wikidata instrumentation, PostgreSQL (moved to the Supabase step), detailed report.
+9. **Dropped for V1:** formal precision measurement, new rules, Wikidata instrumentation, PostgreSQL (moved to the Supabase step), detailed report.
 10. **Then:** classification and matching of the 49, the check of item 4, enrichment, a new export, and a short report in a README section (counts, coverage per field for the 55 and the 165, check result, known limits, commands). Stop there; the frontend starts in a new session.
 
 ## 6. Stages
@@ -162,7 +162,7 @@ Pilot result (785 entries, Mozart, Elgar, Khachaturian): 672 matched, 32 ambiguo
 
 ### 6.5 Pilot extension and precision measurement (steps 5 and 6)
 Decisions recorded as they were taken (Elie's rules of 2026-12-13):
-- **Freeze before new data.** Matcher 1.0 and classifier 1.1, with all rules and thresholds of 6.3 and 6.4, are frozen at git tag `matcher-frozen-pilot` (commit c287d4c) before Bach (87), Schubert (183) and Pärt (5) are downloaded. They are matched with the frozen code and measured before any change. Any later change is measured again on a sample that did not serve for tuning (the 49 other priority composers, 10.3).
+- **Freeze before new data.** Matcher 1.0 and classifier 1.1, with all rules and thresholds of 6.3 and 6.4, are frozen at git tag `matcher-frozen-pilot` (commit c287d4c) before Bach (87), Schubert (183) and Pärt (5) are downloaded. They are matched with the frozen code and measured before any change. Any later change is measured again on a sample that did not serve for tuning (the 49 other priority composers).
 - **Retrieval.** `phony-data size` (one `limit=1` request) then `phony-data fetch` (browse by artist, 100 per page, includes `aliases artist-rels work-rels`). Sizes: Pärt 345 works (4 pages), Schubert 2 852 (29), Bach 8 438 (85). MusicBrainz answered about one request in four with 503; the client's backoff absorbed them.
 - **What counts.** Precision is decided on Bach, Schubert and Pärt only (never used for tuning before measurement). Mozart, Elgar and Khachaturian served to build the rules; their figures are reported separately and are indicative only.
 - **Small tiers.** A tier with fewer than 150 matched entries on the three held-out composers is labelled in full; its bound is reported and the tier is marked "not certifiable before the validation on the 49".
@@ -194,7 +194,7 @@ Pilot composers (used for tuning, indicative): 0 errors in 60, which shows how m
 **Throttling (2026-12-13).** In the first download 91 of 212 requests (43%) got 503, 38 to 48% per one-minute window at 1.2 s spacing. Every 503 whose body was logged reads "The MusicBrainz web server is currently busy", the overload answer, not the rate-limit answer. Widening the interval did not help: at 6 s the rate rose to 78%. Changes: the interval counts from the end of the previous request; each 429/503 widens it by 0.5 s up to 6 s for the rest of the run; the backoff is exponential from 2 s with `Retry-After` as a floor, capped at 120 s, over 8 attempts; the log records the answer's text and the interval; `phony-data request-stats` reports the throttled rate per window.
 
 ### 6.6 Matcher 1.1 (decisions after the held-out measurement, 2026-12-13)
-These changes were tuned on the held-out set, which therefore no longer certifies anything; every tier is measured again on a sample of the 49 other priority composers (10.3).
+These changes were tuned on the held-out set, which therefore no longer certifies anything; every tier is measured again on a sample of the 49 other priority composers; under 5b this became the check of 6.9.
 - **Version rule (Elie, rule 3).** Works linked by revision, other-version, arrangement or orchestration form a lineage. A generic Open Opus entry takes the lineage's main entity: the member with most structure (children plus incoming links), then the original, then a work over a version; an arrangement is never the main entity. This replaces the "keep the original" filter and the `version_choice` flag. Applied: K. 550 now lands on 724cdab2 (2nd version, with clarinets, the entity carrying the arrangements) instead of the first version; BWV 1080 on "Die Kunst der Fuge" (e562bb8c) instead of the 1742 autograph; K. 80, K. 345, BWV 4, 21, 58, 66, 245 and 815 likewise on their main entity. A version entity is not penalised as a class once it is the main entity.
 - **Version named by scoring.** An Open Opus scoring clause (", for cello and piano") is reduced to its words (singular, "chorus" = "choir", without "and/for/or/the/with"); a candidate's scoring comes from a disambiguation starting with "for", else from its title. Exactly one equal candidate: it is chosen (Fratres for violin and piano, for string quartet, for violin, string orchestra and percussion; Psalom for string orchestra; Stabat Mater for choir and string orchestra). None equal while some candidate states a scoring: `version_unresolved`, ambiguous (Fratres for cello and piano or for strings and percussion, Summa for strings, the trombone version of An den Wassern zu Babel, which MusicBrainz lacks). This withholds a few entries a reader would call generic (Mozart K. 375 "Serenade for Winds", sextet and octet versions; Elgar op. 34, op. 43, op. 11): a missing link is preferred to a doubtful one.
 - **Bach renumbering.** A MusicBrainz disambiguation "former BWV X" replaces the decimal BWV³ number by X for matching ("BWV 732.1, former BWV 732a" answers to BWV 732a; BWV 732.2 to BWV 732). "Formerly attributed to …" is ignored.
@@ -299,66 +299,30 @@ Population: the clean tier-1 links of the 49 composers after matcher 1.1 (4 221)
 - **Scarlatti fix (2026-12-15).** Scarlatti had 0 links for 588 entries, 555 of them with a Kirkpatrick number. Cause: the registry required a dot after the single-letter prefixes `K` and `L`, MusicBrainz writes `K 428, L 131`, so 584 MusicBrainz titles carried no number and the entries fell to form and key, where several sonatas share a key. Not a matcher bug: Kirkpatrick and Longo are now `dotless` (normalization of the Open Opus titles is unchanged). Then a second cause: MusicBrainz series often give a bare number (`428`) and name the catalogue in the series name; such numbers were not read, which also removed every Wagner link. `config/musicbrainz_series.toml` maps a series to a registry system only when its name names that catalogue (Kirkpatrick, Longo, Köchelverzeichnis, Grieg EG, Wagner-Werk-Verzeichnis, Franck Werke Verzeichnis; "K Catalog" for Stravinsky is left out); the number is then read as `<label> <number>` in that system only. Result: Scarlatti 534 links; 30 drawn at random (seed 20261215) all correct (number, Longo number and key agree). Links added only through the table outside Scarlatti: Wagner 32 and Grieg 53, all checked, Mozart 77, 15 drawn and checked; no error.
 - Same cause, left as known limit: other single-letter systems that MusicBrainz writes without a dot (Saint-Saëns R, 112 MusicBrainz titles; Schubert D, 48; Mozart K, 26; Weber J, 19; Debussy L, 12; Respighi P, 11). Their entries stay unlinked or link through another number.
 
-## 7. Data model (target)
-- Identifiers are deterministic UUIDv5 values derived only from source keys (for example `openopus:work:<id>`), never from enrichment results. Every Open Opus entry keeps its identifier forever.
-- Each enriched field carries its source, method and confidence. Sources: `openopus` (verbatim), `openopus_text_rule_v2`, `musicbrainz` (structured field), `musicbrainz_text_rule`, `ensemble_convention`, `manual`.
-- State per composer: `not_selected`, `selected`, `fetched`, `classified`, `matched`, `validated`, `published`, with counts, dates and pipeline version. Per work, `enrichment_status`: `source_only`, then `matched_auto`, `matched_reviewed`, `ambiguous` or `unmatched`.
-- Duplicates are redirects from one entry to a surviving one, with reason, evidence, decider and date; removing the redirect reverts the merge. User records point at permanent identifiers.
+## 7. Data model
+Superseded for V1 by 5b and 6.8: a work's permanent identifier is its Open Opus ID; every enriched field is nullable and names its source in `sources`; duplicates are reversible redirects (`redirect_to`, `redirects.json`); human corrections live in `decisions/overrides.toml`. Deterministic UUIDs, per-work enrichment states and confidence values are deferred to the Supabase stage.
 
 ## 8. Incremental pipeline (hard requirement)
-Adding a composer requires no re-download of existing catalogues, no reprocessing of other composers, no database rebuild, no identifier change and no risk to Elie's ratings, notes and discovery records. Adding an ID to the priority list and running one command enriches that composer only. Artifacts are partitioned per composer; a stage is skipped when its inputs and version are unchanged. Database loads are upserts keyed on deterministic identifiers; catalogue tables are separate from user tables; a row that user data may reference is superseded, not deleted. An automated test covers the scenario: enrich one more composer, then assert other composers' outputs are byte-identical, identifiers unchanged and simulated user rows intact.
+Adding a composer requires no re-download of existing catalogues, no reprocessing of other composers and no identifier change. Adding an ID to the priority list and running `size`, `fetch`, `classify`, `match` and `export` enriches that composer only: raw pages are per artist and append-only, every stage writes one file per composer and skips a composer whose inputs and version are unchanged, and the export derives each composer's file from that composer's inputs only. `tests/test_incremental.py` builds an export, enriches one more composer, and asserts that every other composer's work file is byte-identical, that their composer records and search rows are unchanged, and that no work identifier changes. The database side (upserts, user tables, simulated user rows) waits for the Supabase stage.
 
 ## 9. Roadmap
-1. Technical base and documentation — done.
-2. Normalization v2 of the whole Open Opus catalogue — done.
-3. Local classification of the MusicBrainz entries already downloaded — done.
-4. Matching v2 — done (precision measured in step 6).
-5. Targeted pilot extension (Bach, Schubert, Pärt) — done (6.5).
-6. Precision measurement and validation — measured on the held-out composers (6.5); matcher 1.1 (6.6) to be validated on the 49.
-7. Comparison of MusicBrainz retrieval strategies — done (6.7).
-8. Request-volume estimate for the 55 composers — done (6.7).
-9. Download and enrichment of the 55 priority catalogues.
-10. Careful duplicate resolution.
-11. Final catalogue for the 220 composers.
-12. PostgreSQL schema, deterministic identifiers, import files.
-13. Real database load test.
-14. Final quality and completeness report.
-15. Start of application development (next milestone).
+Steps 1 to 8 of the original plan are done (sections 6.1 to 6.7). The lighter V1 (5b) replaced steps 9 to 14 on 2026-12-15:
+1. Download of the 49 remaining priority composers with `series-rels` and `url-rels`, then of the six pilots with the same includes — done.
+2. Classification and matching of the 55 with matcher 1.1 (frozen) — done.
+3. Tier-1 check and link acceptance — done (6.9): tier 1 without a review flag and with a catalogue number confirmed by a MusicBrainz series.
+4. Enrichment of linked works and the app export — done (6.8); duplicate redirects by rule; overrides applied last.
+5. Short report — `README.md`.
+
+Deferred: formal precision measurement, new matching rules, Wikidata instrumentation, PostgreSQL and the database load test (Supabase stage), the detailed report. Next: the frontend milestone (`docs/product.md`), in a new session.
 
 ## 10. Specifications for the remaining steps
-
-### 10.1 MusicBrainz classification (step 3)
-Read the raw pages directly. Classify each work with its evidence: `work` (top-level original), `part` with a part type (`movement`, `act`, `number`, `section`, `unknown`), `collection`, `arrangement`, `version` (revision, other version, completion, reconstruction), `noise`. Extract catalogue references from titles and aliases (same registry), MusicBrainz `type`, `Key` attribute, composition dates from the composer relation, ordered children, aliases with locale, disambiguation. Keep the hierarchy to depth 3; handle multi-parent parts and parents missing from the composer's result without crashing or guessing.
-
-### 10.2 Matching v2 (step 4)
-Candidates come only from the same composer's MusicBrainz catalogue, among works crediting that artist as composer. Tiers: (1) catalogue reference equality (composer-scoped system, number, alternates); (2) opus plus number within the opus; (3) form plus ordinal number plus instrumentation, key as support; (4) title and alias similarity with a strict threshold and a margin over the runner-up. Vetoes: conflicting numbers in the same system, conflicting ordinal numbers, a candidate classified `arrangement`, `noise` or a version by another hand unless the Open Opus entry is itself that arrangement. Key is a soft signal only. A whole work matches a `work` or `collection`; an item of a collection may match a `part` of that collection; nothing matches a `movement` unless the entry is clearly a single movement. Version chains choose the original only when unambiguous, and record the choice. Two Open Opus entries landing on the same MusicBrainz work are flagged for review. Output per entry: status, tier, evidence, remaining candidates, matcher version.
-
-### 10.3 Precision measurement (step 6, again after step 9)
-- Development set: the six pilot composers (196, 198, 218, 87, 183, 5). Rules may be tuned on them; figures are indicative.
-- Independent validation after step 9: a stratified random sample (fixed seed; strata by tier and epoch) from the 49 composers never used for tuning decides which tiers are accepted automatically.
-- Acceptance per tier: the one-sided 95% upper bound of the error rate (exact binomial) is at most 2%: 0 errors in 150 samples, at most 1 in 240, or at most 2 in 315. A failing tier is demoted to review.
-- Labelling by independent verification: a separate pass receives the Open Opus entry and the composer's MusicBrainz candidates without the matcher's answer, finds the right work or concludes there is none, using reliable sources, and records evidence. Disagreements are adjudicated; truly ambiguous cases go to Elie in one batch. Gold labels are versioned in `decisions/`.
-
-### 10.4 Retrieval (steps 5, 7, 8, 9)
-Client requirements: User-Agent `Phony/<version> (<contact>)` with the contact from `PHONY_CONTACT` (environment or `.env`, never versioned); at least 1.2 s between requests; log the HTTP status of every attempt; backoff honouring `Retry-After`; atomic writes; consistency check against `work-count`; a manifest per composer (time, include set, count, pages, complete flag); compressed new cache files keyed by artist ID and include signature; never delete cache. Strategies to compare: API browse with pagination (preferred unless sizing says otherwise), JSON dumps, selective retrieval, cache reuse. One test request decides whether `series-rels` and `url-rels` bring real signal.
-
-### 10.5 Enrichment and conflicts (step 9)
-Form from v2 text rules, MusicBrainz `type` and parsed MusicBrainz titles. Instruments from titles, aliases and disambiguations; a complementary source (Wikidata via MusicBrainz URL relations) only if its measured coverage on the pilot justifies it; no IMSLP scraping. Movements ordered by `ordering-key`, with part type, part-specific title and full title, excluding parts of arrangements or versions by other hands. Composition start and end from the composer relation at the given precision. Key from each source.
-
-### 10.6 Duplicates (step 10)
-Survivor chosen by a deterministic documented rule. Evidence must be combined: the same MusicBrainz work alone triggers review, a shared catalogue reference alone is not evidence. Distinguish true duplicates from arrangements, variants, movements, collections and distinct pieces sharing a reference. When unsure, entries stay distinct. Merges that could affect two user records are never resolved automatically.
-
-### 10.7 Final catalogue and PostgreSQL (steps 11 to 13)
-The final catalogue covers 220 composers and 25,195 entries; works of the 165 other composers are complete at the `source_only` level; every enriched field is nullable. Schema in plain PostgreSQL, compatible with a later move to Supabase: composers, works, work sources and external identifiers, catalogue references, instruments, movements, merge redirects, provenance and enrichment state. User tables belong to the next milestone; their foreign keys and the unique `(user_id, work_id)` constraint are anticipated and created only inside the load test. Import files plus an idempotent loader. The load test verifies counts, foreign keys, uniqueness, an idempotent second load, the incremental scenario, and the sample searches "mozart k466", "dvorak", "elgar violoncelle".
-
-### 10.8 Final report (step 14)
-Coverage per field by epoch and by composer, separately for the 55 and the 165; matches per tier; measured precision with intervals; conflicts between sources; duplicates decided and left open; unresolved lists; known limitations; the commands that reproduce everything.
+Superseded by 5b on 2026-12-15. What was built is described in 6.1 to 6.9; the original specifications for steps 3 to 14 (classification, matching, precision protocol, retrieval, enrichment, duplicates, PostgreSQL, final report) remain in git history, for instance at commit a0506c0.
 
 ## 11. Gates
 Stop and ask Elie, in French and briefly, only here:
 - **G0** at the start: the MusicBrainz contact and the network test.
 - **G1** before the bulk download: the v1 to v2 comparison, pilot results on six composers, the strategy comparison, the exact request volume, the ensemble-convention question.
-- **G2** before installing system software (PostgreSQL, Docker or anything system-wide).
+- **G2** before installing system software (PostgreSQL, Docker or anything system-wide); PostgreSQL itself is deferred to the Supabase stage (5b).
 - **G3** for musical judgement: ambiguous matches or duplicates, batched.
 - **G4** at the end: the final report. The frontend starts only after his go.
 

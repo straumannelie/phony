@@ -38,6 +38,9 @@ def outcomes(registry: Registry, matching_sample: dict[str, Any]) -> dict[str, d
         ("28094", "matched", 3, "ecf25ca3-7819-4fdf-9b8c-c323580bfd0e"),
         ("27216", "matched", 4, "5910bfb5-ff4f-4728-a518-f51a4130f9ba"),
         ("24386", "matched", 5, "a5c78b93-a252-4518-b293-8c38e8a822f1"),
+        ("10986", "matched", 1, "6e13c8c0-f3e6-470d-9e86-41dd9c6cf336"),
+        ("10987", "matched", 1, "701d2c6b-d1ca-48b3-ab4a-f7d5b54b6587"),
+        ("10988", "matched", 1, "3f06e4b4-7ecf-4e65-9fc2-dc00c0d31d69"),
     ],
 )
 def test_matched_entries(

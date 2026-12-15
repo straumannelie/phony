@@ -70,6 +70,7 @@ name = "Kirkpatrick catalogue"
 composers = ["97"]
 prefixes = ["K", "Kk"]
 grammar = "plain"
+dotless = true
 verified = true
 source = "catalogues"
 
@@ -80,6 +81,7 @@ name = "Longo catalogue"
 composers = ["97"]
 prefixes = ["L"]
 grammar = "lettered"
+dotless = true
 verified = true
 source = "catalogues"
 

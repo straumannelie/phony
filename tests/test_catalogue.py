@@ -128,6 +128,12 @@ def test_same_letter_is_a_different_system_per_composer(registry: Registry) -> N
     assert debussy[0].system == "lesure"
 
 
+def test_scarlatti_numbers_are_read_without_a_dot(registry: Registry) -> None:
+    title = "Sonata in A major, K 428, L 131: Allegro"
+    assert [(r.system, r.number) for r in registry.parse(title, "97")] == [("kirkpatrick", "428"), ("longo", "131")]
+    assert [r.system for r in registry.parse("Violin Sonata in F major, K 57: I. Largo", "196")] == []
+
+
 def test_unregistered_prefix_is_not_claimed(registry: Registry) -> None:
     assert [r.system for r in registry.parse("Die Fledermaus, RV.503", "165")] == ["unverified_strauss_jr_rv"]
     assert [r.system for r in registry.parse("Second piano part, K.545, EG 113c", "162")] == ["eg"]

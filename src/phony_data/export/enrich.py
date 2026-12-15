@@ -1,4 +1,6 @@
+import tomllib
 from collections.abc import Mapping
+from pathlib import Path
 from typing import Any
 
 from phony_data.catalogue import CatalogueReference, Registry
@@ -57,24 +59,58 @@ def _reference_json(reference: CatalogueReference, display: str, source: str) ->
     }
 
 
-def series_references(raw: Record | None, registry: Registry, composer_id: str) -> list[tuple[CatalogueReference, str]]:
+def load_series_systems(path: Path, registry: Registry) -> dict[str, str]:
+    if not path.exists():
+        return {}
+    data = tomllib.loads(path.read_text(encoding="utf-8"))
+    systems = {str(entry["id"]): str(entry["system"]) for entry in data.get("series", [])}
+    unknown = sorted(set(systems.values()) - {s.key for s in registry.systems})
+    if unknown:
+        raise ValueError(f"Unknown catalogue systems in {path.name}: {unknown}")
+    return systems
+
+
+def _series_numbers(
+    number: str, series_id: str, registry: Registry, composer_id: str, series_systems: Mapping[str, str]
+) -> list[tuple[CatalogueReference, str]]:
+    direct = registry.parse(number, composer_id)
+    key = series_systems.get(series_id)
+    if direct or key is None:
+        return [(reference, number) for reference in direct]
+    system = registry.system(key)
+    if not system.applies_to(composer_id):
+        return []
+    text = f"{system.label} {number}"
+    return [(reference, text) for reference in registry.parse(text, composer_id) if reference.system == key]
+
+
+def series_references(
+    raw: Record | None, registry: Registry, composer_id: str, series_systems: Mapping[str, str] | None = None
+) -> list[tuple[CatalogueReference, str]]:
     found: list[tuple[CatalogueReference, str]] = []
     for relation in (raw or {}).get("relations", []):
         if relation.get("target-type") != "series":
             continue
         number = (relation.get("attribute-values") or {}).get("number")
         if isinstance(number, str) and number.strip():
-            found.extend((reference, number.strip()) for reference in registry.parse(number.strip(), composer_id))
+            series_id = str((relation.get("series") or {}).get("id", ""))
+            found.extend(_series_numbers(number.strip(), series_id, registry, composer_id, series_systems or {}))
     return found
 
 
 def catalogue_references(
-    normalized: Record, raw: Record | None, registry: Registry, composer_id: str
+    normalized: Record,
+    raw: Record | None,
+    registry: Registry,
+    composer_id: str,
+    series_systems: Mapping[str, str] | None = None,
 ) -> list[dict[str, Any]] | None:
     seen: set[tuple[str, frozenset[str], str | None]] = set()
     result = []
     openopus = [(CatalogueReference.from_json(r), r["raw"], OPENOPUS_RULE) for r in normalized["catalogue_references"]]
-    series = [(ref, text, MUSICBRAINZ_SERIES) for ref, text in series_references(raw, registry, composer_id)]
+    series = [
+        (ref, text, MUSICBRAINZ_SERIES) for ref, text in series_references(raw, registry, composer_id, series_systems)
+    ]
     for reference, display, source in [*openopus, *series]:
         identity = (reference.system, reference.identifiers(), reference.sub_number)
         if any(s == identity[0] and ids & identity[1] and sub == identity[2] for s, ids, sub in seen):
@@ -145,6 +181,8 @@ def work_fields(
     raw: Record | None,
     registry: Registry,
     composer_id: str,
+    *,
+    series_systems: Mapping[str, str] | None = None,
 ) -> dict[str, Any]:
     sources: dict[str, str] = {}
     conflicts = []
@@ -179,7 +217,7 @@ def work_fields(
         "key": key,
         "instruments": instruments(normalized, classified),
         "solo_instruments": solo,
-        "catalogue_references": catalogue_references(normalized, raw, registry, composer_id),
+        "catalogue_references": catalogue_references(normalized, raw, registry, composer_id, series_systems),
         "composition": composition,
         "movements": parts,
         "alternative_titles": titles,

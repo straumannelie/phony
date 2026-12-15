@@ -8,7 +8,7 @@ from phony_data.catalogue import CatalogueReference, Registry
 from phony_data.composers import ComposerIdentity, load_identities
 from phony_data.config import load_priority
 from phony_data.export.duplicates import Redirect, duplicate_redirects
-from phony_data.export.enrich import series_references, work_fields
+from phony_data.export.enrich import load_series_systems, series_references, work_fields
 from phony_data.export.links import LinkDecision, accepted, decide_links, series_confirmed
 from phony_data.export.overrides import Overrides, load_overrides
 from phony_data.jsonio import digest_json, read_json, write_compact_json, write_json
@@ -127,6 +127,8 @@ def _series_confirmed_links(
     identities: Mapping[str, ComposerIdentity],
     normalized: Mapping[str, list[dict[str, Any]]],
     matched: Mapping[str, list[dict[str, Any]]],
+    *,
+    series_systems: Mapping[str, str],
 ) -> set[str]:
     confirmed: set[str] = set()
     for composer_id, records in matched.items():
@@ -138,7 +140,7 @@ def _series_confirmed_links(
         by_id = {str(w["id"]): w for w in normalized[composer_id]}
         for record in candidates:
             own = [CatalogueReference.from_json(r) for r in by_id[record["openopus_id"]]["catalogue_references"]]
-            series = series_references(raw.get(record["musicbrainz_id"]), registry, composer_id)
+            series = series_references(raw.get(record["musicbrainz_id"]), registry, composer_id, series_systems)
             if series_confirmed(own, (reference for reference, _ in series)):
                 confirmed.add(record["openopus_id"])
     return confirmed
@@ -153,7 +155,8 @@ def build_export(paths: Paths, registry: Registry) -> ExportResult:
     matched = {
         cid: read_json(matched_path(paths, cid))["entries"] for cid in normalized if matched_path(paths, cid).exists()
     }
-    confirmed = _series_confirmed_links(paths, registry, identities, normalized, matched)
+    series_systems = load_series_systems(paths.musicbrainz_series, registry)
+    confirmed = _series_confirmed_links(paths, registry, identities, normalized, matched, series_systems=series_systems)
     links, unlinked = decide_links(matched, overrides, confirmed)
     all_records = [w for works in normalized.values() for w in works]
     ids = {str(w["id"]) for w in all_records}
@@ -184,6 +187,7 @@ def build_export(paths: Paths, registry: Registry) -> ExportResult:
                 raw.get(target) if target else None,
                 registry,
                 composer_id,
+                series_systems=series_systems,
             )
             works[work_id] = _work_record(record, fields, link, redirects.get(work_id))
     _apply_field_overrides(works, overrides)

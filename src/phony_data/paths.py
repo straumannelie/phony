@@ -67,6 +67,10 @@ class Paths:
         return self.config / "catalogue_systems.toml"
 
     @property
+    def musicbrainz_series(self) -> Path:
+        return self.config / "musicbrainz_series.toml"
+
+    @property
     def priority_composers(self) -> Path:
         return self.config / "priority_composers.toml"
 

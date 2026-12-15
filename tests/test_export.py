@@ -7,7 +7,14 @@ import pytest
 
 from phony_data.catalogue import CatalogueReference, Registry
 from phony_data.export.duplicates import duplicate_redirects
-from phony_data.export.enrich import external_links, merge_keys, movements, series_references, work_fields
+from phony_data.export.enrich import (
+    external_links,
+    load_series_systems,
+    merge_keys,
+    movements,
+    series_references,
+    work_fields,
+)
 from phony_data.export.links import accepted, decide_links, series_confirmed
 from phony_data.export.overrides import OverrideError, Overrides, Unlink, parse_overrides
 from phony_data.musicbrainz.classify import classify_catalogue
@@ -15,6 +22,7 @@ from phony_data.normalize import normalize_work
 from phony_data.openopus import SourceComposer, SourceWork
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
+REPO = FIXTURES.parent.parent
 HANDEL: SourceComposer = {
     "id": "67",
     "name": "Handel",
@@ -138,6 +146,18 @@ def test_a_link_needs_its_number_in_a_musicbrainz_series(registry: Registry, bac
     assert series_confirmed([bwv_743], series)
     assert not series_confirmed(registry.parse("BWV 744", "87"), series)
     assert not series_confirmed([bwv_743], [])
+
+
+def test_bare_series_numbers_take_the_system_of_their_series(
+    registry: Registry, matching_sample: dict[str, Any]
+) -> None:
+    raw = {w["id"]: w for w in matching_sample["musicbrainz"]["97"]}["6e13c8c0-f3e6-470d-9e86-41dd9c6cf336"]
+    systems = load_series_systems(REPO / "config" / "musicbrainz_series.toml", registry)
+    found = [(r.system, r.number, text) for r, text in series_references(raw, registry, "97", systems)]
+    assert sorted(found) == [("kirkpatrick", "428", "K. 428"), ("longo", "131", "L. 131")]
+    assert series_references(raw, registry, "97") == []
+    k428 = registry.parse("Sonata in A major, K.428, L.131", "97")
+    assert series_confirmed(k428, (r for r, _ in series_references(raw, registry, "97", systems)))
 
 
 def test_series_numbers_and_links_come_from_musicbrainz(registry: Registry, bach_raw: dict[str, Any]) -> None:

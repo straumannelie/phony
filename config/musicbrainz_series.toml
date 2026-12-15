@@ -1,0 +1,31 @@
+version = "musicbrainz-series-1"
+
+[[series]]
+id = "b2be27c7-7348-4bb4-8675-a2bf7f049e40"
+name = "Ralph Kirkpatrick’s catalog of Domenico Scarlatti’s keyboard sonatas"
+system = "kirkpatrick"
+
+[[series]]
+id = "32716a61-362e-435e-858b-159043dcd40a"
+name = "Alessandro Longo’s catalog of Domenico Scarlatti’s keyboard works"
+system = "longo"
+
+[[series]]
+id = "793b0ca8-a301-4b08-8692-25999b32d34f"
+name = "Köchelverzeichnis"
+system = "kochel"
+
+[[series]]
+id = "320facdd-a172-478a-b7af-5f7dc1ddf2ca"
+name = "Grieg EG"
+system = "eg"
+
+[[series]]
+id = "549b1ad1-10a3-4c1e-a7a9-bc33ce312722"
+name = "Wagner-Werk-Verzeichnis"
+system = "wwv"
+
+[[series]]
+id = "8a4a1a8e-4e24-4db8-b10e-08f35e140b3e"
+name = "Franck Werke Verzeichnis"
+system = "fwv"

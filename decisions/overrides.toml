@@ -9,3 +9,11 @@ reason = "Open Opus gives 'Vor deinen Thron tret ich hiermit' as BWV 668a and 'W
 [[unlink]]
 work = "9166"
 reason = "Open Opus gives 'Wenn wir in höchsten Nöten sein' as BWV 668, swapping the numbers with 'Vor deinen Thron' BWV 668a; not linked (Elie, G1, 2026-12-15)."
+
+[[unlink]]
+work = "19909"
+reason = "Open Opus gives P.90 as '6 Liriche, Series 1'; MusicBrainz gives P. 090 as the String Quartet in D minor; title and form disagree, not linked (Elie, 2026-12-15)."
+
+[[unlink]]
+work = "19839"
+reason = "Open Opus gives P.89 as 'Melodie', a set of 6 songs; MusicBrainz gives P. 89 as the single song 'In alto mare'; not linked (Elie, 2026-12-15)."

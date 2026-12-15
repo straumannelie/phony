@@ -140,6 +140,7 @@ def canonical_number(system: str, number: str) -> str:
     value = number.replace("–", "-")
     value = re.sub(r"\s+", "", value)
     value = re.sub(r"(?<!\d)\.|\.(?!\d)", "", value)
+    value = re.sub(r"(?<![\d.])0+(?=\d)", "", value)
     if system == "opus":
         value = re.sub(r"^posth?", "", value)
     if system == "hoboken":

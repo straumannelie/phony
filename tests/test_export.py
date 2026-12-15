@@ -160,6 +160,15 @@ def test_bare_series_numbers_take_the_system_of_their_series(
     assert series_confirmed(k428, (r for r, _ in series_references(raw, registry, "97", systems)))
 
 
+def test_a_zero_padded_series_number_confirms_the_link_and_keeps_its_text(
+    registry: Registry, bach_raw: dict[str, Any]
+) -> None:
+    raw = bach_raw["526d2934-b826-4323-9509-2e658486c39c"]
+    series = series_references(raw, registry, "173")
+    assert [(r.system, text) for r, text in series] == [("pedarra", "P. 016")]
+    assert series_confirmed(registry.parse("Piano Sonata in F minor, P.16", "173"), (r for r, _ in series))
+
+
 def test_series_numbers_and_links_come_from_musicbrainz(registry: Registry, bach_raw: dict[str, Any]) -> None:
     raw = bach_raw["8a1809bf-df7a-39b7-9c08-2ded1d44ff6f"]
     assert [(r.system, r.number, text) for r, text in series_references(raw, registry, "87")] == [

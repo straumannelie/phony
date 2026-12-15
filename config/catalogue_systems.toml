@@ -102,6 +102,7 @@ name = "Köchel catalogue"
 composers = ["196"]
 prefixes = ["K", "KV"]
 grammar = "kochel"
+dotless = true
 verified = true
 source = "catalogues"
 
@@ -142,6 +143,7 @@ name = "Deutsch catalogue"
 composers = ["183"]
 prefixes = ["D"]
 grammar = "plain"
+dotless = true
 verified = true
 source = "catalogues"
 
@@ -204,6 +206,7 @@ name = "Burghauser catalogue"
 composers = ["189"]
 prefixes = ["B"]
 grammar = "plain"
+dotless = true
 verified = true
 source = "catalogues"
 
@@ -264,6 +267,7 @@ name = "Ratner catalogue"
 composers = ["45"]
 prefixes = ["R"]
 grammar = "plain"
+dotless = true
 verified = true
 source = "catalogues"
 
@@ -294,6 +298,7 @@ name = "Holoman catalogue"
 composers = ["175"]
 prefixes = ["H"]
 grammar = "plain"
+dotless = true
 verified = true
 source = "catalogues"
 
@@ -344,6 +349,7 @@ name = "Jähns catalogue"
 composers = ["168"]
 prefixes = ["J"]
 grammar = "plain"
+dotless = true
 verified = true
 source = "catalogues"
 
@@ -364,6 +370,7 @@ name = "Lesure catalogue"
 composers = ["105"]
 prefixes = ["L"]
 grammar = "plain"
+dotless = true
 verified = true
 source = "catalogues"
 
@@ -444,6 +451,7 @@ name = "Imogen Holst catalogue"
 composers = ["75"]
 prefixes = ["H"]
 grammar = "plain"
+dotless = true
 verified = true
 source = "catalogues"
 
@@ -454,6 +462,7 @@ name = "Pedarra catalogue"
 composers = ["173"]
 prefixes = ["P"]
 grammar = "plain"
+dotless = true
 verified = true
 source = "catalogues"
 

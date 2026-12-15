@@ -131,7 +131,35 @@ def test_same_letter_is_a_different_system_per_composer(registry: Registry) -> N
 def test_scarlatti_numbers_are_read_without_a_dot(registry: Registry) -> None:
     title = "Sonata in A major, K 428, L 131: Allegro"
     assert [(r.system, r.number) for r in registry.parse(title, "97")] == [("kirkpatrick", "428"), ("longo", "131")]
-    assert [r.system for r in registry.parse("Violin Sonata in F major, K 57: I. Largo", "196")] == []
+
+
+@pytest.mark.parametrize(
+    ("composer_id", "title", "expected"),
+    [
+        ("196", "Violin Sonata in F major, K 57: I. Largo", ("kochel", "57")),
+        ("183", "Im Frühling D 882", ("deutsch", "882")),
+        ("189", "Miniatures for Two Violins and Viola, op. 75a, B 149: I. Cavatina. Moderato", ("burghauser", "149")),
+        ("45", "Ascanio, R 293: Deuxième Acte", ("ratner", "293")),
+        ("175", "Les Francs-Juges, H 23", ("holoman", "23")),
+        ("168", "Abu Hassan, J 106", ("jahns", "106")),
+        ("105", "Images, L 122: I. Gigues", ("lesure", "122")),
+        ("75", "Dirge and Hymeneal, H 124", ("holst_imogen", "124")),
+        ("173", "Pini di Roma, P 141", ("pedarra", "141")),
+    ],
+)
+def test_musicbrainz_numbers_without_a_dot_are_read(
+    registry: Registry, composer_id: str, title: str, expected: tuple[str, str]
+) -> None:
+    assert expected in [(r.system, r.number) for r in registry.parse(title, composer_id)]
+
+
+def test_leading_zeros_do_not_change_a_number(registry: Registry) -> None:
+    series = registry.parse("P. 016", "173")[0]
+    title = registry.parse("Piano Sonata in F minor, P.16", "173")[0]
+    assert (series.raw, series.number) == ("P. 016", "016")
+    assert series.identifiers() == title.identifiers() == {"16"}
+    assert canonical_number("kochel", "6.05") == "6.05"
+    assert canonical_number("hoboken", "XVI:019") == canonical_number("hoboken", "XVI:19")
 
 
 def test_unregistered_prefix_is_not_claimed(registry: Registry) -> None:

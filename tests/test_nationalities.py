@@ -49,5 +49,7 @@ def test_the_versioned_table_covers_the_220_composers() -> None:
     found = parse_nationalities(TABLE.read_text(encoding="utf-8"))
     assert len(found) == 220
     assert all(n.value for n in found.values())
-    assert found["196"].status == "to_decide"
-    assert found["183"].exported == "Austrian"
+    assert all(n.exported for n in found.values())
+    assert (found["196"].status, found["196"].exported) == ("decided", "Austrian")
+    assert found["50"].exported == found["117"].exported == "Franco-Flemish"
+    assert found["130"].exported == "English"

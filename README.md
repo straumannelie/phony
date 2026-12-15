@@ -41,7 +41,7 @@ The other composers' outputs and every identifier stay the same, and `tests/test
 | | |
 |---|---:|
 | Composers | 220 (55 priority, 165 others) |
-| Composers with a nationality | 183, plus 37 awaiting a decision (null in the export) |
+| Composers with a nationality | 220 (181 clear from the sources, 39 decided by Elie) |
 | Open Opus entries | 25,195 |
 | Works after duplicate redirects | 25,175 (20 redirects) |
 | Works linked to MusicBrainz | 6,342, all among the 55 |
@@ -210,10 +210,10 @@ In each of these linked works, the key in the Open Opus title differs from the M
 
 ### Composer nationality
 `decisions/composer_nationalities.toml` gives one English demonym per composer, for all 220, with its source and the evidence behind it. The value comes from the adjective in the first sentence of the Wikipedia biography. When that sentence has none, it comes from the Wikidata description. In both cases it is checked against the Wikidata citizenships.
-- 183 cases are clear and exported.
-- 37 cases are disputable (several nationalities, historical states or Soviet-era adjectives, no citizenship). They carry a proposal but are exported as `null` until Elie decides.
+- 181 cases are clear from the sources.
+- 39 were decided by Elie. The rule: the nationality of the country where the composer trained, usually the country of origin, unless a usage is massively established. A composer who arrived somewhere as a child takes that country.
 
-Composer instruments and birthplaces are not exported.
+The Franco-Flemish school (Dufay, Josquin, Lassus, Obrecht, Ockeghem) is `Franco-Flemish`, and every English composer is `English`. Composer instruments and birthplaces are not exported.
 
 ### Known limits
 - **Only tier 1 is linked.** Matches by title, form or key are left unlinked, with their candidates kept, and so is everything flagged for review.

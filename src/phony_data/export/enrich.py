@@ -37,7 +37,7 @@ def merge_keys(openopus: Record | None, musicbrainz: Record | None) -> tuple[dic
                 "field": "key",
                 "values": [{"value": mine, "source": OPENOPUS_RULE}, {"value": theirs, "source": MUSICBRAINZ_KEY}],
             }
-            return None, None, conflict
+            return mine, OPENOPUS_RULE, conflict
         chosen = mine if mine["mode"] or not theirs["mode"] else theirs
         return chosen, OPENOPUS_RULE if chosen is mine else MUSICBRAINZ_KEY, None
     if mine:

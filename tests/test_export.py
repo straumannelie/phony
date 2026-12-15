@@ -112,11 +112,12 @@ def test_only_clean_tier_one_matches_are_linked() -> None:
     assert links["23611"].source == "musicbrainz_matcher_1.1_tier_1_series"
 
 
-def test_conflicting_keys_leave_the_field_empty() -> None:
+def test_the_title_key_wins_a_conflict_and_the_conflict_is_kept() -> None:
     key, source, conflict = merge_keys({"tonic": "G", "mode": "minor"}, {"tonic": "G", "mode": "major"})
-    assert key is None
-    assert source is None
+    assert key == {"tonic": "G", "mode": "minor"}
+    assert source == "openopus_text_rule_v2"
     assert conflict["field"] == "key"
+    assert [v["source"] for v in conflict["values"]] == ["openopus_text_rule_v2", "musicbrainz_key_attribute"]
     assert merge_keys({"tonic": "G", "mode": None}, {"tonic": "G", "mode": "minor"})[0] == {
         "tonic": "G",
         "mode": "minor",

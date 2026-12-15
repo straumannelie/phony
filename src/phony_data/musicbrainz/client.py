@@ -14,7 +14,7 @@ from phony_data import __version__
 
 API = "https://musicbrainz.org/ws/2"
 MIN_INTERVAL = 1.2
-MAX_INTERVAL = 6.0
+MAX_INTERVAL = 2.0
 INTERVAL_STEP = 0.5
 THROTTLED = frozenset({429, 503})
 REASON_LENGTH = 160

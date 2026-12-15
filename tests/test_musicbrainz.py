@@ -7,7 +7,7 @@ import pytest
 
 from phony_data.catalogue import Registry
 from phony_data.composers import ComposerIdentity
-from phony_data.musicbrainz.cache import BASE_INCLUDES, load_cached, new_page_path
+from phony_data.musicbrainz.cache import BASE_INCLUDES, RICH_INCLUDES, load_best, load_cached, new_page_path
 from phony_data.musicbrainz.classify import classify_catalogue, parse_musicbrainz_key
 from phony_data.musicbrainz.stage import classify_composer
 from phony_data.paths import Paths
@@ -199,6 +199,28 @@ def test_new_cache_takes_precedence_over_legacy(tmp_path: Path, musicbrainz_samp
     cached = load_cached(paths, artist)
     assert cached is not None
     assert (cached.work_count, cached.complete) == (len(works), True)
+
+
+def _write_page(paths: Paths, includes: tuple[str, ...], artist: str, count: int, works: list[dict[str, Any]]) -> None:
+    target = new_page_path(paths, includes, artist, 0)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    page = {"work-count": count, "work-offset": 0, "works": works}
+    target.write_bytes(gzip.compress(json.dumps(page).encode()))
+
+
+def test_best_cache_prefers_a_complete_rich_download(tmp_path: Path, musicbrainz_sample: dict[str, Any]) -> None:
+    paths = Paths(tmp_path)
+    artist = musicbrainz_sample["artists"][ELGAR]
+    works = musicbrainz_sample["works"][ELGAR]
+    _write_page(paths, BASE_INCLUDES, artist, len(works), works)
+    _write_page(paths, RICH_INCLUDES, artist, len(works) + 1, works)
+    partial = load_best(paths, artist)
+    assert partial is not None
+    assert partial.includes == BASE_INCLUDES
+    _write_page(paths, RICH_INCLUDES, artist, len(works), works)
+    rich = load_best(paths, artist)
+    assert rich is not None
+    assert rich.includes == RICH_INCLUDES
 
 
 def _stage_workspace(tmp_path: Path) -> Paths:

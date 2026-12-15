@@ -7,6 +7,7 @@ from phony_data.jsonio import read_json
 from phony_data.paths import Paths
 
 BASE_INCLUDES: tuple[str, ...] = ("aliases", "artist-rels", "work-rels")
+RICH_INCLUDES: tuple[str, ...] = (*BASE_INCLUDES, "series-rels", "url-rels")
 
 
 def include_signature(includes: tuple[str, ...]) -> str:
@@ -84,3 +85,9 @@ def load_cached(paths: Paths, artist_id: str, includes: tuple[str, ...] = BASE_I
     offsets = sorted(p.offset for p in pages)
     complete = len(counts) == 1 and offsets[0] == 0 and len(set(offsets)) == len(offsets) and len(works) == work_count
     return CachedCatalogue(artist_id, includes, works, work_count, len(pages), complete)
+
+
+def load_best(paths: Paths, artist_id: str) -> CachedCatalogue | None:
+    found = [load_cached(paths, artist_id, includes) for includes in (RICH_INCLUDES, BASE_INCLUDES)]
+    present = [c for c in found if c is not None]
+    return next((c for c in present if c.complete), present[0] if present else None)

@@ -9,6 +9,7 @@ from phony_data import compare, normalize
 from phony_data.catalogue import Registry
 from phony_data.composers import load_identities
 from phony_data.config import load_priority
+from phony_data.export.build import build_export
 from phony_data.jsonio import read_json, write_json
 from phony_data.musicbrainz import fetch, precision, traffic
 from phony_data.musicbrainz import report as musicbrainz_report
@@ -124,6 +125,12 @@ def _precision_score(args: argparse.Namespace, paths: Paths) -> int:
     write_json(paths.stage("reports") / f"precision_{args.name}.json", result)
     for name, figures in result["strata"].items():
         print(f"{name}: {figures}")
+    return 0
+
+
+def _export(args: argparse.Namespace, paths: Paths) -> int:
+    result = build_export(paths, Registry.load(paths.catalogue_registry))
+    print(f"Wrote {result.directory}: {result.counts}")
     return 0
 
 
@@ -257,6 +264,10 @@ def build_parser() -> argparse.ArgumentParser:
     command.add_argument("--minutes", type=int, default=5, help="Window length in minutes")
     command.add_argument("--since", help="ISO time; ignore earlier requests")
     command.set_defaults(handler=_request_stats)
+    command = commands.add_parser(
+        "export", help="Write the app catalogue export (links, enrichment, redirects, overrides)"
+    )
+    command.set_defaults(handler=_export)
     command = commands.add_parser("compare-normalization", help="Compare normalization v1 and v2")
     command.set_defaults(handler=_compare_normalization)
     return parser

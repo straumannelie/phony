@@ -1,0 +1,11 @@
+# Human corrections applied as the last step of `phony-data export` (docs/data-pipeline.md 6.8).
+# Sections: [[link]] work, musicbrainz, source; [[unlink]] work, reason; [[merge]] work, into, reason;
+# [[unmerge]] work, reason; [[set]] work, field, value or clear = true, source.
+
+[[unlink]]
+work = "9154"
+reason = "Open Opus gives 'Vor deinen Thron tret ich hiermit' as BWV 668a and 'Wenn wir in höchsten Nöten sein' as BWV 668, swapping the numbers; not linked (Elie, G1, 2026-12-15)."
+
+[[unlink]]
+work = "9166"
+reason = "Open Opus gives 'Wenn wir in höchsten Nöten sein' as BWV 668, swapping the numbers with 'Vor deinen Thron' BWV 668a; not linked (Elie, G1, 2026-12-15)."

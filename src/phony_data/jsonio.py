@@ -51,3 +51,8 @@ def digest_json(value: JSON) -> str:
 
 def digest_file(path: Path) -> str:
     return digest_bytes(path.read_bytes())
+
+
+def write_compact_json(path: Path, value: JSON) -> None:
+    text = json.dumps(value, ensure_ascii=False, separators=(",", ":")) + "\n"
+    write_bytes_atomic(path, text.encode("utf-8"))

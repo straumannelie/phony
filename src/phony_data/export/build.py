@@ -1,0 +1,220 @@
+from collections.abc import Mapping
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from phony_data.catalogue import Registry
+from phony_data.composers import load_identities
+from phony_data.config import load_priority
+from phony_data.export.duplicates import Redirect, duplicate_redirects
+from phony_data.export.enrich import work_fields
+from phony_data.export.links import LinkDecision, decide_links
+from phony_data.export.overrides import Overrides, load_overrides
+from phony_data.jsonio import digest_json, read_json, write_compact_json, write_json
+from phony_data.musicbrainz.cache import load_best
+from phony_data.musicbrainz.stage import classified_path, matched_path
+from phony_data.normalize import partition_path
+from phony_data.paths import Paths
+from phony_data.text import fold
+
+EXPORT_VERSION = "phony_export_1"
+SEARCH_FIELDS = ("id", "composer_id", "title", "text")
+SOURCES = {
+    "openopus": "Open Opus catalogue (composers, works, genres, portraits)",
+    "openopus_text_rule_v2": "Phony rules applied to Open Opus titles",
+    "ensemble_convention": "Instruments implied by a named ensemble (string quartet, piano trio...)",
+    "musicbrainz": "MusicBrainz works, CC0",
+    "wikipedia": "Composer biographies, CC BY-SA 4.0, with revision link and attribution",
+    "wikidata": "Composer identifiers, CC0",
+}
+
+
+class ExportError(ValueError):
+    pass
+
+
+@dataclass(frozen=True, slots=True)
+class ExportResult:
+    directory: Path
+    counts: dict[str, int]
+
+
+def overrides_path(paths: Paths) -> Path:
+    return paths.decisions / "overrides.toml"
+
+
+def export_directory(paths: Paths) -> Path:
+    return paths.stage("export")
+
+
+def unlinked_candidates_path(paths: Paths) -> Path:
+    return paths.stage("musicbrainz") / "unlinked_candidates.json"
+
+
+def _apply_redirect_overrides(computed: list[Redirect], overrides: Overrides, ids: set[str]) -> dict[str, Redirect]:
+    redirects = {r.work: r for r in computed}
+    for unmerge in overrides.unmerges:
+        redirects.pop(unmerge.work, None)
+    for merge in overrides.merges:
+        if merge.work not in ids or merge.into not in ids or merge.work == merge.into:
+            raise ExportError(f"Invalid merge override {merge}")
+        redirects[merge.work] = Redirect(merge.work, merge.into, merge.reason, "override")
+    for redirect in redirects.values():
+        if redirect.into in redirects:
+            raise ExportError(f"Redirect chain through {redirect.into}; point {redirect.work} at the final work")
+    return redirects
+
+
+def _apply_field_overrides(works: dict[str, dict[str, Any]], overrides: Overrides) -> None:
+    for change in overrides.fields:
+        record = works.get(change.work)
+        if record is None:
+            raise ExportError(f"Field override for unknown work {change.work}")
+        record[change.field] = change.value
+        if change.value is None:
+            record["sources"].pop(change.field, None)
+        else:
+            record["sources"][change.field] = f"override:{change.source}"
+
+
+def _biography(record: Mapping[str, Any]) -> dict[str, Any] | None:
+    text, page = record.get("biography"), record.get("wikipedia")
+    if not text or not page:
+        return None
+    return {
+        "text": text,
+        "source_url": page.get("url"),
+        "revision_url": page.get("revision_url"),
+        "attribution": page.get("attribution"),
+        "license": page.get("license"),
+        "license_url": page.get("license_url"),
+        "modified": page.get("extract_modified"),
+    }
+
+
+def _work_record(
+    normalized: Mapping[str, Any], fields: dict[str, Any], link: LinkDecision | None, redirect: Redirect | None
+) -> dict[str, Any]:
+    sources = {"title": "openopus", "subtitle": "openopus", "genre": "openopus", **fields.pop("sources")}
+    if link:
+        sources["musicbrainz_id"] = link.source
+    return {
+        "id": str(normalized["id"]),
+        "composer_id": str(normalized["composer_id"]),
+        "title": normalized["title"],
+        "subtitle": normalized.get("subtitle") or None,
+        "genre": normalized["genre"],
+        "popular": bool(normalized["popular"]),
+        "recommended": bool(normalized["recommended"]),
+        "redirect_to": redirect.into if redirect else None,
+        **fields,
+        "musicbrainz_id": link.musicbrainz_id if link else None,
+        "sources": sources,
+    }
+
+
+def _search_text(normalized: Mapping[str, Any], record: Mapping[str, Any]) -> str:
+    parts = [str(normalized["search_text"]), *(record["alternative_titles"] or [])]
+    parts += [r["display"] for r in record["catalogue_references"] or []]
+    tokens = fold(" ".join(parts)).split()
+    return " ".join(dict.fromkeys(tokens))
+
+
+def build_export(paths: Paths, registry: Registry) -> ExportResult:
+    overrides = load_overrides(overrides_path(paths))
+    priority = set(load_priority(paths.priority_composers).composer_ids)
+    identities = load_identities(paths)
+    composers_source: list[dict[str, Any]] = read_json(paths.enriched_composers)
+    normalized = {c["id"]: read_json(partition_path(paths, c["id"]))["works"] for c in composers_source}
+    matched = {
+        cid: read_json(matched_path(paths, cid))["entries"] for cid in normalized if matched_path(paths, cid).exists()
+    }
+    links, unlinked = decide_links(matched, overrides)
+    all_records = [w for works in normalized.values() for w in works]
+    ids = {str(w["id"]) for w in all_records}
+    if len(ids) != len(all_records):
+        raise ExportError("Duplicate Open Opus work IDs")
+    unknown = {link for link in links if link not in ids}
+    if unknown:
+        raise ExportError(f"Links for unknown works: {sorted(unknown)}")
+    redirects = _apply_redirect_overrides(
+        duplicate_redirects(all_records, {k: v.musicbrainz_id for k, v in links.items()}), overrides, ids
+    )
+    works: dict[str, dict[str, Any]] = {}
+    search_rows: list[list[str]] = []
+    for composer_id, records in normalized.items():
+        classified: dict[str, Any] = {}
+        raw: dict[str, Any] = {}
+        if any(str(r["id"]) in links for r in records):
+            classified = {w["id"]: w for w in read_json(classified_path(paths, composer_id))["works"]}
+            cached = load_best(paths, identities[composer_id].artist_id)
+            raw = cached.works if cached else {}
+        for record in records:
+            work_id = str(record["id"])
+            link = links.get(work_id)
+            target = link.musicbrainz_id if link else None
+            fields = work_fields(
+                record,
+                classified.get(target) if target else None,
+                raw.get(target) if target else None,
+                registry,
+                composer_id,
+            )
+            works[work_id] = _work_record(record, fields, link, redirects.get(work_id))
+    _apply_field_overrides(works, overrides)
+    by_id = {str(r["id"]): r for r in all_records}
+    for work_id, record in works.items():
+        if record["redirect_to"] is None:
+            search_rows.append([work_id, record["composer_id"], record["title"], _search_text(by_id[work_id], record)])
+    directory = export_directory(paths)
+    composers = []
+    for source in composers_source:
+        own = [w for w in works.values() if w["composer_id"] == source["id"]]
+        composers.append(
+            {
+                "id": source["id"],
+                "name": source["name"],
+                "complete_name": source["complete_name"],
+                "birth_year": source.get("birth_year"),
+                "death_year": source.get("death_year"),
+                "epoch": source["epoch"],
+                "portrait": source.get("portrait"),
+                "priority": source["id"] in priority,
+                "entries": len(own),
+                "works": sum(1 for w in own if w["redirect_to"] is None),
+                "linked_works": sum(1 for w in own if w["musicbrainz_id"] and w["redirect_to"] is None),
+                "biography": _biography(source),
+                "wikidata_id": source.get("wikidata_id"),
+                "musicbrainz_artist_ids": list(source.get("musicbrainz_artist_ids") or []),
+            }
+        )
+        write_compact_json(directory / "works" / f"{source['id']}.json", {"composer_id": source["id"], "works": own})
+    redirect_rows = [
+        {"from": r.work, "to": r.into, "reason": r.reason, "source": r.source}
+        for r in sorted(redirects.values(), key=lambda r: int(r.work))
+    ]
+    write_compact_json(directory / "composers.json", composers)
+    write_compact_json(directory / "redirects.json", redirect_rows)
+    write_compact_json(directory / "search.json", {"fields": list(SEARCH_FIELDS), "rows": search_rows})
+    write_json(unlinked_candidates_path(paths), unlinked)
+    counts = {
+        "composers": len(composers),
+        "entries": len(works),
+        "works": len(search_rows),
+        "redirects": len(redirect_rows),
+        "linked": sum(1 for w in works.values() if w["musicbrainz_id"] and w["redirect_to"] is None),
+        "unlinked_with_candidates": len(unlinked),
+    }
+    write_json(
+        directory / "manifest.json",
+        {
+            "export_version": EXPORT_VERSION,
+            "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+            "overrides_digest": digest_json(overrides.digest_source),
+            "counts": counts,
+            "sources": SOURCES,
+            "files": ["composers.json", "works/<composer_id>.json", "search.json", "redirects.json"],
+        },
+    )
+    return ExportResult(directory, counts)

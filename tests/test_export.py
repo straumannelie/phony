@@ -1,0 +1,137 @@
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from phony_data.catalogue import Registry
+from phony_data.export.duplicates import duplicate_redirects
+from phony_data.export.enrich import external_links, merge_keys, movements, series_references, work_fields
+from phony_data.export.links import accepted, decide_links
+from phony_data.export.overrides import OverrideError, Overrides, Unlink, parse_overrides
+from phony_data.musicbrainz.classify import classify_catalogue
+from phony_data.normalize import normalize_work
+
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+HANDEL = {"id": "67", "name": "Handel", "complete_name": "George Frideric Handel", "epoch": "Baroque"}
+PACHELBEL = {"id": "115", "name": "Pachelbel", "complete_name": "Johann Pachelbel", "epoch": "Baroque"}
+K550_MAIN = "724cdab2-00ea-4aa2-b2b4-9d246d3672e0"
+
+
+@pytest.fixture(scope="module")
+def mozart_classified(registry: Registry, matching_sample: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    raw = {w["id"]: w for w in matching_sample["musicbrainz"]["196"]}
+    records = classify_catalogue(raw, matching_sample["artists"]["196"], "196", registry)
+    return {r["id"]: r for r in records}
+
+
+@pytest.fixture(scope="module")
+def bach_raw() -> dict[str, dict[str, Any]]:
+    data = json.loads((FIXTURES / "export_sample.json").read_text(encoding="utf-8"))
+    return {w["id"]: w for w in data["works"]}
+
+
+def _work(identifier: str, title: str, composer: dict[str, str], genre: str) -> dict[str, Any]:
+    return {
+        "id": identifier,
+        "title": title,
+        "subtitle": "",
+        "searchterms": "",
+        "popular": "0",
+        "recommended": "0",
+        "genre": genre,
+        "composer_id": composer["id"],
+    }
+
+
+def test_overrides_parse_and_validate() -> None:
+    parsed = parse_overrides({"unlink": [{"work": "9154", "reason": "Open Opus swaps BWV 668 and 668a"}]})
+    assert parsed.unlinks == (Unlink("9154", "Open Opus swaps BWV 668 and 668a"),)
+    with pytest.raises(OverrideError):
+        parse_overrides({"set": [{"work": "9154", "field": "title", "value": "x", "source": "s"}]})
+    with pytest.raises(OverrideError):
+        parse_overrides({"set": [{"work": "9154", "field": "key", "source": "s"}]})
+    with pytest.raises(OverrideError):
+        parse_overrides({"relink": []})
+
+
+def test_only_clean_tier_one_matches_are_linked() -> None:
+    clean = {
+        "openopus_id": "23611",
+        "status": "matched",
+        "tier": 1,
+        "review": False,
+        "musicbrainz_id": K550_MAIN,
+        "title": "Symphony no. 40 in G minor, K.550",
+        "tier_name": "catalogue_reference",
+        "flags": [],
+        "target": {"id": K550_MAIN},
+        "candidates": [],
+    }
+    flagged = {**clean, "openopus_id": "23136", "review": True, "flags": ["duplicate_landing"]}
+    by_title = {**clean, "openopus_id": "28094", "tier": 5, "tier_name": "title_similarity"}
+    assert accepted(clean)
+    assert not accepted(flagged)
+    assert not accepted(by_title)
+    links, kept = decide_links({"196": [clean, flagged, by_title]}, Overrides(unlinks=(Unlink("23611", "test"),)))
+    assert links == {}
+    assert {k["openopus_id"] for k in kept} == {"23136", "28094"}
+
+
+def test_conflicting_keys_leave_the_field_empty() -> None:
+    key, source, conflict = merge_keys({"tonic": "G", "mode": "minor"}, {"tonic": "G", "mode": "major"})
+    assert key is None
+    assert source is None
+    assert conflict["field"] == "key"
+    assert merge_keys({"tonic": "G", "mode": None}, {"tonic": "G", "mode": "minor"})[0] == {
+        "tonic": "G",
+        "mode": "minor",
+    }
+
+
+def test_movements_are_ordered_and_named_after_the_parent(mozart_classified: dict[str, dict[str, Any]]) -> None:
+    parts = movements(mozart_classified[K550_MAIN])
+    assert parts is not None
+    assert [p["position"] for p in parts] == [1, 2, 3, 4]
+    assert parts[0]["title"] == "I. Molto allegro"
+
+
+def test_series_numbers_and_links_come_from_musicbrainz(registry: Registry, bach_raw: dict[str, Any]) -> None:
+    raw = bach_raw["8a1809bf-df7a-39b7-9c08-2ded1d44ff6f"]
+    assert [(r.system, r.number, text) for r, text in series_references(raw, registry, "87")] == [
+        ("bwv", "743", "BWV 743")
+    ]
+    links = external_links(bach_raw["3c1d42c1-0cdc-402e-8a0b-771b79c60742"])
+    assert links == {
+        "imslp": ["https://imslp.org/wiki/6_Partitas,_BWV_825-830_(Bach,_Johann_Sebastian)"],
+        "wikidata": ["https://www.wikidata.org/wiki/Q2418646"],
+    }
+
+
+def test_linked_work_fields_keep_their_sources(
+    registry: Registry, matching_sample: dict[str, Any], mozart_classified: dict[str, dict[str, Any]]
+) -> None:
+    composer = next(c for c in matching_sample["composers"] if c["id"] == "196")
+    source = _work("23611", "Symphony no. 40 in G minor, K.550", composer, "Orchestral")
+    fields = work_fields(
+        normalize_work(source, composer, registry), mozart_classified[K550_MAIN], None, registry, "196"
+    )
+    assert fields["form"] == "Symphony"
+    assert fields["sources"]["movements"] == "musicbrainz_parts"
+    assert fields["instruments"] is None
+    assert fields["links"] is None
+    unlinked = work_fields(normalize_work(source, composer, registry), None, None, registry, "196")
+    assert unlinked["movements"] is None
+    assert unlinked["alternative_titles"] is None
+
+
+def test_duplicates_merge_only_numbered_identical_titles(registry: Registry) -> None:
+    records = [
+        normalize_work(_work("6286", "Oboe Sonata in F major, HWV.363a", HANDEL, "Chamber"), HANDEL, registry),
+        normalize_work(_work("6498", "Oboe Sonata in F major, HWV.363a", HANDEL, "Chamber"), HANDEL, registry),
+        normalize_work(_work("14040", "Fugue in D minor ", PACHELBEL, "Keyboard"), PACHELBEL, registry),
+        normalize_work(_work("14137", "Fugue in D minor ", PACHELBEL, "Keyboard"), PACHELBEL, registry),
+    ]
+    redirects = duplicate_redirects(records, {})
+    assert [(r.work, r.into) for r in redirects] == [("6498", "6286")]
+    assert duplicate_redirects(records[:2], {"6286": "a", "6498": "b"}) == []

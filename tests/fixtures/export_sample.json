@@ -1,0 +1,495 @@
+{
+ "source": "MusicBrainz browse page 0 of artist 24f1766e-9635-4d58-a4d4-9413f9f98a4c with aliases artist-rels work-rels series-rels url-rels",
+ "works": [
+  {
+   "type-id": null,
+   "attributes": [
+    {
+     "type": "Key",
+     "value": "A minor",
+     "type-id": "7526c19d-3be4-3420-b6cc-9fb6e49fa1a9",
+     "value-id": "96609f3a-983d-3105-a900-60bff45d2bbc"
+    }
+   ],
+   "type": null,
+   "aliases": [
+    {
+     "begin": null,
+     "name": "Ach was ist doch unser Leben, BWV 743",
+     "type-id": null,
+     "type": null,
+     "sort-name": "Ach was ist doch unser Leben, BWV 743",
+     "end": null,
+     "primary": null,
+     "locale": null,
+     "ended": false
+    }
+   ],
+   "relations": [
+    {
+     "begin": null,
+     "target-type": "artist",
+     "type": "composer",
+     "attributes": [],
+     "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+     "attribute-values": {},
+     "attribute-ids": {},
+     "ended": false,
+     "end": null,
+     "direction": "backward",
+     "target-credit": "",
+     "source-credit": "",
+     "artist": {
+      "name": "Johann Sebastian Bach",
+      "id": "24f1766e-9635-4d58-a4d4-9413f9f98a4c",
+      "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+      "type": "Person",
+      "sort-name": "Bach, Johann Sebastian",
+      "country": "DE",
+      "disambiguation": "German Baroque period composer & musician"
+     }
+    },
+    {
+     "direction": "backward",
+     "source-credit": "",
+     "target-credit": "",
+     "ordering-key": 603,
+     "type": "part of",
+     "attributes": [
+      "number"
+     ],
+     "type-id": "b0d44366-cdf0-3acb-bee6-0f65a77a6ef0",
+     "series": {
+      "disambiguation": "",
+      "type": "Catalogue",
+      "type-id": "49482ff0-fc9e-3b8c-a2d0-30e84d9df002",
+      "id": "d977f7fd-96c9-4e3e-83b5-eb484a9e6582",
+      "name": "Bach-Werke-Verzeichnis"
+     },
+     "begin": null,
+     "target-type": "series",
+     "ended": false,
+     "end": null,
+     "attribute-values": {
+      "number": "BWV 743"
+     },
+     "attribute-ids": {
+      "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+     }
+    },
+    {
+     "attributes": [
+      "number"
+     ],
+     "type": "part of",
+     "series": {
+      "name": "Bach-Werke-Verzeichnis",
+      "type-id": "49482ff0-fc9e-3b8c-a2d0-30e84d9df002",
+      "id": "6ade77f7-fb26-41a8-b14d-b679fd890173",
+      "type": "Catalogue",
+      "disambiguation": "third edition, 2022, BWV³"
+     },
+     "type-id": "b0d44366-cdf0-3acb-bee6-0f65a77a6ef0",
+     "begin": null,
+     "target-type": "series",
+     "ended": false,
+     "end": null,
+     "attribute-values": {
+      "number": "BWV App C, S. 706"
+     },
+     "attribute-ids": {
+      "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+     },
+     "source-credit": "",
+     "target-credit": "",
+     "direction": "backward",
+     "ordering-key": 201
+    },
+    {
+     "ended": false,
+     "end": null,
+     "attribute-values": {
+      "number": "Emans 17"
+     },
+     "attribute-ids": {
+      "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+     },
+     "attributes": [
+      "number"
+     ],
+     "type": "part of",
+     "type-id": "b0d44366-cdf0-3acb-bee6-0f65a77a6ef0",
+     "series": {
+      "name": "Emans-Verzeichnis",
+      "type": "Work series",
+      "disambiguation": "",
+      "type-id": "b689f694-6305-3d78-954d-df6759a1877b",
+      "id": "4ef0e2e5-3e68-49df-8d72-14493e1843a6"
+     },
+     "begin": null,
+     "target-type": "series",
+     "ordering-key": 3,
+     "direction": "backward",
+     "target-credit": "",
+     "source-credit": ""
+    },
+    {
+     "ended": false,
+     "end": null,
+     "attribute-values": {},
+     "attribute-ids": {},
+     "type": "download for free",
+     "attributes": [],
+     "url": {
+      "resource": "https://imslp.org/wiki/Ach,_was_ist_doch_unser_Leben,_BWV_743_(Bach,_Johann_Sebastian)",
+      "id": "b1303efc-7b78-4972-9a84-f903e06ec6df"
+     },
+     "type-id": "0cc8527e-ea40-40dd-b144-3b7588e759bf",
+     "begin": null,
+     "target-type": "url",
+     "source-credit": "",
+     "target-credit": "",
+     "direction": "backward"
+    },
+    {
+     "direction": "backward",
+     "source-credit": "",
+     "target-credit": "",
+     "type-id": "190ea031-4355-405d-a43e-53eb4c5c4ada",
+     "url": {
+      "id": "d0ed5fdb-5e4c-463e-b0b7-883adb4ecda2",
+      "resource": "https://d-nb.info/gnd/300603045"
+     },
+     "type": "other databases",
+     "attributes": [],
+     "target-type": "url",
+     "begin": null,
+     "end": null,
+     "ended": false,
+     "attribute-ids": {},
+     "attribute-values": {}
+    },
+    {
+     "target-credit": "",
+     "source-credit": "",
+     "direction": "backward",
+     "type": "work list entry",
+     "attributes": [],
+     "type-id": "9900c8c5-9844-4f10-8403-23aabafd913c",
+     "url": {
+      "resource": "https://www.bach-digital.de/receive/BachDigitalWork_work_00000871",
+      "id": "739bdfc5-754c-46c2-bb01-000e408dc378"
+     },
+     "begin": null,
+     "target-type": "url",
+     "ended": false,
+     "end": null,
+     "attribute-values": {},
+     "attribute-ids": {}
+    },
+    {
+     "end": null,
+     "ended": false,
+     "attribute-ids": {},
+     "attribute-values": {},
+     "type-id": "51975ed8-bbfa-486b-9f28-5947f4370299",
+     "type": "arrangement",
+     "attributes": [],
+     "target-type": "work",
+     "begin": null,
+     "work": {
+      "iswcs": [],
+      "title": "Three Chorale Preludes: I. Ach was ist doch unser Leben",
+      "languages": [
+       "zxx"
+      ],
+      "disambiguation": "",
+      "language": "zxx",
+      "type-id": null,
+      "id": "15ebed85-df30-4f64-bc0e-0a49eb298988",
+      "attributes": [],
+      "type": null
+     },
+     "direction": "forward",
+     "source-credit": "",
+     "target-credit": ""
+    }
+   ],
+   "iswcs": [],
+   "id": "8a1809bf-df7a-39b7-9c08-2ded1d44ff6f",
+   "language": "zxx",
+   "disambiguation": "",
+   "languages": [
+    "zxx"
+   ],
+   "title": "Ach, was ist doch unser Leben, BWV 743"
+  },
+  {
+   "iswcs": [],
+   "attributes": [],
+   "type": null,
+   "type-id": null,
+   "relations": [
+    {
+     "target-credit": "",
+     "source-credit": "",
+     "direction": "backward",
+     "artist": {
+      "country": "DE",
+      "sort-name": "Bach, Johann Sebastian",
+      "disambiguation": "German Baroque period composer & musician",
+      "name": "Johann Sebastian Bach",
+      "type": "Person",
+      "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+      "id": "24f1766e-9635-4d58-a4d4-9413f9f98a4c"
+     },
+     "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+     "type": "composer",
+     "attributes": [],
+     "target-type": "artist",
+     "begin": null,
+     "end": null,
+     "ended": false,
+     "attribute-ids": {},
+     "attribute-values": {}
+    },
+    {
+     "direction": "backward",
+     "target-credit": "",
+     "source-credit": "",
+     "target-type": "url",
+     "begin": null,
+     "url": {
+      "resource": "https://imslp.org/wiki/6_Partitas,_BWV_825-830_(Bach,_Johann_Sebastian)",
+      "id": "6d7942b1-b63a-4454-979b-caafe1fcd74d"
+     },
+     "type-id": "0cc8527e-ea40-40dd-b144-3b7588e759bf",
+     "attributes": [],
+     "type": "download for free",
+     "attribute-ids": {},
+     "attribute-values": {},
+     "end": null,
+     "ended": false
+    },
+    {
+     "direction": "backward",
+     "target-credit": "",
+     "source-credit": "",
+     "attributes": [],
+     "type": "wikidata",
+     "type-id": "587fdd8f-080e-46a9-97af-6425ebbcb3a2",
+     "url": {
+      "id": "c363e734-a5d5-4f44-919e-98e322bec41d",
+      "resource": "https://www.wikidata.org/wiki/Q2418646"
+     },
+     "begin": null,
+     "target-type": "url",
+     "ended": false,
+     "end": null,
+     "attribute-values": {},
+     "attribute-ids": {}
+    },
+    {
+     "source-credit": "",
+     "target-credit": "",
+     "direction": "forward",
+     "ordering-key": 1,
+     "work": {
+      "language": "zxx",
+      "type-id": "c5270f0f-9383-370c-997d-5d8fc51e5681",
+      "id": "ddd67114-e7d5-4b79-bffc-38d6e9ea4ca9",
+      "type": "Partita",
+      "attributes": [],
+      "iswcs": [],
+      "languages": [
+       "zxx"
+      ],
+      "title": "Partita no. 1 in B-flat major, BWV 825",
+      "disambiguation": ""
+     },
+     "target-type": "work",
+     "begin": null,
+     "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+     "attributes": [
+      "part of collection"
+     ],
+     "type": "parts",
+     "attribute-ids": {
+      "part of collection": "5821a77f-f805-4c4f-beae-2fedb6ca5278"
+     },
+     "attribute-values": {},
+     "end": null,
+     "ended": false
+    },
+    {
+     "begin": null,
+     "target-type": "work",
+     "attributes": [
+      "part of collection"
+     ],
+     "type": "parts",
+     "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+     "attribute-values": {},
+     "attribute-ids": {
+      "part of collection": "5821a77f-f805-4c4f-beae-2fedb6ca5278"
+     },
+     "ended": false,
+     "end": null,
+     "source-credit": "",
+     "target-credit": "",
+     "direction": "forward",
+     "ordering-key": 2,
+     "work": {
+      "disambiguation": "",
+      "title": "Partita no. 2 in C minor, BWV 826",
+      "languages": [
+       "zxx"
+      ],
+      "iswcs": [],
+      "attributes": [],
+      "type": "Partita",
+      "type-id": "c5270f0f-9383-370c-997d-5d8fc51e5681",
+      "id": "24e90057-a120-4d28-af83-fb8236c45982",
+      "language": "zxx"
+     }
+    },
+    {
+     "target-type": "work",
+     "begin": null,
+     "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+     "type": "parts",
+     "attributes": [
+      "part of collection"
+     ],
+     "attribute-ids": {
+      "part of collection": "5821a77f-f805-4c4f-beae-2fedb6ca5278"
+     },
+     "attribute-values": {},
+     "end": null,
+     "ended": false,
+     "source-credit": "",
+     "target-credit": "",
+     "direction": "forward",
+     "ordering-key": 3,
+     "work": {
+      "language": "zxx",
+      "type": "Partita",
+      "attributes": [],
+      "type-id": "c5270f0f-9383-370c-997d-5d8fc51e5681",
+      "id": "55ab379b-1a4c-4d31-9ed0-e60b4787a79b",
+      "title": "Partita no. 3 in A minor, BWV 827",
+      "languages": [
+       "zxx"
+      ],
+      "iswcs": [],
+      "disambiguation": ""
+     }
+    },
+    {
+     "begin": null,
+     "target-type": "work",
+     "type": "parts",
+     "attributes": [
+      "part of collection"
+     ],
+     "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+     "attribute-values": {},
+     "attribute-ids": {
+      "part of collection": "5821a77f-f805-4c4f-beae-2fedb6ca5278"
+     },
+     "ended": false,
+     "end": null,
+     "direction": "forward",
+     "target-credit": "",
+     "source-credit": "",
+     "ordering-key": 4,
+     "work": {
+      "disambiguation": "",
+      "languages": [
+       "zxx"
+      ],
+      "title": "Partita no. 4 in D major, BWV 828",
+      "iswcs": [],
+      "type": "Partita",
+      "attributes": [],
+      "type-id": "c5270f0f-9383-370c-997d-5d8fc51e5681",
+      "id": "d8f36fa6-3653-41b6-97f2-5d3378fc5bb1",
+      "language": "zxx"
+     }
+    },
+    {
+     "target-type": "work",
+     "begin": null,
+     "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+     "type": "parts",
+     "attributes": [
+      "part of collection"
+     ],
+     "attribute-ids": {
+      "part of collection": "5821a77f-f805-4c4f-beae-2fedb6ca5278"
+     },
+     "attribute-values": {},
+     "end": null,
+     "ended": false,
+     "target-credit": "",
+     "source-credit": "",
+     "direction": "forward",
+     "ordering-key": 5,
+     "work": {
+      "attributes": [],
+      "type": "Partita",
+      "id": "10b0f6d8-acc5-46c8-8a5a-96077b790e77",
+      "type-id": "c5270f0f-9383-370c-997d-5d8fc51e5681",
+      "language": "zxx",
+      "disambiguation": "",
+      "languages": [
+       "zxx"
+      ],
+      "title": "Partita no. 5 in G major, BWV 829",
+      "iswcs": []
+     }
+    },
+    {
+     "source-credit": "",
+     "target-credit": "",
+     "direction": "forward",
+     "ordering-key": 6,
+     "work": {
+      "title": "Partita no. 6 in E minor, BWV 830",
+      "languages": [
+       "zxx"
+      ],
+      "iswcs": [],
+      "disambiguation": "",
+      "language": "zxx",
+      "type-id": "c5270f0f-9383-370c-997d-5d8fc51e5681",
+      "id": "13f9f078-8ce3-4b66-be68-7b6815d4fa08",
+      "attributes": [],
+      "type": "Partita"
+     },
+     "begin": null,
+     "target-type": "work",
+     "type": "parts",
+     "attributes": [
+      "part of collection"
+     ],
+     "type-id": "ca8d3642-ce5f-49f8-91f2-125d72524e6a",
+     "attribute-values": {},
+     "attribute-ids": {
+      "part of collection": "5821a77f-f805-4c4f-beae-2fedb6ca5278"
+     },
+     "ended": false,
+     "end": null
+    }
+   ],
+   "aliases": [],
+   "disambiguation": "Klavierübung I. Teil",
+   "title": "6 Partitas, BWV 825-830",
+   "languages": [
+    "zxx"
+   ],
+   "id": "3c1d42c1-0cdc-402e-8a0b-771b79c60742",
+   "language": "zxx"
+  }
+ ]
+}

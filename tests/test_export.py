@@ -1,4 +1,5 @@
 import json
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
@@ -11,10 +12,27 @@ from phony_data.export.links import accepted, decide_links
 from phony_data.export.overrides import OverrideError, Overrides, Unlink, parse_overrides
 from phony_data.musicbrainz.classify import classify_catalogue
 from phony_data.normalize import normalize_work
+from phony_data.openopus import SourceComposer, SourceWork
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
-HANDEL = {"id": "67", "name": "Handel", "complete_name": "George Frideric Handel", "epoch": "Baroque"}
-PACHELBEL = {"id": "115", "name": "Pachelbel", "complete_name": "Johann Pachelbel", "epoch": "Baroque"}
+HANDEL: SourceComposer = {
+    "id": "67",
+    "name": "Handel",
+    "complete_name": "George Frideric Handel",
+    "birth": "1685-01-01",
+    "death": "1759-01-01",
+    "epoch": "Baroque",
+    "portrait": "https://assets.openopus.org/portraits/59133744-1568084908.jpg",
+}
+PACHELBEL: SourceComposer = {
+    "id": "115",
+    "name": "Pachelbel",
+    "complete_name": "Johann Pachelbel",
+    "birth": "1653-01-01",
+    "death": "1706-01-01",
+    "epoch": "Baroque",
+    "portrait": "https://assets.openopus.org/portraits/56262073-1568084928.jpg",
+}
 K550_MAIN = "724cdab2-00ea-4aa2-b2b4-9d246d3672e0"
 
 
@@ -31,7 +49,7 @@ def bach_raw() -> dict[str, dict[str, Any]]:
     return {w["id"]: w for w in data["works"]}
 
 
-def _work(identifier: str, title: str, composer: dict[str, str], genre: str) -> dict[str, Any]:
+def _work(identifier: str, title: str, composer: Mapping[str, Any], genre: str) -> SourceWork:
     return {
         "id": identifier,
         "title": title,
@@ -111,7 +129,7 @@ def test_series_numbers_and_links_come_from_musicbrainz(registry: Registry, bach
 def test_linked_work_fields_keep_their_sources(
     registry: Registry, matching_sample: dict[str, Any], mozart_classified: dict[str, dict[str, Any]]
 ) -> None:
-    composer = next(c for c in matching_sample["composers"] if c["id"] == "196")
+    composer: SourceComposer = next(c for c in matching_sample["composers"] if c["id"] == "196")
     source = _work("23611", "Symphony no. 40 in G minor, K.550", composer, "Orchestral")
     fields = work_fields(
         normalize_work(source, composer, registry), mozart_classified[K550_MAIN], None, registry, "196"

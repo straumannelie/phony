@@ -5,10 +5,10 @@ from typing import Any
 
 import pytest
 
-from phony_data.catalogue import Registry
+from phony_data.catalogue import CatalogueReference, Registry
 from phony_data.export.duplicates import duplicate_redirects
 from phony_data.export.enrich import external_links, merge_keys, movements, series_references, work_fields
-from phony_data.export.links import accepted, decide_links
+from phony_data.export.links import accepted, decide_links, series_confirmed
 from phony_data.export.overrides import OverrideError, Overrides, Unlink, parse_overrides
 from phony_data.musicbrainz.classify import classify_catalogue
 from phony_data.normalize import normalize_work
@@ -91,9 +91,17 @@ def test_only_clean_tier_one_matches_are_linked() -> None:
     assert accepted(clean)
     assert not accepted(flagged)
     assert not accepted(by_title)
-    links, kept = decide_links({"196": [clean, flagged, by_title]}, Overrides(unlinks=(Unlink("23611", "test"),)))
+    unconfirmed = {**clean, "openopus_id": "23313"}
+    records = [clean, flagged, by_title, unconfirmed]
+    links, kept = decide_links({"196": records}, Overrides(unlinks=(Unlink("23611", "test"),)), {"23611"})
     assert links == {}
-    assert {k["openopus_id"] for k in kept} == {"23136", "28094"}
+    assert {k["openopus_id"]: k["reason"] for k in kept} == {
+        "23136": "not_tier_1_clean",
+        "28094": "not_tier_1_clean",
+        "23313": "series_unconfirmed",
+    }
+    links, _ = decide_links({"196": records}, Overrides(), {"23611"})
+    assert links["23611"].source == "musicbrainz_matcher_1.1_tier_1_series"
 
 
 def test_conflicting_keys_leave_the_field_empty() -> None:
@@ -112,6 +120,24 @@ def test_movements_are_ordered_and_named_after_the_parent(mozart_classified: dic
     assert parts is not None
     assert [p["position"] for p in parts] == [1, 2, 3, 4]
     assert parts[0]["title"] == "I. Molto allegro"
+
+
+def test_a_link_needs_its_number_in_a_musicbrainz_series(registry: Registry, bach_raw: dict[str, Any]) -> None:
+    series = [r for r, _ in series_references(bach_raw["8a1809bf-df7a-39b7-9c08-2ded1d44ff6f"], registry, "87")]
+    bwv_743 = CatalogueReference.from_json(
+        {
+            "system": "bwv",
+            "label": "BWV",
+            "number": "743",
+            "sub_number": None,
+            "alternates": [],
+            "raw": "BWV.743",
+            "verified": True,
+        }
+    )
+    assert series_confirmed([bwv_743], series)
+    assert not series_confirmed(registry.parse("BWV 744", "87"), series)
+    assert not series_confirmed([bwv_743], [])
 
 
 def test_series_numbers_and_links_come_from_musicbrainz(registry: Registry, bach_raw: dict[str, Any]) -> None:

@@ -4,12 +4,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from phony_data.catalogue import Registry
-from phony_data.composers import load_identities
+from phony_data.catalogue import CatalogueReference, Registry
+from phony_data.composers import ComposerIdentity, load_identities
 from phony_data.config import load_priority
 from phony_data.export.duplicates import Redirect, duplicate_redirects
-from phony_data.export.enrich import work_fields
-from phony_data.export.links import LinkDecision, decide_links
+from phony_data.export.enrich import series_references, work_fields
+from phony_data.export.links import LinkDecision, accepted, decide_links, series_confirmed
 from phony_data.export.overrides import Overrides, load_overrides
 from phony_data.jsonio import digest_json, read_json, write_compact_json, write_json
 from phony_data.musicbrainz.cache import load_best
@@ -121,6 +121,29 @@ def _search_text(normalized: Mapping[str, Any], record: Mapping[str, Any]) -> st
     return " ".join(dict.fromkeys(tokens))
 
 
+def _series_confirmed_links(
+    paths: Paths,
+    registry: Registry,
+    identities: Mapping[str, ComposerIdentity],
+    normalized: Mapping[str, list[dict[str, Any]]],
+    matched: Mapping[str, list[dict[str, Any]]],
+) -> set[str]:
+    confirmed: set[str] = set()
+    for composer_id, records in matched.items():
+        candidates = [r for r in records if accepted(r)]
+        if not candidates:
+            continue
+        cached = load_best(paths, identities[composer_id].artist_id)
+        raw = cached.works if cached else {}
+        by_id = {str(w["id"]): w for w in normalized[composer_id]}
+        for record in candidates:
+            own = [CatalogueReference.from_json(r) for r in by_id[record["openopus_id"]]["catalogue_references"]]
+            series = series_references(raw.get(record["musicbrainz_id"]), registry, composer_id)
+            if series_confirmed(own, (reference for reference, _ in series)):
+                confirmed.add(record["openopus_id"])
+    return confirmed
+
+
 def build_export(paths: Paths, registry: Registry) -> ExportResult:
     overrides = load_overrides(overrides_path(paths))
     priority = set(load_priority(paths.priority_composers).composer_ids)
@@ -130,7 +153,8 @@ def build_export(paths: Paths, registry: Registry) -> ExportResult:
     matched = {
         cid: read_json(matched_path(paths, cid))["entries"] for cid in normalized if matched_path(paths, cid).exists()
     }
-    links, unlinked = decide_links(matched, overrides)
+    confirmed = _series_confirmed_links(paths, registry, identities, normalized, matched)
+    links, unlinked = decide_links(matched, overrides, confirmed)
     all_records = [w for works in normalized.values() for w in works]
     ids = {str(w["id"]) for w in all_records}
     if len(ids) != len(all_records):

@@ -2,6 +2,7 @@ import json
 import urllib.parse
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -173,3 +174,12 @@ def test_changing_count_stops_the_fetch(tmp_path: Path, mozart_works: list[dict[
     server = FakeMusicBrainz(mozart_works, FakeTime(), count_override={10: len(mozart_works) + 1})
     result = fetch_catalogue(_client(tmp_path, server), paths, "artist", BASE_INCLUDES, page_size=10)
     assert (result.status, result.pages_written) == ("inconsistent", 2)
+
+
+def test_windows_read_a_naive_since_as_utc() -> None:
+    log = [
+        {"at": "2026-12-15T14:44:59+00:00", "status": 503, "interval_s": 2.0},
+        {"at": "2026-12-15T14:48:46+00:00", "status": 200, "interval_s": 2.0},
+    ]
+    rows = windows(log, 5, datetime.fromisoformat("2026-12-15T14:48"))
+    assert [(row["window_start"], row["requests"]) for row in rows] == [("2026-12-15T14:45+00:00", 1)]

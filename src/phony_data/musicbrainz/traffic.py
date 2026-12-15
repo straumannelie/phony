@@ -1,5 +1,5 @@
 from collections.abc import Iterable, Mapping
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any
 
 from phony_data.musicbrainz.client import THROTTLED
@@ -12,6 +12,8 @@ def _window_start(moment: datetime, minutes: int) -> datetime:
 
 
 def windows(records: Iterable[Mapping[str, Any]], minutes: int, since: datetime | None = None) -> list[dict[str, Any]]:
+    if since is not None and since.tzinfo is None:
+        since = since.replace(tzinfo=UTC)
     grouped: dict[datetime, list[Mapping[str, Any]]] = {}
     for record in records:
         moment = datetime.fromisoformat(str(record["at"]))

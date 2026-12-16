@@ -15,7 +15,7 @@ Private, mobile-first classical-music discovery journal (Letterboxd-like) for El
 
 ## Lighter V1 (2026-12-15)
 - Matcher 1.1 is frozen at tag `matcher-1.1`; change it only for a real bug, then check again.
-- Only tier-1 links without a review flag whose catalogue number a MusicBrainz series confirms are accepted (check in `docs/data-pipeline.md` 6.9); other candidates are kept in a file, unlinked.
+- Tier-1 links without a review flag are accepted, each with `link_basis` (`series_confirmed`, `catalogue_only`, `manual_review`); Respighi's links without a series need a check by hand (`docs/data-pipeline.md` 5b item 11, 6.9); other candidates are kept in a file, unlinked.
 - The app reads the generated export (contract in `docs/data-pipeline.md` 6.8); a work's permanent ID is its Open Opus ID; enriched fields are nullable.
 - Human corrections go to `decisions/overrides.toml`, applied last.
 

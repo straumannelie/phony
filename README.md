@@ -44,17 +44,21 @@ The other composers' outputs and every identifier stay the same, and `tests/test
 | Composers with a nationality | 220 (181 clear from the sources, 39 decided by Elie) |
 | Open Opus entries | 25,195 |
 | Works after duplicate redirects | 25,175 (20 redirects) |
-| Works linked to MusicBrainz | 6,342, all among the 55 |
-| Entries kept unlinked with candidates (`data/build/musicbrainz/unlinked_candidates.json`) | 2,907: 563 clean tier 1 without a series number, 2,344 from other tiers or flagged for review |
-| Key conflicts between sources (title key kept, conflict recorded) | 15 |
-| Export size | 23 MB: work files 20 MB, `search.json` 3.0 MB (0.75 MB gzipped) |
+| Works linked to MusicBrainz | 7,089, all among the 55: 6,342 confirmed by a series, 554 by catalogue number only, 193 checked by hand |
+| Entries kept unlinked with candidates (`data/build/musicbrainz/unlinked_candidates.json`) | 2,160, all from other tiers or flagged for review |
+| Key conflicts between sources (title key kept, conflict recorded) | 20 |
+| Export size | 24 MB: work files 21 MB, `search.json` 3.1 MB (0.76 MB gzipped) |
 
-A work is linked to MusicBrainz only when all three conditions hold:
-- the matcher found it by catalogue number (tier 1);
-- it has no review flag;
-- a MusicBrainz series on the target confirms one of its Open Opus catalogue numbers.
+A matcher link is accepted when the matcher found the work by catalogue number (tier 1) and raised no review flag. Each link carries `link_basis`, so the three kinds can be told apart later:
+- `series_confirmed` (6,342): a MusicBrainz series on the target confirms one of its Open Opus catalogue numbers.
+- `catalogue_only` (554): no series confirms the number. Elie accepted this risk on 2026-12-15.
+- `manual_review` (193): a `[[link]]` override, checked by hand on the MusicBrainz record.
 
-Overrides in `decisions/overrides.toml` remove four of these links (BWV 668/668a, Respighi P.89 and P.90).
+Respighi is the exception: his tier-1 matches without a series are not linked automatically, and each one is checked by hand (4 linked this way).
+
+`decisions/overrides.toml` holds:
+- 4 `[[unlink]]`: BWV 668 and 668a, Respighi P.89 and P.90;
+- 193 `[[link]]`: 184 from the manual review of Mahler, Ravel, Franck and Stravinsky, 5 corrections from the `catalogue_only` check, and 4 Respighi links.
 
 The permanent identifier of every work is its Open Opus ID. Every enriched field is nullable, and `null` means unknown.
 
@@ -65,28 +69,28 @@ Share of works, not counting redirected entries.
 |---|---:|---:|
 | works | 10,687 | 14,488 |
 | `subtitle` | 1,134 (11 %) | 637 (4 %) |
-| `form` | 7,735 (72 %) | 7,866 (54 %) |
-| `key` | 4,680 (44 %) | 2,930 (20 %) |
-| `instruments` | 3,220 (30 %) | 4,735 (33 %) |
+| `form` | 7,824 (73 %) | 7,866 (54 %) |
+| `key` | 4,710 (44 %) | 2,930 (20 %) |
+| `instruments` | 3,229 (30 %) | 4,735 (33 %) |
 | `solo_instruments` | 564 (5 %) | 622 (4 %) |
-| `catalogue_references` | 8,312 (78 %) | 6,144 (42 %) |
-| `composition` | 3,545 (33 %) | 0 |
-| `movements` | 3,371 (32 %) | 0 |
-| `alternative_titles` | 5,179 (48 %) | 0 |
-| `musicbrainz_id` | 6,342 (59 %) | 0 |
-| `links` (IMSLP, Wikidata) | 4,269 (40 %) | 0 |
+| `catalogue_references` | 8,374 (78 %) | 6,144 (42 %) |
+| `composition` | 4,017 (38 %) | 0 |
+| `movements` | 3,821 (36 %) | 0 |
+| `alternative_titles` | 5,752 (54 %) | 0 |
+| `musicbrainz_id` | 7,089 (66 %) | 0 |
+| `links` (IMSLP, Wikidata) | 4,761 (45 %) | 0 |
 
-Among the 6,342 linked works, the coverage is:
+Among the 7,089 linked works, the coverage is:
 
 | Field | Share |
 |---|---:|
 | `form` | 82 % |
-| `alternative_titles` | 82 % |
+| `alternative_titles` | 81 % |
 | `links` | 67 % |
-| `composition` | 56 % |
-| `key` | 54 % |
-| `movements` | 53 % |
-| `instruments` | 30 % |
+| `composition` | 57 % |
+| `movements` | 54 % |
+| `key` | 52 % |
+| `instruments` | 31 % |
 
 The 165 other composers have only the Open Opus fields.
 
@@ -100,92 +104,127 @@ Every check below compares the links with the MusicBrainz records by hand.
 | Scarlatti, after the fix for catalogue numbers written without a dot | 30 drawn | 0 errors |
 | Links added by the table that maps a series to its catalogue | Wagner 32 and Grieg 53 (all); Mozart 15 of 77 | 0 errors |
 | Single-letter catalogues read without a dot, numbers compared without leading zeros | all 19 new links | 2 errors, both Respighi; both unlinked by override, so the remaining 17 are all checked |
+| Clean tier 1 without a series (`catalogue_only`), informative only | 50 drawn (seed 20261215) | **5 errors**, all relinked by override; 1 borderline case counted correct. Elie's stop threshold was more than 5. |
+| Respighi tier 1 without a series | all 4 | 4 correct, linked by override |
+| Manual review of Mahler, Ravel, Franck and Stravinsky | every kept candidate (204 entries) | 184 linked by override, 20 left unlinked |
 
 The three errors of the first check were:
 - Tchaikovsky op. 19 no. 4: the cello version was linked to the piano original.
 - Bruckner Symphony no. 1: a generic entry was linked to one edition.
 - Sibelius op. 91b: a generic entry was linked to one arrangement.
 
-The series restriction excludes all three. These checks are not a statistical bound; formal precision measurement is deferred (`docs/data-pipeline.md` 6.9).
+The series restriction excludes all three.
+
+The five errors of the `catalogue_only` check all link a generic entry to one version:
+- Sibelius Scout March, op. 91b: an arrangement for 2 female voices instead of the original march.
+- Tchaikovsky, Eugene Onegin: the German translation.
+- Sibelius, En saga: the "original 1892 version" instead of the unqualified work.
+- Bruckner, Symphony no. 9: von Einem's assembly of the Finale sketches.
+- Beethoven, "Waldstein" Sonata: the "initial, unpublished version".
+
+Each is now linked to the main entity by override. The borderline case is Tchaikovsky's Symphony no. 2, linked to its "original 1872 version", which is the root entity. These checks are not a statistical bound; formal precision measurement is deferred (`docs/data-pipeline.md` 6.9).
 
 ### Per composer (the 55)
 The columns are:
-- *Tier 1 clean*: tier-1 matches without a review flag, counted before the series restriction.
-- *No series*: clean tier-1 matches left unlinked because no MusicBrainz series confirms the number.
-- *Linked*: links in the export, after the overrides.
-- *Kept*: the share of clean tier-1 matches that are linked.
+- *Tier 1 clean*: tier-1 matches without a review flag.
+- *Series confirmed*, *Catalogue only*, *Manual review*: links by `link_basis`, after the overrides.
+- *Linked*: all links in the export.
 - *Works with movements*: works that have movements, out of the composer's works.
 
-⚠ marks a composer who loses more than half of their tier-1 links.
+No composer keeps fewer than half of their clean tier-1 matches.
 
-| Composer | Entries | Tier 1 clean | No series | Linked | Kept | Works with movements |
-|---|---:|---:|---:|---:|---:|---:|
-| Albinoni ⚠ | 83 | 55 | 53 | 2 | 4 % | 2 (2 %) |
-| Bach | 981 | 797 | 3 | 792 | 99 % | 313 (32 %) |
-| Bartók | 105 | 79 | 2 | 77 | 97 % | 73 (70 %) |
-| Beethoven | 344 | 304 | 47 | 257 | 85 % | 150 (44 %) |
-| Berlioz | 60 | 28 | 11 | 17 | 61 % | 6 (10 %) |
-| Bizet ⚠ | 45 | 2 | 2 | 0 | 0 % | 0 (0 %) |
-| Brahms | 160 | 146 | 8 | 138 | 95 % | 117 (73 %) |
-| Bruch | 44 | 27 | 1 | 26 | 96 % | 18 (41 %) |
-| Bruckner | 62 | 37 | 6 | 31 | 84 % | 7 (11 %) |
-| Chopin | 114 | 95 | 5 | 90 | 95 % | 41 (36 %) |
-| Couperin | 85 | 0 | 0 | 0 | – | 0 (0 %) |
-| Debussy | 142 | 99 | 1 | 98 | 99 % | 38 (27 %) |
-| Dvořák | 153 | 124 | 7 | 117 | 94 % | 83 (54 %) |
-| Elgar | 174 | 70 | 8 | 62 | 89 % | 40 (23 %) |
-| Fauré | 127 | 100 | 10 | 90 | 90 % | 43 (34 %) |
-| Franck ⚠ | 71 | 19 | 19 | 0 | 0 % | 0 (0 %) |
-| Gershwin | 68 | 0 | 0 | 0 | – | 0 (0 %) |
-| Grieg | 153 | 108 | 2 | 106 | 98 % | 53 (35 %) |
-| Handel | 360 | 269 | 8 | 261 | 97 % | 190 (53 %) |
-| Haydn | 618 | 410 | 24 | 386 | 94 % | 331 (54 %) |
-| Holst | 79 | 54 | 3 | 51 | 94 % | 30 (38 %) |
-| Ives | 282 | 0 | 0 | 0 | – | 0 (0 %) |
-| Khachaturian | 54 | 4 | 0 | 4 | 100 % | 4 (7 %) |
-| Lalo | 28 | 6 | 1 | 5 | 83 % | 5 (18 %) |
-| Liszt | 453 | 324 | 61 | 263 | 81 % | 66 (15 %) |
-| Mahler | 24 | 0 | 0 | 0 | – | 0 (0 %) |
-| Mendelssohn | 267 | 113 | 10 | 103 | 91 % | 83 (31 %) |
-| Messiaen | 65 | 0 | 0 | 0 | – | 0 (0 %) |
-| Mozart | 557 | 493 | 32 | 461 | 94 % | 318 (57 %) |
-| Mussorgsky | 64 | 0 | 0 | 0 | – | 0 (0 %) |
-| Paganini | 149 | 85 | 13 | 72 | 85 % | 47 (32 %) |
-| Poulenc | 164 | 103 | 3 | 100 | 97 % | 66 (40 %) |
-| Prokofiev | 142 | 102 | 16 | 86 | 84 % | 72 (51 %) |
-| Puccini | 47 | 0 | 0 | 0 | – | 0 (0 %) |
-| Pärt ⚠ | 106 | 4 | 4 | 0 | 0 % | 0 (0 %) |
-| Rachmaninoff | 123 | 65 | 2 | 63 | 97 % | 38 (31 %) |
-| Ravel | 78 | 0 | 0 | 0 | – | 0 (0 %) |
-| Respighi | 94 | 30 | 4 | 24 | 80 % | 16 (17 %) |
-| Rimsky-Korsakov | 81 | 21 | 4 | 17 | 81 % | 10 (12 %) |
-| Rossini | 158 | 0 | 0 | 0 | – | 0 (0 %) |
-| Saint-Saëns | 168 | 100 | 6 | 94 | 94 % | 49 (29 %) |
-| Satie | 98 | 0 | 0 | 0 | – | 0 (0 %) |
-| Scarlatti | 588 | 535 | 1 | 534 | 100 % | 7 (1 %) |
-| Schubert | 862 | 795 | 90 | 705 | 89 % | 110 (13 %) |
-| Schumann | 158 | 149 | 46 | 103 | 69 % | 88 (56 %) |
-| Scriabin | 84 | 71 | 0 | 71 | 100 % | 49 (58 %) |
-| Shostakovich | 164 | 110 | 5 | 105 | 95 % | 83 (51 %) |
-| Sibelius | 389 | 183 | 23 | 160 | 87 % | 75 (19 %) |
-| Strauss | 167 | 120 | 7 | 113 | 94 % | 66 (40 %) |
-| Stravinsky ⚠ | 107 | 2 | 2 | 0 | 0 % | 0 (0 %) |
-| Tchaikovsky | 150 | 80 | 7 | 73 | 91 % | 57 (38 %) |
-| Verdi | 67 | 0 | 0 | 0 | – | 0 (0 %) |
-| Vivaldi | 597 | 504 | 3 | 501 | 99 % | 492 (83 %) |
-| Wagner | 49 | 33 | 1 | 32 | 97 % | 12 (24 %) |
-| Weber | 88 | 54 | 2 | 52 | 96 % | 23 (26 %) |
-| **Total** | 10700 | 6909 | 563 | 6342 | 92 % | 3371 (32 %) |
+| Composer | Entries | Tier 1 clean | Series confirmed | Catalogue only | Manual review | Linked | Works with movements |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Albinoni | 83 | 55 | 2 | 53 | 0 | 55 | 55 (66 %) |
+| Bach | 981 | 797 | 792 | 3 | 0 | 795 | 315 (32 %) |
+| Bartók | 105 | 79 | 77 | 2 | 0 | 79 | 74 (70 %) |
+| Beethoven | 344 | 304 | 257 | 46 | 1 | 304 | 194 (56 %) |
+| Berlioz | 60 | 28 | 17 | 11 | 0 | 28 | 11 (18 %) |
+| Bizet | 45 | 2 | 0 | 2 | 0 | 2 | 1 (2 %) |
+| Brahms | 160 | 146 | 138 | 8 | 0 | 146 | 125 (78 %) |
+| Bruch | 44 | 27 | 26 | 1 | 0 | 27 | 18 (41 %) |
+| Bruckner | 62 | 37 | 31 | 5 | 1 | 37 | 9 (15 %) |
+| Chopin | 114 | 95 | 90 | 5 | 0 | 95 | 41 (36 %) |
+| Couperin | 85 | 0 | 0 | 0 | 0 | 0 | 0 (0 %) |
+| Debussy | 142 | 99 | 98 | 1 | 0 | 99 | 38 (27 %) |
+| Dvořák | 153 | 124 | 117 | 7 | 0 | 124 | 89 (58 %) |
+| Elgar | 174 | 70 | 62 | 8 | 0 | 70 | 43 (25 %) |
+| Fauré | 127 | 100 | 90 | 10 | 0 | 100 | 44 (35 %) |
+| Franck | 71 | 19 | 0 | 19 | 30 | 49 | 23 (32 %) |
+| Gershwin | 68 | 0 | 0 | 0 | 0 | 0 | 0 (0 %) |
+| Grieg | 153 | 108 | 106 | 2 | 0 | 108 | 55 (36 %) |
+| Handel | 360 | 269 | 261 | 8 | 0 | 269 | 196 (55 %) |
+| Haydn | 618 | 410 | 386 | 24 | 0 | 410 | 352 (57 %) |
+| Holst | 79 | 54 | 51 | 3 | 0 | 54 | 31 (40 %) |
+| Ives | 282 | 0 | 0 | 0 | 0 | 0 | 0 (0 %) |
+| Khachaturian | 54 | 4 | 4 | 0 | 0 | 4 | 4 (7 %) |
+| Lalo | 28 | 6 | 5 | 1 | 0 | 6 | 6 (21 %) |
+| Liszt | 453 | 324 | 263 | 61 | 0 | 324 | 81 (18 %) |
+| Mahler | 24 | 0 | 0 | 0 | 17 | 17 | 15 (62 %) |
+| Mendelssohn | 267 | 113 | 103 | 10 | 0 | 113 | 90 (34 %) |
+| Messiaen | 65 | 0 | 0 | 0 | 0 | 0 | 0 (0 %) |
+| Mozart | 557 | 493 | 461 | 32 | 0 | 493 | 342 (62 %) |
+| Mussorgsky | 64 | 0 | 0 | 0 | 0 | 0 | 0 (0 %) |
+| Paganini | 149 | 85 | 72 | 13 | 0 | 85 | 59 (40 %) |
+| Poulenc | 164 | 103 | 100 | 3 | 0 | 103 | 69 (42 %) |
+| Prokofiev | 142 | 102 | 86 | 16 | 0 | 102 | 85 (60 %) |
+| Puccini | 47 | 0 | 0 | 0 | 0 | 0 | 0 (0 %) |
+| Pärt | 106 | 4 | 0 | 4 | 0 | 4 | 3 (3 %) |
+| Rachmaninoff | 123 | 65 | 63 | 2 | 0 | 65 | 40 (33 %) |
+| Ravel | 78 | 0 | 0 | 0 | 58 | 58 | 26 (33 %) |
+| Respighi | 94 | 30 | 24 | 0 | 4 | 28 | 19 (20 %) |
+| Rimsky-Korsakov | 81 | 21 | 17 | 4 | 0 | 21 | 13 (16 %) |
+| Rossini | 158 | 0 | 0 | 0 | 0 | 0 | 0 (0 %) |
+| Saint-Saëns | 168 | 100 | 94 | 6 | 0 | 100 | 52 (31 %) |
+| Satie | 98 | 0 | 0 | 0 | 0 | 0 | 0 (0 %) |
+| Scarlatti | 588 | 535 | 534 | 1 | 0 | 535 | 7 (1 %) |
+| Schubert | 862 | 795 | 705 | 90 | 0 | 795 | 135 (16 %) |
+| Schumann | 158 | 149 | 103 | 46 | 0 | 149 | 128 (81 %) |
+| Scriabin | 84 | 71 | 71 | 0 | 0 | 71 | 49 (58 %) |
+| Shostakovich | 164 | 110 | 105 | 5 | 0 | 110 | 86 (53 %) |
+| Sibelius | 389 | 183 | 160 | 21 | 2 | 183 | 79 (20 %) |
+| Strauss | 167 | 120 | 113 | 7 | 0 | 120 | 70 (42 %) |
+| Stravinsky | 107 | 2 | 0 | 2 | 79 | 81 | 57 (53 %) |
+| Tchaikovsky | 150 | 80 | 73 | 6 | 1 | 80 | 61 (41 %) |
+| Verdi | 67 | 0 | 0 | 0 | 0 | 0 | 0 (0 %) |
+| Vivaldi | 597 | 504 | 501 | 3 | 0 | 504 | 495 (83 %) |
+| Wagner | 49 | 33 | 32 | 1 | 0 | 33 | 12 (24 %) |
+| Weber | 88 | 54 | 52 | 2 | 0 | 54 | 24 (27 %) |
+| **Total** | 10700 | 6909 | 6342 | 554 | 193 | 7089 | 3821 (36 %) |
 
-Why the ⚠ composers lose their links:
-- **Albinoni and Pärt**: their MusicBrainz works carry no series.
-- **Franck**: Open Opus numbers his works in M. (Mohr), while the MusicBrainz series is FWV.
-- **Stravinsky**: the series is named "K Catalog", which does not say which catalogue it is, so it is not mapped.
-- **Bizet**: his two tier-1 matches have no series.
+Notes:
+- **Mahler and Ravel** have no clean tier-1 match. All their links come from the manual review.
+- **Franck**: his 19 M. numbers are linked as `catalogue_only`, and the manual review adds 30.
+- **Stravinsky**: 2 `catalogue_only` links (opus numbers) and 79 from the manual review.
+- **Albinoni and Pärt** have no MusicBrainz series, so all their links are `catalogue_only`.
+- **Respighi**: 2 tier-1 matches are unlinked by override (P.89, P.90) and 4 are checked links.
 
-These four cases are left for a V2.
+Nine priority composers still have no link: Couperin, Gershwin, Ives, Messiaen, Mussorgsky, Puccini, Rossini, Satie and Verdi. None of them has a clean tier-1 match.
 
-Eleven priority composers have no clean tier-1 match at all: Couperin, Gershwin, Ives, Mahler, Messiaen, Mussorgsky, Puccini, Ravel, Rossini, Satie and Verdi.
+### Left unlinked after the manual review
+For a generic entry, the review took the main entity, or the original from which MusicBrainz hangs the revisions. When the title or the Open Opus genre names a version, it took that version. These 20 entries were left unlinked:
+- **Mahler (4)**
+  - Lieder und Gesänge, vols 1 to 3: MusicBrainz has only the whole collection.
+  - Symphony no. 6: MusicBrainz has three entities for the symphony, and none is clearly the main one.
+- **Ravel (4)**
+  - Pièce en forme de habanera and Kaddish, both "for violin and piano": several arrangements fit, and none is clear.
+  - Sites auriculaires "for 2 pianos": MusicBrainz has only Hesketh's orchestration.
+  - Trois chansons "for voice and piano": the MusicBrainz parts are a cappella madrigals, so the scoring disagrees.
+- **Franck (4)**
+  - L'Organiste Vol. 1, M. 41: listed twice in Open Opus, while MusicBrainz gives FWV 41 to only one group of seven pieces.
+  - Grande fantaisie, op. 19: no MusicBrainz work has this title and number.
+  - Redemption, genre Orchestral: MusicBrainz has the oratorio, plus its symphonic interlude as a part.
+- **Stravinsky (8)**
+  - Credo, Ave Maria and Pater noster: Russian or Slavonic originals and later Latin versions, and the entry does not say which.
+  - Apollo: there are the 1928 original and the 1947 revision.
+  - Capriccio: two editions exist, with no main entity.
+  - Scherzo à la russe: there are versions for jazz band and for symphony orchestra.
+  - Suite italienne: several arrangements exist.
+  - Tango for chamber orchestra: MusicBrainz has only Günther's orchestration.
+
+Two Open Opus duplicates now point to the same MusicBrainz work. They are not merged, because their titles carry no catalogue number:
+- Ravel's Sonatine (5086 and 5113);
+- Stravinsky's Trois petites chansons (22390 and 22442).
 
 ### Key conflicts to check
 In each of these linked works, the key in the Open Opus title differs from the MusicBrainz key attribute. The export keeps the title key and records the conflict in `conflicts`. Each of these links should be checked later.
@@ -194,11 +233,15 @@ In each of these linked works, the key in the Open Opus title differs from the M
 |---|---|---|---|---|---|
 | Bruckner | 42 | Aequale no. 1 in C major, WAB 114 | C major | C minor | `6e80ea85-3734-44a1-b157-a26f1aa990d4` |
 | Paganini | 119 | Tarantella in A major, for violin and orchestra, MS76 | A major | A minor | `1e7af0e6-4c2e-4aad-a4b6-0f4078295f92` |
+| Franck | 1190 | Piano Trio no. 2 in B flat major, op. 1, M.2 | B-flat major | B-flat minor | `c54e4392-238e-4ccb-b983-c534530ffe53` |
+| Albinoni | 2160 | 12 Concerti a cinque in C minor, op. 10, no. 11 | C minor | C major | `23c63f12-8af6-4038-bd60-143d46502982` |
 | Saint-Saëns | 3773 | Violin Concerto no. 1 in A minor, op. 20 | A minor | A major | `31c32292-cc70-4cda-8caf-3395302b957b` |
+| Saint-Saëns | 3808 | Morceau de concert in F minor, for horn and orchestra, op. 94 | F minor | F major | `992fb6a7-9663-4443-9c61-570e11f1605b` |
 | Shostakovich | 3932 | Cello Concerto no. 2 in G major, op. 126 | G major | G minor | `4f38cdbc-4821-4487-9bf4-62e42dc3914c` |
 | Handel | 6385 | Sonata with double keys in G minor, HWV.579 | G minor | G major | `3b7f1217-e733-4393-83cb-98842f726a82` |
 | Tchaikovsky | 7514 | Souvenir de Florence, op. 70 | D major | D minor | `8251f675-8ee2-3ec7-9d82-ae96d2515563` |
 | Bach | 9622 | Trio Sonata no. 2 in C major, BWV.526 | C major | C minor | `32b45443-2be1-4559-a95f-7eeb670f07ca` |
+| Scarlatti | 11255 | Sonata in D major, K.96, L.465 | D major | D minor | `acd0ddd6-4e78-479b-8a82-26dc223576d7` |
 | Vivaldi | 11698 | Violin Sonata in D minor, RV.11 | D minor | D major | `6aeec62e-0ead-46af-8604-a49484d50aea` |
 | Mendelssohn | 16595 | Symphony no. 5 in D minor, op. 107, "Reformation" | D minor | D major | `2d78bb1b-2c08-4b30-a398-90f707a92212` |
 | Mendelssohn | 16784 | Concert Piece no. 1 in F major, op. 113 | F major | F minor | `f0fcd344-1e9d-44a1-8380-87f192766334` |
@@ -206,6 +249,7 @@ In each of these linked works, the key in the Open Opus title differs from the M
 | Sibelius | 21786 | Piano Trio in D minor, JS 209 | D minor | D major | `9ea3a128-4436-4f2e-8a2d-64002a3910f9` |
 | Dvořák | 22316 | String Quartet no. 5 in F minor, op. 9 | F minor | F major | `9942ce7a-6f7a-4aee-8bcc-fe0dc081629b` |
 | Dvořák | 22367 | Gavotte in G major, for 3 violins, B.164 | G major | G minor | `a14103ad-ffc6-4948-9908-6f0fca580639` |
+| Haydn | 25788 | String Quartet in D major, Hob.III:43, no. 35, op. 42 | D major | D minor | `30dc2817-c536-43ff-8600-8ac168d55ea4` |
 | Haydn | 25983 | Keyboard Trio in A flat major, Hob.XV:14 | A-flat major | A-flat minor | `55ca716a-ae9c-4303-9340-0a92e49b3cbb` |
 
 ### Composer nationality
@@ -216,12 +260,12 @@ In each of these linked works, the key in the Open Opus title differs from the M
 The Franco-Flemish school (Dufay, Josquin, Lassus, Obrecht, Ockeghem) is `Franco-Flemish`, and every English composer is `English`. Composer instruments and birthplaces are not exported.
 
 ### Known limits
-- **Only tier 1 is linked.** Matches by title, form or key are left unlinked, with their candidates kept, and so is everything flagged for review.
-- **Respighi's Pedarra numbers sometimes differ between Open Opus and MusicBrainz**: P.89 and P.90 name different works in each source. Every future Respighi link must be checked by hand.
+- **Links come from tier 1 or from the manual review.** For the other 51 composers, matches by title, form or key are left unlinked with their candidates kept, and so is everything flagged for review.
+- **`catalogue_only` links have no series confirmation.** The check of 50 found 5 errors, each a generic entry linked to one version. Similar errors probably remain among the 504 links that were not checked; `link_basis` lets them be found again.
+- **Respighi's Pedarra numbers sometimes differ between Open Opus and MusicBrainz.** P.89 and P.90 name different works in each source, so every Respighi link without a series is checked by hand.
 - **Left for a V2:**
-  - Franck: Open Opus uses M. numbers, while the MusicBrainz series uses FWV.
-  - Albinoni and Pärt: MusicBrainz has no series for their works.
-  - Stravinsky: the "K Catalog" series is not mapped.
+  - links beyond tier 1 for the other 51 composers;
+  - Stravinsky's K numbers: the "K Catalog" series is now mapped to Kirchmeyer, but Open Opus titles carry no K number.
 - **Versions:** an Open Opus entry that names a version can still be linked to the main work when MusicBrainz has no matching version. The checks found one such case (Sibelius op. 96).
 - **Alternative titles** are MusicBrainz titles and aliases. They are for search only, because some aliases are recording-style names.
 - **Instruments** come from Open Opus titles and the ensemble convention, or else from the MusicBrainz title. No other source is used.

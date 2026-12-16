@@ -131,7 +131,7 @@ def _composer_names(paths: Paths, composers: list[dict[str, Any]]) -> dict[str, 
 def _search_text(normalized: Mapping[str, Any], record: Mapping[str, Any], names: list[str]) -> str:
     parts = [str(normalized["search_text"]), *(record["alternative_titles"] or []), *names]
     parts += [r["display"] for r in record["catalogue_references"] or []]
-    tokens = fold(" ".join(parts)).split()
+    tokens = fold(" ".join(parts)).casefold().split()
     return " ".join(dict.fromkeys(tokens))
 
 

@@ -305,11 +305,13 @@ def test_linked_work_fields_keep_their_sources(
     )
     assert fields["form"] == "Symphony"
     assert fields["sources"]["movements"] == "musicbrainz_parts"
+    assert (fields["musicbrainz_type"], fields["sources"]["musicbrainz_type"]) == ("Symphony", "musicbrainz_type")
     assert fields["instruments"] is None
     assert fields["links"] is None
     unlinked = work_fields(normalize_work(source, composer, registry), None, None, registry, "196")
     assert unlinked["movements"] is None
     assert unlinked["alternative_titles"] is None
+    assert "musicbrainz_type" not in unlinked["sources"]
 
 
 def test_duplicates_merge_only_numbered_identical_titles(registry: Registry) -> None:

@@ -52,6 +52,8 @@ REDIRECT_SOURCES = frozenset({DUPLICATE_RULE, "override"})
 TONICS = frozenset(f"{n}{a}" for n in "ABCDEFG" for a in ("", "-flat", "-sharp"))
 MODES = frozenset({"major", "minor", None})
 NEEDS_SOURCE = (
+    "subtitle",
+    "musicbrainz_type",
     "form",
     "key",
     "solo_instruments",
@@ -151,10 +153,6 @@ def _check_sources(work_id: str, work: Work, result: CheckResult) -> None:
     for name, value in sources.items():
         if name not in ALWAYS | NULLABLE or not _known_source(value):
             result.error("unknown_source", f"{work_id} {name}={value}")
-    if work["subtitle"] is None and "subtitle" in sources:
-        result.note("source_for_null_subtitle", work_id)
-    if work["musicbrainz_type"] is not None and "musicbrainz_type" not in sources:
-        result.note("musicbrainz_type_without_source", work_id)
 
 
 def _check_values(work_id: str, work: Work, result: CheckResult) -> None:

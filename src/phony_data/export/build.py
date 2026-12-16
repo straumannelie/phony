@@ -103,14 +103,17 @@ def _biography(record: Mapping[str, Any]) -> dict[str, Any] | None:
 def _work_record(
     normalized: Mapping[str, Any], fields: dict[str, Any], link: LinkDecision | None, redirect: Redirect | None
 ) -> dict[str, Any]:
-    sources = {"title": "openopus", "subtitle": "openopus", "genre": "openopus", **fields.pop("sources")}
+    subtitle = normalized.get("subtitle") or None
+    sources = {"title": "openopus", "genre": "openopus", **fields.pop("sources")}
+    if subtitle:
+        sources["subtitle"] = "openopus"
     if link:
         sources["musicbrainz_id"] = link.source
     return {
         "id": str(normalized["id"]),
         "composer_id": str(normalized["composer_id"]),
         "title": normalized["title"],
-        "subtitle": normalized.get("subtitle") or None,
+        "subtitle": subtitle,
         "genre": normalized["genre"],
         "popular": bool(normalized["popular"]),
         "recommended": bool(normalized["recommended"]),

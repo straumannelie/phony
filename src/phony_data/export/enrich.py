@@ -276,6 +276,9 @@ def work_fields(
     links = external_links(raw)
     if links:
         sources["links"] = MUSICBRAINZ_URLS
+    work_type = classified.get("type") if classified else None
+    if work_type:
+        sources["musicbrainz_type"] = MUSICBRAINZ_TYPE
     return {
         "form": form,
         "key": key,
@@ -286,7 +289,7 @@ def work_fields(
         "movements": parts,
         "alternative_titles": titles,
         "musicbrainz_id": classified["id"] if classified else None,
-        "musicbrainz_type": classified.get("type") if classified else None,
+        "musicbrainz_type": work_type,
         "links": links,
         "sources": sources,
         "conflicts": conflicts or None,

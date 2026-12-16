@@ -14,10 +14,6 @@ def fold(value: str | None) -> str:
     return _NON_WORD.sub(" ", stripped).strip()
 
 
-def fold_tokens(value: str | None) -> list[str]:
-    return fold(value).split()
-
-
 def soft_fold(value: str | None) -> str:
     decomposed = unicodedata.normalize("NFKD", (value or "").casefold())
     stripped = "".join(c for c in decomposed if not unicodedata.combining(c))

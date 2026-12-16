@@ -9,7 +9,8 @@ from phony_data import compare, normalize
 from phony_data.catalogue import Registry
 from phony_data.composers import load_identities
 from phony_data.config import load_priority
-from phony_data.export.build import build_export
+from phony_data.export.build import build_export, export_directory
+from phony_data.export.check import check_export
 from phony_data.jsonio import read_json, write_json
 from phony_data.musicbrainz import fetch, precision, traffic
 from phony_data.musicbrainz import report as musicbrainz_report
@@ -206,6 +207,19 @@ def _fetch(args: argparse.Namespace, paths: Paths) -> int:
     return 1 if failed else 0
 
 
+def _check_export(args: argparse.Namespace, paths: Paths) -> int:
+    directory = export_directory(paths)
+    result = check_export(directory)
+    for label, found in (("error", result.errors), ("note", result.notes)):
+        for kind in sorted(found):
+            print(f"{label} {kind}: {len(found[kind])}")
+            for detail in found[kind][: args.show if label == "error" else 0]:
+                print(f"    {detail}")
+    errors = sum(len(v) for v in result.errors.values())
+    print(f"{directory}: {errors} errors, {sum(len(v) for v in result.notes.values())} notes")
+    return 1 if errors else 0
+
+
 def _fetch_names(args: argparse.Namespace, paths: Paths) -> int:
     composers = read_json(paths.enriched_composers)
     ids = [c["wikidata_id"] for c in composers if c.get("wikidata_id")]
@@ -281,6 +295,9 @@ def build_parser() -> argparse.ArgumentParser:
         "export", help="Write the app catalogue export (links, enrichment, redirects, overrides)"
     )
     command.set_defaults(handler=_export)
+    command = commands.add_parser("check-export", help="Check the export against its contract; fails on any error")
+    command.add_argument("--show", type=int, default=5, help="Examples shown per kind of error")
+    command.set_defaults(handler=_check_export)
     command = commands.add_parser("compare-normalization", help="Compare normalization v1 and v2")
     command.set_defaults(handler=_compare_normalization)
     return parser

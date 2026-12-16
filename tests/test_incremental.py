@@ -6,6 +6,7 @@ from typing import Any
 
 from phony_data.catalogue import Registry
 from phony_data.export.build import build_export
+from phony_data.export.check import check_export
 from phony_data.musicbrainz.cache import RICH_INCLUDES, new_page_path
 from phony_data.musicbrainz.classify import classify_catalogue
 from phony_data.musicbrainz.match import match_catalogue
@@ -92,3 +93,49 @@ def test_enriching_one_more_composer_leaves_the_others_untouched(
     assert _work_ids(before) == _work_ids(after)
     assert first.counts["entries"] == second.counts["entries"]
     assert second.counts["linked"] > first.counts["linked"]
+
+
+def _rewrite(path: Path, change: Any) -> None:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    change(data)
+    path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+
+def test_the_export_passes_its_contract_check_and_a_broken_one_fails(
+    tmp_path: Path, matching_sample: dict[str, Any], registry: Registry
+) -> None:
+    paths = _tree(tmp_path, matching_sample, registry)
+    _enrich(paths, matching_sample, registry, "196")
+    directory = build_export(paths, registry).directory
+    clean = check_export(directory)
+    assert dict(clean.errors) == {}
+
+    mozart = directory / "works" / "196.json"
+    works = json.loads(mozart.read_text(encoding="utf-8"))["works"]
+    linked = [w for w in works if w["musicbrainz_id"] and w["movements"]]
+    unlinked = next(w for w in works if not w["musicbrainz_id"] and w["redirect_to"] is None)
+
+    def corrupt(data: dict[str, Any]) -> None:
+        for work in data["works"]:
+            if work["id"] == linked[0]["id"]:
+                work["movements"] = []
+                work["composition"] = {"begin": "1950", "end": None}
+            if work["id"] == unlinked["id"]:
+                work["musicbrainz_id"] = linked[1]["musicbrainz_id"]
+                work["link_basis"] = "manual_review"
+                work["sources"]["musicbrainz_id"] = "override:test"
+
+    def mozart_years(composers: list[dict[str, Any]]) -> None:
+        next(c for c in composers if c["id"] == "196").update(birth_year=1756, death_year=1791)
+
+    _rewrite(mozart, corrupt)
+    _rewrite(directory / "composers.json", mozart_years)
+    _rewrite(directory / "manifest.json", lambda m: m["counts"].update(linked=m["counts"]["linked"] + 2))
+    broken = check_export(directory)
+    assert set(broken.errors) == {
+        "empty_instead_of_null",
+        "composition_outside_life",
+        "musicbrainz_work_shared",
+        "composer_counts",
+        "manifest_counts",
+    }

@@ -19,8 +19,9 @@ uv run phony-data classify                                  # MusicBrainz works:
 uv run phony-data match                                     # Open Opus entries to MusicBrainz works (matcher 1.1, frozen)
 uv run phony-data fetch-names                               # Wikidata name variants of the composers (5 requests, cached)
 uv run phony-data export                                    # app export into data/build/export/
+uv run phony-data check-export                              # export against its contract (errors fail, notes do not)
 uv run phony-data request-stats --minutes 5                 # throttled share of MusicBrainz requests
-uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy
+uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run phony-data check-export
 ```
 
 To enrich one more composer:

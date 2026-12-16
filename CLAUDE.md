@@ -26,7 +26,7 @@ G1 before the bulk MusicBrainz download; G2 before installing system software (P
 ```sh
 uv sync
 uv run phony-data --help
-uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy
+uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run phony-data check-export
 ```
 
 ## Pointers

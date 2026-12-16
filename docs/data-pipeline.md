@@ -1,10 +1,10 @@
 # Phony — Data pipeline
 
-This document is the reference for the data milestone: sources, stages, data model, decisions and commands. It replaces the handoff of 2026-12-12 (kept in git history, commit `eccbf0f`). Figures marked *measured* were computed on the real files; *estimate* marks projections.
+This document is the reference for the data milestone: sources, stages, data model, decisions and commands. Since 2026-12-16 the app is a native iOS app (`product.md`); the overview of the whole project is `history.md`. It replaces the handoff of 2026-12-12 (kept in git history, commit `eccbf0f`). Figures marked *measured* were computed on the real files; *estimate* marks projections.
 
 ## 1. Mission and principles
 
-Finish the data engineering of Phony V1 before any frontend work: roadmap steps 1 to 14 (section 9). Missing metadata is acceptable. Wrong or invented metadata is not.
+Finish the data engineering of Phony V1 before any app work: roadmap steps 1 to 14 (section 9). Done on 2026-12-16; the next pipeline step is the SQLite catalogue for the iOS app (6.10). Missing metadata is acceptable. Wrong or invented metadata is not.
 
 - Rich data, simple interface. Robust and maintainable without over-engineering. Data reliability beats speed and coverage.
 - Unknown stays `null`. Every value traces to a source record; nothing is filled from general knowledge of the repertoire.
@@ -15,7 +15,7 @@ Finish the data engineering of Phony V1 before any frontend work: roadmap steps 
 
 | Source | Use | Licence notes |
 | --- | --- | --- |
-| Open Opus | Catalogue: 220 composers, 25,195 work entries | Verify its licence and portrait reuse conditions before any public distribution |
+| Open Opus | Catalogue: 220 composers, 25,195 work entries | Data in the public domain (CC0 1.0): "API: GPL v3.0, Data: Public Domain" in the official README (github.com/openopus-org/openopus_api) and "All Open Opus data is in the public domain" on openopus.org, checked on 2026-12-16. The API code (GPL-3.0) is not used. No licence is stated for the portraits: they are linked, never bundled |
 | Wikipedia | Composer biographies | CC BY-SA 4.0; keep the revision link, attribution, licence link and modification notice |
 | Wikidata | Composer identities, dates, MusicBrainz artist IDs, name variants for search | CC0; keep provenance |
 | MusicBrainz | Work identities, hierarchy (movements), catalogue numbers, composition dates, keys | Core data CC0. Annotations, tags, genres and ratings are CC BY-NC-SA 3.0: never ingested |
@@ -93,7 +93,7 @@ The data milestone is cut down to reach the application quickly. This section ov
 6. **BWV 668 / 668a** are not linked (Open Opus swaps their numbers).
 7. **Duplicates.** Merge only groups with a distinctive title (catalogue number or proper name), identical on title, subtitle and genre, without contrary evidence. Generic titles ("Toccata for keyboard") are excluded. A merge is a reversible redirect; nothing is deleted.
 8. **Overrides.** `decisions/overrides.toml`, versioned and applied as the last step: link, unlink, merge, unmerge, set a field with its source.
-9. **Dropped for V1:** formal precision measurement, new rules, Wikidata instrumentation, PostgreSQL (moved to the Supabase step), detailed report.
+9. **Dropped for V1:** formal precision measurement, new rules, Wikidata instrumentation, PostgreSQL (moved to the Supabase step, then dropped on 2026-12-16 with the move to a native iOS app), detailed report.
 10. **Then:** classification and matching of the 49, the check of item 4, enrichment, a new export, and a short report in a README section (counts, coverage per field for the 55 and the 165, check result, known limits, commands). Stop there; the frontend starts in a new session.
 11. **After the V1 report (Elie, 2026-12-15):** single-letter catalogues read without a dot and numbers compared without leading zeros (6.9); a `nationality` per composer from `decisions/composer_nationalities.toml`, disputable cases decided by Elie with the rule of 6.8; the title key wins conflicts. Composer instruments and birthplaces are not exported.
 
@@ -308,13 +308,20 @@ Population: the clean tier-1 links of the 49 composers after matcher 1.1 (4 221)
 - **Version rule (Elie, 2026-12-16).** It replaces the "original root" choice of the manual review. A generic Open Opus entry goes to the version usually performed: the one MusicBrainz marks "most often performed", "commonly performed", "standard" or "generic", or its catch-all entity for unknown editions; otherwise to the final version of the revision chain. An entry whose title names a version keeps it, including a catalogue number that belongs to one version only (HWV 7 against HWV 7b, TrV 168 against 168a, S. 170a against S. 171, BWV 659a). A later version marked rare, less common, simplified or uncommon is not taken, nor another scoring (Saint-Saëns op. 16 against 16b) or a completion by another hand, except the Requiem K. 626, linked to its completed form by Elie's decision. Applied to every link with a revision chain after the end-of-stage audit: 47 relinked (among them Tchaikovsky's Piano Concerto no. 1 to the 1888 version, the Rococo Variations to Fitzenhagen's version, Brahms op. 8 to the 1889 revision, the Requiem K. 626 and Bruckner's Symphony no. 7 to the entity for unknown editions, Liszt's songs to their final versions).
 - **Other corrections of the audit (2026-12-16).** Seven links pointed to the wrong level or to a work sharing a wrong Open Opus number and are relinked (Tremori al braccio RV 799, the Tobacco song BWV 515a, Montparnasse FP 127, Jünglingswonne D. 983, Gesanges Erwachen WoO 21, The Starlight Express op. 78, Gramachree Hob. XXXIa:13a); four have no clear target and are unlinked (BWV 373, WWV 105, Pater noster S. 41/1, Bessy Bell Hob. XXXIa:38).
 - **Popular unlinked works (2026-12-16).** The 153 popular or recommended entries of the 55 that had no link were read one by one against their MusicBrainz candidates, with the criteria of the manual review and the version rule: 148 get a `[[link]]` (operas to the original-language main work rather than a translated version, collection items such as the Ring operas, the Chopin ballades and the Water Music suites to their own entity, Bruckner symphonies to the edition MusicBrainz marks as generic, the composer's own form when the popular orchestration is by another hand: Pictures at an Exhibition, Night on Bald Mountain, Invitation to the Dance). Four targets are MusicBrainz works the classifier marks `noise` because their title is only in Cyrillic or MusicBrainz does not credit the composer (Boris Godunov, Khovanshchina, the Golden Cockerel suite, Albinoni's Adagio). Two entries were duplicates and are merged instead (Slavonic Dances op. 72 B. 145, 22350 into 22291; Liebesträume S. 541, 24001 into 24072). Three were left unlinked: Rhapsody in Blue (MusicBrainz has the 1924 two-piano manuscript as the work and the usual versions as Grofé arrangements), the Carmen suites (Guiraud's), Schubert's Marche militaire no. 1 (Open Opus says D-flat major, MusicBrainz D major; linked afterwards, see below). Six more links come from duplicates merged by `duplicate_rule_v2`, whose only flag was `duplicate_landing` (Fauré op. 84, BWV 493, RV 553, Respighi P. 40, FP 79, Hob. II:29).
-- **Last data corrections (Elie, 2026-12-16).** Schubert's Marche militaire no. 1 (21449) is linked to D. 733 no. 1 (`183d925e`), and its key conflict (D-flat major in Open Opus, D major in the MusicBrainz title, no key attribute) is kept by a `[[conflict]]` override. Boris Godunov, Khovanshchina, the Golden Cockerel suite and Albinoni's Adagio were checked again: each points to the main work, credited to its composer, and not to another hand's orchestration or revision (Boris: Mussorgsky's 1872 version, from which Rimsky-Korsakov's revision hangs; Khovanshchina: the opera, with Rimsky-Korsakov's and Shostakovich's orchestrations as separate works; the suite is Rimsky-Korsakov's own). The Adagio is the only MusicBrainz work for the piece; MusicBrainz credits Giazotto and gives Albinoni only as a former attribution, and the link is kept. Mahler's Symphony no. 10 (7272) moves from the original incomplete version to the generic catch-all entity (`ce9ab8fa`, two movements in MusicBrainz: Adagio and Purgatorio), by the version rule. Haydn's 'Sleep'st thou, or wak'st thou' (25485) is unlinked: its number lands on 'Ay waking, O!'.
+- **Last data corrections (Elie, 2026-12-16).** Schubert's Marche militaire no. 1 (21449) is linked to D. 733 no. 1 (`183d925e`), and its key conflict (D-flat major in Open Opus, D major in the MusicBrainz title, no key attribute) is kept by a `[[conflict]]` override. Boris Godunov, Khovanshchina, the Golden Cockerel suite and Albinoni's Adagio were checked again: each points to the main work, not to another hand's orchestration or revision. The first three are credited to their composer (Boris: Mussorgsky's 1872 version, from which Rimsky-Korsakov's revision hangs; Khovanshchina: the opera, with Rimsky-Korsakov's and Shostakovich's orchestrations as separate works; the suite is Rimsky-Korsakov's own). The Adagio is the only MusicBrainz work for the piece; MusicBrainz credits Giazotto and gives Albinoni only as a former attribution, and the link is kept. Mahler's Symphony no. 10 (7272) moves from the original incomplete version to the generic catch-all entity (`ce9ab8fa`, two movements in MusicBrainz: Adagio and Purgatorio), by the version rule. Haydn's 'Sleep'st thou, or wak'st thou' (25485) is unlinked: its number lands on 'Ay waking, O!'.
+
+### 6.10 SQLite catalogue for the iOS app (planned, 2026-12-16)
+Not built yet. A new pipeline step, `phony-data sqlite`, reads the JSON export (which stays the source of truth) and writes one read-only SQLite database into `data/build/`, bundled into the iOS app.
+- **Content.** Composers, works (with `redirect_to`), movements, catalogue references, instruments, conflicts and the redirect table, from the export only. Not carried: `links` (stored in the export, unused by the app) and sources constant across rows, which are documented once. Per-field sources that vary between rows are kept.
+- **Search.** An FTS5 table built from the export's search text and alternative titles, tokenizer `unicode61 remove_diacritics 2`. The app adds the query rules of `product.md` (stop words, catalogue prefix joined to its number, prefix match, popular and recommended works first).
+- **Manifest (audit recommendation).** The export manifest and the database both carry a schema version and a content digest (SHA-256 of the exported files in a fixed order, excluding the generation time), so that the app and `check-export` can tell two catalogues apart.
+- **Checks.** Row counts equal the export's, every redirect target exists, an FTS query finds known works by catalogue number and without diacritics (`dvorak`), and the database opens read-only.
 
 ## 7. Data model
-Superseded for V1 by 5b and 6.8: a work's permanent identifier is its Open Opus ID; every enriched field is nullable and names its source in `sources`; duplicates are reversible redirects (`redirect_to`, `redirects.json`); human corrections live in `decisions/overrides.toml`. Deterministic UUIDs, per-work enrichment states and confidence values are deferred to the Supabase stage.
+Superseded for V1 by 5b and 6.8: a work's permanent identifier is its Open Opus ID; every enriched field is nullable and names its source in `sources`; duplicates are reversible redirects (`redirect_to`, `redirects.json`); human corrections live in `decisions/overrides.toml`. Deterministic UUIDs, per-work enrichment states and confidence values were deferred to a Supabase stage that was dropped on 2026-12-16: the iOS app reads a bundled SQLite catalogue (6.10) and keeps personal data in SwiftData with CloudKit (`product.md`).
 
 ## 8. Incremental pipeline (hard requirement)
-Adding a composer requires no re-download of existing catalogues, no reprocessing of other composers and no identifier change. Adding an ID to the priority list and running `size`, `fetch`, `classify`, `match` and `export` enriches that composer only: raw pages are per artist and append-only, every stage writes one file per composer and skips a composer whose inputs and version are unchanged, and the export derives each composer's file from that composer's inputs only. `tests/test_incremental.py` builds an export, enriches one more composer, and asserts that every other composer's work file is byte-identical, that their composer records and search rows are unchanged, and that no work identifier changes. The database side (upserts, user tables, simulated user rows) waits for the Supabase stage.
+Adding a composer requires no re-download of existing catalogues, no reprocessing of other composers and no identifier change. Adding an ID to the priority list and running `size`, `fetch`, `classify`, `match` and `export` enriches that composer only: raw pages are per artist and append-only, every stage writes one file per composer and skips a composer whose inputs and version are unchanged, and the export derives each composer's file from that composer's inputs only. `tests/test_incremental.py` builds an export, enriches one more composer, and asserts that every other composer's work file is byte-identical, that their composer records and search rows are unchanged, and that no work identifier changes. There is no server database: the SQLite catalogue (6.10) is rebuilt whole from the export, and personal records live on the user's devices and iCloud, pointing at the permanent Open Opus IDs.
 
 ## 9. Roadmap
 Steps 1 to 8 of the original plan are done (sections 6.1 to 6.7). The lighter V1 (5b) replaced steps 9 to 14 on 2026-12-15:
@@ -324,7 +331,10 @@ Steps 1 to 8 of the original plan are done (sections 6.1 to 6.7). The lighter V1
 4. Enrichment of linked works and the app export — done (6.8); duplicate redirects by rule; overrides applied last.
 5. Short report — `README.md`.
 
-Deferred to a V2: links beyond tier 1 for the 51 other priority composers, Stravinsky's K numbers (absent from Open Opus titles); formal precision measurement, new matching rules, Wikidata instrumentation, PostgreSQL and the database load test (Supabase stage), the detailed report. Next: the frontend milestone (`docs/product.md`), in a new session.
+Deferred to a V2: links beyond tier 1 for the 51 other priority composers, Stravinsky's K numbers (absent from Open Opus titles); formal precision measurement, new matching rules, Wikidata instrumentation, the detailed report. PostgreSQL and the Supabase stage are dropped (2026-12-16).
+6. End-of-stage audit and its corrections — done (6.9, 2026-12-16).
+
+Next: the SQLite catalogue step (6.10), then the iOS app (`docs/product.md`).
 
 ## 10. Specifications for the remaining steps
 Superseded by 5b on 2026-12-15. What was built is described in 6.1 to 6.9; the original specifications for steps 3 to 14 (classification, matching, precision protocol, retrieval, enrichment, duplicates, PostgreSQL, final report) remain in git history, for instance at commit a0506c0.
@@ -333,12 +343,12 @@ Superseded by 5b on 2026-12-15. What was built is described in 6.1 to 6.9; the o
 Stop and ask Elie, in French and briefly, only here:
 - **G0** at the start: the MusicBrainz contact and the network test.
 - **G1** before the bulk download: the v1 to v2 comparison, pilot results on six composers, the strategy comparison, the exact request volume, the ensemble-convention question.
-- **G2** before installing system software (PostgreSQL, Docker or anything system-wide); PostgreSQL itself is deferred to the Supabase stage (5b).
+- **G2** before installing system software (Docker or anything system-wide).
 - **G3** for musical judgement: ambiguous matches or duplicates, batched.
-- **G4** at the end: the final report. The frontend starts only after his go.
+- **G4** at the end: the final report. The iOS app starts only after his go.
 
 ## 12. Out of scope
-Frontend, Supabase or any cloud resource, durations, premiere dates, recordings, deep enrichment of the 165 other composers, bulk portrait downloads, MusicBrainz tags, genres, ratings and annotations.
+The iOS app itself (`product.md`), any server or cloud resource (the app uses only the user's iCloud), durations, premiere dates, recordings, deep enrichment of the 165 other composers, bulk portrait downloads, MusicBrainz tags, genres, ratings and annotations.
 
 ## 13. Commands
 ```sh

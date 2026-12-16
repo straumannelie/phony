@@ -1,26 +1,34 @@
 # Phony
 
-Private, mobile-first classical-music discovery journal (Letterboxd-like) for Elie. Current milestone: data engineering, cut down to a lighter V1 on 2026-12-15 (`docs/data-pipeline.md` section 5b overrides older plans). The frontend milestone (`docs/product.md`) starts in a new session after the V1 export and README report.
+Private classical-music discovery journal (Letterboxd-like) for Elie, as a native iOS app (SwiftUI, Swift 6, iOS 26; decided 2026-12-16). This repository holds the Python data pipeline that builds its catalogue, and will hold the app. The data milestone is done (`docs/history.md`). Next: the SQLite catalogue step (`docs/data-pipeline.md` 6.10), then the iOS app (`docs/product.md`), which starts only after Elie's go.
 
 ## Non-negotiable rules
 - Talk to Elie in French. Code, docs, commit messages and application data in English.
 - Work through the roadmap without asking for confirmation; stop only at the gates below.
 - Never invent metadata. Unknown stays `null`; every value traces to a source record. Never fill gaps from general knowledge.
-- Frozen, read-only: `scripts/*.py`, `data/processed/**`, `data/normalized/**`, `data/enriched/**`, `data/musicbrainz/pilot/**`. `data/raw/**` is append-only. New code in `src/phony_data/`, new outputs in `data/build/`.
+- Frozen, read-only: `scripts/*.py`, `data/processed/**`, `data/normalized/**`, `data/enriched/**`, `data/musicbrainz/pilot/**`. `data/raw/**` is append-only. New pipeline code in `src/phony_data/`, new outputs in `data/build/`.
 - Strict typing, tests on business logic, Ruff, mypy strict. No comments in code: names, types, tests and `docs/` explain. Small diffs and commits.
 - Tests use small extracts of the real files with their real IDs; never a fictitious catalogue.
-- No secrets, personal configuration or absolute home paths in git. The MusicBrainz contact comes from `PHONY_CONTACT` (environment or the ignored `.env`).
-- No external side effects: no push, no cloud project, no deployment, no sign-up. Ask before installing system-level software.
+- No secrets, personal configuration, personal email addresses or absolute home paths in git: the repository is public. The MusicBrainz contact comes from `PHONY_CONTACT` (environment or the ignored `.env`). Commits use Elie's GitHub noreply address, set in this repository's git config.
 - Report honestly which checks ran and their results.
 
-## Lighter V1 (2026-12-15)
+## Publication
+- The only remote is `origin`, the public repository github.com/straumannelie/phony. Push to it after each finished step, and only once tests, `check-export`, Ruff (lint and format) and mypy are green.
+- Any other publication stays forbidden: no other repository, no deployment, no cloud project, no sign-up, no TestFlight or App Store upload without Elie's explicit direction. Ask before installing system-level software.
+
+## App direction (2026-12-16)
+- SwiftUI, Swift 6, iOS 26. Personal data in SwiftData synchronised by CloudKit (iCloud). No React, Supabase, hosting or sign-in.
+- The catalogue is a read-only SQLite database with FTS5 search, generated from the JSON export by a pipeline step; the JSON export stays the source (contract in `docs/data-pipeline.md` 6.8).
+- CloudKit has no unique constraints: one record per work is guaranteed by code, with a merge; records of a redirected work are migrated.
+- A work's permanent ID is its Open Opus ID; manual additions use a separate ID space; enriched fields are nullable and a null field is not displayed.
+
+## Data decisions still in force
 - Matcher 1.1 is frozen at tag `matcher-1.1`; change it only for a real bug, then check again.
-- Tier-1 links without a review flag are accepted, each with `link_basis` (`series_confirmed`, `catalogue_only`, `manual_review`); Respighi's links without a series need a check by hand (`docs/data-pipeline.md` 5b item 11, 6.9); other candidates are kept in a file, unlinked.
-- The app reads the generated export (contract in `docs/data-pipeline.md` 6.8); a work's permanent ID is its Open Opus ID; enriched fields are nullable.
+- Tier-1 links without a review flag are accepted, each with `link_basis` (`series_confirmed`, `catalogue_only`, `manual_review`); other candidates are kept in a file, unlinked.
 - Human corrections go to `decisions/overrides.toml`, applied last.
 
 ## Gates (stop and ask, briefly, in French)
-G1 before the bulk MusicBrainz download; G2 before installing system software (PostgreSQL, Docker…); G3 for musical judgement calls, batched; G4 final report before any frontend work.
+G2 before installing system software; G3 for musical judgement calls, batched; G4 before starting the iOS app.
 
 ## Commands
 ```sh
@@ -30,6 +38,7 @@ uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run m
 ```
 
 ## Pointers
+- `docs/history.md`: five-minute overview of the project and its decisions.
 - `docs/data-pipeline.md`: sources, audit, decisions, stages, specifications, gates.
-- `docs/product.md`: product scope and the next milestone.
+- `docs/product.md`: product scope, iOS architecture and milestones.
 - `config/`: priority composers and catalogue-system registry. `decisions/`: versioned human decisions.

@@ -1,6 +1,8 @@
 # Phony
 
-Phony is a private, mobile-first classical-music discovery journal for one listener. This repository holds its data pipeline. It builds a catalogue with provenance from four sources: the Open Opus catalogue (220 composers, 25,195 work entries), Wikipedia and Wikidata composer data, and MusicBrainz work data. The app reads a generated export. Building the app itself is the next milestone (`docs/product.md`).
+Phony is a private classical-music discovery journal for one listener, planned as a native iOS app (SwiftUI, with personal data in SwiftData synchronised through iCloud). This repository holds its data pipeline. It builds a catalogue with provenance from four sources: the Open Opus catalogue (220 composers, 25,195 work entries), Wikipedia and Wikidata composer data, and MusicBrainz work data. The pipeline writes a JSON export, the source of truth; a next step will turn it into the read-only SQLite database bundled with the app (`docs/data-pipeline.md` 6.10). The app itself is not started yet (`docs/product.md`).
+
+For a five-minute overview of the project, its steps and its decisions, read [`docs/history.md`](docs/history.md).
 
 ## Requirements
 - [uv](https://docs.astral.sh/uv/). It installs Python 3.14 and the dev tools.
@@ -28,13 +30,13 @@ To enrich one more composer:
 1. Add its Open Opus ID to `config/priority_composers.toml`.
 2. Run `size`, `fetch`, `classify`, `match` and `export` again.
 
-The other composers' outputs and every identifier stay the same, and `tests/test_incremental.py` checks this. Human corrections go in `decisions/overrides.toml` (link, unlink, merge, unmerge, set a field with its source), which the export applies last.
+The other composers' outputs and every identifier stay the same, and `tests/test_incremental.py` checks this. Human corrections go in `decisions/overrides.toml` (link, unlink, merge, unmerge, set a field with its source, record a key conflict), which the export applies last.
 
 ## Layout
 - `src/phony_data/`: the pipeline. `tests/`: tests on real extracts, using their real IDs.
 - `config/`: the priority composers, the catalogue-system registry, and the MusicBrainz series mapped to catalogue systems.
 - `decisions/`: versioned human decisions (overrides, composer nationalities, precision labels).
-- `docs/data-pipeline.md`: sources, decisions, stages and the export contract (6.8). `docs/product.md`: the product.
+- `docs/history.md`: overview. `docs/data-pipeline.md`: sources, decisions, stages and the export contract (6.8). `docs/product.md`: the product and the iOS architecture.
 - `data/build/export/`: the generated export, ignored by git. It contains `manifest.json`, `composers.json`, `works/<composer_id>.json`, `search.json` and `redirects.json`.
 
 ## V1 data report (2026-12-15)
@@ -73,6 +75,7 @@ The counts above are those of the V1 report. After the audit corrections (`docs/
 | Entries kept unlinked with candidates | 2,033 |
 | Key conflicts between sources | 22 |
 | Linked works with movements / composition dates | 3,949 / 4,127 |
+| Priority composers with at least one link | 55 of 55 (the nine without a link at the V1 report gained theirs from the review of popular works) |
 | Composers without a death year | 7, with no date of death in Open Opus or Wikidata (Birtwistle, Rorem, Rihm and Gubaidulina now take theirs from Wikidata) |
 | Export size | 26 MB: `search.json` 4.5 MB (0.79 MB gzipped), now with the composers' Wikidata name variants |
 

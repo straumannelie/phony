@@ -63,6 +63,21 @@ Respighi is the exception: his tier-1 matches without a series are not linked au
 - 222 `[[link]]`: 184 from the manual review of Mahler, Ravel, Franck and Stravinsky, 5 corrections from the `catalogue_only` sample, 29 from the full `catalogue_only` review, and 4 Respighi links;
 - 2 `[[merge]]`: Open Opus duplicates that point to the same MusicBrainz work.
 
+### After the end-of-stage audit (2026-12-16)
+The counts above are those of the V1 report. After the audit corrections (`docs/data-pipeline.md` 6.9) the export has:
+
+| | |
+|---|---:|
+| Works after duplicate redirects | 25,150 (45 redirects: 41 by `duplicate_rule_v2`, which compares folded titles, 4 by override) |
+| Works linked to MusicBrainz | 7,230: 6,296 `series_confirmed`, 511 `catalogue_only`, 423 `manual_review` |
+| Entries kept unlinked with candidates | 2,033 |
+| Key conflicts between sources | 21 |
+| Linked works with movements / composition dates | 3,949 / 4,127 |
+| Composers without a death year | 7, with no date of death in Open Opus or Wikidata (Birtwistle, Rorem, Rihm and Gubaidulina now take theirs from Wikidata) |
+| Export size | 26 MB: `search.json` 4.5 MB (0.79 MB gzipped), now with the composers' Wikidata name variants |
+
+`decisions/overrides.toml` now holds 15 `[[unlink]]`, 425 `[[link]]`, 4 `[[merge]]` and 2 `[[set]]`. `uv run phony-data check-export` passes with 0 errors.
+
 The permanent identifier of every work is its Open Opus ID. Every enriched field is nullable, and `null` means unknown.
 
 ### Coverage per field

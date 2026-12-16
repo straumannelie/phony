@@ -619,11 +619,6 @@ musicbrainz = "f588809b-d702-4d46-91a1-57fe9d5da6df"
 source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Trois petites chansons (Souvenir de mon enfance)'; K Catalog 16, Wikidata Q14508121; the other entity is a bare stub"
 
 [[link]]
-work = "22391"
-musicbrainz = "cb04cba5-603f-4d40-b128-a7ae4a356197"
-source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Pétrouchka'; generic entry; the original root entity from which MusicBrainz hangs the revisions"
-
-[[link]]
 work = "22392"
 musicbrainz = "a49e5ff7-eba4-49b1-9afb-5461c55ce0f9"
 source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Berceuses du chat'; the composer's own work entity, title, key and scoring consistent with the entry"
@@ -749,11 +744,6 @@ musicbrainz = "024369f5-90ca-3c1a-8b4d-a91bddf80da9"
 source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Tango'; Open Opus genre Keyboard: the original for piano"
 
 [[link]]
-work = "22440"
-musicbrainz = "84070a93-3b55-4c11-a15c-7f4efec7df7f"
-source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphony of Psalms'; generic entry; the original root entity from which MusicBrainz hangs the revisions"
-
-[[link]]
 work = "22441"
 musicbrainz = "29144960-0156-4a7f-93ef-7a24d435a5ee"
 source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Three Japanese Lyrics'; the composer's own work entity, title, key and scoring consistent with the entry"
@@ -874,11 +864,6 @@ musicbrainz = "ea1a9884-c10b-4c31-9006-e1e60669e650"
 source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Ebony Concerto for Clarinet Solo and Big Band'; the composer's own work entity, title, key and scoring consistent with the entry"
 
 [[link]]
-work = "22479"
-musicbrainz = "8a4dc367-b175-4bf0-a6bc-77f0c50d5f80"
-source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Four Russian Peasant Songs'; generic entry; the original root entity from which MusicBrainz hangs the revisions"
-
-[[link]]
 work = "22480"
 musicbrainz = "3af124df-a766-4578-b296-5f8efd7fd437"
 source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Les Cinq Doigts'; the composer's own work entity, title, key and scoring consistent with the entry"
@@ -942,11 +927,6 @@ source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15):
 work = "22507"
 musicbrainz = "32fb4a18-a9c3-3745-8507-f5846c4c0ebe"
 source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Double Canon \"Raoul Dufy in Memoriam\"'; the composer's own work entity, title, key and scoring consistent with the entry"
-
-[[link]]
-work = "22508"
-musicbrainz = "81bf55c3-5665-4a43-bff7-62474e467e61"
-source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Concerto for Piano and Wind Instruments'; generic entry; the original root entity from which MusicBrainz hangs the revisions"
 
 [[link]]
 work = "22511"
@@ -1077,11 +1057,6 @@ source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entr
 work = "3888"
 musicbrainz = "eb1444c5-e827-4b26-b65c-47d2e696960b"
 source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; the unqualified sonata instead of the 'original early version'"
-
-[[link]]
-work = "4612"
-musicbrainz = "f817a7e7-b9a7-4a20-9763-65c35037e420"
-source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; the root '1888, original version' from which MusicBrainz hangs the later versions, instead of the '1890, second version'"
 
 [[link]]
 work = "6515"

@@ -1165,3 +1165,291 @@ reason = "Open Opus lists Ravel's Sonatine twice ('Sonatine' and 'Sonatine in F 
 work = "22390"
 into = "22442"
 reason = "Open Opus lists Stravinsky's Three Little Songs twice ('Trois Petite Chansons' and 'Three Songs: Recollections of my Childhood'); both link to f588809b, 'Trois petites chansons (Souvenir de mon enfance)', K Catalog 16 (Elie, 2026-12-16)."
+
+# Version rule and link corrections after the end-of-stage audit (2026-12-16). Rule (Elie): a generic entry goes to the version usually performed (marked most often performed, commonly performed, standard or generic in MusicBrainz, or the catch-all for unknown editions), else to the final version; an entry whose title names a version keeps that version.
+
+[[link]]
+work = "7640"
+musicbrainz = "03c670e9-d1fb-4874-bb51-022c689328cd"
+source = "Version rule, MusicBrainz marks it most often performed (2026-12-16): 'Concerto for Piano and Orchestra no. 1 in B-flat minor, op. 23 (1888 version, most often performed)'"
+
+[[link]]
+work = "25091"
+musicbrainz = "7d1144eb-52bd-4e85-bc19-b75d9c74533f"
+source = "Version rule, the title names 5 Impromptus, the 1939 revision (2026-12-16): '5 Impromptus, FP 21 (1939 revision)'"
+
+[[link]]
+work = "29"
+musicbrainz = "e080651c-3566-451b-a151-c8a2032ac0f7"
+source = "Version rule, generic entry: MusicBrainz entity for unknown editions, with the movements, instead of the unpublished 1883 original (2026-12-16): 'Symphony no. 7 in E-major, WAB 107 (catch-all for unknown editions)'"
+
+[[link]]
+work = "23646"
+musicbrainz = "5ba9868e-f053-4520-8957-6a9fedb2455a"
+source = "Version rule, Elie: the completed Requiem, not the fragment; MusicBrainz entity for unknown editions, with the 14 sections (2026-12-16): 'Requiem in D minor, K. 626 (catch-all for unknown editions)'"
+
+[[link]]
+work = "7562"
+musicbrainz = "942499a7-49de-377e-82f7-3c9e4ef82fbb"
+source = "Version rule, MusicBrainz marks the Fitzenhagen version standard (2026-12-16): 'Variations on a Rococo Theme for Cello and Orchestra, op. 33 (standard Fitzenhagen version)'"
+
+[[link]]
+work = "7701"
+musicbrainz = "ae490d6c-8db2-4045-b556-654af7198791"
+source = "Version rule, final version (2026-12-16): 'Trio for Piano, Violin, and Cello no. 1 in B major, op. 8 (revised; 1889)'"
+
+[[link]]
+work = "7515"
+musicbrainz = "9127971c-4f4b-3c15-bf6e-a846e33ebb3f"
+source = "Version rule, MusicBrainz marks the 1880 revision commonly performed (2026-12-16): 'Symphony no. 2 in C minor, op. 17 \"Little Russian\" (1880 revision [commonly performed])'"
+
+[[link]]
+work = "22188"
+musicbrainz = "53a49680-c861-4b9b-a8cb-6b8b3502321d"
+source = "Version rule, MusicBrainz marks the third version most generally performed (2026-12-16): 'Piano Concerto no. 4 in G minor, op. 40 (3rd version, most generally performed today)'"
+
+[[link]]
+work = "4612"
+musicbrainz = "ccb56514-45cd-470c-abb6-d314b5bb150a"
+source = "Version rule, final version (2026-12-16): 'Requiem, op. 48 (1900, “concert” version)'"
+
+[[link]]
+work = "9176"
+musicbrainz = "1ae0d262-ed8b-4462-82bb-c6ec5af90ce9"
+source = "Version rule, final version (2026-12-16): 'Kantate, BWV 21.3 \"Ich hatte viel Bekümmernis\" (Leipzig version)'"
+
+[[link]]
+work = "9230"
+musicbrainz = "12139106-2ed7-440e-ad88-a5a21e1d16e9"
+source = "Version rule, final version (2026-12-16): 'Kantate, BWV 18.2 \"Gleichwie der Regen und Schnee vom Himmel fällt\" (Leipzig version)'"
+
+[[link]]
+work = "10076"
+musicbrainz = "9b7d29be-1f67-43c2-a5fe-2ba8e2bb8d44"
+source = "Version rule, final version (2026-12-16): 'Mein Herze schwimmt im Blut, BWV 199.3 (Leipzig version)'"
+
+[[link]]
+work = "14266"
+musicbrainz = "c7bbc3b6-e54e-4224-91f5-90dda14e490a"
+source = "Version rule, final version (2026-12-16): 'Fantasia on Serbian Themes, op. 6 (2nd version, 1887)'"
+
+[[link]]
+work = "21829"
+musicbrainz = "f170650d-93fe-45a2-92c0-8d153149fa67"
+source = "Version rule, final version (2026-12-16): 'Cassazione, op. 6 (for small orchestra)'"
+
+[[link]]
+work = "21938"
+musicbrainz = "d6357892-dbf6-4988-b3df-e042c8c66b15"
+source = "Version rule, final version instead of the 1894 preliminary version (2026-12-16): 'Vårsång, op. 16'"
+
+[[link]]
+work = "22254"
+musicbrainz = "a5f9a18d-8a64-45a2-986b-c4d9442f0454"
+source = "Version rule, the title names B.127 and B.186; the later of the two (2026-12-16): 'Dimitrij, op. 64, B. 186 (1883 revision)'"
+
+[[link]]
+work = "22391"
+musicbrainz = "57deae1f-4fb3-40c3-aa4f-3167ea0e806a"
+source = "Version rule, final version (2026-12-16): 'Pétrouchka (1946 revised version)'"
+
+[[link]]
+work = "22440"
+musicbrainz = "0fe51d88-7a97-4e5a-beec-61aa75ec0b48"
+source = "Version rule, final version (2026-12-16): 'Symphony of Psalms (1948 revised version)'"
+
+[[link]]
+work = "22479"
+musicbrainz = "6fd7245b-6e02-4088-9447-a9cf0d36b7b7"
+source = "Version rule, final version (2026-12-16): 'Four Russian Peasant Songs (1954 revision; with horns)'"
+
+[[link]]
+work = "22508"
+musicbrainz = "2f520bca-cb21-4d05-9701-6277281c1bbd"
+source = "Version rule, final version (2026-12-16): 'Concerto for Piano and Wind Instruments (1950 revision)'"
+
+[[link]]
+work = "23279"
+musicbrainz = "6e188415-4c6d-4fd5-b420-0a7ed08f1ffe"
+source = "Version rule, final version (2026-12-16): 'Concerto for 2 Pianos & Orchestra no. 10 in E-flat major, K. 316a/365 (version with clarinets, trumpets and timpani)'"
+
+[[link]]
+work = "23717"
+musicbrainz = "59bc85c2-087e-4312-a905-4d4b47007855"
+source = "Version rule, final version (2026-12-16): 'Exsultate, jubilate, K. 158a/165 (Salzburg revision)'"
+
+[[link]]
+work = "23873"
+musicbrainz = "a2db36b6-5144-4ee2-b817-0b40ae67f6e2"
+source = "Version rule, final version (2026-12-16): 'Die Loreley, S. 273/2 (for voice and piano, second version)'"
+
+[[link]]
+work = "23884"
+musicbrainz = "804b69cf-b9cd-48a0-8440-d806716f7f2c"
+source = "Version rule, final version in the original French (2026-12-16): 'S’il est un charmant gazon, S. 284/2 (for voice and piano, second version)'"
+
+[[link]]
+work = "23911"
+musicbrainz = "f8355f4b-3f6e-4315-b1b6-355aed1d3b0a"
+source = "Version rule, final version (2026-12-16): 'Tarantelle di bravura d’après la tarantelle de La muette de Portici, S. 386/2 (second version, for Sophie Menter)'"
+
+[[link]]
+work = "23916"
+musicbrainz = "46c16364-14f8-42a6-9a74-046c20604fad"
+source = "Version rule, final version (2026-12-16): 'Es rauschen die Winde, S. 294/2'"
+
+[[link]]
+work = "23923"
+musicbrainz = "361448c2-4dc0-4a28-ba97-51dfeac7f452"
+source = "Version rule, final version (2026-12-16): 'Die tote Nachtigall, S. 291/2 (2nd version)'"
+
+[[link]]
+work = "23948"
+musicbrainz = "533f6a91-17be-4d6d-935a-593a72c8b0d5"
+source = "Version rule, final version (2026-12-16): 'Die Zelle in Nonnenwerth, S. 274/2 (for baritone and piano, final revision)'"
+
+[[link]]
+work = "23979"
+musicbrainz = "e6b6d02c-7b59-4428-b47f-da66fc5f4331"
+source = "Version rule, final version (2026-12-16): 'Angiolin dal biondo crin, S. 269/3 (for voice and piano, third version)'"
+
+[[link]]
+work = "23991"
+musicbrainz = "13e87655-6989-4a09-aa8e-4f0857fc907f"
+source = "Version rule, final version (2026-12-16): 'Freudvoll und leidvoll, S. 280/2 (first setting, second version)'"
+
+[[link]]
+work = "24007"
+musicbrainz = "b2ddf751-6714-4919-a5aa-0b9d875a3336"
+source = "Version rule, final version (2026-12-16): 'Élégie sur des motifs du Prince Louis Ferdinand de Prusse, S. 168/2 (final version)'"
+
+[[link]]
+work = "24037"
+musicbrainz = "12e47492-051a-4e7e-8e43-c5bfd5131d2d"
+source = "Version rule, final version of the piece itself, not the later portrait cycle (2026-12-16): 'Dem Andenken Petöfis, S. 195ii (revised version)'"
+
+[[link]]
+work = "24049"
+musicbrainz = "7c17bb38-b90f-4aab-9b2f-fbf973c4e8ed"
+source = "Version rule, final version in the original French (2026-12-16): 'Enfant, si j’étais roi, S. 283/2 (for voice and piano, second version)'"
+
+[[link]]
+work = "24056"
+musicbrainz = "b1e7e76f-d7b1-4f60-9399-57bdb604f0d7"
+source = "Version rule, final version in the original French (2026-12-16): 'Comment, disaient-ils, S. 276/2 (for voice and piano, second version)'"
+
+[[link]]
+work = "24104"
+musicbrainz = "7eb7c233-6aa4-41e0-bb00-d07dfc485116"
+source = "Version rule, final version (2026-12-16): \"Jeanne d'Arc au bûcher, S. 293/3 (for voice and piano, third version)\""
+
+[[link]]
+work = "24126"
+musicbrainz = "c4aca717-dab7-4e6f-84de-9221d72b521d"
+source = "Version rule, final version (2026-12-16): 'Grande Fantaisie sur des motifs de Soirées musicales, S. 422/2 (second version)'"
+
+[[link]]
+work = "24159"
+musicbrainz = "4e410c47-1456-4395-8533-375e04f3115b"
+source = "Version rule, final version (2026-12-16): 'Du bist wie eine Blume, S. 287/2'"
+
+[[link]]
+work = "24212"
+musicbrainz = "7149b608-7cb1-4cf2-9989-2023a2a928ed"
+source = "Version rule, final version (2026-12-16): 'Mignons Lied, S. 275/3 (for voice and piano, third version)'"
+
+[[link]]
+work = "24225"
+musicbrainz = "1cb1d5ea-b8f1-4566-b1a6-881aefb1f4a7"
+source = "Version rule, final version (2026-12-16): 'Was Liebe sei, S. 288/3 (3rd version)'"
+
+[[link]]
+work = "24235"
+musicbrainz = "444a5726-2129-4b66-8a0c-d29dfee2dc81"
+source = "Version rule, final version (2026-12-16): 'La perla, S. 326/2 (second version)'"
+
+[[link]]
+work = "24240"
+musicbrainz = "1acafde7-9a6f-4fa6-b73f-7cb2e1a0c5d9"
+source = "Version rule, final version (2026-12-16): 'Der du von dem Himmel bist, S. 279/4 (for voice and piano, fourth version)'"
+
+[[link]]
+work = "24241"
+musicbrainz = "4dcbe491-7cc6-458e-8b79-f91b3e2fc2d9"
+source = "Version rule, final version (2026-12-16): 'Kling leise, mein Lied, S. 301/2 (second version)'"
+
+[[link]]
+work = "24258"
+musicbrainz = "ff9e3d00-5a34-4719-8b24-1e0fc949b505"
+source = "Version rule, final version (2026-12-16): 'Im Rhein, im schönen Strome, S. 272/2 (for voice and piano, second version)'"
+
+[[link]]
+work = "24321"
+musicbrainz = "40c3d666-049d-42b0-9cb5-b991280d5f0c"
+source = "Version rule, final version (2026-12-16): 'Isten veled, S. 299/2'"
+
+[[link]]
+work = "24341"
+musicbrainz = "0a93afb4-5294-4d2f-b6d9-9fa7253212c4"
+source = "Version rule, final version (2026-12-16): 'Wer nie sein Brot mit Tränen aß, S. 297/2 (2nd version)'"
+
+[[link]]
+work = "24348"
+musicbrainz = "7c175d9b-9f3b-49e9-8a29-f25a365a5268"
+source = "Version rule, final version (2026-12-16): 'Es war ein König in Thule, S. 278/2 (for voice and piano, second version)'"
+
+[[link]]
+work = "24354"
+musicbrainz = "9d7bc909-cc9f-4500-83d6-9edf6df6ea31"
+source = "Version rule, final version (2026-12-16): 'Berceuse, S. 174/2 (second version)'"
+
+[[link]]
+work = "12013"
+musicbrainz = "2a7cf784-ef44-47d5-94fd-703ba99d38de"
+source = "Open Opus gives the cantata 'Tremori al braccio' as RV 798, a violin sonata in MusicBrainz; the cantata is RV 799 (2026-12-16): 'Cantata for Soprano Voice and Continuo, RV 799 \"Tremori al braccio\"'"
+
+[[link]]
+work = "9161"
+musicbrainz = "b194e9a7-b89e-4535-a6af-9ac796ad6bba"
+source = "The series link landed on another aria carrying BWV 515a; this entity is the Tobacco song (2026-12-16): 'Erbauliche Gedanken eines Tabakrauchers BWV 515a'"
+
+[[link]]
+work = "25039"
+musicbrainz = "49603c3b-b657-4975-af6f-2a1c04c2cd11"
+source = "The entry is one song of the pair, not the whole FP 127 (2026-12-16): 'Deux mélodies de Guillaume Apollinaire, FP 127: 1. Montparnasse'"
+
+[[link]]
+work = "20692"
+musicbrainz = "571758c9-be12-44fc-905a-04e257c8ab12"
+source = "The entry is the first song of D. 983, not the whole set (2026-12-16): 'Jünglingswonne, D. 983 no. 1'"
+
+[[link]]
+work = "15143"
+musicbrainz = "67afb755-a488-3121-bdd2-c4d65de7b222"
+source = "The entry is song no. 5 of WoO 21, not the whole set (2026-12-16): 'Sechs Frühe Lieder, WoO 21: Nr. 5. Gesanges Erwachen'"
+
+[[link]]
+work = "24368"
+musicbrainz = "b6c255b9-abe5-49a4-b6ee-150da4698db6"
+source = "The entry is the whole incidental music, not one song of it (2026-12-16): 'The Starlight Express'"
+
+[[link]]
+work = "25934"
+musicbrainz = "c7d91eed-dbd8-47e9-bc43-68b15e638a98"
+source = "The title names Gramachree; MusicBrainz gives it Hob. XXXIa:13a and 'Will ye go to Flanders' XXXIa:13 (2026-12-16): 'Gramachree, Hob. XXXIa:13a'"
+
+[[unlink]]
+work = "9631"
+reason = "Open Opus gives 'Herr Gott, dich loben wir' the number BWV 373, which MusicBrainz gives to 'Liebster Jesu, wir sind hier'; the chorale BWV 328 is already entry 9565 (2026-12-16)."
+
+[[unlink]]
+work = "15747"
+reason = "MusicBrainz has only the collection 'Kleinere Liedkompositionen, WWV 105', without this song (2026-12-16)."
+
+[[unlink]]
+work = "24046"
+reason = "The title names S. 41/1, the first version; MusicBrainz has only the second version, S. 41/2 (2026-12-16)."
+
+[[unlink]]
+work = "26024"
+reason = "MusicBrainz gives Hob. XXXIa:38 to 'Woo'd and married and a'' and has Bessy Bell and Mary Gray twice, as XXXIa:178 and 178a; no clear target (2026-12-16)."

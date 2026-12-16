@@ -3,9 +3,9 @@ from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from phony_data.text import clean
+from phony_data.text import clean, fold
 
-DUPLICATE_RULE = "duplicate_rule_v1"
+DUPLICATE_RULE = "duplicate_rule_v2"
 
 type Record = Mapping[str, Any]
 
@@ -23,7 +23,7 @@ def distinctive(record: Record) -> bool:
 
 
 def _group_key(record: Record) -> tuple[str, str, str, str]:
-    return (str(record["composer_id"]), clean(record["title"]), clean(record.get("subtitle")), clean(record["genre"]))
+    return (str(record["composer_id"]), fold(record["title"]), fold(record.get("subtitle")), clean(record["genre"]))
 
 
 def _canonical(records: list[Record], links: Mapping[str, str]) -> Record:

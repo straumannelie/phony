@@ -32,6 +32,15 @@ HANDEL: SourceComposer = {
     "epoch": "Baroque",
     "portrait": "https://assets.openopus.org/portraits/59133744-1568084908.jpg",
 }
+VIVALDI: SourceComposer = {
+    "id": "98",
+    "name": "Vivaldi",
+    "complete_name": "Antonio Vivaldi",
+    "birth": "1678-01-01",
+    "death": "1741-01-01",
+    "epoch": "Baroque",
+    "portrait": "https://assets.openopus.org/portraits/64540242-1568084959.jpg",
+}
 PACHELBEL: SourceComposer = {
     "id": "115",
     "name": "Pachelbel",
@@ -310,6 +319,14 @@ def test_duplicates_merge_only_numbered_identical_titles(registry: Registry) -> 
         normalize_work(_work("14040", "Fugue in D minor ", PACHELBEL, "Keyboard"), PACHELBEL, registry),
         normalize_work(_work("14137", "Fugue in D minor ", PACHELBEL, "Keyboard"), PACHELBEL, registry),
     ]
+    records += [
+        normalize_work(
+            _work("12117", "Concerto for 4 violins in B flat major, RV.553", VIVALDI, "Orchestral"), VIVALDI, registry
+        ),
+        normalize_work(
+            _work("11654", "Concerto for 4 Violins in B flat major, RV.553", VIVALDI, "Orchestral"), VIVALDI, registry
+        ),
+    ]
     redirects = duplicate_redirects(records, {})
-    assert [(r.work, r.into) for r in redirects] == [("6498", "6286")]
+    assert [(r.work, r.into) for r in redirects] == [("6498", "6286"), ("12117", "11654")]
     assert duplicate_redirects(records[:2], {"6286": "a", "6498": "b"}) == []

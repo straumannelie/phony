@@ -830,8 +830,8 @@ source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15):
 
 [[link]]
 work = "22464"
-musicbrainz = "b20f9ae3-0e4f-4798-890e-cfdd2241658c"
-source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphonies of Wind Instruments'; generic entry; the original root entity from which MusicBrainz hangs the revisions"
+musicbrainz = "a0872503-8d36-3eba-a192-e7ec3099fada"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15; corrected 2026-12-16): 'Symphonies of Wind Instruments'; generic entry; the '1947 revision, most common', which MusicBrainz marks as the usual version, instead of the original 1920 version"
 
 [[link]]
 work = "22466"
@@ -982,3 +982,186 @@ source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15):
 work = "28070"
 musicbrainz = "a2dc2ed2-ff9a-495b-ba25-ba435ecc5872"
 source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Chant funèbre, op. 5'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "13332"
+musicbrainz = "3d7bec68-2514-4852-b9b5-c02104a98dbd"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; the unqualified opera with its five acts instead of the 'original piano version'"
+
+[[link]]
+work = "15004"
+musicbrainz = "6636e0db-6958-3650-915f-c5a902816400"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; 'Toccata in C major, op. 7' instead of the earlier 'Exercice pour le Pianoforte'"
+
+[[link]]
+work = "16641"
+musicbrainz = "42d1efdb-9e21-3972-bf2a-51d2b237e362"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; the 'standard 1836 version' instead of the '1835 version, little performed'"
+
+[[link]]
+work = "17202"
+musicbrainz = "3a15846a-3f53-4eb2-b2f8-c1bc9c566256"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; the Fontana version, the op. 72 publication that carries the entry's number, instead of the Ganche version"
+
+[[link]]
+work = "18023"
+musicbrainz = "46001164-7168-3b74-bc7f-9cc8b77b51d4"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): Open Opus genre Orchestral: the unqualified orchestral suite instead of Grieg's piano four-hands version"
+
+[[link]]
+work = "18149"
+musicbrainz = "a2123f30-7ec2-4802-bdae-ca623590e612"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): the piano set 'Lyriske stykker, hefte IX, op. 68' instead of the two pieces orchestrated"
+
+[[link]]
+work = "21589"
+musicbrainz = "3b3d9684-163c-4707-902c-07dcdc2b6b52"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; the unqualified incidental music instead of the dances from the Pushkiniana"
+
+[[link]]
+work = "22016"
+musicbrainz = "0e9918ea-a7c4-46d6-912b-eff2f380cc20"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; the unqualified symphony instead of the 'original 1915 version'"
+
+[[link]]
+work = "22029"
+musicbrainz = "3f9d66d1-dfc8-4da6-b84f-dd21ff63a9f2"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): the title names the male chorus: the version 'for male choir' instead of the '1896 original version'"
+
+[[link]]
+work = "21777"
+musicbrainz = "021d0e19-f1cf-4fb9-a59e-973a81953acf"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): the title names female chorus and orchestra: that version instead of the '1902 original version'"
+
+[[link]]
+work = "21828"
+musicbrainz = "f72dc80a-f2bc-42a6-bc8f-6da9a820bf58"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; the unqualified funeral march instead of the '1909 original version'"
+
+[[link]]
+work = "21902"
+musicbrainz = "7f60b7fd-a87f-48b5-ab92-5ceeeb127d55"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): the title names male chorus and piano: that version instead of the one with orchestra"
+
+[[link]]
+work = "21933"
+musicbrainz = "0627ac08-2a0f-4337-a444-92bbc94159e9"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; the song instead of the '1887 preliminary version'"
+
+[[link]]
+work = "21853"
+musicbrainz = "521aa920-4814-4d74-97d1-a07d52e43f8b"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): Open Opus genre Vocal: the version for mixed choir instead of the piano one"
+
+[[link]]
+work = "21752"
+musicbrainz = "301319e9-312a-4af2-8b77-c78a0c5d9be5"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; 'Aallottaret, op. 73' instead of the '1914 Yale version'"
+
+[[link]]
+work = "22289"
+musicbrainz = "def7fe0c-1a28-4e55-8866-2b12a74ccaaa"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; the unqualified quintet instead of the 'original five movement version'"
+
+[[link]]
+work = "80"
+musicbrainz = "9a5af240-86cd-4043-9156-d2ef3134fdfa"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; the entity MusicBrainz marks 'generic, use if unsure which edition to use' instead of the 1877 Linz version, ed. Haas"
+
+[[link]]
+work = "154"
+musicbrainz = "4802728b-ba83-4a9a-87c4-2e4dfaa1eb0d"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; the root 'Sonata movimento perpetuo, MS 66' instead of its 'Variante B'"
+
+[[link]]
+work = "3888"
+musicbrainz = "eb1444c5-e827-4b26-b65c-47d2e696960b"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; the unqualified sonata instead of the 'original early version'"
+
+[[link]]
+work = "4612"
+musicbrainz = "f817a7e7-b9a7-4a20-9763-65c35037e420"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; the root '1888, original version' from which MusicBrainz hangs the later versions, instead of the '1890, second version'"
+
+[[link]]
+work = "6515"
+musicbrainz = "1aaa044f-8b92-4b61-838d-62ce6f25ac98"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): Open Opus genre Orchestral: Bizet's own 'Petite Suite d'orchestre (Jeux d'enfants), op. 22' instead of the piano four-hands original"
+
+[[link]]
+work = "7556"
+musicbrainz = "8a6f5b55-e5f8-4d67-8d06-ff859612b48d"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): the title names cello and small orchestra in D minor: that version instead of the piano original in C-sharp minor"
+
+[[link]]
+work = "11255"
+musicbrainz = "be495691-1719-39ea-9dbb-8cd793f07f0d"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): 'Sonata in D major, K 96, L 465' instead of a D minor fugue from a Bologna manuscript"
+
+[[link]]
+work = "12181"
+musicbrainz = "40b35a3c-0790-4d6b-a336-cb5bdf2ae802"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): generic entry; the unqualified op. 10 instead of the 'Venetian version, earlier manuscripts'"
+
+[[link]]
+work = "1179"
+musicbrainz = "62a2ac9f-f87d-482c-a0fe-b8cf290720a6"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): 'Grande Pièce symphonique, op. 17' instead of the 'Deuxième Duo à quatre mains sur Lucile', another op. 17"
+
+[[link]]
+work = "24969"
+musicbrainz = "4908980c-6769-4390-8553-d44d03499f0c"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): '2 Novelettes, FP 47' instead of the set of three, FP 47/173"
+
+[[link]]
+work = "6415"
+musicbrainz = "28ac7eda-3b42-4c30-accf-6b41df71718b"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): the whole suite HWV 439 instead of its Menuett"
+
+[[link]]
+work = "6256"
+musicbrainz = "3680f2be-22b0-4ae1-aa74-c8a8593506e5"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): 'Il pastor fido, HWV 8c' instead of an excerpt of its suite"
+
+[[link]]
+work = "26040"
+musicbrainz = "1689fd8f-6e2c-4b93-ba0e-464bc2db9fe9"
+source = "Checked by hand (full catalogue_only review, 2026-12-16): the opera instead of its overture"
+
+[[unlink]]
+work = "24289"
+reason = "Checked by hand (full catalogue_only review, 2026-12-16): Open Opus gives 'for violin and piano'; MusicBrainz gives S. 208a for solo piano, and its violin version under another number; not linked (2026-12-16)."
+
+[[unlink]]
+work = "24540"
+reason = "Checked by hand (full catalogue_only review, 2026-12-16): Open Opus gives 'for string orchestra'; MusicBrainz has the unfinished opera and a suite of unknown scoring; not linked (2026-12-16)."
+
+[[unlink]]
+work = "4071"
+reason = "Checked by hand (full catalogue_only review, 2026-12-16): MusicBrainz gives op. 99 to an entry of Violin Concerto no. 1, not to 'The First Echelon'; not linked (2026-12-16)."
+
+[[unlink]]
+work = "9721"
+reason = "Checked by hand (full catalogue_only review, 2026-12-16): the link was a single chorale, BWV 246/40a; MusicBrainz has no entity for the St Luke Passion; not linked (2026-12-16)."
+
+[[unlink]]
+work = "11767"
+reason = "Checked by hand (full catalogue_only review, 2026-12-16): the entry is an aria; the link was the whole opera RV 712, and MusicBrainz has no entity for the aria; not linked (2026-12-16)."
+
+[[unlink]]
+work = "7485"
+reason = "Checked by hand (full catalogue_only review, 2026-12-16): the title names violin and piano; several arrangements by others fit, none is clear; not linked (2026-12-16)."
+
+[[unlink]]
+work = "2182"
+reason = "Checked by hand (full catalogue_only review, 2026-12-16): the title names trumpet and organ, an arrangement MusicBrainz does not have; the link was the original concerto; not linked (2026-12-16)."
+
+[[merge]]
+work = "5086"
+into = "5113"
+reason = "Open Opus lists Ravel's Sonatine twice ('Sonatine' and 'Sonatine in F sharp minor'); both link to the only Sonatine by Ravel in MusicBrainz, 1b581055 (Elie, 2026-12-16)."
+
+[[merge]]
+work = "22390"
+into = "22442"
+reason = "Open Opus lists Stravinsky's Three Little Songs twice ('Trois Petite Chansons' and 'Three Songs: Recollections of my Childhood'); both link to f588809b, 'Trois petites chansons (Souvenir de mon enfance)', K Catalog 16 (Elie, 2026-12-16)."

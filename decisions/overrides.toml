@@ -1468,3 +1468,786 @@ work = "11985"
 field = "composition"
 clear = true
 source = "MusicBrainz composer relation ends 1742, after Vivaldi's death in 1741, with no begin; the date is dropped (2026-12-16)"
+
+# Review of the popular and recommended unlinked works of the 55 (2026-12-16): each one read
+# against its MusicBrainz candidates, by the criteria of the manual review and the version rule.
+
+[[link]]
+work = "2687"
+musicbrainz = "6675ed9c-9b8b-43f0-9cd7-3df843b6e8d8"
+source = "Aida: the MusicBrainz main work (1871); the others are English, French and German lyric versions (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "2650"
+musicbrainz = "d83f0a23-2be7-4579-9132-e4a99212147a"
+source = "The title names the Italian Don Carlo; MusicBrainz 'Don Carlo' (Italian translation) of the French Don Carlos (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "2720"
+musicbrainz = "b1bea26a-cdf4-42d4-a41c-9be972745775"
+source = "Falstaff: the MusicBrainz work of 1893 with its three acts (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "2703"
+musicbrainz = "74301cbd-06b5-4c36-a022-e91fe0ea2e88"
+source = "Il trovatore: the MusicBrainz main work; the target was the English-lyrics version (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "2673"
+musicbrainz = "2d9b73da-c368-3e80-93d1-26f8c3bd9e77"
+source = "La forza del destino: the MusicBrainz main work, with the Sinfonia of the 1869 revision (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "2678"
+musicbrainz = "24df0a9b-7977-4ff6-a4dc-7ad71db6972c"
+source = "La traviata: the MusicBrainz main work (title-similarity match, checked) (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "2708"
+musicbrainz = "0b1f0523-969a-44eb-8ee5-001b0f30343b"
+source = "Otello: the MusicBrainz work of 1887; the target was the German-lyrics version (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "2712"
+musicbrainz = "f2019482-1a4c-4c51-bcc8-9e6946481515"
+source = "Quattro pezzi sacri: the MusicBrainz work with its four pieces (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "2715"
+musicbrainz = "2d73a8a6-cead-4464-bd6f-5a55d8ad2752"
+source = "Requiem: the MusicBrainz 'Messa da requiem' (Manzoni requiem), 1874 (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "2660"
+musicbrainz = "2dc7fb62-ae9b-4e0d-9296-42c9234923f5"
+source = "Rigoletto: the MusicBrainz main work (1850-1851); the target was the English-lyrics version (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "2698"
+musicbrainz = "fe020fe7-df93-426f-9c3d-8889a267a4fb"
+source = "String Quartet in E minor: MusicBrainz 'Quartetto in E minor', same key (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "2657"
+musicbrainz = "445fc058-1596-3903-94a7-3ad4f38410c6"
+source = "Nabucco: the MusicBrainz work of 1841; the other is the German-lyrics version (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "26981"
+musicbrainz = "9bb21930-7710-4d18-a9c9-9da218dc2a31"
+source = "MusicBrainz 'A Symphony: New England Holidays, S. 5', the whole work (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "27095"
+musicbrainz = "78e3895c-76f1-30e8-9c47-fde2f337ea69"
+source = "MusicBrainz 'Central Park in the Dark, S. 34' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "27060"
+musicbrainz = "7d77c078-c85f-4306-84fa-0054c91f402a"
+source = "MusicBrainz 'Orchestral Set No. 1, S. 7 \"Three Places in New England\"' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "27010"
+musicbrainz = "172d92e8-3033-40be-9830-4884a91df532"
+source = "MusicBrainz 'Piano Sonata no. 2, S. 88 \"Concord, Mass., 1840-60\"' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "26949"
+musicbrainz = "4154b595-e10c-462d-81e4-a322e8264aa2"
+source = "MusicBrainz 'String Quartet no. 2, S. 58' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "27009"
+musicbrainz = "b3a44c99-500e-4e3c-b57d-99ea419bf776"
+source = "MusicBrainz 'Symphony no. 2, S. 2' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "27049"
+musicbrainz = "be10e23b-a4d0-497d-add0-d42a9be01551"
+source = "MusicBrainz 'Symphony no. 4, S. 4' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "26971"
+musicbrainz = "3c33dcc9-6204-4f93-bc9b-065c3ffb2406"
+source = "The Unanswered Question: the MusicBrainz entity for the unspecified version, not version 1 or 2 (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "15599"
+musicbrainz = "013d4aad-70a5-4822-985d-ff41c6656417"
+source = "MusicBrainz 'Three Preludes' (original for piano), 1926 (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "15544"
+musicbrainz = "7e7d799a-babe-3d9c-b271-9ad417ac650f"
+source = "MusicBrainz 'An American in Paris' (the orchestral work, not the 2015 musical) (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "15566"
+musicbrainz = "d9ef69ab-818e-3803-a416-853b4d9583b9"
+source = "MusicBrainz 'Cuban Overture' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "15574"
+musicbrainz = "1b74d74a-7903-4d6f-9757-a85b4ff8832e"
+source = "MusicBrainz 'Concerto for Piano and Orchestra in F major' (1925), with its three movements (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "15564"
+musicbrainz = "1094de73-1671-4a6f-a870-3442756cab2f"
+source = "MusicBrainz 'Porgy and Bess', the opera with its acts (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "15585"
+musicbrainz = "6192fff9-6526-3cd4-b703-4e890607688c"
+source = "MusicBrainz 'Second Rhapsody for Piano and Orchestra' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "16914"
+musicbrainz = "ee96d77a-8d91-4855-9cc4-3057ae15553d"
+source = "MusicBrainz 'Vingt regards sur l'enfant Jesus' with its 20 pieces (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "16929"
+musicbrainz = "cd2a69f2-cf8b-4300-a993-c91d74f222e1"
+source = "MusicBrainz 'Catalogue d'oiseaux, I/42' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "16942"
+musicbrainz = "f3aba102-0814-4e72-9bb5-cdbd521f8a64"
+source = "MusicBrainz 'Des canyons aux etoiles..., I/51' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "16946"
+musicbrainz = "64258803-a11a-436d-af0a-354e94252c13"
+source = "MusicBrainz 'La Nativite du Seigneur' with its 9 meditations (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "16901"
+musicbrainz = "11fee546-0753-4a30-b6dc-d4f077d4a56c"
+source = "MusicBrainz 'La Transfiguration de Notre Seigneur Jesus-Christ, I/48' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "16922"
+musicbrainz = "5028903b-f429-476a-b2ad-da68ff6c6392"
+source = "MusicBrainz 'Oiseaux exotiques, I/41' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "16906"
+musicbrainz = "92eab622-10fb-4613-8b95-e7ef4e76d99b"
+source = "MusicBrainz 'Quatuor pour la fin du Temps' with its 8 movements (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "16907"
+musicbrainz = "ec48e2cb-8e50-4648-89ba-ec86fb914304"
+source = "MusicBrainz 'Turangalila-Symphonie, I/29' with its 10 movements (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "5441"
+musicbrainz = "1ce190e3-3a91-4341-9fbb-201281357935"
+source = "MusicBrainz 'Guillaume Tell', the opera with its acts (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "5371"
+musicbrainz = "adeb0cf7-4f03-4781-87e5-a9228fdb02a3"
+source = "MusicBrainz 'Il barbiere di Siviglia', the opera (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "5344"
+musicbrainz = "3eb0c94b-aafb-3721-8c83-f3c8e23217a6"
+source = "MusicBrainz 'L'italiana in Algeri', the opera (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "5406"
+musicbrainz = "2ca5f83a-b198-3f3c-86bd-2c93437abe01"
+source = "MusicBrainz 'La Cenerentola, ossia La bonta in trionfo' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "5419"
+musicbrainz = "6b68d30f-acbd-4fb9-8e01-67e44823c21c"
+source = "MusicBrainz 'Petite Messe solennelle' with its 14 sections (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "16525"
+musicbrainz = "765c54af-eff4-40ce-8f86-d8aa1c8138d4"
+source = "MusicBrainz 'La boheme' (Puccini), not the hip hop version or the translations (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "16529"
+musicbrainz = "e83a319a-4568-4077-88a4-f8f4db416926"
+source = "MusicBrainz 'Madama Butterfly' (complete standard version), the usual version by the version rule (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "16503"
+musicbrainz = "d8a080c3-3ba7-40f7-b170-4e615f7929f8"
+source = "MusicBrainz 'Manon Lescaut', the opera with its four acts (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "16519"
+musicbrainz = "b3e15438-61c0-4357-aba9-f05e29bb639d"
+source = "MusicBrainz 'Tosca', the opera; the others are lyric translations (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "16490"
+musicbrainz = "f617e5ae-572c-46a9-9902-1d53774c01aa"
+source = "MusicBrainz 'Turandot', the opera with its three acts (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "19884"
+musicbrainz = "14a09635-d425-4c98-966a-2cafcf5f8b6f"
+source = "MusicBrainz 'Ancient Airs and Dances Suite no. 1', item of the set, with its four movements (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "19930"
+musicbrainz = "7c67da4e-659f-4f32-a6d6-291ff6223512"
+source = "MusicBrainz 'Ancient Airs and Dances Suite no. 2', the orchestral suite P. 138, not the piano version P. 139 (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "19889"
+musicbrainz = "36094c56-8af5-41bd-8bb7-34acdc5a89b6"
+source = "MusicBrainz 'Ancient Airs and Dances Suite no. 3', item of the set, with its four movements (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "28095"
+musicbrainz = "9ebea9d2-3a82-418b-935a-46283b3e380f"
+source = "MusicBrainz 'La boutique fantasque, P. 120', the ballet (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "19878"
+musicbrainz = "d4df0122-d942-45ce-aa71-caec7f33cd80"
+source = "MusicBrainz 'Rossiniana' with its four movements (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "6547"
+musicbrainz = "45efd8f4-4c40-4145-9e5c-4d11ed7babde"
+source = "MusicBrainz 'Carmen, WD 31' (opera by Georges Bizet), 1873-1875; the target was the German translation (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "6544"
+musicbrainz = "a4578f4c-92ea-4632-8250-41534abfe716"
+source = "MusicBrainz 'L'Arlesienne Suite no. 1, op. 23bis' (for orchestra) (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "6516"
+musicbrainz = "2dd0dc53-ec99-41d7-a061-9d1e10220b9b"
+source = "MusicBrainz 'Les Pecheurs de perles, WD 13' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "6548"
+musicbrainz = "37b35e9f-3c6f-4204-9c2f-0745af4267a6"
+source = "MusicBrainz 'Symphonie no. 1 en ut majeur' (1855), C major; not the symphony 'Roma' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "23917"
+musicbrainz = "29954628-3a98-41f9-87a1-14dc00bcfbe6"
+source = "MusicBrainz 'Annees de pelerinage' with its four books (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "24319"
+musicbrainz = "5e852053-64ba-3013-a86b-daf146791dda"
+source = "MusicBrainz 'Les Preludes, S. 97' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "24157"
+musicbrainz = "32eb27c7-1f61-3061-b2b7-bde4bd474e32"
+source = "MusicBrainz 'Totentanz, S. 126/2', the published version, by the version rule (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "23990"
+musicbrainz = "77f77898-81ab-4ad6-b7ea-c34746af95ad"
+source = "The title names S. 359; MusicBrainz '6 Hungarian Rhapsodies for Orchestra, S. 359' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "15755"
+musicbrainz = "45798fca-2c83-41a6-8ca8-031e208c63cc"
+source = "MusicBrainz 'Das Rheingold, WWV 86A', item of Der Ring des Nibelungen (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "15735"
+musicbrainz = "a87e8996-da9e-49a8-80f2-c5d8342b67e6"
+source = "MusicBrainz 'Die Walkure, WWV 86B', item of Der Ring des Nibelungen (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "15772"
+musicbrainz = "c906f057-e479-418d-a96a-ffa639c8f8c8"
+source = "MusicBrainz 'Gotterdammerung, WWV 86D', item of Der Ring des Nibelungen (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "15726"
+musicbrainz = "fcf065d9-40b2-4054-8e71-d471b4f77222"
+source = "MusicBrainz 'Siegfried, WWV 86C', item of Der Ring des Nibelungen (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "15752"
+musicbrainz = "d015d335-311a-442b-b6be-67df75ae030c"
+source = "MusicBrainz 'Wesendonck-Lieder' for voice and piano, Wagner's own; the orchestrations are by Mottl and Henze (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "27227"
+musicbrainz = "e7744d2c-85ab-4f20-b825-d10fede89f8b"
+source = "MusicBrainz 'First Suite from the ballet Gayaneh for orchestra, op. 53' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "27199"
+musicbrainz = "3abf8cb1-f308-4acf-bbef-02206b801f9b"
+source = "MusicBrainz 'Masquerade Suite, op. 48a' (1944), the suite usually played, from the incidental music op. 48 (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "27235"
+musicbrainz = "1a2ae0f0-b3ef-45ce-8ca7-f3a849850322"
+source = "MusicBrainz 'Piano Concerto, op. 38', D-flat major; not the Concerto-Rhapsody op. 102 (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "27209"
+musicbrainz = "aa1c1ce0-5d39-4e59-bf38-3b9b32347b6f"
+source = "MusicBrainz 'Violin Concerto in D minor, op. 46' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "25115"
+musicbrainz = "d6ecf8df-eb30-4964-ba76-22b5a9dc562b"
+source = "MusicBrainz 'Trois mouvements perpetuels, FP 14a', the piano original (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "25119"
+musicbrainz = "0769979a-558f-4eaa-b947-f1754de6c00f"
+source = "MusicBrainz 'Dialogues des Carmelites' with its three acts (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "24976"
+musicbrainz = "58dc9cb0-1f76-4dc7-9987-46bb0f93ce50"
+source = "MusicBrainz 'Les Biches, FP 36', the ballet; the suite is a separate entity (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "24971"
+musicbrainz = "4f216bf4-b261-4ad5-97fd-0df976a9ad89"
+source = "MusicBrainz 'Sinfonietta pour orchestre, FP 141' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "6480"
+musicbrainz = "401dce63-3ffe-4efb-93d4-625d52a61d96"
+source = "The title names the organ concerto; MusicBrainz 'Organ Concerto in B-flat major, op. 4 no. 6, HWV 294', Handel's organ form of the harp concerto (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "6216"
+musicbrainz = "e5778d42-d8b2-4a27-90e6-a72a7183f642"
+source = "MusicBrainz 'Water Music Suite no. 1 in F major, HWV 348', item of the Water Music (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "6500"
+musicbrainz = "42180886-6c45-4b6f-b5e9-0b3b6434710c"
+source = "MusicBrainz 'Water Music Suite no. 2 in D major, HWV 349', item of the Water Music (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "6494"
+musicbrainz = "d6956e24-2395-439d-96eb-6a274b6885fa"
+source = "MusicBrainz 'Water Music Suite no. 3 in G major, HWV 350', item of the Water Music (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "21988"
+musicbrainz = "3291f749-e40c-4975-886d-f4ac7378452c"
+source = "MusicBrainz 'Kullervo, op. 7' for mezzo-soprano, baritone, male choir and orchestra (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "21953"
+musicbrainz = "6c365fd0-a4b4-4d9f-b17b-5e172f8d48d9"
+source = "MusicBrainz 'Luonnotar, op. 70' for soprano and orchestra; the piano version is an arrangement (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "21945"
+musicbrainz = "74d08c2f-7b35-48d5-ac6f-3bc2a4c116d3"
+source = "MusicBrainz 'Sinfonia nro 2 D-duuri, op. 43', same number and key (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "21968"
+musicbrainz = "d9d35627-5442-4bff-8a29-b1b67a3ab021"
+source = "MusicBrainz 'Sinfonia nro 7 C-duuri, op. 105', same number and key (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "17180"
+musicbrainz = "f94364c5-b4ca-3555-af9e-86dff67757af"
+source = "MusicBrainz 'Ballade no. 1 in G minor, op. 23', item of the Ballades (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "17147"
+musicbrainz = "30775d65-4977-3836-ad29-c5f2acab2c39"
+source = "MusicBrainz 'Ballade no. 2 in F major, op. 38', item of the Ballades (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "17239"
+musicbrainz = "8133796b-6eb1-3e5b-a797-5906630b57a1"
+source = "MusicBrainz 'Ballade no. 3 in A-flat major, op. 47', item of the Ballades (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "17128"
+musicbrainz = "43ad4521-d89a-3eb0-b474-ece7a28dd242"
+source = "MusicBrainz 'Ballade no. 4 in F minor, op. 52', item of the Ballades (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "18039"
+musicbrainz = "3378f18f-d2c7-4f97-8e30-027f4fbead5d"
+source = "MusicBrainz 'Lyriske stykker, hefte III, op. 43', the book of six pieces (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "18121"
+musicbrainz = "8e2073df-8203-4383-ab9d-62eaa55f24d2"
+source = "MusicBrainz 'Lyriske stykker, hefte I, op. 12', the book of eight pieces, not its fourth piece (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "18093"
+musicbrainz = "7554a660-ebc9-4972-96e5-8334da79c878"
+source = "The title names the string orchestra version; MusicBrainz 'Fra Holbergs tid, op. 40' (for string orchestra) (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "18116"
+musicbrainz = "360fe258-2f78-3b91-9ec1-949502878999"
+source = "MusicBrainz 'Lyric Suite, op. 54' (part 1 orchestrated by Grieg, parts 2-4 by Seidl revised by Grieg) (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "20428"
+musicbrainz = "6b77915a-4e7a-43d2-88e7-7d3a5a303885"
+source = "MusicBrainz 'Борис Годунов' (Boris Godunov, 1872 version), Mussorgsky's own final version; Rimsky-Korsakov's revision is another hand (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "20387"
+musicbrainz = "14ea1c96-ed3c-46fd-9bef-a025698dbd55"
+source = "MusicBrainz 'Хованщина', the opera; the orchestrations by Rimsky-Korsakov and Shostakovich are other hands (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "20429"
+musicbrainz = "4cf054c4-bc24-312b-81de-9636f2f0b356"
+source = "MusicBrainz 'St. John's Night on the Bare Mountain' (original version); Rimsky-Korsakov's version is another hand (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "20403"
+musicbrainz = "fef21cee-269d-45cb-b41e-f90980979aca"
+source = "MusicBrainz 'Pictures at an Exhibition' (original piano version); the orchestrations are other hands (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "14731"
+musicbrainz = "5a13704e-9183-4cfc-9b2b-41fd72b0e680"
+source = "MusicBrainz 'Piano Sonata, Sz. 80'; BB 88 and Sz. 80 are the same sonata (1926) (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "14659"
+musicbrainz = "7628784b-557a-4fd6-9cbc-f378178f5e12"
+source = "MusicBrainz 'The Miraculous Mandarin, BB 82, Sz. 73, op. 19', the full pantomime; the suite is a separate entity (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "14645"
+musicbrainz = "6742b25e-1012-48cd-9b00-ec4353ccee56"
+source = "MusicBrainz 'The Wooden Prince, op. 13, Sz. 60', the ballet; the suite is a separate entity (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "21595"
+musicbrainz = "472b47c9-bb15-4383-af0d-1e61e519c47f"
+source = "The title names op. 34 bis; MusicBrainz 'Overture on Hebrew Themes, op. 34b' (for orchestra), Prokofiev's own version (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "21558"
+musicbrainz = "2041f663-764c-4a66-8bf0-d70cf643dac0"
+source = "MusicBrainz 'Romeo and Juliet Suite no. 1, op. 64bis' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "21525"
+musicbrainz = "0294f5e0-5024-482f-9f23-28ba1f40e1e6"
+source = "MusicBrainz 'Romeo and Juliet: Suite no. 2, op. 64ter'; the matcher had picked the Cinderella suite (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "9148"
+musicbrainz = "b064a388-1c4a-4483-bdb7-e025ad3b963d"
+source = "MusicBrainz 'Kantate, BWV 147 Herz und Mund und Tat und Leben' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "9781"
+musicbrainz = "dce85d48-7ce6-4bd6-b21e-a7c1be6eb1b4"
+source = "MusicBrainz 'The Well-Tempered Clavier, Book I' with its 24 preludes and fugues (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "9318"
+musicbrainz = "a9fabb1b-4b9e-4bdb-b177-452dbffeaed6"
+source = "MusicBrainz 'The Well-Tempered Clavier, Book II' with its 24 preludes and fugues (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "19212"
+musicbrainz = "57fa5a14-b2df-4e13-ac25-07addf945c41"
+source = "MusicBrainz 'Der Freischutz', the opera with its acts (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "19259"
+musicbrainz = "d77d9f3f-6f27-427a-9204-fde24e1ad9ba"
+source = "MusicBrainz 'Euryanthe' (1825 revision), the final version by the version rule (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "19233"
+musicbrainz = "6a2d11f1-b484-4aad-880a-d02c8463a264"
+source = "MusicBrainz 'Aufforderung zum Tanze, op. 65' (for piano), the original; the orchestrations are other hands (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "5095"
+musicbrainz = "191c0821-e4da-4333-afa5-e5ebe2497308"
+source = "MusicBrainz 'Piano Concerto in G major, M. 83' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "5107"
+musicbrainz = "175894b9-1fbf-4851-becf-7c18ab4e49a5"
+source = "MusicBrainz 'Scheherazade: Trois poemes pour chant et orchestre', the song cycle; not the overture (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "5075"
+musicbrainz = "8beb49f1-314e-44c0-855f-a93fea527e06"
+source = "MusicBrainz 'String Quartet in F major' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "13118"
+musicbrainz = "e7b9f29a-588d-4a4b-b986-8999c2c86dbf"
+source = "MusicBrainz 'Trois Gnossiennes' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "13085"
+musicbrainz = "c8dd2fee-9480-4c2f-89a2-eada0e3d5302"
+source = "MusicBrainz 'Gymnopedies' with its three pieces (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "13124"
+musicbrainz = "65775acf-95f0-350c-ba5d-60d9386e463f"
+source = "MusicBrainz 'Parade', the ballet; the other entity is the piano four-hands version (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "19686"
+musicbrainz = "acacaead-8eed-463f-b666-7dda831e73ec"
+source = "MusicBrainz 'Duett-Concertino for Clarinet, Bassoon and Strings' (1947) (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "19619"
+musicbrainz = "07393065-1123-4d65-b5e7-26e78f0ad0a6"
+source = "MusicBrainz 'Vier letzte Lieder, AV 150' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "19715"
+musicbrainz = "4e9e397b-3c6d-4a30-8fa6-fba1f6bf80c8"
+source = "MusicBrainz 'Horn Concerto No. 2 in E flat major (TrV 283, AV 132)' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "383"
+musicbrainz = "71a2f257-7c95-3f34-8aec-cd1c3ae8c327"
+source = "The title names the version for strings and percussion; MusicBrainz 'Fratres' (for string orchestra and percussion, 1991) (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "431"
+musicbrainz = "dc478132-6f42-4b0f-a70d-0898c2c2b1ad"
+source = "MusicBrainz 'Sumfoonia nr. 3' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "422"
+musicbrainz = "914919ea-b715-344e-a38d-10cc92bcb390"
+source = "MusicBrainz 'Tabula rasa' with its two movements (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "3969"
+musicbrainz = "11106b60-cc2a-4c62-a69d-428895080fcf"
+source = "MusicBrainz 'Violin Concerto no. 1 in A minor, op. 77 / 99' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "4074"
+musicbrainz = "5e7fac9e-2c47-407b-95c1-947a1008d476"
+source = "MusicBrainz 'Suite for Jazz Orchestra no. 1' with its three movements (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "22518"
+musicbrainz = "8b5ac331-e06c-4ab3-8c49-e8abb71c9b45"
+source = "MusicBrainz 'Concerto in E-flat for chamber orchestra Dumbarton Oaks'; the two-piano version is an arrangement (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "22509"
+musicbrainz = "53eb4c7c-a257-43f5-bef1-656abbbeaa3e"
+source = "MusicBrainz 'Violin Concerto in D major' with its four movements (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "2205"
+musicbrainz = "2d871de2-3552-492f-9e4c-912ff032b2b1"
+source = "MusicBrainz 'Concerto for Oboe in D minor, op. 9 no. 2', item of op. 9 (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "2156"
+musicbrainz = "45ec51ab-2614-33fd-898e-fbdf6bbaca51"
+source = "MusicBrainz 'Adagio for Strings and Organ in G minor', the piece Open Opus lists under Albinoni; MusicBrainz does not credit him as its composer (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "14970"
+musicbrainz = "1a89f0af-0281-45d9-a511-3ff7ffa4f409"
+source = "MusicBrainz 'Sixieme ordre de clavecin en si bemol majeur: No. 5. Les Barricades misterieuses' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "14905"
+musicbrainz = "740c8611-60d8-4a8b-a252-9720f580082c"
+source = "The title names the third ordre; MusicBrainz 'Les Nations: Troisieme Ordre, L'Imperiale', not the whole Les Nations (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "7297"
+musicbrainz = "157b073f-a099-486b-b18e-d5c3ce75881a"
+source = "MusicBrainz 'Lieder aus Des Knaben Wunderhorn' (1892-1898) with its songs (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "7290"
+musicbrainz = "f693fd6d-8542-4bcc-9282-cf1d007515c1"
+source = "MusicBrainz 'Symphonie Nr. 6 in a-Moll' with its four movements; the other entities are incomplete duplicates (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "20019"
+musicbrainz = "e49d8194-aa12-4e56-9152-01e8dc6a8769"
+source = "MusicBrainz 'L'Enfance du Christ' with its three parts (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "20013"
+musicbrainz = "a50436d3-33b7-4bf6-916e-b0f9cfc23cb6"
+source = "MusicBrainz 'Les Troyens' with its five acts (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "27"
+musicbrainz = "9d9a08ad-40c7-4291-b7c1-3c5120dac2c8"
+source = "MusicBrainz 'Symphony no. 4 ... Romantische' (generic, use if unsure which edition); the target was one movement of an edition (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "68"
+musicbrainz = "fa420e9f-1851-4fca-b51b-e6ef71d97ad6"
+source = "MusicBrainz 'Symphony no. 5 ... Tragische', the entity MusicBrainz marks for an uncertain edition, by the version rule (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "51"
+musicbrainz = "c84bb04b-dbc2-493d-a3e0-ba19eab6fc1d"
+source = "MusicBrainz 'Symphony no. 8 in C-minor, WAB 108' (generic, use if unsure which edition) (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "22221"
+musicbrainz = "9d5dc9a2-633a-3b03-ad47-5bef2ebfa561"
+source = "MusicBrainz 'Smyccova serenada E dur, op. 22, B. 52'; the other is the piano four-hands version (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "22291"
+musicbrainz = "199654c4-132e-4f2e-9c4c-9ef053b6ad11"
+source = "MusicBrainz 'Slawische Tanze, op. 72, B. 145' (for piano four hands); B. 147 is the orchestral version (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "5264"
+musicbrainz = "0aaff52f-248b-49ee-82c6-cadd917b66b0"
+source = "MusicBrainz 'Concerto pour violoncelle et orchestre', key attribute D minor (its title's 're majeur' is a MusicBrainz slip) (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "5262"
+musicbrainz = "90425fe1-aa2f-4a09-a7ae-e932b13952a4"
+source = "MusicBrainz 'Symphonie en sol mineur' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "7545"
+musicbrainz = "d33ffabe-159f-3ab0-ba87-e497d7dd4b32"
+source = "MusicBrainz 'Romeo and Juliet, Fantasy Overture, TH 42' (1880 version, commonly performed), by the version rule (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "7629"
+musicbrainz = "76cd571a-1a95-4cee-8ae0-40387733d0f0"
+source = "MusicBrainz 'The Seasons, op. 37a' (for piano), the piano cycle Open Opus numbers 37b; Gauk's is an orchestration (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "7525"
+musicbrainz = "c72715f3-6a26-48a8-9ed5-1c29493b90fb"
+source = "MusicBrainz 'The Swan Lake (suite from the ballet), op. 20a' (Version A - 6 movements), the published suite (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "28102"
+musicbrainz = "87886dcf-9776-49cb-b6f5-10104da6e42c"
+source = "MusicBrainz 'Le quattro stagioni' (The Four Seasons), the four concertos (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "25464"
+musicbrainz = "305553f4-8129-4aab-a423-2fb99daca076"
+source = "MusicBrainz 'Die Jahreszeiten' with its four parts (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "178"
+musicbrainz = "86f174b7-2b36-4807-aa07-a730c20e7bf8"
+source = "MusicBrainz 'Concerto for Violin and Orchestra in D major, op. 6, MS 21', same opus and MS number; the key differs (the solo part is in D, the orchestra in E-flat) (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "13297"
+musicbrainz = "51c5a474-470e-48d8-a138-df81f568896a"
+source = "MusicBrainz 'Suite bergamasque, L. 75, CD 82' (for piano) (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "7109"
+musicbrainz = "439c1605-bf74-4e0c-b2d9-6f4f89619ec6"
+source = "MusicBrainz 'The Planets, op. 32' (Suite for Large Orchestra), Holst's own orchestration of his two-piano score (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "1552"
+musicbrainz = "bc2d0194-97b0-3c0c-aacf-8679c71130a7"
+source = "MusicBrainz 'Le Poeme de l'extase, op. 54' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "7657"
+musicbrainz = "6ad1b636-f35d-4b38-813f-1c20c8aedd65"
+source = "MusicBrainz 'Liebeslieder-Walzer, op. 52' with its 18 numbers (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "1188"
+musicbrainz = "ad97ee62-dbb3-4d88-848b-e4fe8b1712ac"
+source = "MusicBrainz 'Trois chorals pour orgue', FWV 38-40 (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "16657"
+musicbrainz = "592979bd-f636-4dbb-aef4-04d87396a46b"
+source = "MusicBrainz 'Rondo capriccioso, op. 14' with its Andante and Presto (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "28122"
+musicbrainz = "d8d81677-e331-4cbb-a7c2-2afb9f367881"
+source = "MusicBrainz 'Symphony no. 2 Antar, op. 9' (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "14205"
+musicbrainz = "1bfa272b-e12b-48fd-a3e9-7f268b83fe7c"
+source = "MusicBrainz 'Четыре музыкальных картины из оперы «Золотой петушок»' (The Golden Cockerel Suite) (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "3806"
+musicbrainz = "7342dc65-b59b-448f-bfa3-7b8002e470d5"
+source = "MusicBrainz 'Le Carnaval des animaux' (Grande fantaisie zoologique), not the versions with added texts (review of popular unlinked works, 2026-12-16)"
+
+[[link]]
+work = "4649"
+musicbrainz = "5993a2a4-1d29-499c-bdd7-f20688ab50d2"
+source = "MusicBrainz 'Huit pieces breves, op. 84'; the duplicate_landing flag came from the duplicate entry 4660, now redirected (duplicate merged by duplicate_rule_v2, 2026-12-16)"
+
+[[link]]
+work = "9754"
+musicbrainz = "f9c543aa-33ca-3cc9-a2e8-e31ac4714d47"
+source = "MusicBrainz 'Geistliches Lied, BWV 493 O Jesulein suss'; the duplicate_landing flag came from the duplicate entry 10031, now redirected (duplicate merged by duplicate_rule_v2, 2026-12-16)"
+
+[[link]]
+work = "11654"
+musicbrainz = "4045e2a7-016d-49bb-8c50-6de8cbdb9c3c"
+source = "MusicBrainz 'Concerto in B-flat major, RV 553'; the duplicate_landing flag came from the duplicate entry 12117, now redirected (duplicate merged by duplicate_rule_v2, 2026-12-16)"
+
+[[link]]
+work = "19837"
+musicbrainz = "2b0e81bf-4923-44e8-9d87-5d4edf1af52a"
+source = "MusicBrainz 'Concerto in La minore per pianoforte e orchestra, P. 40'; the duplicate_landing flag came from the duplicate entry 19935, now redirected (duplicate merged by duplicate_rule_v2, 2026-12-16)"
+
+[[link]]
+work = "25027"
+musicbrainz = "fd3ef7ca-4fd0-4133-9bbe-21a0352aec5d"
+source = "MusicBrainz 'A sa guitare, FP 79'; the duplicate_landing flag came from the duplicate entry 25080, now redirected (duplicate merged by duplicate_rule_v2, 2026-12-16)"
+
+[[link]]
+work = "25920"
+musicbrainz = "6b28b3c7-cf25-42e9-83c4-d67391156728"
+source = "MusicBrainz 'Notturno no. 5 in C major, Hob. II:29'; the duplicate_landing flag came from the duplicate entry 26123, now redirected (duplicate merged by duplicate_rule_v2, 2026-12-16)"
+
+[[merge]]
+work = "22350"
+into = "22291"
+reason = "Both entries are Slavonic Dances op. 72, B. 145, genre Keyboard: the same work under two titles (2026-12-16)"
+
+[[merge]]
+work = "24001"
+into = "24072"
+reason = "'Liebesträume' and 'Liebestraum, 3 notturnos, S.541' are both Liszt's three nocturnes S. 541, MusicBrainz 879ddafd (2026-12-16)"

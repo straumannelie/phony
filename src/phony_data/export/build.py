@@ -115,6 +115,7 @@ def _work_record(
         "redirect_to": redirect.into if redirect else None,
         **fields,
         "musicbrainz_id": link.musicbrainz_id if link else None,
+        "link_basis": link.basis if link else None,
         "sources": sources,
     }
 

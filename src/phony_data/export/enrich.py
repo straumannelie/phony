@@ -70,6 +70,14 @@ def load_series_systems(path: Path, registry: Registry) -> dict[str, str]:
     return systems
 
 
+def _without_prefix(number: str, prefixes: tuple[str, ...]) -> str:
+    for prefix in sorted(prefixes, key=len, reverse=True):
+        rest = number[len(prefix) :].lstrip(". ")
+        if number.startswith(prefix) and rest[:1].isdigit():
+            return rest
+    return number
+
+
 def _series_numbers(
     number: str, series_id: str, registry: Registry, composer_id: str, series_systems: Mapping[str, str]
 ) -> list[tuple[CatalogueReference, str]]:
@@ -80,8 +88,10 @@ def _series_numbers(
     system = registry.system(key)
     if not system.applies_to(composer_id):
         return []
-    text = f"{system.label} {number}"
-    return [(reference, text) for reference in registry.parse(text, composer_id) if reference.system == key]
+    bare = _without_prefix(number, system.prefixes)
+    text = f"{system.label} {bare}"
+    shown = number if bare != number else text
+    return [(reference, shown) for reference in registry.parse(text, composer_id) if reference.system == key]
 
 
 def series_references(

@@ -641,6 +641,171 @@
    "type-id": "294ff9f2-3d64-3483-96fb-f362b5fce2a0",
    "language": "zxx",
    "attributes": []
+  },
+  {
+   "id": "3e19fdc4-d00a-3df9-9dda-a3f3adf61e0b",
+   "iswcs": [],
+   "languages": [],
+   "aliases": [],
+   "type": "Cantata",
+   "type-id": "0db2f555-15f9-393f-af4c-739db5711146",
+   "language": null,
+   "attributes": [],
+   "title": "Babel, K068",
+   "relations": [
+    {
+     "direction": "backward",
+     "target-type": "artist",
+     "attribute-values": {},
+     "artist": {
+      "type": "Person",
+      "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+      "sort-name": "Stravinsky, Igor Fyodorovitch",
+      "country": "RU",
+      "name": "Игорь Фёдорович Стравинский",
+      "id": "c278de2c-9696-4fdf-a919-0781cd945e2c",
+      "disambiguation": "Russian composer"
+     },
+     "attribute-ids": {},
+     "source-credit": "",
+     "target-credit": "",
+     "ended": true,
+     "type-id": "d59d99ea-23d4-4a80-b066-edca32ee158f",
+     "type": "composer",
+     "attributes": [],
+     "begin": "1944",
+     "end": "1944"
+    },
+    {
+     "target-type": "artist",
+     "direction": "backward",
+     "attribute-ids": {},
+     "artist": {
+      "disambiguation": "",
+      "id": "2dafae33-5321-4de4-aee8-2108c1c03645",
+      "name": "Janssen Symphony of Los Angeles",
+      "country": "US",
+      "sort-name": "Janssen Symphony of Los Angeles",
+      "type-id": "a0b36c92-3eb1-3839-a4f9-4799823f54a5",
+      "type": "Orchestra"
+     },
+     "attribute-values": {},
+     "begin": "1945-11-18",
+     "end": "1945-11-18",
+     "target-credit": "Werner Janssen Symphony Orchestra",
+     "source-credit": "",
+     "attributes": [],
+     "type": "premiere",
+     "ended": true,
+     "type-id": "5cc8cfb5-cca0-4395-a44b-b7d3c1777608"
+    },
+    {
+     "begin": "1945-11-18",
+     "end": "1945-11-18",
+     "target-credit": "",
+     "source-credit": "",
+     "attributes": [],
+     "type": "premiere",
+     "type-id": "5cc8cfb5-cca0-4395-a44b-b7d3c1777608",
+     "ended": true,
+     "target-type": "artist",
+     "direction": "backward",
+     "attribute-ids": {},
+     "artist": {
+      "name": "Werner Janssen",
+      "id": "34bb53f4-8679-4ca7-a855-6e6b3a3b6fc8",
+      "disambiguation": "",
+      "type": "Person",
+      "type-id": "b6e035f4-3ce9-331c-97df-83397230b0df",
+      "country": "US",
+      "sort-name": "Janssen, Werner"
+     },
+     "attribute-values": {}
+    },
+    {
+     "attributes": [
+      "number"
+     ],
+     "type": "part of",
+     "type-id": "b0d44366-cdf0-3acb-bee6-0f65a77a6ef0",
+     "ended": false,
+     "target-credit": "",
+     "source-credit": "",
+     "end": null,
+     "begin": null,
+     "attribute-ids": {
+      "number": "a59c5830-5ec7-38fe-9a21-c7ea54f6650a"
+     },
+     "attribute-values": {
+      "number": "K068"
+     },
+     "target-type": "series",
+     "direction": "backward",
+     "series": {
+      "name": "K Catalog",
+      "id": "40272ad6-3106-4e4d-9922-02796efab6bb",
+      "disambiguation": "",
+      "type": "Catalogue",
+      "type-id": "49482ff0-fc9e-3b8c-a2d0-30e84d9df002"
+     },
+     "ordering-key": 66
+    },
+    {
+     "url": {
+      "resource": "https://imslp.org/wiki/Babel,_K068_(Stravinsky,_Igor)",
+      "id": "03595509-37c7-4acf-960a-35025e442e91"
+     },
+     "attribute-values": {},
+     "attribute-ids": {},
+     "target-type": "url",
+     "direction": "backward",
+     "end": null,
+     "begin": null,
+     "type": "download for free",
+     "type-id": "0cc8527e-ea40-40dd-b144-3b7588e759bf",
+     "ended": false,
+     "attributes": [],
+     "target-credit": "",
+     "source-credit": ""
+    },
+    {
+     "attribute-values": {},
+     "attribute-ids": {},
+     "target-type": "url",
+     "direction": "backward",
+     "url": {
+      "id": "a92d6326-d2a5-42cf-bd82-0c8f08af5552",
+      "resource": "https://www.wikidata.org/wiki/Q65119674"
+     },
+     "type": "wikidata",
+     "type-id": "587fdd8f-080e-46a9-97af-6425ebbcb3a2",
+     "ended": false,
+     "attributes": [],
+     "target-credit": "",
+     "source-credit": "",
+     "end": null,
+     "begin": null
+    },
+    {
+     "url": {
+      "resource": "https://www.kcatalog.org/index.php/browse-chapters/kcatalog/237-k068-babel",
+      "id": "512e557d-9949-47b0-ba63-189e5dae126c"
+     },
+     "attribute-values": {},
+     "attribute-ids": {},
+     "direction": "backward",
+     "target-type": "url",
+     "end": null,
+     "begin": null,
+     "type-id": "9900c8c5-9844-4f10-8403-23aabafd913c",
+     "ended": false,
+     "type": "work list entry",
+     "attributes": [],
+     "source-credit": "",
+     "target-credit": ""
+    }
+   ],
+   "disambiguation": ""
   }
  ]
 }

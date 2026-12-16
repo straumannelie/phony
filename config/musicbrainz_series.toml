@@ -29,3 +29,8 @@ system = "wwv"
 id = "8a4a1a8e-4e24-4db8-b10e-08f35e140b3e"
 name = "Franck Werke Verzeichnis"
 system = "fwv"
+
+[[series]]
+id = "40272ad6-3106-4e4d-9922-02796efab6bb"
+name = "K Catalog"
+system = "kirchmeyer"

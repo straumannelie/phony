@@ -6,15 +6,20 @@ from phony_data.catalogue import CatalogueReference
 from phony_data.export.overrides import Overrides
 
 ACCEPTED_TIER = 1
-MATCHER_SOURCE = "musicbrainz_matcher_1.1_tier_1_series"
-SERIES_UNCONFIRMED = "series_unconfirmed"
+MATCHER_SOURCE = "musicbrainz_matcher_1.1_tier_1"
+SERIES_CONFIRMED = "series_confirmed"
+CATALOGUE_ONLY = "catalogue_only"
+MANUAL_REVIEW = "manual_review"
+REVIEW_REQUIRED = "review_required"
 NOT_ACCEPTED = "not_tier_1_clean"
+REVIEWED_COMPOSERS = frozenset({"173"})
 
 
 @dataclass(frozen=True, slots=True)
 class LinkDecision:
     musicbrainz_id: str
     source: str
+    basis: str
 
 
 def accepted(record: Mapping[str, Any]) -> bool:
@@ -51,13 +56,16 @@ def decide_links(
     kept: list[dict[str, Any]] = []
     for composer_id, records in matched.items():
         for record in records:
-            if accepted(record) and record["openopus_id"] in confirmed:
-                links[record["openopus_id"]] = LinkDecision(record["musicbrainz_id"], MATCHER_SOURCE)
+            work_id = record["openopus_id"]
+            if accepted(record) and work_id in confirmed:
+                links[work_id] = LinkDecision(record["musicbrainz_id"], MATCHER_SOURCE, SERIES_CONFIRMED)
+            elif accepted(record) and composer_id not in REVIEWED_COMPOSERS:
+                links[work_id] = LinkDecision(record["musicbrainz_id"], MATCHER_SOURCE, CATALOGUE_ONLY)
             elif record["target"] or record["candidates"]:
-                reason = SERIES_UNCONFIRMED if accepted(record) else NOT_ACCEPTED
+                reason = REVIEW_REQUIRED if accepted(record) else NOT_ACCEPTED
                 kept.append(_candidate(composer_id, record, reason))
     for unlink in overrides.unlinks:
         links.pop(unlink.work, None)
     for link in overrides.links:
-        links[link.work] = LinkDecision(link.musicbrainz, f"override:{link.source}")
-    return links, kept
+        links[link.work] = LinkDecision(link.musicbrainz, f"override:{link.source}", MANUAL_REVIEW)
+    return links, [k for k in kept if k["openopus_id"] not in links]

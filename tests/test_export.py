@@ -16,7 +16,7 @@ from phony_data.export.enrich import (
     work_fields,
 )
 from phony_data.export.links import accepted, decide_links, series_confirmed
-from phony_data.export.overrides import OverrideError, Overrides, Unlink, parse_overrides
+from phony_data.export.overrides import Link, OverrideError, Overrides, Unlink, parse_overrides
 from phony_data.musicbrainz.classify import classify_catalogue
 from phony_data.normalize import normalize_work
 from phony_data.openopus import SourceComposer, SourceWork
@@ -100,16 +100,22 @@ def test_only_clean_tier_one_matches_are_linked() -> None:
     assert not accepted(flagged)
     assert not accepted(by_title)
     unconfirmed = {**clean, "openopus_id": "23313"}
-    records = [clean, flagged, by_title, unconfirmed]
-    links, kept = decide_links({"196": records}, Overrides(unlinks=(Unlink("23611", "test"),)), {"23611"})
-    assert links == {}
+    respighi = {**clean, "openopus_id": "19835", "musicbrainz_id": "526d2934-b826-4323-9509-2e658486c39c"}
+    matched = {"196": [clean, flagged, by_title, unconfirmed], "173": [respighi]}
+    links, kept = decide_links(matched, Overrides(unlinks=(Unlink("23611", "test"),)), {"23611"})
+    assert {k: v.basis for k, v in links.items()} == {"23313": "catalogue_only"}
     assert {k["openopus_id"]: k["reason"] for k in kept} == {
         "23136": "not_tier_1_clean",
         "28094": "not_tier_1_clean",
-        "23313": "series_unconfirmed",
+        "19835": "review_required",
     }
-    links, _ = decide_links({"196": records}, Overrides(), {"23611"})
-    assert links["23611"].source == "musicbrainz_matcher_1.1_tier_1_series"
+    links, _ = decide_links(matched, Overrides(), {"23611", "19835"})
+    assert (links["23611"].source, links["23611"].basis) == ("musicbrainz_matcher_1.1_tier_1", "series_confirmed")
+    assert links["19835"].basis == "series_confirmed"
+    reviewed = Overrides(links=(Link("28094", "ecf25ca3-7819-4fdf-9b8c-c323580bfd0e", "test"),))
+    links, kept = decide_links(matched, reviewed, set())
+    assert links["28094"].basis == "manual_review"
+    assert "28094" not in {k["openopus_id"] for k in kept}
 
 
 def test_the_title_key_wins_a_conflict_and_the_conflict_is_kept() -> None:
@@ -168,6 +174,16 @@ def test_a_zero_padded_series_number_confirms_the_link_and_keeps_its_text(
     series = series_references(raw, registry, "173")
     assert [(r.system, text) for r, text in series] == [("pedarra", "P. 016")]
     assert series_confirmed(registry.parse("Piano Sonata in F minor, P.16", "173"), (r for r, _ in series))
+
+
+def test_a_series_number_carrying_its_letter_is_read_in_its_system(
+    registry: Registry, bach_raw: dict[str, Any]
+) -> None:
+    systems = load_series_systems(REPO / "config" / "musicbrainz_series.toml", registry)
+    babel = bach_raw["3e19fdc4-d00a-3df9-9dda-a3f3adf61e0b"]
+    found = series_references(babel, registry, "190", systems)
+    assert [(r.system, r.number, text) for r, text in found] == [("kirchmeyer", "068", "K068")]
+    assert found[0][0].identifiers() == registry.parse("Babel, K.68", "190")[0].identifiers()
 
 
 def test_series_numbers_and_links_come_from_musicbrainz(registry: Registry, bach_raw: dict[str, Any]) -> None:

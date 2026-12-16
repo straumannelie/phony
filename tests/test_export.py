@@ -81,6 +81,15 @@ def test_overrides_parse_and_validate() -> None:
         parse_overrides({"relink": []})
 
 
+def test_a_composition_override_may_keep_one_bound() -> None:
+    onegin = {"work": "7504", "field": "composition", "value": {"begin": "1877-05"}, "source": "s"}
+    assert parse_overrides({"set": [onegin]}).fields[0].value == {"begin": "1877-05", "end": None}
+    with pytest.raises(OverrideError):
+        parse_overrides({"set": [{**onegin, "value": {"start": "1877-05"}}]})
+    with pytest.raises(OverrideError):
+        parse_overrides({"set": [{**onegin, "value": {}}]})
+
+
 def test_only_clean_tier_one_matches_are_linked() -> None:
     clean = {
         "openopus_id": "23611",

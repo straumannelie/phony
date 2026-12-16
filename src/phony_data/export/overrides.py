@@ -78,7 +78,19 @@ def _set_field(item: dict[str, Any]) -> SetField:
         raise OverrideError(f"[[set]] field '{name}' is not settable; choose one of {sorted(SETTABLE_FIELDS)}")
     if ("value" in item) == bool(item.get("clear")):
         raise OverrideError(f"[[set]] needs exactly one of 'value' or 'clear = true': {item}")
-    return SetField(_text(item, "work", "set"), name, item.get("value"), _text(item, "source", "set"))
+    value = item.get("value")
+    if name == "composition" and value is not None:
+        value = _composition(value)
+    return SetField(_text(item, "work", "set"), name, value, _text(item, "source", "set"))
+
+
+def _composition(value: Any) -> dict[str, str | None]:
+    bounds = {"begin", "end"}
+    if not isinstance(value, dict) or not value or not set(value) <= bounds:
+        raise OverrideError(f"[[set]] composition takes a table with 'begin' and/or 'end': {value}")
+    if not all(isinstance(v, str) and v for v in value.values()):
+        raise OverrideError(f"[[set]] composition dates must be non-empty strings: {value}")
+    return {bound: value.get(bound) for bound in ("begin", "end")}
 
 
 def parse_overrides(data: dict[str, Any]) -> Overrides:

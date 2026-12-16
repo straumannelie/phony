@@ -1453,3 +1453,18 @@ reason = "The title names S. 41/1, the first version; MusicBrainz has only the s
 [[unlink]]
 work = "26024"
 reason = "MusicBrainz gives Hob. XXXIa:38 to 'Woo'd and married and a'' and has Bessy Bell and Mary Gray twice, as XXXIa:178 and 178a; no clear target (2026-12-16)."
+
+# Impossible composition dates (audit, 2026-12-16). TOML has no null: a composition
+# table with only 'begin' or only 'end' exports the other bound as null.
+
+[[set]]
+work = "7504"
+field = "composition"
+value = { begin = "1877-05" }
+source = "MusicBrainz composer relation ends 1978-01, after Tchaikovsky's death in 1893; the end is dropped, the begin kept (2026-12-16)"
+
+[[set]]
+work = "11985"
+field = "composition"
+clear = true
+source = "MusicBrainz composer relation ends 1742, after Vivaldi's death in 1741, with no begin; the date is dropped (2026-12-16)"

@@ -19,6 +19,7 @@ from phony_data.musicbrainz.stage import classified_path, matched_path
 from phony_data.normalize import partition_path
 from phony_data.paths import Paths
 from phony_data.text import fold
+from phony_data.wikidata import load_name_entities, name_variants
 
 EXPORT_VERSION = "phony_export_1"
 SEARCH_FIELDS = ("id", "composer_id", "title", "text")
@@ -121,8 +122,14 @@ def _work_record(
     }
 
 
-def _search_text(normalized: Mapping[str, Any], record: Mapping[str, Any]) -> str:
-    parts = [str(normalized["search_text"]), *(record["alternative_titles"] or [])]
+def _composer_names(paths: Paths, composers: list[dict[str, Any]]) -> dict[str, list[str]]:
+    with_ids = [c for c in composers if c.get("wikidata_id")]
+    entities = load_name_entities(paths.wikimedia_cache, (c["wikidata_id"] for c in with_ids)) if with_ids else {}
+    return {c["id"]: name_variants(entities.get(c["wikidata_id"]) or {}) for c in with_ids}
+
+
+def _search_text(normalized: Mapping[str, Any], record: Mapping[str, Any], names: list[str]) -> str:
+    parts = [str(normalized["search_text"]), *(record["alternative_titles"] or []), *names]
     parts += [r["display"] for r in record["catalogue_references"] or []]
     tokens = fold(" ".join(parts)).split()
     return " ".join(dict.fromkeys(tokens))
@@ -199,9 +206,11 @@ def build_export(paths: Paths, registry: Registry) -> ExportResult:
             works[work_id] = _work_record(record, fields, link, redirects.get(work_id))
     _apply_field_overrides(works, overrides)
     by_id = {str(r["id"]): r for r in all_records}
+    names = _composer_names(paths, composers_source)
     for work_id, record in works.items():
         if record["redirect_to"] is None:
-            search_rows.append([work_id, record["composer_id"], record["title"], _search_text(by_id[work_id], record)])
+            text = _search_text(by_id[work_id], record, names.get(record["composer_id"], []))
+            search_rows.append([work_id, record["composer_id"], record["title"], text])
     nationalities = load_nationalities(nationalities_path(paths), (c["id"] for c in composers_source))
     directory = export_directory(paths)
     composers = []

@@ -18,6 +18,7 @@ from phony_data.musicbrainz.cache import BASE_INCLUDES, signature_directory
 from phony_data.musicbrainz.client import MIN_INTERVAL, Client, RequestFailedError, load_contact
 from phony_data.openopus import load_catalogue
 from phony_data.paths import Paths
+from phony_data.wikidata import fetch_names, name_batches
 
 type Handler = Callable[[argparse.Namespace, Paths], int]
 
@@ -205,6 +206,14 @@ def _fetch(args: argparse.Namespace, paths: Paths) -> int:
     return 1 if failed else 0
 
 
+def _fetch_names(args: argparse.Namespace, paths: Paths) -> int:
+    composers = read_json(paths.enriched_composers)
+    ids = [c["wikidata_id"] for c in composers if c.get("wikidata_id")]
+    fetched = fetch_names(paths.wikimedia_cache, ids, load_contact(paths.root))
+    print(f"{len(ids)} composers, {fetched} Wikidata requests, {len(name_batches(ids))} batches cached")
+    return 0
+
+
 def _request_stats(args: argparse.Namespace, paths: Paths) -> int:
     log = _requests_log(paths)
     records = [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -264,6 +273,10 @@ def build_parser() -> argparse.ArgumentParser:
     command.add_argument("--minutes", type=int, default=5, help="Window length in minutes")
     command.add_argument("--since", help="ISO time; ignore earlier requests")
     command.set_defaults(handler=_request_stats)
+    command = commands.add_parser(
+        "fetch-names", help="Cache Wikidata labels and aliases of the composers (en, fr, de, it, ru)"
+    )
+    command.set_defaults(handler=_fetch_names)
     command = commands.add_parser(
         "export", help="Write the app catalogue export (links, enrichment, redirects, overrides)"
     )

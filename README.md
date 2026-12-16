@@ -17,6 +17,7 @@ uv run phony-data size --priority                           # one request per pr
 uv run phony-data fetch --priority --include series-rels --include url-rels   # resumable download into data/raw/
 uv run phony-data classify                                  # MusicBrainz works: work, part, version, arrangement...
 uv run phony-data match                                     # Open Opus entries to MusicBrainz works (matcher 1.1, frozen)
+uv run phony-data fetch-names                               # Wikidata name variants of the composers (5 requests, cached)
 uv run phony-data export                                    # app export into data/build/export/
 uv run phony-data request-stats --minutes 5                 # throttled share of MusicBrainz requests
 uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy

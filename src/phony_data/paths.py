@@ -63,6 +63,10 @@ class Paths:
         return self.data / "raw" / "musicbrainz" / "works"
 
     @property
+    def wikimedia_cache(self) -> Path:
+        return self.data / "raw" / "wikimedia_cache"
+
+    @property
     def catalogue_registry(self) -> Path:
         return self.config / "catalogue_systems.toml"
 

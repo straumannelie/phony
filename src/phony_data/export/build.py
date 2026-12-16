@@ -73,7 +73,7 @@ def _apply_redirect_overrides(computed: list[Redirect], overrides: Overrides, id
     return redirects
 
 
-def _apply_field_overrides(works: dict[str, dict[str, Any]], overrides: Overrides) -> None:
+def apply_field_overrides(works: dict[str, dict[str, Any]], overrides: Overrides) -> None:
     for change in overrides.fields:
         record = works.get(change.work)
         if record is None:
@@ -83,6 +83,13 @@ def _apply_field_overrides(works: dict[str, dict[str, Any]], overrides: Override
             record["sources"].pop(change.field, None)
         else:
             record["sources"][change.field] = f"override:{change.source}"
+    for conflict in overrides.conflicts:
+        record = works.get(conflict.work)
+        if record is None or not record.get(conflict.field):
+            raise ExportError(f"Conflict override for {conflict.work} needs a work with a {conflict.field}")
+        mine = {"value": record[conflict.field], "source": record["sources"][conflict.field]}
+        theirs = {"value": conflict.value, "source": f"override:{conflict.source}"}
+        record["conflicts"] = [*(record["conflicts"] or []), {"field": conflict.field, "values": [mine, theirs]}]
 
 
 def _biography(record: Mapping[str, Any]) -> dict[str, Any] | None:
@@ -207,7 +214,7 @@ def build_export(paths: Paths, registry: Registry) -> ExportResult:
                 series_systems=series_systems,
             )
             works[work_id] = _work_record(record, fields, link, redirects.get(work_id))
-    _apply_field_overrides(works, overrides)
+    apply_field_overrides(works, overrides)
     by_id = {str(r["id"]): r for r in all_records}
     names = _composer_names(paths, composers_source)
     for work_id, record in works.items():

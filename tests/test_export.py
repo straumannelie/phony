@@ -6,6 +6,7 @@ from typing import Any
 import pytest
 
 from phony_data.catalogue import CatalogueReference, Registry
+from phony_data.export.build import ExportError, apply_field_overrides
 from phony_data.export.duplicates import duplicate_redirects
 from phony_data.export.enrich import (
     external_links,
@@ -97,6 +98,34 @@ def test_a_composition_override_may_keep_one_bound() -> None:
         parse_overrides({"set": [{**onegin, "value": {"start": "1877-05"}}]})
     with pytest.raises(OverrideError):
         parse_overrides({"set": [{**onegin, "value": {}}]})
+
+
+def test_a_conflict_override_keeps_the_key_and_records_the_other_value() -> None:
+    marche = {"work": "21449", "field": "key", "value": "D major", "source": "MusicBrainz title, 183d925e"}
+    overrides = parse_overrides({"conflict": [marche]})
+    assert overrides.conflicts[0].value == {"tonic": "D", "mode": "major"}
+    record: dict[str, Any] = {
+        "key": {"tonic": "D-flat", "mode": "major"},
+        "conflicts": None,
+        "sources": {"key": "openopus_text_rule_v2"},
+    }
+    apply_field_overrides({"21449": record}, overrides)
+    assert record["key"] == {"tonic": "D-flat", "mode": "major"}
+    assert record["conflicts"] == [
+        {
+            "field": "key",
+            "values": [
+                {"value": {"tonic": "D-flat", "mode": "major"}, "source": "openopus_text_rule_v2"},
+                {"value": {"tonic": "D", "mode": "major"}, "source": "override:MusicBrainz title, 183d925e"},
+            ],
+        }
+    ]
+    with pytest.raises(OverrideError):
+        parse_overrides({"conflict": [{**marche, "field": "form"}]})
+    with pytest.raises(OverrideError):
+        parse_overrides({"conflict": [{**marche, "value": "D major or B minor"}]})
+    with pytest.raises(ExportError):
+        apply_field_overrides({"21449": {**record, "key": None}}, overrides)
 
 
 def test_only_clean_tier_one_matches_are_linked() -> None:

@@ -1,6 +1,7 @@
 # Human corrections applied as the last step of `phony-data export` (docs/data-pipeline.md 6.8).
 # Sections: [[link]] work, musicbrainz, source; [[unlink]] work, reason; [[merge]] work, into, reason;
-# [[unmerge]] work, reason; [[set]] work, field, value or clear = true, source.
+# [[unmerge]] work, reason; [[set]] work, field, value or clear = true, source;
+# [[conflict]] work, field (key only), value, source: a disagreement kept in `conflicts`, the exported value unchanged.
 
 [[unlink]]
 work = "9154"
@@ -70,8 +71,8 @@ source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15):
 
 [[link]]
 work = "7272"
-musicbrainz = "eff9bd21-8ba3-4a16-832b-d241c280ed8a"
-source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphony no. 10 in F-sharp major'; generic entry; Mahler's own incomplete score, root of every completion"
+musicbrainz = "ce9ab8fa-3d7b-409a-bd1b-22f49fd0688a"
+source = "MusicBrainz 'Symphony no. 10 in F-sharp major' (catch-all for unknown versions), the generic entity; eff9bd21 is the original incomplete version and the completions are other versions (Elie, 2026-12-16)"
 
 [[link]]
 work = "7273"
@@ -2226,3 +2227,18 @@ reason = "Both entries are Slavonic Dances op. 72, B. 145, genre Keyboard: the s
 work = "24001"
 into = "24072"
 reason = "'Liebesträume' and 'Liebestraum, 3 notturnos, S.541' are both Liszt's three nocturnes S. 541, MusicBrainz 879ddafd (2026-12-16)"
+
+[[unlink]]
+work = "25485"
+reason = "Open Opus 'Sleep'st thou, or wak'st thou, Hob.XXXIa:157' and MusicBrainz 'Ay waking, O!, Hob XXXIa:157' (e764e571) share the number but not the song title; left unlinked (Elie, 2026-12-16)"
+
+[[link]]
+work = "21449"
+musicbrainz = "183d925e-2e1d-3ca1-8d68-80951e0c19c9"
+source = "MusicBrainz 'Marche militaire, op. 51, D. 733 no. 1 in D major', part of '3 Marches militaires, op. 51, D. 733' (Elie, 2026-12-16)"
+
+[[conflict]]
+work = "21449"
+field = "key"
+value = "D major"
+source = "MusicBrainz title 'Marche militaire, op. 51, D. 733 no. 1 in D major' (183d925e), against D-flat major in the Open Opus title (Elie, 2026-12-16)"

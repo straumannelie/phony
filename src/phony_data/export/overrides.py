@@ -3,6 +3,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from phony_data.rules.keys import parse_key
+
 SETTABLE_FIELDS = frozenset(
     {
         "form",
@@ -56,12 +58,21 @@ class SetField:
 
 
 @dataclass(frozen=True, slots=True)
+class Conflict:
+    work: str
+    field: str
+    value: dict[str, str | None]
+    source: str
+
+
+@dataclass(frozen=True, slots=True)
 class Overrides:
     links: tuple[Link, ...] = ()
     unlinks: tuple[Unlink, ...] = ()
     merges: tuple[Merge, ...] = ()
     unmerges: tuple[Unmerge, ...] = ()
     fields: tuple[SetField, ...] = ()
+    conflicts: tuple[Conflict, ...] = ()
     digest_source: dict[str, Any] = field(default_factory=dict)
 
 
@@ -93,8 +104,19 @@ def _composition(value: Any) -> dict[str, str | None]:
     return {bound: value.get(bound) for bound in ("begin", "end")}
 
 
+def _conflict(item: dict[str, Any]) -> Conflict:
+    name = _text(item, "field", "conflict")
+    if name != "key":
+        raise OverrideError(f"[[conflict]] field '{name}' is not supported; only 'key' is")
+    key = parse_key(f"in {_text(item, 'value', 'conflict')}").key
+    if key is None:
+        raise OverrideError(f"[[conflict]] value must name one key, such as 'D major': {item}")
+    value = {"tonic": key.tonic, "mode": key.mode}
+    return Conflict(_text(item, "work", "conflict"), name, value, _text(item, "source", "conflict"))
+
+
 def parse_overrides(data: dict[str, Any]) -> Overrides:
-    unknown = set(data) - {"link", "unlink", "merge", "unmerge", "set"}
+    unknown = set(data) - {"link", "unlink", "merge", "unmerge", "set", "conflict"}
     if unknown:
         raise OverrideError(f"Unknown override sections: {sorted(unknown)}")
     return Overrides(
@@ -111,6 +133,7 @@ def parse_overrides(data: dict[str, Any]) -> Overrides:
             Unmerge(_text(i, "work", "unmerge"), _text(i, "reason", "unmerge")) for i in data.get("unmerge", [])
         ),
         fields=tuple(_set_field(i) for i in data.get("set", [])),
+        conflicts=tuple(_conflict(i) for i in data.get("conflict", [])),
         digest_source=data,
     )
 

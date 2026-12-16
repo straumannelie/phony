@@ -69,14 +69,14 @@ The counts above are those of the V1 report. After the audit corrections (`docs/
 | | |
 |---|---:|
 | Works after duplicate redirects | 25,150 (45 redirects: 41 by `duplicate_rule_v2`, which compares folded titles, 4 by override) |
-| Works linked to MusicBrainz | 7,230: 6,296 `series_confirmed`, 511 `catalogue_only`, 423 `manual_review` |
+| Works linked to MusicBrainz | 7,230: 6,295 `series_confirmed`, 511 `catalogue_only`, 424 `manual_review` |
 | Entries kept unlinked with candidates | 2,033 |
-| Key conflicts between sources | 21 |
+| Key conflicts between sources | 22 |
 | Linked works with movements / composition dates | 3,949 / 4,127 |
 | Composers without a death year | 7, with no date of death in Open Opus or Wikidata (Birtwistle, Rorem, Rihm and Gubaidulina now take theirs from Wikidata) |
 | Export size | 26 MB: `search.json` 4.5 MB (0.79 MB gzipped), now with the composers' Wikidata name variants |
 
-`decisions/overrides.toml` now holds 15 `[[unlink]]`, 425 `[[link]]`, 4 `[[merge]]` and 2 `[[set]]`. `uv run phony-data check-export` passes with 0 errors.
+`decisions/overrides.toml` now holds 16 `[[unlink]]`, 426 `[[link]]`, 4 `[[merge]]`, 2 `[[set]]` and 1 `[[conflict]]`. `uv run phony-data check-export` passes with 0 errors.
 
 The permanent identifier of every work is its Open Opus ID. Every enriched field is nullable, and `null` means unknown.
 
@@ -257,13 +257,14 @@ The review also found two Open Opus duplicates linked to the same MusicBrainz wo
 When MusicBrainz marks one version as standard or most common, that version is used. On this rule, the Symphonies of Wind Instruments (22464) now point to the 1947 revision, marked most common, instead of the 1920 original.
 
 ### Key conflicts to check
-In each of these linked works, the key in the Open Opus title differs from the MusicBrainz key attribute. The export keeps the title key and records the conflict in `conflicts`. Each of these links should be checked later.
+In each of these linked works, the key in the Open Opus title differs from the MusicBrainz key attribute. The export keeps the title key and records the conflict in `conflicts`. Each of these links should be checked later. Schubert's Marche militaire no. 1 has no MusicBrainz key attribute; its conflict, with the key in the MusicBrainz title, is recorded by a `[[conflict]]` override.
 
 | Composer | Work | Title | Title key (kept) | MusicBrainz key | MusicBrainz work |
 |---|---|---|---|---|---|
 | Bruckner | 42 | Aequale no. 1 in C major, WAB 114 | C major | C minor | `6e80ea85-3734-44a1-b157-a26f1aa990d4` |
 | Bruckner | 80 | Symphony no. 1 in C minor, WAB 101 | C minor | C major | `9a5af240-86cd-4043-9156-d2ef3134fdfa` |
 | Paganini | 119 | Tarantella in A major, for violin and orchestra, MS76 | A major | A minor | `1e7af0e6-4c2e-4aad-a4b6-0f4078295f92` |
+| Paganini | 178 | Violin Concerto no. 1 in E flat major, op. 6, MS21 | E-flat major | D major | `86f174b7-2b36-4807-aa07-a730c20e7bf8` |
 | Franck | 1190 | Piano Trio no. 2 in B flat major, op. 1, M.2 | B-flat major | B-flat minor | `c54e4392-238e-4ccb-b983-c534530ffe53` |
 | Albinoni | 2160 | 12 Concerti a cinque in C minor, op. 10, no. 11 | C minor | C major | `23c63f12-8af6-4038-bd60-143d46502982` |
 | Saint-Saëns | 3773 | Violin Concerto no. 1 in A minor, op. 20 | A minor | A major | `31c32292-cc70-4cda-8caf-3395302b957b` |
@@ -275,6 +276,7 @@ In each of these linked works, the key in the Open Opus title differs from the M
 | Vivaldi | 11698 | Violin Sonata in D minor, RV.11 | D minor | D major | `6aeec62e-0ead-46af-8604-a49484d50aea` |
 | Mendelssohn | 16595 | Symphony no. 5 in D minor, op. 107, "Reformation" | D minor | D major | `2d78bb1b-2c08-4b30-a398-90f707a92212` |
 | Mendelssohn | 16784 | Concert Piece no. 1 in F major, op. 113 | F major | F minor | `f0fcd344-1e9d-44a1-8380-87f192766334` |
+| Schubert | 21449 | Marche militaire no. 1 in D flat major | D-flat major | D major (title) | `183d925e-2e1d-3ca1-8d68-80951e0c19c9` |
 | Sibelius | 21784 | Rondo in D major, for viola and piano, JS 162 | D major | D minor | `80ec423a-a42d-4778-aa74-67135f6736c7` |
 | Sibelius | 21786 | Piano Trio in D minor, JS 209 | D minor | D major | `9ea3a128-4436-4f2e-8a2d-64002a3910f9` |
 | Dvořák | 22316 | String Quartet no. 5 in F minor, op. 9 | F minor | F major | `9942ce7a-6f7a-4aee-8bcc-fe0dc081629b` |

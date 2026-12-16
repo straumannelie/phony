@@ -9,6 +9,7 @@ from phony_data.composers import ComposerIdentity, load_identities
 from phony_data.config import load_priority
 from phony_data.export.duplicates import Redirect, duplicate_redirects
 from phony_data.export.enrich import load_series_systems, series_references, work_fields
+from phony_data.export.lifespan import death_year
 from phony_data.export.links import LinkDecision, accepted, decide_links, series_confirmed
 from phony_data.export.nationalities import load_nationalities
 from phony_data.export.overrides import Overrides, load_overrides
@@ -212,7 +213,7 @@ def build_export(paths: Paths, registry: Registry) -> ExportResult:
                 "name": source["name"],
                 "complete_name": source["complete_name"],
                 "birth_year": source.get("birth_year"),
-                "death_year": source.get("death_year"),
+                "death_year": death_year(source),
                 "epoch": source["epoch"],
                 "nationality": nationalities[source["id"]].exported if source["id"] in nationalities else None,
                 "portrait": source.get("portrait"),

@@ -1,5 +1,7 @@
+import re
 import tomllib
 from collections.abc import Mapping
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +20,9 @@ MUSICBRAINZ_PARTS = "musicbrainz_parts"
 MUSICBRAINZ_ALIASES = "musicbrainz_title_and_aliases"
 MUSICBRAINZ_URLS = "musicbrainz_url_relations"
 LINK_HOSTS = {"imslp": "imslp.org", "wikidata": "wikidata.org"}
+PREFIX_SIMILARITY = 0.85
+MIN_SHARED = 2
+TITLE_SEPARATOR = re.compile(r"\s?:\s")
 
 type Record = Mapping[str, Any]
 
@@ -140,22 +145,71 @@ def instruments(normalized: Record, classified: Record | None) -> list[dict[str,
     return None
 
 
-def _movement_title(child: str, parent: str) -> str:
-    prefix = f"{parent}:"
-    return child[len(prefix) :].strip() if child.startswith(prefix) else child
+def _parent_likeness(prefix: str, parent: str) -> float | None:
+    words, parent_words = fold(prefix).split(), fold(parent).split()
+    if not words:
+        return None
+    likeness = SequenceMatcher(None, " ".join(words), " ".join(parent_words)).ratio()
+    if set(words) <= set(parent_words):
+        return likeness
+    digits = {w for w in words if w.isdigit()}
+    if likeness >= PREFIX_SIMILARITY and digits <= {w for w in parent_words if w.isdigit()}:
+        return likeness
+    return None
+
+
+def _splits(title: str) -> dict[str, str]:
+    return {
+        title[: m.start()].strip(): title[m.end() :].strip()
+        for m in TITLE_SEPARATOR.finditer(title)
+        if title[m.end() :].strip()
+    }
+
+
+def _shared_prefix(titles: list[str]) -> str | None:
+    if len(titles) < MIN_SHARED:
+        return None
+    shared = set.intersection(*(set(_splits(t)) for t in titles))
+    return max(shared, key=len) if shared else None
+
+
+def _movement_title(child: str, parent: str, shared: str | None) -> str:
+    splits = _splits(child)
+    if shared is not None and shared in splits:
+        return splits[shared]
+    likeness = {p: s for p in splits if (s := _parent_likeness(p, parent)) is not None}
+    if not likeness:
+        return child
+    return splits[max(likeness, key=lambda p: (likeness[p], len(p)))]
+
+
+def _natural(text: str) -> tuple[str | int, ...]:
+    return tuple(int(t) if i % 2 else t for i, t in enumerate(re.split(r"(\d+)", fold(text))))
+
+
+def _distinct_children(children: list[Record]) -> list[Record]:
+    ordered = sorted(
+        children,
+        key=lambda c: (c["ordering_key"] is None, c["ordering_key"] or 0, _natural(c["title"])),
+    )
+    seen: set[str] = set()
+    distinct = []
+    for child in ordered:
+        if child["id"] not in seen:
+            seen.add(child["id"])
+            distinct.append(child)
+    return distinct
 
 
 def movements(classified: Record | None) -> list[dict[str, Any]] | None:
     if not classified or not classified["children"]:
         return None
-    ordered = sorted(
-        classified["children"],
-        key=lambda c: (c["ordering_key"] is None, c["ordering_key"] or 0, c["title"]),
-    )
+    ordered = _distinct_children(classified["children"])
+    shared = _shared_prefix([child["title"] for child in ordered])
     return [
         {
             "position": child["ordering_key"],
-            "title": _movement_title(child["title"], classified["title"]),
+            "title": _movement_title(child["title"], classified["title"], shared),
             "kind": child["attributes"][0] if child["attributes"] else None,
             "musicbrainz_id": child["id"],
         }

@@ -137,6 +137,85 @@ def test_movements_are_ordered_and_named_after_the_parent(mozart_classified: dic
     assert parts[0]["title"] == "I. Molto allegro"
 
 
+def _child(identifier: str, title: str, ordering_key: int | None) -> dict[str, Any]:
+    return {"id": identifier, "title": title, "attributes": [], "ordering_key": ordering_key, "in_catalogue": True}
+
+
+def test_a_movement_listed_twice_appears_once_at_its_ordered_place() -> None:
+    gavotta = "8bad4e97-b815-3b57-8919-c5c5308c9b21"
+    pulcinella = {
+        "id": "3a80ecea-095d-4050-9a94-a5928530b8c1",
+        "title": "Pulcinella",
+        "children": [
+            _child(gavotta, "Pulcinella: Gavotta con due variazioni", None),
+            _child("06bc1dc4-7b5d-30d0-81eb-ad595f45558b", "Pulcinella: Scherzino", 3),
+            _child(gavotta, "Pulcinella: Gavotta con due variazioni", 18),
+            _child("0878f3ab-1ad5-3472-89b6-aa7eeb6358ea", "Pulcinella: Overture", 1),
+        ],
+    }
+    parts = movements(pulcinella)
+    assert parts is not None
+    assert [(p["position"], p["title"]) for p in parts] == [
+        (1, "Overture"),
+        (3, "Scherzino"),
+        (18, "Gavotta con due variazioni"),
+    ]
+
+
+def test_a_movement_loses_a_prefix_naming_its_work_but_keeps_its_own_number() -> None:
+    trio = {
+        "id": "fada62a4-c961-4450-bf47-b1cf35bcaf22",
+        "title": "Piano Trio no. 33 In G minor, Hob. XV:19",
+        "children": [
+            _child(
+                "02365634-98af-490a-bead-5162b201ca84",
+                "Piano Trio no. 33 In G minor, Hob. XV no. 19: I. Andante presto",
+                1,
+            )
+        ],
+    }
+    consolations = {
+        "id": "f0563d96-5a40-4aa7-a0a6-eb12a3b302a5",
+        "title": "Consolations, S. 172",
+        "children": [
+            _child("d2e75aec-3241-4d1a-8260-212b78b13530", "Consolation in E major, S. 172 no. 1: Andante con moto", 1),
+            _child(
+                "4b1dd91a-420a-4909-abdf-2ca99afb528d", "Consolation in E major, S. 172 no. 2: Un poco più mosso", 2
+            ),
+        ],
+    }
+    albumblatter = {
+        "id": "dfc78d2d-98cc-4162-aaee-d29af127c613",
+        "title": "Albumblätter, op. 124",
+        "children": [
+            _child("c8d1ec79-d613-4e1d-bafc-1bbeb3b32451", "Albumblätter op. 124: 4. Walzer. Lebhaft", 4),
+        ],
+    }
+    elgar = {
+        "id": "fe9c08b1-c147-4a97-91a4-f07d8e0ca230",
+        "title": "Introduction and Allegro for Strings, op. 47",
+        "children": [
+            _child(
+                "8b055dea-f480-48e7-9640-d1580c93fbfb",
+                "Introduction and Allegro for Strings, op. 47: III. Fugue: Allegro",
+                None,
+            ),
+            _child(
+                "2254fc69-0efd-4574-9476-595752c553ad",
+                "Introduction and Allegro for Strings and Orchestra, op. 47: Allegro",
+                None,
+            ),
+        ],
+    }
+    assert [p["title"] for p in movements(elgar) or []] == ["Allegro", "III. Fugue: Allegro"]
+    assert [p["title"] for p in movements(trio) or []] == ["I. Andante presto"]
+    assert [p["title"] for p in movements(albumblatter) or []] == ["4. Walzer. Lebhaft"]
+    assert [p["title"] for p in movements(consolations) or []] == [
+        "Consolation in E major, S. 172 no. 1: Andante con moto",
+        "Consolation in E major, S. 172 no. 2: Un poco più mosso",
+    ]
+
+
 def test_a_link_needs_its_number_in_a_musicbrainz_series(registry: Registry, bach_raw: dict[str, Any]) -> None:
     series = [r for r, _ in series_references(bach_raw["8a1809bf-df7a-39b7-9c08-2ded1d44ff6f"], registry, "87")]
     bwv_743 = CatalogueReference.from_json(

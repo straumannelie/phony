@@ -17,3 +17,968 @@ reason = "Open Opus gives P.90 as '6 Liriche, Series 1'; MusicBrainz gives P. 09
 [[unlink]]
 work = "19839"
 reason = "Open Opus gives P.89 as 'Melodie', a set of 6 songs; MusicBrainz gives P. 89 as the single song 'In alto mare'; not linked (Elie, 2026-12-15)."
+
+[[link]]
+work = "19841"
+musicbrainz = "9a43bb3d-00ec-43e7-b69e-3b8e8f062acf"
+source = "Respighi tier-1 match without series checked by hand: 'Cinque liriche, P. 108' (2026-12-15)"
+
+[[link]]
+work = "19845"
+musicbrainz = "ddc52043-0347-4a66-ae6b-b6236ee15908"
+source = "Respighi tier-1 match without series checked by hand: 'Suite for strings, P. 41' (2026-12-15)"
+
+[[link]]
+work = "19868"
+musicbrainz = "d8af3fc8-8c1c-47d8-a569-956c476cf674"
+source = "Respighi tier-1 match without series checked by hand: 'Il tramonto, P. 101' (2026-12-15)"
+
+[[link]]
+work = "19939"
+musicbrainz = "cbe9a1ea-3ba7-4277-9529-a56d8a8f4b70"
+source = "Respighi tier-1 match without series checked by hand: 'Cinque pezzi per violino e pianoforte, P. 62' (2026-12-15)"
+
+[[link]]
+work = "21672"
+musicbrainz = "2a2bce74-20fd-4f73-aa8c-05fd5e37e083"
+source = "Checked by hand (catalogue_only check, 2026-12-15): generic entry; the original 'Partiolaisten marssi, op. 91b' (part of '2 Marches, op. 91') instead of the arrangement for 2 female voices"
+
+[[link]]
+work = "7504"
+musicbrainz = "279613e8-cb1f-4556-8a96-2c69f8b854b4"
+source = "Checked by hand (catalogue_only check, 2026-12-15): generic entry; the original opera instead of its German translation"
+
+[[link]]
+work = "21970"
+musicbrainz = "6d1c78fe-4986-3705-9dc2-b2e27e55fd9d"
+source = "Checked by hand (catalogue_only check, 2026-12-15): generic entry; 'En saga, op. 9' without qualifier instead of the 'original 1892 version'"
+
+[[link]]
+work = "43"
+musicbrainz = "ce1c5444-e952-48f3-a02a-ec0d235c6ade"
+source = "Checked by hand (catalogue_only check, 2026-12-15): generic entry; the entity MusicBrainz marks 'generic, use if unsure which edition to use' instead of the Finale sketches assembled by von Einem"
+
+[[link]]
+work = "16184"
+musicbrainz = "a3c9dc10-0f58-3fcd-9b9f-bd455e386941"
+source = "Checked by hand (catalogue_only check, 2026-12-15): generic entry; the published sonata instead of the 'initial, unpublished version'"
+
+[[link]]
+work = "7271"
+musicbrainz = "d4d48763-2b97-4785-a06c-675bb90b41ce"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Das klagende Lied'; generic entry; the original root entity from which MusicBrainz hangs the revisions (carries the work's Wikidata Q1171386)"
+
+[[link]]
+work = "7272"
+musicbrainz = "eff9bd21-8ba3-4a16-832b-d241c280ed8a"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphony no. 10 in F-sharp major'; generic entry; Mahler's own incomplete score, root of every completion"
+
+[[link]]
+work = "7273"
+musicbrainz = "e0cc93c7-3ebb-41f7-8586-5c0188cccca8"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphony no. 8 “Symphony of a Thousand”'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "7275"
+musicbrainz = "5b8cb51a-6b4f-48b7-888d-c7f1e812dfba"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphony no. 1 in D major “Titan”'; generic entry; the unqualified final symphony (Wikidata Q163553), not the Hamburg-Weimar version"
+
+[[link]]
+work = "7277"
+musicbrainz = "adcdc472-8b19-4e6f-aa4e-be8c6aea5f8a"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphony no. 5'; the symphony itself; the other candidate is marked 'UNUSED MusicBrainz entity'"
+
+[[link]]
+work = "7278"
+musicbrainz = "ad8df966-dba7-43d0-8d0e-91e69df5b5ef"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphony no. 2 “Resurrection”'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "7280"
+musicbrainz = "14514e77-f06c-4d24-a4d5-9a5962acae64"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Das Lied von der Erde'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "7281"
+musicbrainz = "f6f5ae23-053d-347f-83ae-aa0fd7809092"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Totenfeier'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "7282"
+musicbrainz = "b99a498c-2a7d-4e1d-85e5-9e60808b16f1"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphony no. 4 in G major'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "7283"
+musicbrainz = "0d459ba8-74cd-4f1c-82b6-4566a5e0778c"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphony no. 9 in D major'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "7287"
+musicbrainz = "583db119-e1a3-3075-984e-9c5eab9a8909"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphonic Movement “Blumine”: Andante allegretto'; the standalone 'Blumine' movement (aliases 'Blumine')"
+
+[[link]]
+work = "7288"
+musicbrainz = "9a70a244-a0b8-4332-b5ef-c9f31236575b"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Rückert-Lieder'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "7292"
+musicbrainz = "9f866c9a-abeb-4547-a3b9-9710eaa4c58d"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphony no. 7 in E minor “Lied der Nacht”'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "7295"
+musicbrainz = "ddcca484-fa72-4703-a44e-7c84ac67a5ea"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphony no. 3 in D minor'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "7299"
+musicbrainz = "81c59ea4-0f41-45fd-a731-320b5fc00f7b"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Lieder eines fahrenden Gesellen'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "7301"
+musicbrainz = "1dee3abf-d027-458c-9cbb-3f650182ffd9"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Kindertotenlieder'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "7302"
+musicbrainz = "4b6583df-0bb1-4f5c-be85-de372caa129a"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Piano Quartet in A minor'; the incomplete quartet as Mahler left it, root of the completions"
+
+[[link]]
+work = "5030"
+musicbrainz = "a55b6c15-75e3-4afb-ad44-9dcdbaf4f6eb"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Les grands vents venus d'outre-mer'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5031"
+musicbrainz = "8192e0b8-156a-4c03-966c-1262468c05c3"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Miroirs'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5032"
+musicbrainz = "10eecf9e-83ff-4a8b-ab67-d11f915badf7"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Cinq Mélodies populaires grecques'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5034"
+musicbrainz = "83ba55f9-7833-4e84-b589-e2390e1b466f"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Tripatos'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5036"
+musicbrainz = "a638901c-f094-4d20-967e-5e0ad8ab52a3"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Ma mère l’Oye'; Open Opus genre Stage: the ballet version by Ravel"
+
+[[link]]
+work = "5040"
+musicbrainz = "859d1566-7332-3fe9-b46b-78f6de837258"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Pavane pour une infante défunte'; Open Opus genre Keyboard: the original for solo piano"
+
+[[link]]
+work = "5042"
+musicbrainz = "10ec97eb-cc54-3d84-a524-42b620d30b93"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Menuet in C-sharp minor, M. 42'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5043"
+musicbrainz = "d43c0ee5-f6cd-40ee-bdae-bdf6a85b91ed"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'À la manière de…'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5044"
+musicbrainz = "487527b9-a525-33f4-b948-ea41b9a2672f"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Boléro'; the ballet (C major, all arrangements hang from it); the other 'Boléro' is an empty stub typed Opera"
+
+[[link]]
+work = "5045"
+musicbrainz = "b49702b8-2b06-4523-bd6e-7912c2ae2247"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Sonate pour violon et piano no. 2, M. 77'; the original 'Sonate pour violon et piano no. 2, M. 77' in G major, not the orchestration by Maresz"
+
+[[link]]
+work = "5047"
+musicbrainz = "c9aacef3-d2d5-32de-9890-f1edc781772a"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Menuet antique'; Open Opus genre Keyboard: the original for piano"
+
+[[link]]
+work = "5048"
+musicbrainz = "90d863c9-5191-4dfe-a785-706b04b7141f"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Tout est lumière'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5049"
+musicbrainz = "3f83d3da-1763-4a58-942e-02c4d4310c41"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Alcyone'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5050"
+musicbrainz = "a8998dbb-38bd-44f4-a62f-76675a829471"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Trio avec piano en la mineur'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5051"
+musicbrainz = "47d1344b-8c9f-4e12-a496-f9e63de693bf"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Chants populaires'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5053"
+musicbrainz = "f65943be-816f-4c84-bcea-40551da01d6b"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Chanson du rouet'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5054"
+musicbrainz = "a55d2dfe-fb81-42e8-9e0f-3e6fd9654ca1"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Daphnis et Chloé'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5055"
+musicbrainz = "dba036d8-d893-4008-aee9-8c0b9fdfef94"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Ronsard à son âme'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5056"
+musicbrainz = "02e8940d-9159-4a65-b12f-9e028df7153f"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Berceuse sur le nom de Gabriel Fauré'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5057"
+musicbrainz = "18e8ba3c-7bc7-306a-9faa-f4230aefe1e8"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Alborada del gracioso'; Open Opus genre Orchestral: Ravel's own orchestration"
+
+[[link]]
+work = "5058"
+musicbrainz = "d1f7dfed-b50b-4e9d-8a2f-c0220669a697"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Introduction et allegro pour harpe, flûte, clarinette et quatuor'; the original for harp, flute, clarinet and string quartet, not the piano-duo version"
+
+[[link]]
+work = "5059"
+musicbrainz = "50e609b6-f13c-49ba-8437-1d0f9367f70e"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Frontispice, pour deux pianos, cinq mains'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5061"
+musicbrainz = "56c4cf0e-7de5-4ad1-a90c-7cc9e4a83240"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Si morne !'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5063"
+musicbrainz = "bd554f7f-d819-3b76-9104-9c5d734499d9"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Sérénade grotesque'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5066"
+musicbrainz = "0d4163f9-ef49-4c8c-8a1a-4728c6a69cda"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Alyssa'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5067"
+musicbrainz = "cc71ea45-124d-481f-8d07-6881be6bc680"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Don Quichotte à Dulcinée'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5070"
+musicbrainz = "1dc0574e-a8c3-3206-b1c0-2015c1430eb2"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Menuet sur le nom d’Haydn'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5071"
+musicbrainz = "a92a1431-c38e-357a-b644-dc228a150b75"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Vocalise-Étude en forme de habanera'; exact title, in the Marnat catalogue series"
+
+[[link]]
+work = "5072"
+musicbrainz = "ecccf74c-4bd0-402c-8b7d-e3a4dd47ae08"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Gaspard de la nuit (Trois poèmes pour piano d'après Aloysius Bertrand)'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5073"
+musicbrainz = "15330825-712a-40c3-90c0-947e8aadcc33"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'L'Heure espagnole'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5076"
+musicbrainz = "4cb5656c-b5c6-464b-bf16-9428f3ed1fe1"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Chansons madécasses, M. 78'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5077"
+musicbrainz = "18db025a-b00e-4d1e-a779-b573d3ea9699"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'La Nuit'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5078"
+musicbrainz = "b2a0dcd8-b4bd-4b4d-938f-2fe084b5d2c7"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Noël des jouets'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5081"
+musicbrainz = "427eb04a-9bf9-409f-aebe-5391084e63c6"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Ballade de la reine morte d'aimer'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5082"
+musicbrainz = "698a7f3c-7472-487b-a9de-e6f3affc7a30"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Ma mère l’Oye'; the suite 'pour piano à quatre mains' the title names"
+
+[[link]]
+work = "5084"
+musicbrainz = "5008b20d-548e-4bcc-b300-0e3d39ccfefe"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Histoires naturelles'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5086"
+musicbrainz = "1b581055-38b8-444d-806a-d9d357b4bdaf"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Sonatine'; the only Sonatine by Ravel in MusicBrainz (Open Opus lists it twice, with 5113)"
+
+[[link]]
+work = "5087"
+musicbrainz = "2ed316ed-cac5-4a13-ac52-744a323a12f7"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Un grand sommeil noir'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5089"
+musicbrainz = "eeeda24f-6930-4ec3-8f47-42273e42a1c5"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Trois poèmes de Stéphane Mallarmé, M. 64'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5091"
+musicbrainz = "57422137-ac4f-4d39-849b-a7f1d41de999"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Les bayadères'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5092"
+musicbrainz = "2f59be81-f852-40ef-b660-a3b044a32d4c"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Matinée de Provence'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5094"
+musicbrainz = "de15aaf3-0a36-46c1-9c3d-19b55708c144"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Sainte'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5096"
+musicbrainz = "96b050d7-9778-4c98-821e-3f0a3eaac34e"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Valses nobles et sentimentales'; Open Opus genre Keyboard: the piano original"
+
+[[link]]
+work = "5097"
+musicbrainz = "8753434f-e6b8-374e-8e77-8b2ec278164d"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Prélude, M. 65'; Open Opus genre Keyboard: the piano 'Prélude, M. 65', not the entity typed Song"
+
+[[link]]
+work = "5098"
+musicbrainz = "8a4341b9-4fe2-41d8-8be2-98e7644732e5"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Manteau de fleurs'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5099"
+musicbrainz = "4c8fea26-72ca-4bcc-b117-1c412e6971cc"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Rêves'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5100"
+musicbrainz = "30908006-5a11-4e20-a193-8a4d2a4ec8f3"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'La parade'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5101"
+musicbrainz = "47889055-6fb8-4534-ae93-0047976de763"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Rapsodie espagnole'; Open Opus genre Orchestral: Ravel's own orchestration (Wikidata Q3083343), not the piano-duo version"
+
+[[link]]
+work = "5103"
+musicbrainz = "2443b5bb-ed33-3acd-b8a1-3700eefa5efd"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Le tombeau de Couperin'; Open Opus genre Keyboard: the original for solo piano"
+
+[[link]]
+work = "5105"
+musicbrainz = "6d1f1621-0078-4b2b-940e-e19a72f6ad10"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Sur l'herbe'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5106"
+musicbrainz = "6c669ee4-3149-4fe5-8026-b786dd3edd63"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'L’aurore'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5110"
+musicbrainz = "17479113-fb9e-4b43-a01e-2d1060cb5cb3"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'L'Enfant et les sortilèges'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5111"
+musicbrainz = "1b0e5c05-bf8a-43da-9c36-ea72c115858b"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Myrrha'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5112"
+musicbrainz = "698cf12e-ea7f-3271-91f4-41a7edc4bbed"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'La Valse'; Open Opus genre Orchestral: the orchestral original, not the excerpt"
+
+[[link]]
+work = "5113"
+musicbrainz = "1b581055-38b8-444d-806a-d9d357b4bdaf"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Sonatine'; the only Sonatine by Ravel in MusicBrainz, F-sharp minor"
+
+[[link]]
+work = "5114"
+musicbrainz = "1abda5c6-93ca-31a6-996e-0503522504ec"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Concerto for Piano and Orchestra for the Left Hand in D major'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5115"
+musicbrainz = "06662c6c-02eb-44f5-ac14-cec683427436"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Sonate pour violon et violoncelle, M. 73'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "5119"
+musicbrainz = "512fddf1-7ae1-3b75-aeed-dc55792dd971"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Jeux d’eau'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "1130"
+musicbrainz = "d21d081e-8960-4eed-930f-b165414e4539"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Offertoire sur un Noël breton'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "1131"
+musicbrainz = "ccb7f7bb-ac14-43f7-9eb6-16bed5cd8246"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Les Djinns, poème symphonique pour piano et orchestre, FWV 45, CFF 136'; FWV 45 = M. 45"
+
+[[link]]
+work = "1132"
+musicbrainz = "1f83b1af-010a-4fa4-92ad-d81b02865194"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphonie en ré mineur op. 48'; D minor, number 48"
+
+[[link]]
+work = "1133"
+musicbrainz = "14e5a03c-b168-4666-901b-e5bfc286ba24"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Rédemption, CFF 184'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "1140"
+musicbrainz = "dfe262d2-c93a-4465-914c-4014d355fb74"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Psaume 150'; the original 'Psaume 150', not its English translation"
+
+[[link]]
+work = "1141"
+musicbrainz = "8d174eb6-0240-4921-96e9-15651b4152a0"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Le Chasseur maudit, CFF 128'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "1143"
+musicbrainz = "9bf144d4-ca56-4e7e-a3b8-38e07340d523"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Ce qu’on entend à la montagne, CFF 126'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "1144"
+musicbrainz = "8611bed1-5fcf-351a-a414-ad4c1299fe7d"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Variations symphoniques pour piano et orchestre, FWV 46'; FWV 46"
+
+[[link]]
+work = "1147"
+musicbrainz = "b24d649a-6fea-4fff-9145-3f3eb9888bef"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Psyché, FWV 47'; Open Opus genre Orchestral: Franck's orchestral excerpts, FWV 47"
+
+[[link]]
+work = "1148"
+musicbrainz = "cd7a4160-71a1-4ac9-9540-fa51bbebbb8b"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): '6 Duos, FWV 89'; FWV 89"
+
+[[link]]
+work = "1153"
+musicbrainz = "2c43ae0f-4d80-4961-9d0f-371baa282582"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): '4 Schubert Songs op. 8'; the four Schubert songs for piano, op. 8"
+
+[[link]]
+work = "1154"
+musicbrainz = "acf68e70-4e6f-446d-8310-00f043027805"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Fantaisie en ut majeur, op. 16'; the piece itself, C major, op. 16 (part of 'Six Pièces pour Grand Orgue')"
+
+[[link]]
+work = "1158"
+musicbrainz = "69ea9f44-50b0-4f9b-b6db-948cf5279ff2"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Les Béatitudes'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "1159"
+musicbrainz = "ef993e24-8310-4a7f-8bc3-16a960a18342"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Petit offertoire pour harmonium, CFF 38'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "1161"
+musicbrainz = "19db437e-c051-4e0b-b36d-970a2c33b632"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Psyché, FWV 47'; the original for choir and orchestra, FWV 47"
+
+[[link]]
+work = "1163"
+musicbrainz = "5638c86d-c689-4161-a21b-f17ee5e47610"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Pastorale, op. 19'; the piece itself, op. 19 (part of 'Six Pièces pour Grand Orgue')"
+
+[[link]]
+work = "1165"
+musicbrainz = "ca764b9e-ba10-4ff2-8042-c8d6966d09b7"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Hulda, FWV 49'; FWV 49"
+
+[[link]]
+work = "1168"
+musicbrainz = "5e6ef5ff-7077-49b0-87a9-88b5b0d1a7f7"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Ave Maria, FWV 62 CFF 217'; FWV 62"
+
+[[link]]
+work = "1169"
+musicbrainz = "a35f1d95-31e4-4b4b-9a0b-775e840bf421"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'La Procession, FWV 88'; the whole song, FWV 88 in the Franck Werke Verzeichnis series, not its first section"
+
+[[link]]
+work = "1173"
+musicbrainz = "19adb541-6bf0-4fa6-9a2a-18b689e0a4eb"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Final, op. 21'; the piece itself, op. 21 (part of 'Six Pièces pour Grand Orgue')"
+
+[[link]]
+work = "1175"
+musicbrainz = "80c1bb41-5106-4b89-97db-8189619ca3e3"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Prélude, choral et fugue FWV 21'; FWV 21"
+
+[[link]]
+work = "1180"
+musicbrainz = "e762a0ee-a78d-4f40-bdc2-0df95cfc6605"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Piano Trio no. 1 in F-sharp minor, op. 1 no. 1, CFF 111'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "1182"
+musicbrainz = "80e2dd72-72bd-454f-a53c-3d25a78b5c5b"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Les Éolides, FWV 43'; FWV 43"
+
+[[link]]
+work = "1184"
+musicbrainz = "adaa90de-3a60-49eb-a5f9-a38314c4f0da"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Domine non secundum'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "1185"
+musicbrainz = "3425a8a5-dcc1-4636-a090-9af23d30a978"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Entrée, CFF 37'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "1187"
+musicbrainz = "5b979859-257c-4562-a5a3-8aeba2204241"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Messe solennelle en la majeur, op. 12 : V. Panis Angelicus'; Franck's Panis angelicus (Wikidata Q1244689), movement V of the Messe solennelle, op. 12"
+
+[[link]]
+work = "1190"
+musicbrainz = "c54e4392-238e-4ccb-b983-c534530ffe53"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Piano Trio no. 2 in B-flat major, op. 1 no. 2, CFF 112'; op. 1 no. 2; MusicBrainz's key attribute says B-flat minor, the title wins (key conflict kept)"
+
+[[link]]
+work = "1191"
+musicbrainz = "f12a6c00-ef24-4ba3-ad12-90096724df1f"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Premier sourire de mai'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "1196"
+musicbrainz = "944649e6-9bed-48a3-aa73-790113fde3c8"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Piano Trio no. 3 in B minor, op. 1 no. 3, CFF 113'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "1199"
+musicbrainz = "5ec3bd98-c9a0-4b00-bdc4-b074c832442d"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Prière en ut dièse mineur, op. 20'; the piece itself, C-sharp minor, op. 20 (part of 'Six Pièces pour Grand Orgue')"
+
+[[link]]
+work = "22385"
+musicbrainz = "52b5a1d7-79ca-488c-8cec-3c5f8b79277a"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Chant des bateliers du Volga'; Stravinsky's orchestration (alias 'Song of the Volga Boatmen')"
+
+[[link]]
+work = "22386"
+musicbrainz = "a79fb213-970d-428b-8982-cbde96ba060e"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Le Chant du rossignol'; the symphonic poem, not the violin-and-piano reduction"
+
+[[link]]
+work = "22387"
+musicbrainz = "86154e21-c69d-4019-ad62-19d058b6be53"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'L’Histoire du soldat'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22388"
+musicbrainz = "c89da753-2f79-480c-a79b-174c36b65caa"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'The Nightingale'; K Catalog 17, Wikidata Q2450365; the other 'Le Rossignol' is a bare stub"
+
+[[link]]
+work = "22389"
+musicbrainz = "3a80ecea-095d-4050-9a94-a5928530b8c1"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Pulcinella'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22390"
+musicbrainz = "f588809b-d702-4d46-91a1-57fe9d5da6df"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Trois petites chansons (Souvenir de mon enfance)'; K Catalog 16, Wikidata Q14508121; the other entity is a bare stub"
+
+[[link]]
+work = "22391"
+musicbrainz = "cb04cba5-603f-4d40-b128-a7ae4a356197"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Pétrouchka'; generic entry; the original root entity from which MusicBrainz hangs the revisions"
+
+[[link]]
+work = "22392"
+musicbrainz = "a49e5ff7-eba4-49b1-9afb-5461c55ce0f9"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Berceuses du chat'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22393"
+musicbrainz = "108d5925-e86b-4cd8-951c-8b605cb6dcf7"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Requiem Canticles'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22394"
+musicbrainz = "0b28af63-3714-4e83-874c-c473c2eb2ef3"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Suite no. 1 for Small Orchestra'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22397"
+musicbrainz = "6bf19490-41c2-3949-a6a7-3dff74cd6826"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Elegy for J. F. K.'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22398"
+musicbrainz = "529e0f4d-c3f8-4051-a0ff-c693c6543791"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Circus Polka: For a Young Elephant'; Open Opus genre Keyboard: the piano original"
+
+[[link]]
+work = "22399"
+musicbrainz = "c3767217-eb47-3024-b00a-6509f2269b3f"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Praeludium for Jazz Ensemble'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22400"
+musicbrainz = "21f107f8-a641-41bc-a6df-8b32dcb9edc5"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Serenade in A major'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22401"
+musicbrainz = "29529026-cedd-3032-9e40-65d506dc0418"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Greeting Prelude'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22403"
+musicbrainz = "c8d52ba3-d865-35db-b9fc-b3c2f0edfcd0"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Ode (Elegiacal Chant in Three Parts)'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22404"
+musicbrainz = "725d01fe-2a2c-4eda-a17e-45f6f15602c1"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Cinq pièces faciles'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22405"
+musicbrainz = "82c9d13b-ec6d-4e57-b625-ba43b18b9317"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Duo Concertant for Violin and Piano'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22407"
+musicbrainz = "bf68e33b-fd29-48fc-a3e6-ac6ef8abcbdf"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Pribaoutki'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22411"
+musicbrainz = "1b2a812b-0b3a-4a28-b991-2c15c99ffd44"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Le roi des étoiles'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22412"
+musicbrainz = "24760792-6fc2-30e5-86e6-f1f71b4b3afb"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Ragtime for 11 Instruments'; the version for 11 instruments the subtitle names, not the piano one"
+
+[[link]]
+work = "22414"
+musicbrainz = "a6ae803a-ee10-3f74-9f09-068a14129580"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Danses Concertantes'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22421"
+musicbrainz = "ee4ce484-ef31-44b7-a379-34fe218516f0"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Concertino'; the version for string quartet the title names"
+
+[[link]]
+work = "22426"
+musicbrainz = "c3c0e54e-99cd-43c1-9399-4097592b364d"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Orpheus'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22427"
+musicbrainz = "2fbaaf2d-deff-46fb-ac15-ac76e9e56eca"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'L’Oiseau de feu'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22428"
+musicbrainz = "448d0cd3-1e1d-4b8c-b705-0205b1aa2811"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Mass'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22429"
+musicbrainz = "f5c78896-63ca-43d3-946d-2b216d559f73"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Movements for Piano and Orchestra'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22430"
+musicbrainz = "5b76cf77-d701-4e42-b953-c69c225bdc94"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphony in Three Movements'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22432"
+musicbrainz = "4175222b-8675-4468-82f7-a5be8c48a049"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Three Pieces for Clarinet Solo'; the clarinet pieces the title names"
+
+[[link]]
+work = "22434"
+musicbrainz = "5acb0fcc-1c85-4b0e-9d1f-eb0809593056"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphony in C major'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22436"
+musicbrainz = "9b44327b-50e1-4e19-83f6-296e4c153d09"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Four Songs'; the version for voice, flute, harp and guitar the subtitle names"
+
+[[link]]
+work = "22438"
+musicbrainz = "024369f5-90ca-3c1a-8b4d-a91bddf80da9"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Tango'; Open Opus genre Keyboard: the original for piano"
+
+[[link]]
+work = "22440"
+musicbrainz = "84070a93-3b55-4c11-a15c-7f4efec7df7f"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphony of Psalms'; generic entry; the original root entity from which MusicBrainz hangs the revisions"
+
+[[link]]
+work = "22441"
+musicbrainz = "29144960-0156-4a7f-93ef-7a24d435a5ee"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Three Japanese Lyrics'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22442"
+musicbrainz = "f588809b-d702-4d46-91a1-57fe9d5da6df"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Trois petites chansons (Souvenir de mon enfance)'; K Catalog 16, Wikidata Q14508121; the other entity is a bare stub"
+
+[[link]]
+work = "22445"
+musicbrainz = "d7d4ea44-2321-478c-bf68-8b454958d13b"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Scherzo'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22446"
+musicbrainz = "faee1512-5f48-4cea-9439-7f72681368b4"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Three Songs from William Shakespeare'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22448"
+musicbrainz = "bbd78964-204a-40a7-8865-322cf12bbf0a"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Fanfare for a New Theatre'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22450"
+musicbrainz = "42d022c8-6183-4998-98a2-4bb405a258b2"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'In memoriam Dylan Thomas'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22452"
+musicbrainz = "9f76497a-4555-49aa-b92b-7d8e201464d8"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'The Rake’s Progress'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22453"
+musicbrainz = "2dc6a56e-63e8-4f22-99b2-70306e1c2d21"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Concerto per due pianoforti soli'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22455"
+musicbrainz = "347cfbc1-6349-4fe7-9c04-eb224bf8d411"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Divertimento'; the orchestral suite the subtitle names"
+
+[[link]]
+work = "22456"
+musicbrainz = "44ee7b2b-77ce-4048-b452-776cdbf2a79b"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Agon'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22457"
+musicbrainz = "6c83864c-58b6-4a7c-b2f8-741f39201ac6"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Scènes de ballet, K069'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22459"
+musicbrainz = "2d1b6b4c-f0c8-3fa1-9002-ba30fb22a094"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Scherzo Fantastique, op. 3'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22460"
+musicbrainz = "e5cea31a-a113-4e4d-ab7d-e048c94d1749"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Four Russian Songs'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22462"
+musicbrainz = "ca95bf83-9be9-48f4-90e7-83c34ec18dad"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Valse pour les enfants'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22463"
+musicbrainz = "dbf416e5-d07c-44b7-9d0d-a72df1bc45e7"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Divertimento'; the violin-and-piano version with Dushkin the subtitle names"
+
+[[link]]
+work = "22464"
+musicbrainz = "b20f9ae3-0e4f-4798-890e-cfdd2241658c"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Symphonies of Wind Instruments'; generic entry; the original root entity from which MusicBrainz hangs the revisions"
+
+[[link]]
+work = "22466"
+musicbrainz = "1eebbe93-77ac-4501-8b58-122b676bb088"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Les Noces'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22469"
+musicbrainz = "d9a60993-6e99-4c4b-9b71-5d33ad053b93"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Perséphone'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22470"
+musicbrainz = "d378f9fb-d8e8-4b81-ab8a-0318e2c62e4a"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'The Flood'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22472"
+musicbrainz = "a64b370a-b7b4-49bd-9ab9-be6b7671fb0e"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'The Dove Descending Breaks the Air'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22473"
+musicbrainz = "66cc5ca7-c0ac-419c-9042-4b3609d88f6f"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Canticum Sacrum'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22474"
+musicbrainz = "3e19fdc4-d00a-3df9-9dda-a3f3adf61e0b"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Babel, K068'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22477"
+musicbrainz = "8822e66e-de20-4e1c-a290-e82c6b66cd66"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Piano Sonata in F-sharp minor'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22478"
+musicbrainz = "ea1a9884-c10b-4c31-9006-e1e60669e650"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Ebony Concerto for Clarinet Solo and Big Band'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22479"
+musicbrainz = "8a4dc367-b175-4bf0-a6bc-77f0c50d5f80"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Four Russian Peasant Songs'; generic entry; the original root entity from which MusicBrainz hangs the revisions"
+
+[[link]]
+work = "22480"
+musicbrainz = "3af124df-a766-4578-b296-5f8efd7fd437"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Les Cinq Doigts'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22483"
+musicbrainz = "3073e61f-7b6b-4987-b79e-20abe154cef2"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Concerto in D major for String Orchestra \"Basle Concerto\"'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22484"
+musicbrainz = "6b3a726b-e0da-4c5e-a7ce-1a59755925dc"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Octet for Wind Instruments'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22486"
+musicbrainz = "2ef42c5d-082d-432b-ad0d-1ad793f0e7d0"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Suite no. 2 for Small Orchestra'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22491"
+musicbrainz = "eb81e72d-0978-42bc-ae37-76353b648251"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Trois pièces faciles'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22493"
+musicbrainz = "34d53435-626f-4324-b22e-b240d05c0086"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Septet'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22495"
+musicbrainz = "57fd89e6-0915-47a4-817b-181ec4ff7517"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Feu d’artifice, op. 4'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22496"
+musicbrainz = "43b0bdd6-90e4-3e6e-8320-d18741169301"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Variations: Aldous Huxley in memoriam'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22498"
+musicbrainz = "540e3c4e-75fe-3659-a738-eaf785f1de12"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Abraham and Isaac'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22503"
+musicbrainz = "28144d53-bec4-43e9-84b5-a35914dcc941"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Le Baiser de la fée'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22504"
+musicbrainz = "65a8ab94-97bb-4528-bba8-32159c8b21a6"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Renard'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22505"
+musicbrainz = "54dacada-b00c-34b6-bbbb-e89855c7219f"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Le Sacre du printemps'; the ballet itself (Wikidata Q206015), not Leyetchkiss's piano arrangement"
+
+[[link]]
+work = "22507"
+musicbrainz = "32fb4a18-a9c3-3745-8507-f5846c4c0ebe"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Double Canon \"Raoul Dufy in Memoriam\"'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22508"
+musicbrainz = "81bf55c3-5665-4a43-bff7-62474e467e61"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Concerto for Piano and Wind Instruments'; generic entry; the original root entity from which MusicBrainz hangs the revisions"
+
+[[link]]
+work = "22511"
+musicbrainz = "0fd53109-d56c-3b61-b957-cd02f30a1636"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Concertino'; the version for 12 instruments the title names"
+
+[[link]]
+work = "22512"
+musicbrainz = "bc0b686c-d903-3b3f-8c9e-6726dd127d10"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Piano-Rag-Music'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22513"
+musicbrainz = "f4cfa5ab-2476-49a8-9ac0-91bfee02cbcf"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Two Poems of Paul Verlaine'; the only entity, K Catalog 11, Wikidata Q980289"
+
+[[link]]
+work = "22516"
+musicbrainz = "083ad482-31be-4f13-84c2-69a18f40eed1"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Three Pieces for String Quartet'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22519"
+musicbrainz = "f5e5dff5-c6cb-40cc-b838-23c8332af7f5"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Monumentum pro Gesualdo di Venosa ad CD annum'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "22524"
+musicbrainz = "27ff940c-6fde-4c54-856e-17116859b9b9"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'A Sermon, A Narrative and a Prayer'; the composer's own work entity, title, key and scoring consistent with the entry"
+
+[[link]]
+work = "28070"
+musicbrainz = "a2dc2ed2-ff9a-495b-ba25-ba435ecc5872"
+source = "Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Chant funèbre, op. 5'; the composer's own work entity, title, key and scoring consistent with the entry"

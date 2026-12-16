@@ -45,7 +45,7 @@ def duplicate_redirects(records: Iterable[Record], links: Mapping[str, str]) -> 
         if len(targets) > 1:
             continue
         canonical = _canonical(members, links)
-        reason = "same composer, title, subtitle and genre; title carries a catalogue number"
+        reason = "same composer, folded title, subtitle and genre; title carries a catalogue number"
         redirects.extend(
             Redirect(r["id"], canonical["id"], reason, DUPLICATE_RULE) for r in members if r is not canonical
         )

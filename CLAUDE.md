@@ -19,6 +19,7 @@ Private classical-music discovery journal (Letterboxd-like) for Elie, as a nativ
 ## App direction (2026-12-16)
 - SwiftUI, Swift 6, iOS 26. Personal data in SwiftData synchronised by CloudKit (iCloud). No React, Supabase, hosting or sign-in.
 - The catalogue is a read-only SQLite database with FTS5 search, generated from the JSON export by a pipeline step; the JSON export stays the source (contract in `docs/data-pipeline.md` 6.8).
+- The database is never committed. `uv run phony-data sqlite --install` copies it into `ios/Phony/Resources/` and writes `ios/catalogue.sha256`, which is committed; the Xcode build runs `ios/verify_catalogue.sh` and never Python (6.10).
 - CloudKit has no unique constraints: one record per work is guaranteed by code, with a merge; records of a redirected work are migrated.
 - A work's permanent ID is its Open Opus ID; manual additions use a separate ID space; enriched fields are nullable and a null field is not displayed.
 

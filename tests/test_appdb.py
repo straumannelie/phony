@@ -18,39 +18,9 @@ from phony_data.appdb.search import (
     search_works,
 )
 from phony_data.catalogue import Registry
-from phony_data.export.digest import content_digest
-from phony_data.jsonio import write_compact_json, write_json
+from phony_data.jsonio import write_compact_json
 
-FIXTURES = Path(__file__).resolve().parent / "fixtures"
-REPO = FIXTURES.parent.parent
-
-
-@pytest.fixture(scope="module")
-def sample() -> dict[str, Any]:
-    data: dict[str, Any] = json.loads((FIXTURES / "appdb_sample.json").read_text(encoding="utf-8"))
-    return data
-
-
-def _write_export(directory: Path, sample: dict[str, Any]) -> Path:
-    for composer in sample["composers"]:
-        works = sample["works"].get(composer["id"], [])
-        write_compact_json(
-            directory / "works" / f"{composer['id']}.json", {"composer_id": composer["id"], "works": works}
-        )
-    write_compact_json(directory / "composers.json", sample["composers"])
-    write_compact_json(directory / "redirects.json", sample["redirects"])
-    write_compact_json(
-        directory / "search.json", {"fields": ["id", "composer_id", "title", "text"], "rows": sample["search_rows"]}
-    )
-    write_json(directory / "manifest.json", {**sample["manifest"], "content_digest": content_digest(directory)})
-    return directory
-
-
-@pytest.fixture
-def built(tmp_path: Path, sample: dict[str, Any], registry: Registry) -> tuple[Path, Path]:
-    export = _write_export(tmp_path / "export", sample)
-    database = build_catalogue(export, registry, tmp_path / "catalogue.sqlite").path
-    return export, database
+REPO = Path(__file__).resolve().parent.parent
 
 
 def test_queries_join_catalogue_prefixes_to_their_number(registry: Registry) -> None:
@@ -74,24 +44,26 @@ def test_queries_join_catalogue_prefixes_to_their_number(registry: Registry) -> 
     assert query_terms("the", prefixes, STOP_WORDS) == []
 
 
-def test_catalogue_tokens_glue_the_label_to_each_number(sample: dict[str, Any]) -> None:
-    mozart = {w["id"]: w for w in sample["works"]["196"]}
+def test_catalogue_tokens_glue_the_label_to_each_number(appdb_sample: dict[str, Any]) -> None:
+    mozart = {w["id"]: w for w in appdb_sample["works"]["196"]}
     assert catalogue_tokens(mozart["23310"]["catalogue_references"]) == "k466"
-    bach = {w["id"]: w for w in sample["works"]["87"]}
+    bach = {w["id"]: w for w in appdb_sample["works"]["87"]}
     assert catalogue_tokens(bach["9231"]["catalogue_references"]) == "bwv1007"
     assert catalogue_tokens(None) == ""
 
 
-def test_only_sources_that_differ_from_the_default_are_stored(sample: dict[str, Any]) -> None:
-    mahler = {w["id"]: w for w in sample["works"]["77"]}
+def test_only_sources_that_differ_from_the_default_are_stored(appdb_sample: dict[str, Any]) -> None:
+    mahler = {w["id"]: w for w in appdb_sample["works"]["77"]}
     stored = {field for _, field, _ in source_exceptions(mahler["7272"])}
     assert stored == {"musicbrainz_id"}
-    mozart = {w["id"]: w for w in sample["works"]["196"]}
+    mozart = {w["id"]: w for w in appdb_sample["works"]["196"]}
     assert source_exceptions(mozart["23629"]) == []
 
 
-def test_the_catalogue_round_trips_and_answers_the_search_checks(built: tuple[Path, Path], registry: Registry) -> None:
-    export, database = built
+def test_the_catalogue_round_trips_and_answers_the_search_checks(
+    built_catalogue: tuple[Path, Path], registry: Registry
+) -> None:
+    export, database = built_catalogue
     checks = load_search_checks(REPO / "config" / "search_checks.toml")
     result, outcomes = check_catalogue(export, database, registry, checks)
     assert dict(result.errors) == {}
@@ -112,8 +84,8 @@ def test_the_catalogue_round_trips_and_answers_the_search_checks(built: tuple[Pa
     connection.close()
 
 
-def test_the_catalogue_is_read_only(built: tuple[Path, Path]) -> None:
-    _, database = built
+def test_the_catalogue_is_read_only(built_catalogue: tuple[Path, Path]) -> None:
+    _, database = built_catalogue
     connection = open_read_only(database)
     with pytest.raises(sqlite3.OperationalError):
         connection.execute("UPDATE works SET title = 'x' WHERE id = '23310'")
@@ -121,9 +93,9 @@ def test_the_catalogue_is_read_only(built: tuple[Path, Path]) -> None:
 
 
 def test_the_check_reports_a_database_that_differs_from_the_export(
-    built: tuple[Path, Path], registry: Registry
+    built_catalogue: tuple[Path, Path], registry: Registry
 ) -> None:
-    export, database = built
+    export, database = built_catalogue
     database.chmod(0o644)
     connection = sqlite3.connect(database)
     connection.execute("UPDATE works SET title = 'Piano Concerto no. 20' WHERE id = '23310'")
@@ -135,9 +107,9 @@ def test_the_check_reports_a_database_that_differs_from_the_export(
 
 
 def test_an_export_edited_after_its_manifest_is_refused(
-    tmp_path: Path, sample: dict[str, Any], registry: Registry
+    tmp_path: Path, built_catalogue: tuple[Path, Path], registry: Registry
 ) -> None:
-    export = _write_export(tmp_path / "export", sample)
+    export, _ = built_catalogue
     composers = json.loads((export / "composers.json").read_text(encoding="utf-8"))
     composers[0]["name"] = composers[0]["name"].upper()
     write_compact_json(export / "composers.json", composers)

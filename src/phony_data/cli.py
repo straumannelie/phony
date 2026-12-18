@@ -7,7 +7,8 @@ from typing import Any
 
 from phony_data import compare, normalize
 from phony_data.appdb.build import build_catalogue, catalogue_path
-from phony_data.appdb.check import check_catalogue, load_search_checks
+from phony_data.appdb.check import check_catalogue, check_installed, load_search_checks
+from phony_data.appdb.install import install_catalogue
 from phony_data.catalogue import Registry
 from phony_data.composers import load_identities
 from phony_data.config import load_priority
@@ -229,6 +230,9 @@ def _sqlite(args: argparse.Namespace, paths: Paths) -> int:
     registry = Registry.load(paths.catalogue_registry)
     result = build_catalogue(export_directory(paths), registry, catalogue_path(paths))
     print(f"Wrote {result.path} ({result.size / 1_000_000:.1f} MB): {result.counts}")
+    if args.install:
+        installed = install_catalogue(result.path, paths.ios)
+        print(f"Installed {installed.database}; expected digest {installed.digest} in {installed.checksum}")
     return 0
 
 
@@ -237,6 +241,8 @@ def _check_sqlite(args: argparse.Namespace, paths: Paths) -> int:
     database = catalogue_path(paths)
     checks = load_search_checks(paths.search_checks)
     result, outcomes = check_catalogue(export_directory(paths), database, registry, checks)
+    if database.exists():
+        check_installed(database, paths.ios, result)
     for outcome in outcomes:
         status = "ok  " if outcome.passed else "FAIL"
         print(f"{status} {outcome.check.kind:8} {outcome.check.query!r} -> {outcome.results}  ({outcome.check.note})")
@@ -322,6 +328,11 @@ def build_parser() -> argparse.ArgumentParser:
     command.add_argument("--show", type=int, default=5, help="Examples shown per kind of error")
     command.set_defaults(handler=_check_export)
     command = commands.add_parser("sqlite", help="Build the read-only SQLite catalogue for the iOS app from the export")
+    command.add_argument(
+        "--install",
+        action="store_true",
+        help="Copy it to ios/Phony/Resources and write its expected digest to ios/catalogue.sha256",
+    )
     command.set_defaults(handler=_sqlite)
     command = commands.add_parser(
         "check-sqlite", help="Check the SQLite catalogue against the export and run the search checks"

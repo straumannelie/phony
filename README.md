@@ -27,12 +27,14 @@ uv sync
 uv run phony-data --help
 uv run phony-data export          # build the export into data/build/export/
 uv run phony-data check-export    # check it against its contract
-uv run phony-data sqlite          # build the app's SQLite catalogue from the export
+uv run phony-data sqlite --install  # build the app's SQLite catalogue and copy it into ios/
 uv run phony-data check-sqlite    # compare it with the export and run the reference searches
 uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy
 ```
 
 The source data is not in the repository, so most commands need a local `data/` folder.
+
+The SQLite database isn't in git either. I regenerate it only when the catalogue changes. `--install` copies it into the app's resources and writes its SHA-256 to `ios/catalogue.sha256`, which is versioned. The Xcode build runs `ios/verify_catalogue.sh`, which fails if the database is missing or doesn't match that digest. That way I always ship the catalogue I checked.
 
 To go further:
 - [`docs/history.md`](docs/history.md): how the project got here, in five minutes.

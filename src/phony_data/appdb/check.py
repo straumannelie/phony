@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from phony_data.appdb.build import ExportData, read_export
+from phony_data.appdb.install import FIX, expected_digest, file_digest, installed_database
 from phony_data.appdb.schema import DEFAULT_SOURCES, NOT_CARRIED, SCHEMA_VERSION, STOP_WORDS
 from phony_data.appdb.search import (
     catalogue_prefixes,
@@ -230,6 +231,23 @@ def _check_search_tables(
         result.error("catalogue_prefixes", "differ from the registry and the export labels")
     if load_stop_words(connection) != STOP_WORDS:
         result.error("stop_words", "differ from the schema list")
+
+
+def check_installed(database: Path, ios: Path, result: CheckResult) -> None:
+    built = file_digest(database)
+    expected = expected_digest(ios)
+    if expected is None:
+        result.note("installed_catalogue_missing", f"no {ios / 'catalogue.sha256'}; run {FIX}")
+        return
+    if expected != built:
+        result.error(
+            "installed_catalogue_checksum", f"ios/catalogue.sha256 does not name the built database; run {FIX}"
+        )
+    installed = installed_database(ios)
+    if not installed.exists():
+        result.note("installed_catalogue_missing", f"no {installed}; run {FIX}")
+    elif file_digest(installed) != built:
+        result.error("installed_catalogue_copy", f"{installed} differs from the built database; run {FIX}")
 
 
 def run_search_checks(connection: sqlite3.Connection, checks: list[SearchCheck]) -> list[SearchOutcome]:

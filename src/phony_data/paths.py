@@ -75,6 +75,10 @@ class Paths:
         return self.config / "search_checks.toml"
 
     @property
+    def ios(self) -> Path:
+        return self.root / "ios"
+
+    @property
     def musicbrainz_series(self) -> Path:
         return self.config / "musicbrainz_series.toml"
 

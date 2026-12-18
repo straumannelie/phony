@@ -23,6 +23,8 @@ uv run phony-data fetch-names                               # Wikidata name vari
 uv run phony-data export                                    # app export into data/build/export/
 uv run phony-data check-export                              # export against its contract (errors fail, notes do not)
 uv run phony-data sqlite                                    # read-only SQLite catalogue for the iOS app into data/build/sqlite/
+uv run phony-data sqlite --install                          # same, then copy it into ios/Phony/Resources/ and write ios/catalogue.sha256
+ios/verify_catalogue.sh                                     # installed database against the versioned digest (run by the Xcode build)
 uv run phony-data check-sqlite                              # the database against the export, and the reference searches
 uv run phony-data request-stats --minutes 5                 # throttled share of MusicBrainz requests
 uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run phony-data check-export && uv run phony-data check-sqlite
@@ -30,7 +32,7 @@ uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run m
 
 To enrich one more composer:
 1. Add its Open Opus ID to `config/priority_composers.toml`.
-2. Run `size`, `fetch`, `classify`, `match`, `export` and `sqlite` again.
+2. Run `size`, `fetch`, `classify`, `match`, `export` and `sqlite --install` again, and commit the new `ios/catalogue.sha256`.
 
 The other composers' outputs and every identifier stay the same, and `tests/test_incremental.py` checks this. Human corrections go in `decisions/overrides.toml` (link, unlink, merge, unmerge, set a field with its source, record a key conflict), which the export applies last.
 
@@ -41,6 +43,7 @@ The other composers' outputs and every identifier stay the same, and `tests/test
 - `docs/history.md`: overview. `docs/data-pipeline.md`: sources, decisions, stages and the export contract (6.8). `docs/product.md`: the product and the iOS architecture.
 - `data/build/export/`: the generated export, ignored by git. It contains `manifest.json`, `composers.json`, `works/<composer_id>.json`, `search.json` and `redirects.json`.
 - `data/build/sqlite/phony_catalogue.sqlite`: the read-only catalogue the iOS app will bundle, generated from the export, ignored by git (`docs/data-pipeline.md` 6.10).
+- `ios/`: `catalogue.sha256` (the expected digest of the bundled database, versioned), `verify_catalogue.sh` (the check the Xcode build runs) and `Phony/Resources/phony_catalogue.sqlite` (the installed copy, ignored by git).
 
 ## Data sources and licences
 The code is under the MIT licence (`LICENSE`). The MIT licence covers the code only, not the data below, which keeps the licence of its source.

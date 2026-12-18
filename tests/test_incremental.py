@@ -138,4 +138,5 @@ def test_the_export_passes_its_contract_check_and_a_broken_one_fails(
         "musicbrainz_work_shared",
         "composer_counts",
         "manifest_counts",
+        "manifest_content_digest",
     }

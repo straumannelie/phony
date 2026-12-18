@@ -7,6 +7,7 @@ from typing import Any
 from phony_data.catalogue import CatalogueReference, Registry
 from phony_data.composers import ComposerIdentity, load_identities
 from phony_data.config import load_priority
+from phony_data.export.digest import content_digest
 from phony_data.export.duplicates import Redirect, duplicate_redirects
 from phony_data.export.enrich import load_series_systems, series_references, work_fields
 from phony_data.export.lifespan import death_year
@@ -242,6 +243,7 @@ def build_export(paths: Paths, registry: Registry) -> ExportResult:
                 "linked_works": sum(1 for w in own if w["musicbrainz_id"] and w["redirect_to"] is None),
                 "biography": _biography(source),
                 "wikidata_id": source.get("wikidata_id"),
+                "name_variants": names.get(source["id"]) or None,
                 "musicbrainz_artist_ids": list(source.get("musicbrainz_artist_ids") or []),
             }
         )
@@ -268,6 +270,7 @@ def build_export(paths: Paths, registry: Registry) -> ExportResult:
             "export_version": EXPORT_VERSION,
             "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
             "overrides_digest": digest_json(overrides.digest_source),
+            "content_digest": content_digest(directory),
             "counts": counts,
             "sources": SOURCES,
             "files": ["composers.json", "works/<composer_id>.json", "search.json", "redirects.json"],

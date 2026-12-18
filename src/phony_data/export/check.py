@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from phony_data.export.digest import content_digest
 from phony_data.export.duplicates import DUPLICATE_RULE
 from phony_data.text import fold
 
@@ -109,6 +110,13 @@ def _check_composers(composers: list[dict[str, Any]], result: CheckResult) -> No
         for name in ("birth_year", "nationality", "biography", "portrait", "wikidata_id"):
             if not c[name]:
                 result.note(f"composer_{name}_missing", f"{c['id']} {c['name']}")
+        variants = c["name_variants"]
+        if variants is not None and (
+            not variants
+            or len(variants) != len(set(variants))
+            or not all(isinstance(v, str) and v.strip() and "\n" not in v for v in variants)
+        ):
+            result.error("composer_name_variants", c["id"])
         if len(c["musicbrainz_artist_ids"]) != 1:
             result.note("composer_musicbrainz_artists", f"{c['id']} {c['name']} {len(c['musicbrainz_artist_ids'])}")
 
@@ -323,5 +331,8 @@ def check_export(directory: Path) -> CheckResult:
     _check_redirects(redirects, works, result)
     _check_links_unique(live, result)
     _check_search(_read(directory / "search.json"), live, result)
-    _check_counts(composers, works, redirects, _read(directory / "manifest.json"), result)
+    manifest = _read(directory / "manifest.json")
+    _check_counts(composers, works, redirects, manifest, result)
+    if manifest.get("content_digest") != content_digest(directory):
+        result.error("manifest_content_digest", "the export files differ from the manifest's content digest")
     return result

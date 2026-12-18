@@ -1,6 +1,6 @@
 # Phony — Data pipeline
 
-This document is the reference for the data milestone: sources, stages, data model, decisions and commands. Since 2026-12-16 the app is a native iOS app (`product.md`); the overview of the whole project is `history.md`. It replaces the handoff of 2026-12-12 (kept in git history, commit `eccbf0f`). Figures marked *measured* were computed on the real files; *estimate* marks projections.
+This document is the reference for the data milestone: sources, stages, data model, decisions and commands. Since 2026-12-16 the app is a native iOS app (`product.md`); the overview of the whole project is `history.md`. It replaces the handoff of 2026-12-12 (kept in git history, commit `29f1f20`). Figures marked *measured* were computed on the real files; *estimate* marks projections.
 
 ## 1. Mission and principles
 
@@ -164,7 +164,7 @@ Pilot result (785 entries, Mozart, Elgar, Khachaturian): 672 matched, 32 ambiguo
 
 ### 6.5 Pilot extension and precision measurement (steps 5 and 6)
 Decisions recorded as they were taken (Elie's rules of 2026-12-13):
-- **Freeze before new data.** Matcher 1.0 and classifier 1.1, with all rules and thresholds of 6.3 and 6.4, are frozen at git tag `matcher-frozen-pilot` (commit c287d4c) before Bach (87), Schubert (183) and Pärt (5) are downloaded. They are matched with the frozen code and measured before any change. Any later change is measured again on a sample that did not serve for tuning (the 49 other priority composers).
+- **Freeze before new data.** Matcher 1.0 and classifier 1.1, with all rules and thresholds of 6.3 and 6.4, are frozen at git tag `matcher-frozen-pilot` (commit 2e314b0) before Bach (87), Schubert (183) and Pärt (5) are downloaded. They are matched with the frozen code and measured before any change. Any later change is measured again on a sample that did not serve for tuning (the 49 other priority composers).
 - **Retrieval.** `phony-data size` (one `limit=1` request) then `phony-data fetch` (browse by artist, 100 per page, includes `aliases artist-rels work-rels`). Sizes: Pärt 345 works (4 pages), Schubert 2 852 (29), Bach 8 438 (85). MusicBrainz answered about one request in four with 503; the client's backoff absorbed them.
 - **What counts.** Precision is decided on Bach, Schubert and Pärt only (never used for tuning before measurement). Mozart, Elgar and Khachaturian served to build the rules; their figures are reported separately and are indicative only.
 - **Small tiers.** A tier with fewer than 150 matched entries on the three held-out composers is labelled in full; its bound is reported and the tier is marked "not certifiable before the validation on the 49".
@@ -337,7 +337,7 @@ Deferred to a V2: links beyond tier 1 for the 51 other priority composers, Strav
 Next: the SQLite catalogue step (6.10), then the iOS app (`docs/product.md`).
 
 ## 10. Specifications for the remaining steps
-Superseded by 5b on 2026-12-15. What was built is described in 6.1 to 6.9; the original specifications for steps 3 to 14 (classification, matching, precision protocol, retrieval, enrichment, duplicates, PostgreSQL, final report) remain in git history, for instance at commit a0506c0.
+Superseded by 5b on 2026-12-15. What was built is described in 6.1 to 6.9; the original specifications for steps 3 to 14 (classification, matching, precision protocol, retrieval, enrichment, duplicates, PostgreSQL, final report) remain in git history, for instance at commit ce0ad0e.
 
 ## 11. Gates
 Stop and ask Elie, in French and briefly, only here:

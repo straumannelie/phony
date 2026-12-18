@@ -41,4 +41,5 @@ uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run m
 - `docs/history.md`: five-minute overview of the project and its decisions.
 - `docs/data-pipeline.md`: sources, audit, decisions, stages, specifications, gates.
 - `docs/product.md`: product scope, iOS architecture and milestones.
+- `docs/data-report.md`: data figures, link checks, known limits and every pipeline command (the README stays short).
 - `config/`: priority composers and catalogue-system registry. `decisions/`: versioned human decisions.

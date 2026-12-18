@@ -22,22 +22,25 @@ uv run phony-data match                                     # Open Opus entries 
 uv run phony-data fetch-names                               # Wikidata name variants of the composers (5 requests, cached)
 uv run phony-data export                                    # app export into data/build/export/
 uv run phony-data check-export                              # export against its contract (errors fail, notes do not)
+uv run phony-data sqlite                                    # read-only SQLite catalogue for the iOS app into data/build/sqlite/
+uv run phony-data check-sqlite                              # the database against the export, and the reference searches
 uv run phony-data request-stats --minutes 5                 # throttled share of MusicBrainz requests
-uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run phony-data check-export
+uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run phony-data check-export && uv run phony-data check-sqlite
 ```
 
 To enrich one more composer:
 1. Add its Open Opus ID to `config/priority_composers.toml`.
-2. Run `size`, `fetch`, `classify`, `match` and `export` again.
+2. Run `size`, `fetch`, `classify`, `match`, `export` and `sqlite` again.
 
 The other composers' outputs and every identifier stay the same, and `tests/test_incremental.py` checks this. Human corrections go in `decisions/overrides.toml` (link, unlink, merge, unmerge, set a field with its source, record a key conflict), which the export applies last.
 
 ### Layout
 - `src/phony_data/`: the pipeline. `tests/`: tests on real extracts, using their real IDs.
-- `config/`: the priority composers, the catalogue-system registry, and the MusicBrainz series mapped to catalogue systems.
+- `config/`: the priority composers, the catalogue-system registry, the MusicBrainz series mapped to catalogue systems, and the reference searches of the SQLite catalogue.
 - `decisions/`: versioned human decisions (overrides, composer nationalities, precision labels).
 - `docs/history.md`: overview. `docs/data-pipeline.md`: sources, decisions, stages and the export contract (6.8). `docs/product.md`: the product and the iOS architecture.
 - `data/build/export/`: the generated export, ignored by git. It contains `manifest.json`, `composers.json`, `works/<composer_id>.json`, `search.json` and `redirects.json`.
+- `data/build/sqlite/phony_catalogue.sqlite`: the read-only catalogue the iOS app will bundle, generated from the export, ignored by git (`docs/data-pipeline.md` 6.10).
 
 ## Data sources and licences
 The code is under the MIT licence (`LICENSE`). The MIT licence covers the code only, not the data below, which keeps the licence of its source.
@@ -49,7 +52,7 @@ The code is under the MIT licence (`LICENSE`). The MIT licence covers the code o
 | [Wikipedia](https://www.wikipedia.org) | Composer biographies (export only, with their revision link and attribution) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Wikidata](https://www.wikidata.org) | Composer identifiers, dates, citizenships, name variants | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
-The source data and the generated export are not in this repository. It contains only small extracts used by the tests (`tests/fixtures/`: Open Opus and MusicBrainz records) and versioned human decisions (`decisions/`) that cite Open Opus and MusicBrainz IDs and titles, Wikidata descriptions and one adjective per Wikipedia biography.
+The source data and the generated export are not in this repository. It contains only small extracts used by the tests (`tests/fixtures/`: Open Opus and MusicBrainz records, and an extract of the export whose only Wikipedia text is Erik Satie's biography, with its revision link, attribution and CC BY-SA 4.0 licence) and versioned human decisions (`decisions/`) that cite Open Opus and MusicBrainz IDs and titles, Wikidata descriptions and one adjective per Wikipedia biography.
 
 ## V1 data report (2026-12-15)
 

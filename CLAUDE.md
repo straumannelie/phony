@@ -1,6 +1,6 @@
 # Phony
 
-Private classical-music discovery journal (Letterboxd-like) for Elie, as a native iOS app (SwiftUI, Swift 6, iOS 26; decided 2026-12-16). This repository holds the Python data pipeline that builds its catalogue, and will hold the app. The data milestone is done (`docs/history.md`). Next: the SQLite catalogue step (`docs/data-pipeline.md` 6.10), then the iOS app (`docs/product.md`), which starts only after Elie's go.
+Private classical-music discovery journal (Letterboxd-like) for Elie, as a native iOS app (SwiftUI, Swift 6, iOS 26; decided 2026-12-16). This repository holds the Python data pipeline that builds its catalogue, and will hold the app. The data milestone and the SQLite catalogue step are done (`docs/history.md`, `docs/data-pipeline.md` 6.10). Next: the iOS app (`docs/product.md`), which starts only after Elie's go.
 
 ## Non-negotiable rules
 - Talk to Elie in French. Code, docs, commit messages and application data in English.
@@ -13,7 +13,7 @@ Private classical-music discovery journal (Letterboxd-like) for Elie, as a nativ
 - Report honestly which checks ran and their results.
 
 ## Publication
-- The only remote is `origin`, the public repository github.com/straumannelie/phony. Push to it after each finished step, and only once tests, `check-export`, Ruff (lint and format) and mypy are green.
+- The only remote is `origin`, the public repository github.com/straumannelie/phony. Push to it after each finished step, and only once tests, `check-export`, `check-sqlite`, Ruff (lint and format) and mypy are green.
 - Any other publication stays forbidden: no other repository, no deployment, no cloud project, no sign-up, no TestFlight or App Store upload without Elie's explicit direction. Ask before installing system-level software.
 
 ## App direction (2026-12-16)
@@ -34,7 +34,7 @@ G2 before installing system software; G3 for musical judgement calls, batched; G
 ```sh
 uv sync
 uv run phony-data --help
-uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run phony-data check-export
+uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run phony-data check-export && uv run phony-data check-sqlite
 ```
 
 ## Pointers

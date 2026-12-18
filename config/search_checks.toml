@@ -1,0 +1,56 @@
+# Queries the bundled SQLite catalogue must answer with this first result (`phony-data check-sqlite`).
+# kind: work or composer. expect: the Open Opus ID of the first result. note: what it is, for the reader.
+
+[[search]]
+query = "k466"
+kind = "work"
+expect = "23310"
+note = "Mozart, Piano Concerto no. 20 in D minor, K.466; Scarlatti's Sonata K.466 (Kirkpatrick) comes second"
+
+[[search]]
+query = "bwv 1007"
+kind = "work"
+expect = "9231"
+note = "Bach, Cello Suite no. 1 in G major, BWV 1007"
+
+[[search]]
+query = "d960"
+kind = "work"
+expect = "21380"
+note = "Schubert, Piano Sonata no. 21 in B-flat major, D. 960"
+
+[[search]]
+query = "op 64 mendelssohn"
+kind = "work"
+expect = "16609"
+note = "Mendelssohn, Violin Concerto in E minor, op. 64"
+
+[[search]]
+query = "chaikovsky"
+kind = "composer"
+expect = "79"
+note = "Tchaikovsky, through the Wikidata alias 'Chaikovsky'"
+
+[[search]]
+query = "chostakovitch"
+kind = "composer"
+expect = "46"
+note = "Shostakovich, through the French Wikidata label"
+
+[[search]]
+query = "haendel"
+kind = "composer"
+expect = "67"
+note = "Handel, through the French Wikidata label"
+
+[[search]]
+query = "boléro"
+kind = "work"
+expect = "5044"
+note = "Ravel, Boléro (popular, so first among the six boleros)"
+
+[[search]]
+query = "gymnopédie"
+kind = "work"
+expect = "13085"
+note = "Satie, 3 Gymnopédies, found by prefix on the last word"

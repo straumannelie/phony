@@ -6,11 +6,13 @@ from pathlib import Path
 from typing import Any
 
 from phony_data import compare, normalize
+from phony_data.appdb.build import build_catalogue, catalogue_path
+from phony_data.appdb.check import check_catalogue, load_search_checks
 from phony_data.catalogue import Registry
 from phony_data.composers import load_identities
 from phony_data.config import load_priority
 from phony_data.export.build import build_export, export_directory
-from phony_data.export.check import check_export
+from phony_data.export.check import CheckResult, check_export
 from phony_data.jsonio import read_json, write_json
 from phony_data.musicbrainz import fetch, precision, traffic
 from phony_data.musicbrainz import report as musicbrainz_report
@@ -207,17 +209,38 @@ def _fetch(args: argparse.Namespace, paths: Paths) -> int:
     return 1 if failed else 0
 
 
-def _check_export(args: argparse.Namespace, paths: Paths) -> int:
-    directory = export_directory(paths)
-    result = check_export(directory)
+def _print_check(result: CheckResult, target: Path, show: int) -> int:
     for label, found in (("error", result.errors), ("note", result.notes)):
         for kind in sorted(found):
             print(f"{label} {kind}: {len(found[kind])}")
-            for detail in found[kind][: args.show if label == "error" else 0]:
+            for detail in found[kind][: show if label == "error" else 0]:
                 print(f"    {detail}")
     errors = sum(len(v) for v in result.errors.values())
-    print(f"{directory}: {errors} errors, {sum(len(v) for v in result.notes.values())} notes")
+    print(f"{target}: {errors} errors, {sum(len(v) for v in result.notes.values())} notes")
     return 1 if errors else 0
+
+
+def _check_export(args: argparse.Namespace, paths: Paths) -> int:
+    directory = export_directory(paths)
+    return _print_check(check_export(directory), directory, args.show)
+
+
+def _sqlite(args: argparse.Namespace, paths: Paths) -> int:
+    registry = Registry.load(paths.catalogue_registry)
+    result = build_catalogue(export_directory(paths), registry, catalogue_path(paths))
+    print(f"Wrote {result.path} ({result.size / 1_000_000:.1f} MB): {result.counts}")
+    return 0
+
+
+def _check_sqlite(args: argparse.Namespace, paths: Paths) -> int:
+    registry = Registry.load(paths.catalogue_registry)
+    database = catalogue_path(paths)
+    checks = load_search_checks(paths.search_checks)
+    result, outcomes = check_catalogue(export_directory(paths), database, registry, checks)
+    for outcome in outcomes:
+        status = "ok  " if outcome.passed else "FAIL"
+        print(f"{status} {outcome.check.kind:8} {outcome.check.query!r} -> {outcome.results}  ({outcome.check.note})")
+    return _print_check(result, database, args.show)
 
 
 def _fetch_names(args: argparse.Namespace, paths: Paths) -> int:
@@ -298,6 +321,13 @@ def build_parser() -> argparse.ArgumentParser:
     command = commands.add_parser("check-export", help="Check the export against its contract; fails on any error")
     command.add_argument("--show", type=int, default=5, help="Examples shown per kind of error")
     command.set_defaults(handler=_check_export)
+    command = commands.add_parser("sqlite", help="Build the read-only SQLite catalogue for the iOS app from the export")
+    command.set_defaults(handler=_sqlite)
+    command = commands.add_parser(
+        "check-sqlite", help="Check the SQLite catalogue against the export and run the search checks"
+    )
+    command.add_argument("--show", type=int, default=5, help="Examples shown per kind of error")
+    command.set_defaults(handler=_check_sqlite)
     command = commands.add_parser("compare-normalization", help="Compare normalization v1 and v2")
     command.set_defaults(handler=_compare_normalization)
     return parser

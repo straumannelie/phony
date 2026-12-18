@@ -1,0 +1,1923 @@
+{
+ "source": "Extract of the phony_export_1 export of 2026-12-18 (real IDs); biographies kept for Satie (104) only",
+ "manifest": {
+  "export_version": "phony_export_1",
+  "overrides_digest": "8589d0131ed50bd0979f824cd47080f64244093261f51958df9a7a6ad06c6eb6",
+  "counts": {
+   "composers": 220,
+   "entries": 25195,
+   "works": 25150,
+   "redirects": 45,
+   "linked": 7230,
+   "unlinked_with_candidates": 2033
+  },
+  "sources": {
+   "openopus": "Open Opus catalogue (composers, works, genres, portraits)",
+   "openopus_text_rule_v2": "Phony rules applied to Open Opus titles",
+   "ensemble_convention": "Instruments implied by a named ensemble (string quartet, piano trio...)",
+   "musicbrainz": "MusicBrainz works, CC0",
+   "wikipedia": "Composer biographies, CC BY-SA 4.0, with revision link and attribution",
+   "wikidata": "Composer identifiers, CC0"
+  },
+  "files": [
+   "composers.json",
+   "works/<composer_id>.json",
+   "search.json",
+   "redirects.json"
+  ]
+ },
+ "composers": [
+  {
+   "id": "4",
+   "name": "Stenhammar",
+   "complete_name": "Wilhelm Stenhammar",
+   "birth_year": 1871,
+   "death_year": 1927,
+   "epoch": "Late Romantic",
+   "nationality": "Swedish",
+   "portrait": "https://assets.openopus.org/portraits/75515334-1568084950.jpg",
+   "priority": false,
+   "entries": 95,
+   "works": 94,
+   "linked_works": 0,
+   "biography": null,
+   "wikidata_id": "Q435688",
+   "name_variants": [
+    "Wilhelm Stenhammar",
+    "Carl Wilhelm Eugen Stenhammar",
+    "Stenhammar",
+    "vilgelm stenkhammar",
+    "stenkhammar, vilgelm",
+    "stenkhammar vilgelm"
+   ],
+   "musicbrainz_artist_ids": [
+    "46b1d2da-98a4-4ee2-9f21-17a9ca202cd1"
+   ]
+  },
+  {
+   "id": "46",
+   "name": "Shostakovich",
+   "complete_name": "Dmitri Shostakovich",
+   "birth_year": 1906,
+   "death_year": 1975,
+   "epoch": "20th Century",
+   "nationality": "Russian",
+   "portrait": "https://assets.openopus.org/portraits/61000880-1568084947.jpg",
+   "priority": true,
+   "entries": 164,
+   "works": 163,
+   "linked_works": 111,
+   "biography": null,
+   "wikidata_id": "Q80135",
+   "name_variants": [
+    "Dmitri Shostakovich",
+    "Dmitri Dmitrievitch Chostakovitch",
+    "Dmitriii Dmitrievich Shostakovich",
+    "Dmitri Dmitriyevich Shostakovich",
+    "Dimitri Shostakovich",
+    "Dmitrij Šostakovič",
+    "Shostakovich",
+    "Shosty",
+    "Dmitrii Dmitrievich Shostakovich",
+    "Dmitri Chostakovitch",
+    "Dimitri Chostakovitch",
+    "Shostakovitch",
+    "Chostakovitch",
+    "Dmitri Dmitrijewitsch Schostakowitsch",
+    "Dimitrij Dimitrijewitsch Schostakowitsch",
+    "Dmitri Dmitrievich Shostakovich",
+    "Schostakowitsch",
+    "Dimitrij Schostakowitsch",
+    "Schostakovich",
+    "Dimitri Schostakowitsch",
+    "Dmitri Shostakovitch",
+    "Dmitrij Shostakovich",
+    "Dmitri Schostakowitsch",
+    "Dmitrij Schostakowitsch",
+    "Chostakovich",
+    "Dmitry Shostakovich",
+    "Sostakovic",
+    "Dimitri Shostakovic",
+    "Dmitri Šostakovič",
+    "Shostokavich",
+    "Dmitrij Dmitrievič Šostakovič",
+    "Shosti",
+    "Dmitry Dmitrievich Shostakovich",
+    "Dimitri Dimitrievich Shostakovich",
+    "Dmitri Schostakovich",
+    "Dmitrij Dmitrievic Šostakovic",
+    "Dmitriĭ Dmitrievich Shostakovich",
+    "Sjostakovich",
+    "dmitry shostakovich",
+    "shostakovich",
+    "shostakovich, dmitry dmitriyevich",
+    "shostakovich d.",
+    "shostakovich d. d.",
+    "shostakovich dmitry dmitriyevich",
+    "shostakovich dmitry",
+    "d. shostakovich",
+    "shostakovich, dmitry"
+   ],
+   "musicbrainz_artist_ids": [
+    "519dd32e-8f30-4380-8826-7aa99169e1bb"
+   ]
+  },
+  {
+   "id": "57",
+   "name": "Ravel",
+   "complete_name": "Maurice Ravel",
+   "birth_year": 1875,
+   "death_year": 1937,
+   "epoch": "Late Romantic",
+   "nationality": "French",
+   "portrait": "https://assets.openopus.org/portraits/74628863-1568084938.jpg",
+   "priority": true,
+   "entries": 78,
+   "works": 77,
+   "linked_works": 60,
+   "biography": null,
+   "wikidata_id": "Q1178",
+   "name_variants": [
+    "Maurice Ravel",
+    "Maurice Joseph Ravel",
+    "moris ravel",
+    "ravel, moris"
+   ],
+   "musicbrainz_artist_ids": [
+    "6fdd3b3e-1ea6-4da9-8d6f-8f8de01c133a"
+   ]
+  },
+  {
+   "id": "67",
+   "name": "Handel",
+   "complete_name": "George Frideric Handel",
+   "birth_year": 1685,
+   "death_year": 1759,
+   "epoch": "Baroque",
+   "nationality": "German",
+   "portrait": "https://assets.openopus.org/portraits/59133744-1568084908.jpg",
+   "priority": true,
+   "entries": 360,
+   "works": 358,
+   "linked_works": 273,
+   "biography": null,
+   "wikidata_id": "Q7302",
+   "name_variants": [
+    "George Frideric Handel",
+    "George Frideric",
+    "G. F. Händel",
+    "George Frederick Handel",
+    "G. F. Handel",
+    "Handel",
+    "Händel",
+    "Georg Friedrich Haendel",
+    "Haendel",
+    "Georg Friedrich Händel",
+    "georg fridrikh gendel",
+    "gendel, georg fridrikh"
+   ],
+   "musicbrainz_artist_ids": [
+    "27870d47-bb98-42d1-bf2b-c7e972e6befc"
+   ]
+  },
+  {
+   "id": "76",
+   "name": "Granados",
+   "complete_name": "Enrique Granados",
+   "birth_year": 1867,
+   "death_year": 1916,
+   "epoch": "Late Romantic",
+   "nationality": "Spanish",
+   "portrait": "https://assets.openopus.org/portraits/46514289-1568084907.jpg",
+   "priority": false,
+   "entries": 94,
+   "works": 94,
+   "linked_works": 0,
+   "biography": null,
+   "wikidata_id": "Q294225",
+   "name_variants": [
+    "Enrique Granados",
+    "Enrique Granados Campiña",
+    "Pantaleón Enrique Joaquín Granados Campiña",
+    "Enrique Granados y Campiña",
+    "Enric Granados i Campiña",
+    "Enrique Granados y Campina",
+    "Enric Granados",
+    "enrike granados",
+    "granados",
+    "granados, enrike",
+    "granados enrike"
+   ],
+   "musicbrainz_artist_ids": [
+    "e378c6b3-7d74-48b5-ab04-9aac0df7562c"
+   ]
+  },
+  {
+   "id": "77",
+   "name": "Mahler",
+   "complete_name": "Gustav Mahler",
+   "birth_year": 1860,
+   "death_year": 1911,
+   "epoch": "Late Romantic",
+   "nationality": "Austrian",
+   "portrait": "https://assets.openopus.org/portraits/22233485-1568084921.jpg",
+   "priority": true,
+   "entries": 24,
+   "works": 24,
+   "linked_works": 19,
+   "biography": null,
+   "wikidata_id": "Q7304",
+   "name_variants": [
+    "Gustav Mahler",
+    "Gustave Mahler",
+    "gustav maler",
+    "maler, gustav"
+   ],
+   "musicbrainz_artist_ids": [
+    "8d610e51-64b4-4654-b8df-064b0fb7a9d9"
+   ]
+  },
+  {
+   "id": "79",
+   "name": "Tchaikovsky",
+   "complete_name": "Pyotr Ilyich Tchaikovsky",
+   "birth_year": 1840,
+   "death_year": 1893,
+   "epoch": "Romantic",
+   "nationality": "Russian",
+   "portrait": "https://assets.openopus.org/portraits/32941433-1568084956.jpg",
+   "priority": true,
+   "entries": 150,
+   "works": 150,
+   "linked_works": 82,
+   "biography": null,
+   "wikidata_id": "Q7315",
+   "name_variants": [
+    "Pyotr Ilyich Tchaikovsky",
+    "Chajkovskij",
+    "Piotr Ilyitch Tchaikovsky",
+    "Tschaikowsky",
+    "Pyotr Il'ich Chaikovskiy",
+    "Chaikovsky",
+    "Tschaikowski",
+    "Pyotr Tchaikovsky",
+    "Pyotr Il'yich Tchaikovsky",
+    "Peter Tchaikovsky",
+    "Peter Ilich Tchaikovsky",
+    "Piotr Ilitch Tchaïkovski",
+    "Piotr Tchaïkovsky",
+    "Piotr Ilitch Tchaïkovsky",
+    "Piotr Tchaïkovski",
+    "Pjotr Iljitsch Tschaikowski",
+    "Pëtr Ilʹič Čajkovskij",
+    "Pjotr Tschaikowski",
+    "Peter Tschaikowsky",
+    "Peter Tschaikowski",
+    "Pëtr Il'ič Čajkovskij",
+    "Petr Cajkovskij",
+    "pyotr ilyich chaykovsky",
+    "chaykovsky",
+    "chaykovsky pyotr ilyich",
+    "pyotr chaykovsky",
+    "petr ilyich chaykovsky",
+    "chaykovsky p. i.",
+    "chaykovsky, petr ilyich",
+    "chaykovsky, pyotr ilyich"
+   ],
+   "musicbrainz_artist_ids": [
+    "9ddd7abc-9e1b-471d-8031-583bc6bc8be9"
+   ]
+  },
+  {
+   "id": "87",
+   "name": "Bach",
+   "complete_name": "Johann Sebastian Bach",
+   "birth_year": 1685,
+   "death_year": 1750,
+   "epoch": "Baroque",
+   "nationality": "German",
+   "portrait": "https://assets.openopus.org/portraits/12091447-1568084857.jpg",
+   "priority": true,
+   "entries": 981,
+   "works": 979,
+   "linked_works": 797,
+   "biography": null,
+   "wikidata_id": "Q1339",
+   "name_variants": [
+    "Johann Sebastian Bach",
+    "J S Bach",
+    "Jean-Sébastien Bach",
+    "J.S.Bach",
+    "Giovanni Sebastiano Bach",
+    "iogann sebastyan bakh",
+    "bakh, iogann sebastyan",
+    "bakh iogann sebastyan",
+    "iogann sebastian bakh",
+    "i. s. bakh",
+    "iogann bakh",
+    "i.s. bakh"
+   ],
+   "musicbrainz_artist_ids": [
+    "24f1766e-9635-4d58-a4d4-9413f9f98a4c"
+   ]
+  },
+  {
+   "id": "97",
+   "name": "Scarlatti",
+   "complete_name": "Domenico Scarlatti",
+   "birth_year": 1685,
+   "death_year": 1757,
+   "epoch": "Baroque",
+   "nationality": "Italian",
+   "portrait": "https://assets.openopus.org/portraits/19391876-1568084943.jpg",
+   "priority": true,
+   "entries": 588,
+   "works": 588,
+   "linked_works": 535,
+   "biography": null,
+   "wikidata_id": "Q167837",
+   "name_variants": [
+    "Domenico Scarlatti",
+    "Scarlatti",
+    "D. Scarlatti",
+    "domeniko skarlatti",
+    "dzhuzeppe skarlatti",
+    "skarlatti dzhuzeppe domeniko",
+    "skarlatti d.",
+    "skarlatti domeniko",
+    "skarlatti, dzhuzeppe",
+    "dominiko skarlatti",
+    "skarlatti, dzhuzeppe domeniko",
+    "dzhuzeppe domeniko skarlatti"
+   ],
+   "musicbrainz_artist_ids": [
+    "95c7a1d1-5cfd-41d5-99f9-0611262de8e1"
+   ]
+  },
+  {
+   "id": "104",
+   "name": "Satie",
+   "complete_name": "Erik Satie",
+   "birth_year": 1866,
+   "death_year": 1925,
+   "epoch": "Late Romantic",
+   "nationality": "French",
+   "portrait": "https://assets.openopus.org/portraits/93130583-1568084942.jpg",
+   "priority": true,
+   "entries": 98,
+   "works": 98,
+   "linked_works": 3,
+   "biography": {
+    "text": "Eric Alfred Leslie Satie (17 May 1866 – 1 July 1925), better known as Erik Satie, was a French composer and pianist. The son of a French father and a British mother, he studied at the Paris Conservatoire but was undistinguished and did not obtain a diploma. In the 1880s he worked as a pianist in café-cabarets in Montmartre, Paris, and began composing works, mostly for solo piano, such as his Gymnopédies and Gnossiennes.",
+    "source_url": "https://en.wikipedia.org/wiki/Erik_Satie",
+    "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1384077329",
+    "attribution": "Wikipedia contributors",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modified": false
+   },
+   "wikidata_id": "Q187192",
+   "name_variants": [
+    "Erik Satie",
+    "Eric Satie",
+    "Erik Alfred Leslie Satie",
+    "Éric Alfred Leslie Satie",
+    "Eric Alfred Leslie Satie",
+    "Éric Satie",
+    "Ė. Sati",
+    "Ėrik Sati",
+    "Alfred Erik Leslie Satie",
+    "Érik Satie",
+    "Satie",
+    "Alfred Eric Leslie Satie",
+    "Alfred Éric Leslie Satie",
+    "erik sati",
+    "sati e.",
+    "erik alfred lesli sati",
+    "sati erik",
+    "sati, erik",
+    "sati erik alfred lesli"
+   ],
+   "musicbrainz_artist_ids": [
+    "e1d521ea-5b97-4981-987c-ba988b2a87d7"
+   ]
+  },
+  {
+   "id": "147",
+   "name": "Mendelssohn",
+   "complete_name": "Felix Mendelssohn",
+   "birth_year": 1809,
+   "death_year": 1847,
+   "epoch": "Romantic",
+   "nationality": "German",
+   "portrait": "https://assets.openopus.org/portraits/77325243-1568084923.jpg",
+   "priority": true,
+   "entries": 267,
+   "works": 267,
+   "linked_works": 114,
+   "biography": null,
+   "wikidata_id": "Q46096",
+   "name_variants": [
+    "Felix Mendelssohn",
+    "Mendelssohn-Bartholdy",
+    "Mendelssohn",
+    "Jakob Ludwig Felix Mendelssohn Bartholdy",
+    "Felix Mendelssohn Bartholdy",
+    "Felix Mendelssohn-Bartholdy",
+    "Félix Mendelssohn Bartholdy",
+    "Mendelssohn Bartholdy",
+    "Bartholdy",
+    "Mendelssohn-Bartholdy, Felix",
+    "Félix Mendelssohn",
+    "Felix Mendelsohn Bartholdy",
+    "Felix Mendelssohn Bartoldy",
+    "feliks mendelson",
+    "mendelson bartoldi, feliks",
+    "mendelson f.",
+    "yakob lyudvig feliks mendelson-bartoldi",
+    "feliks mendelson-bartoldi",
+    "mendelson-bartoldi",
+    "mendelson-bartoldi, feliks",
+    "mendelson feliks",
+    "mendelson bartoldi"
+   ],
+   "musicbrainz_artist_ids": [
+    "0e85eb79-1c05-44ba-827c-7b259a3d941a"
+   ]
+  },
+  {
+   "id": "183",
+   "name": "Schubert",
+   "complete_name": "Franz Schubert",
+   "birth_year": 1797,
+   "death_year": 1828,
+   "epoch": "Early Romantic",
+   "nationality": "Austrian",
+   "portrait": "https://assets.openopus.org/portraits/91122704-1568084944.jpg",
+   "priority": true,
+   "entries": 862,
+   "works": 862,
+   "linked_works": 796,
+   "biography": null,
+   "wikidata_id": "Q7312",
+   "name_variants": [
+    "Franz Schubert",
+    "Schubert",
+    "Franz Seraphicus Peter Schubert",
+    "frants shubert",
+    "shubert, frants peter",
+    "frants peter shubert"
+   ],
+   "musicbrainz_artist_ids": [
+    "f91e3a88-24ee-4563-8963-fab73d2765ed"
+   ]
+  },
+  {
+   "id": "196",
+   "name": "Mozart",
+   "complete_name": "Wolfgang Amadeus Mozart",
+   "birth_year": 1756,
+   "death_year": 1791,
+   "epoch": "Classical",
+   "nationality": "Austrian",
+   "portrait": "https://assets.openopus.org/portraits/21459195-1568084925.jpg",
+   "priority": true,
+   "entries": 557,
+   "works": 556,
+   "linked_works": 493,
+   "biography": null,
+   "wikidata_id": "Q254",
+   "name_variants": [
+    "Wolfgang Amadeus Mozart",
+    "Wolfgang Amadè Mozart",
+    "Apollo Mozzart",
+    "Wolfgango Amadeo Mozart",
+    "Johann Chrysostomos Wolfgang Gottlieb Mozart",
+    "Volphnkank Amedaios Motsart",
+    "Joannes Chrysostomus Wolfgangus Amadeus Mozart",
+    "Mozhate",
+    "V. A. Mocartas",
+    "Wolfgang Amadeus Chrysostom Mozart",
+    "Wolfgang Amadé Mozart",
+    "volfgang amadey motsart",
+    "volfgang motsart",
+    "motsart, volfgang amadey",
+    "amadey motsart"
+   ],
+   "musicbrainz_artist_ids": [
+    "b972f589-fb0e-474e-b64a-803b0364fa75"
+   ]
+  }
+ ],
+ "works": {
+  "87": [
+   {
+    "id": "9231",
+    "composer_id": "87",
+    "title": "Cello Suite no. 1 in G major, BWV.1007",
+    "subtitle": null,
+    "genre": "Chamber",
+    "popular": true,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Suite",
+    "key": {
+     "tonic": "G",
+     "mode": "major"
+    },
+    "instruments": [
+     {
+      "name": "Cello",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "bwv",
+      "label": "BWV",
+      "number": "1007",
+      "sub_number": null,
+      "alternates": [],
+      "display": "BWV.1007",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": null,
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Prélude",
+      "kind": "movement",
+      "musicbrainz_id": "b80b189d-f15e-39fe-b965-a9ba030383d0"
+     },
+     {
+      "position": 2,
+      "title": "II. Allemande",
+      "kind": "movement",
+      "musicbrainz_id": "2ee90305-5bc3-3065-afd7-f60bb25d40ca"
+     },
+     {
+      "position": 3,
+      "title": "III. Courante",
+      "kind": "movement",
+      "musicbrainz_id": "9c24a37d-de0d-3b5a-aeed-8ea4995ce12f"
+     },
+     {
+      "position": 4,
+      "title": "IV. Sarabande",
+      "kind": "movement",
+      "musicbrainz_id": "c1f362aa-1652-3913-8731-e8c3e912e520"
+     },
+     {
+      "position": 5,
+      "title": "V. Menuet I & II",
+      "kind": "movement",
+      "musicbrainz_id": "0b00cd25-2373-36df-8ad7-9fa805a266e3"
+     },
+     {
+      "position": 6,
+      "title": "VI. Gigue",
+      "kind": "movement",
+      "musicbrainz_id": "1b5d4b9d-3c12-35a5-b27b-d3a31a202c9c"
+     }
+    ],
+    "alternative_titles": [
+     "Suite für Violoncello solo no. 1 G-Dur, BWV 1007",
+     "Cello Suite No.1 in G major"
+    ],
+    "musicbrainz_id": "55b871c7-5174-422b-9987-01b96e292fbd",
+    "musicbrainz_type": "Suite",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Cello_Suite_No.1_in_G_major,_BWV_1007_(Bach,_Johann_Sebastian)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q12714023"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   }
+  ],
+  "97": [
+   {
+    "id": "11113",
+    "composer_id": "97",
+    "title": "Sonata in F minor, K.466, L.118",
+    "subtitle": null,
+    "genre": "Keyboard",
+    "popular": false,
+    "recommended": false,
+    "redirect_to": null,
+    "form": "Sonata",
+    "key": {
+     "tonic": "F",
+     "mode": "minor"
+    },
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "kirkpatrick",
+      "label": "K.",
+      "number": "466",
+      "sub_number": null,
+      "alternates": [],
+      "display": "K.466",
+      "source": "openopus_text_rule_v2"
+     },
+     {
+      "system": "longo",
+      "label": "L.",
+      "number": "118",
+      "sub_number": null,
+      "alternates": [],
+      "display": "L.118",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": null,
+    "movements": null,
+    "alternative_titles": [
+     "Sonata in F minor, K 466, L 118: Andante moderato",
+     "Cembalosonaten: Sonate in f-Moll, L 118",
+     "Klaviersonate f-moll, L. 118 (K. 466): Andante moderato",
+     "Sonata in F minor, K 466 (L118)"
+    ],
+    "musicbrainz_id": "afc3fc5f-b245-312e-8a5f-5f38d51a6c59",
+    "musicbrainz_type": "Sonata",
+    "links": null,
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   }
+  ],
+  "196": [
+   {
+    "id": "23629",
+    "composer_id": "196",
+    "title": "Clarinet Concerto in A major, K.622",
+    "subtitle": null,
+    "genre": "Orchestral",
+    "popular": false,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Concerto",
+    "key": {
+     "tonic": "A",
+     "mode": "major"
+    },
+    "instruments": [
+     {
+      "name": "Clarinet",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "solo_instruments": [
+     "Clarinet"
+    ],
+    "catalogue_references": [
+     {
+      "system": "kochel",
+      "label": "K.",
+      "number": "622",
+      "sub_number": null,
+      "alternates": [],
+      "display": "K.622",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": null,
+     "end": "1791-10-16"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Allegro",
+      "kind": "movement",
+      "musicbrainz_id": "38a76fcb-266a-3194-abcc-d0ac0232f91d"
+     },
+     {
+      "position": 2,
+      "title": "II. Adagio",
+      "kind": "movement",
+      "musicbrainz_id": "de68a3b9-dc71-31d4-8530-0490d5b45907"
+     },
+     {
+      "position": 3,
+      "title": "III. Rondo. Allegro",
+      "kind": "movement",
+      "musicbrainz_id": "1a8fa962-e4d6-36b1-9832-e66bf707deb3"
+     }
+    ],
+    "alternative_titles": [
+     "Concerto for Clarinet in A major, K. 622",
+     "Clarinet Concerto in A major, K. 622 (English Chamber Orchestra)",
+     "Clarinet Concerto in A major, K. 622 (Mostly Mozart Orchestra)",
+     "Clarinet Concerto in A major, K. 622 (excerpt)",
+     "Clarinet Concerto, K. 622",
+     "Concerto for Clarinet and Orchestra in A major, K. 622",
+     "Klarinettenkonzert A-Dur, KV 622",
+     "Konzert für Klarinette und Orchester A-Dur, KV 622",
+     "クラリネット協奏曲"
+    ],
+    "musicbrainz_id": "d180cb96-0471-4626-bf85-d8083df7272e",
+    "musicbrainz_type": "Concerto",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Clarinet_Concerto_in_A_major,_K.622_(Mozart,_Wolfgang_Amadeus)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q1056501"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "solo_instruments": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   },
+   {
+    "id": "23310",
+    "composer_id": "196",
+    "title": "Piano Concerto no. 20 in D minor, K.466",
+    "subtitle": null,
+    "genre": "Orchestral",
+    "popular": true,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Concerto",
+    "key": {
+     "tonic": "D",
+     "mode": "minor"
+    },
+    "instruments": [
+     {
+      "name": "Piano",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "solo_instruments": [
+     "Piano"
+    ],
+    "catalogue_references": [
+     {
+      "system": "kochel",
+      "label": "K.",
+      "number": "466",
+      "sub_number": null,
+      "alternates": [],
+      "display": "K.466",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": "1785",
+     "end": "1785"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Allegro",
+      "kind": "movement",
+      "musicbrainz_id": "4e8527ba-caa3-3162-9f52-8028570d5f28"
+     },
+     {
+      "position": 2,
+      "title": "II. Romanze",
+      "kind": "movement",
+      "musicbrainz_id": "62f79f13-47d6-3715-aa73-aae931662b9c"
+     },
+     {
+      "position": 3,
+      "title": "III. Rondo. Allegro assai",
+      "kind": "movement",
+      "musicbrainz_id": "1160cb77-3297-332c-8eb9-74b78b616eb2"
+     }
+    ],
+    "alternative_titles": [
+     "Concerto for Piano no. 20 in D minor, K. 466",
+     "ピアノ協奏曲第20番"
+    ],
+    "musicbrainz_id": "63ec17bb-39b9-344c-a006-3c30863c25a7",
+    "musicbrainz_type": "Concerto",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Piano_Concerto_No.20_in_D_minor,_K.466_(Mozart,_Wolfgang_Amadeus)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q210991"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "solo_instruments": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   }
+  ],
+  "183": [
+   {
+    "id": "21380",
+    "composer_id": "183",
+    "title": "Piano Sonata no. 21 in B flat major, D.960",
+    "subtitle": null,
+    "genre": "Keyboard",
+    "popular": false,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Sonata",
+    "key": {
+     "tonic": "B-flat",
+     "mode": "major"
+    },
+    "instruments": [
+     {
+      "name": "Piano",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "deutsch",
+      "label": "D.",
+      "number": "960",
+      "sub_number": null,
+      "alternates": [],
+      "display": "D.960",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": "1828-09",
+     "end": "1828-09"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Molto moderato",
+      "kind": "movement",
+      "musicbrainz_id": "a3f1c983-1e58-33cc-a667-21a36dd33f93"
+     },
+     {
+      "position": 2,
+      "title": "II. Andante sostenuto",
+      "kind": "movement",
+      "musicbrainz_id": "13172930-8fee-3d7c-9064-438e2bcf8e87"
+     },
+     {
+      "position": 3,
+      "title": "III. Scherzo. Allegro vivace con delicatezza",
+      "kind": "movement",
+      "musicbrainz_id": "2cccdd4b-69b4-38e0-be0d-7af50b984d74"
+     },
+     {
+      "position": 4,
+      "title": "IV. Allegro ma non troppo",
+      "kind": "movement",
+      "musicbrainz_id": "20d79a72-c652-3126-b22d-8281a6b1a0fb"
+     }
+    ],
+    "alternative_titles": [
+     "Sonata for Piano no. 21 in B-flat major, D. 960",
+     "Sonate pour piano nº 21 en si bémol majeur, D. 960"
+    ],
+    "musicbrainz_id": "9b2804ae-3991-4ad0-bbee-98d235c8a185",
+    "musicbrainz_type": "Sonata",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Piano_Sonata_No.21,_D.960_(Schubert,_Franz)"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   },
+   {
+    "id": "21449",
+    "composer_id": "183",
+    "title": "Marche militaire no. 1 in D flat major",
+    "subtitle": null,
+    "genre": "Keyboard",
+    "popular": true,
+    "recommended": false,
+    "redirect_to": null,
+    "form": null,
+    "key": {
+     "tonic": "D-flat",
+     "mode": "major"
+    },
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": null,
+    "composition": null,
+    "movements": null,
+    "alternative_titles": [
+     "Marche militaire, op. 51, D. 733 no. 1 in D major",
+     "3 Militärmärsche, op. 51 D. 733: Nr.1 D-Dur",
+     "Militär - Marsch Nr. 1",
+     "Militärmarsch"
+    ],
+    "musicbrainz_id": "183d925e-2e1d-3ca1-8d68-80951e0c19c9",
+    "musicbrainz_type": null,
+    "links": null,
+    "conflicts": [
+     {
+      "field": "key",
+      "values": [
+       {
+        "value": {
+         "tonic": "D-flat",
+         "mode": "major"
+        },
+        "source": "openopus_text_rule_v2"
+       },
+       {
+        "value": {
+         "tonic": "D",
+         "mode": "major"
+        },
+        "source": "override:MusicBrainz title 'Marche militaire, op. 51, D. 733 no. 1 in D major' (183d925e), against D-flat major in the Open Opus title (Elie, 2026-12-16)"
+       }
+      ]
+     }
+    ],
+    "link_basis": "manual_review",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "key": "openopus_text_rule_v2",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "musicbrainz_id": "override:MusicBrainz 'Marche militaire, op. 51, D. 733 no. 1 in D major', part of '3 Marches militaires, op. 51, D. 733' (Elie, 2026-12-16)"
+    }
+   }
+  ],
+  "76": [
+   {
+    "id": "7230",
+    "composer_id": "76",
+    "title": "Bolero: Andante, for piano",
+    "subtitle": null,
+    "genre": "Keyboard",
+    "popular": false,
+    "recommended": false,
+    "redirect_to": null,
+    "form": null,
+    "key": null,
+    "instruments": [
+     {
+      "name": "Piano",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "solo_instruments": null,
+    "catalogue_references": null,
+    "composition": null,
+    "movements": null,
+    "alternative_titles": null,
+    "musicbrainz_id": null,
+    "musicbrainz_type": null,
+    "links": null,
+    "conflicts": null,
+    "link_basis": null,
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus"
+    }
+   }
+  ],
+  "77": [
+   {
+    "id": "7272",
+    "composer_id": "77",
+    "title": "Symphony no. 10 in F sharp major",
+    "subtitle": null,
+    "genre": "Orchestral",
+    "popular": false,
+    "recommended": false,
+    "redirect_to": null,
+    "form": "Symphony",
+    "key": {
+     "tonic": "F-sharp",
+     "mode": "major"
+    },
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": null,
+    "composition": {
+     "begin": "1910",
+     "end": "1910"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Adagio",
+      "kind": "movement",
+      "musicbrainz_id": "47c120e1-f007-4097-9627-a60c01290645"
+     },
+     {
+      "position": 2,
+      "title": "III. Purgatorio",
+      "kind": "movement",
+      "musicbrainz_id": "740afd72-746d-429e-a5d2-1f7c9fc68bf6"
+     }
+    ],
+    "alternative_titles": null,
+    "musicbrainz_id": "ce9ab8fa-3d7b-409a-bd1b-22f49fd0688a",
+    "musicbrainz_type": "Symphony",
+    "links": null,
+    "conflicts": null,
+    "link_basis": "manual_review",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "override:MusicBrainz 'Symphony no. 10 in F-sharp major' (catch-all for unknown versions), the generic entity; eff9bd21 is the original incomplete version and the completions are other versions (Elie, 2026-12-16)"
+    }
+   }
+  ],
+  "57": [
+   {
+    "id": "5044",
+    "composer_id": "57",
+    "title": "Boléro",
+    "subtitle": "Ballet",
+    "genre": "Stage",
+    "popular": true,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Ballet",
+    "key": {
+     "tonic": "C",
+     "mode": "major"
+    },
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": null,
+    "composition": {
+     "begin": "1928",
+     "end": "1928"
+    },
+    "movements": null,
+    "alternative_titles": [
+     "Bolero - Maurice Ravel",
+     "Bolero for Orchestra",
+     "Boléro, Ballet for Orchestra (or Piano)",
+     "Boléro, M. 81",
+     "Boléro, Op. 81",
+     "Boléro, ballet for orchestra",
+     "Boléro, poème choréographique",
+     "Boléro: Tempo di Boléro, moderato assai",
+     "ボレロ"
+    ],
+    "musicbrainz_id": "487527b9-a525-33f4-b948-ea41b9a2672f",
+    "musicbrainz_type": "Ballet",
+    "links": {
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q327331"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "manual_review",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "musicbrainz_key_attribute",
+     "composition": "musicbrainz_composer_relation_dates",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "subtitle": "openopus",
+     "musicbrainz_id": "override:Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Boléro'; the ballet (C major, all arrangements hang from it); the other 'Boléro' is an empty stub typed Opera"
+    }
+   }
+  ],
+  "104": [
+   {
+    "id": "13085",
+    "composer_id": "104",
+    "title": "3 Gymnopédies",
+    "subtitle": null,
+    "genre": "Keyboard",
+    "popular": true,
+    "recommended": true,
+    "redirect_to": null,
+    "form": null,
+    "key": null,
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": null,
+    "composition": {
+     "begin": "1888-04-02",
+     "end": "1888-04-02"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "Première Gymnopédie : Lent et douloureux",
+      "kind": null,
+      "musicbrainz_id": "c62b3c0e-fa80-3755-a675-ffd555cbd546"
+     },
+     {
+      "position": 2,
+      "title": "Deuxième Gymnopédie : Lent et triste",
+      "kind": null,
+      "musicbrainz_id": "35f87863-b20a-3189-bd13-5b31de99dff9"
+     },
+     {
+      "position": 3,
+      "title": "Troisième Gymnopédie : Lent et grave",
+      "kind": null,
+      "musicbrainz_id": "e634481c-3fb9-3ee3-ad96-b5e538cc11aa"
+     }
+    ],
+    "alternative_titles": [
+     "Gymnopédies"
+    ],
+    "musicbrainz_id": "c8dd2fee-9480-4c2f-89a2-eada0e3d5302",
+    "musicbrainz_type": null,
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/3_Gymnop%C3%A9dies_(Satie,_Erik)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q1190965"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "manual_review",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_id": "override:MusicBrainz 'Gymnopedies' with its three pieces (review of popular unlinked works, 2026-12-16)"
+    }
+   },
+   {
+    "id": "13162",
+    "composer_id": "104",
+    "title": "Gymnopedie, for piano no. 1",
+    "subtitle": null,
+    "genre": "Keyboard",
+    "popular": false,
+    "recommended": false,
+    "redirect_to": null,
+    "form": null,
+    "key": null,
+    "instruments": [
+     {
+      "name": "Piano",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "solo_instruments": null,
+    "catalogue_references": null,
+    "composition": null,
+    "movements": null,
+    "alternative_titles": null,
+    "musicbrainz_id": null,
+    "musicbrainz_type": null,
+    "links": null,
+    "conflicts": null,
+    "link_basis": null,
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus"
+    }
+   }
+  ],
+  "4": [
+   {
+    "id": "274",
+    "composer_id": "4",
+    "title": "Florez och Blanzeflor for voice and orchestra, op. 3",
+    "subtitle": null,
+    "genre": "Vocal",
+    "popular": false,
+    "recommended": false,
+    "redirect_to": "256",
+    "form": null,
+    "key": null,
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "3",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 3",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": null,
+    "movements": null,
+    "alternative_titles": null,
+    "musicbrainz_id": null,
+    "musicbrainz_type": null,
+    "links": null,
+    "conflicts": null,
+    "link_basis": null,
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus"
+    }
+   },
+   {
+    "id": "256",
+    "composer_id": "4",
+    "title": "Florez och Blanzeflor for voice and orchestra, op. 3",
+    "subtitle": null,
+    "genre": "Vocal",
+    "popular": false,
+    "recommended": false,
+    "redirect_to": null,
+    "form": null,
+    "key": null,
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "3",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 3",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": null,
+    "movements": null,
+    "alternative_titles": null,
+    "musicbrainz_id": null,
+    "musicbrainz_type": null,
+    "links": null,
+    "conflicts": null,
+    "link_basis": null,
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus"
+    }
+   }
+  ],
+  "147": [
+   {
+    "id": "16609",
+    "composer_id": "147",
+    "title": "Violin Concerto in E minor, op. 64",
+    "subtitle": null,
+    "genre": "Orchestral",
+    "popular": true,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Concerto",
+    "key": {
+     "tonic": "E",
+     "mode": "minor"
+    },
+    "instruments": [
+     {
+      "name": "Violin",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "solo_instruments": [
+     "Violin"
+    ],
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "64",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 64",
+      "source": "openopus_text_rule_v2"
+     },
+     {
+      "system": "mwv",
+      "label": "MWV",
+      "number": "O 14",
+      "sub_number": null,
+      "alternates": [],
+      "display": "MWV O 14",
+      "source": "musicbrainz_series"
+     }
+    ],
+    "composition": {
+     "begin": "1838",
+     "end": "1844-09-16"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Allegro molto appassionato",
+      "kind": "movement",
+      "musicbrainz_id": "a15328c7-f30f-3c05-8fcc-27c9f46b1b22"
+     },
+     {
+      "position": 2,
+      "title": "II. Andante",
+      "kind": "movement",
+      "musicbrainz_id": "9241f25f-c16d-38e2-b18c-18e2d7004ed5"
+     },
+     {
+      "position": 3,
+      "title": "III. Allegretto non troppo – Allegro molto vivace",
+      "kind": "movement",
+      "musicbrainz_id": "6e6efb69-17ea-3687-af9c-3ba6d06f8446"
+     }
+    ],
+    "alternative_titles": [
+     "Violinkonzert in e-Moll, op. 64",
+     "Violin Concerto in E minor, Op. 64: I. Allegro molto appasionato / II. Andante / III. Allegretto non troppo - Allegro molto vivace",
+     "Viulukonsertto e-molli, op. 64",
+     "ヴァイオリン協奏曲"
+    ],
+    "musicbrainz_id": "c230858f-8b2b-3e77-aa3e-777743980263",
+    "musicbrainz_type": "Concerto",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Violin_Concerto,_Op.64_(Mendelssohn,_Felix)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q1054060"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "solo_instruments": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   }
+  ],
+  "79": [
+   {
+    "id": "7514",
+    "composer_id": "79",
+    "title": "Souvenir de Florence, for string sextet or string orchestra in D major, op. 70",
+    "subtitle": null,
+    "genre": "Chamber",
+    "popular": false,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Sextet",
+    "key": {
+     "tonic": "D",
+     "mode": "major"
+    },
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "70",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 70",
+      "source": "openopus_text_rule_v2"
+     },
+     {
+      "system": "tchaikovsky_handbook",
+      "label": "TH",
+      "number": "118",
+      "sub_number": null,
+      "alternates": [],
+      "display": "TH 118",
+      "source": "musicbrainz_series"
+     },
+     {
+      "system": "cw_tchaikovsky",
+      "label": "ČW",
+      "number": "94",
+      "sub_number": null,
+      "alternates": [],
+      "display": "ČW 94",
+      "source": "musicbrainz_series"
+     }
+    ],
+    "composition": {
+     "begin": "1890-06",
+     "end": "1890-07"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Allegro con spirito",
+      "kind": "movement",
+      "musicbrainz_id": "1bdd1edd-61c7-3c16-9b93-53d6a1fc659e"
+     },
+     {
+      "position": 2,
+      "title": "II. Adagio cantabile e con moto",
+      "kind": "movement",
+      "musicbrainz_id": "6f08b235-513b-3804-b369-333a05da10db"
+     },
+     {
+      "position": 3,
+      "title": "III. Allegretto moderato",
+      "kind": "movement",
+      "musicbrainz_id": "f209dfc0-fb81-38a0-a2a5-73923de87d3d"
+     },
+     {
+      "position": 4,
+      "title": "IV. Allegro vivace",
+      "kind": "movement",
+      "musicbrainz_id": "8b1d6d0e-128f-37c1-8a41-4bfe791874ce"
+     }
+    ],
+    "alternative_titles": [
+     "Souvenir de Florence in D minor, op. 70",
+     "Sestetto per archi in re minore \"Souvenir de Florence\", Op. 70"
+    ],
+    "musicbrainz_id": "8251f675-8ee2-3ec7-9d82-ae96d2515563",
+    "musicbrainz_type": null,
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Souvenir_de_Florence,_Op.70_(Tchaikovsky,_Pyotr)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q591094"
+     ]
+    },
+    "conflicts": [
+     {
+      "field": "key",
+      "values": [
+       {
+        "value": {
+         "tonic": "D",
+         "mode": "major"
+        },
+        "source": "openopus_text_rule_v2"
+       },
+       {
+        "value": {
+         "tonic": "D",
+         "mode": "minor"
+        },
+        "source": "musicbrainz_key_attribute"
+       }
+      ]
+     }
+    ],
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   }
+  ],
+  "46": [
+   {
+    "id": "4089",
+    "composer_id": "46",
+    "title": "24 Preludes and Fugues, op. 87",
+    "subtitle": null,
+    "genre": "Keyboard",
+    "popular": false,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Prelude and fugue",
+    "key": null,
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "87",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 87",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": "1950-10-10",
+     "end": "1951-02-25"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "Prelude and Fugue no. 1 in C major, op. 87",
+      "kind": null,
+      "musicbrainz_id": "edb0dcad-320f-4790-9cf5-a47401fd8e11"
+     },
+     {
+      "position": 2,
+      "title": "Prelude and Fugue no. 2 in A minor, op. 87",
+      "kind": null,
+      "musicbrainz_id": "67a5a3af-2725-435f-8095-12199a26da68"
+     },
+     {
+      "position": 3,
+      "title": "Prelude and Fugue no. 3 in G major, op. 87",
+      "kind": null,
+      "musicbrainz_id": "e3322d6c-8f1a-460d-a428-60b9a9c6d015"
+     },
+     {
+      "position": 4,
+      "title": "Prelude and Fugue no. 4 in E minor, op. 87",
+      "kind": null,
+      "musicbrainz_id": "58760ec9-7155-4c6f-a77a-d9c3d10482f9"
+     },
+     {
+      "position": 5,
+      "title": "Prelude and Fugue no. 5 in D major, op. 87",
+      "kind": null,
+      "musicbrainz_id": "09406310-55e2-4767-bc9d-553aa0a30836"
+     },
+     {
+      "position": 6,
+      "title": "Prelude and Fugue no. 6 in B minor, op. 87",
+      "kind": null,
+      "musicbrainz_id": "8d82579a-6f5a-45a7-a2d9-54fd4daf26e5"
+     },
+     {
+      "position": 7,
+      "title": "Prelude and Fugue no. 7 in A major, op. 87",
+      "kind": null,
+      "musicbrainz_id": "1062edd2-8e08-4ee8-a888-0db801247219"
+     },
+     {
+      "position": 8,
+      "title": "Prelude and Fugue no. 8 in F-sharp minor, op. 87",
+      "kind": null,
+      "musicbrainz_id": "a7982505-abee-450a-9c18-fc405d34c26c"
+     },
+     {
+      "position": 9,
+      "title": "Prelude and Fugue no. 9 in E major, op. 87",
+      "kind": null,
+      "musicbrainz_id": "5078aa63-dc72-484b-88ed-133fd32231e5"
+     },
+     {
+      "position": 10,
+      "title": "Prelude and Fugue no. 10 in C-sharp minor, op. 87",
+      "kind": null,
+      "musicbrainz_id": "254ae8d9-ac40-4352-bd5e-f3109488c79e"
+     },
+     {
+      "position": 11,
+      "title": "Prelude and Fugue no. 11 in B major, op. 87",
+      "kind": null,
+      "musicbrainz_id": "c6580ea9-7652-4168-821c-90d64132c7cc"
+     },
+     {
+      "position": 12,
+      "title": "Prelude and Fugue no. 12 in G-sharp minor, op. 87",
+      "kind": null,
+      "musicbrainz_id": "a01c5334-9cba-453f-bfe8-1ec11b7f48c5"
+     },
+     {
+      "position": 13,
+      "title": "Prelude and Fugue no. 13 in F-sharp major, op. 87",
+      "kind": null,
+      "musicbrainz_id": "8573c33b-3efc-4a8c-95d0-e44195b0665e"
+     },
+     {
+      "position": 14,
+      "title": "Prelude and Fugue no. 14 in E-flat minor, op. 87",
+      "kind": null,
+      "musicbrainz_id": "e4e9649a-c12c-4e16-8df1-f5de8f964e11"
+     },
+     {
+      "position": 15,
+      "title": "Prelude and Fugue no. 15 in D-flat major, op. 87",
+      "kind": null,
+      "musicbrainz_id": "40bb217a-8235-4e2d-8918-924a41096c2c"
+     },
+     {
+      "position": 16,
+      "title": "Prelude and Fugue no. 16 in B-flat minor, op. 87",
+      "kind": null,
+      "musicbrainz_id": "c373703d-6a9d-4818-9f58-feedf584aff1"
+     },
+     {
+      "position": 17,
+      "title": "Prelude and Fugue no. 17 in A-flat major, op. 87",
+      "kind": null,
+      "musicbrainz_id": "e5b52424-7427-4773-a64b-398a4a6019fc"
+     },
+     {
+      "position": 18,
+      "title": "Prelude and Fugue no. 18 in F minor, op. 87",
+      "kind": null,
+      "musicbrainz_id": "68151ea1-e2ee-4083-9e07-139551447b75"
+     },
+     {
+      "position": 19,
+      "title": "Prelude and Fugue no. 19 in E-flat major, op. 87",
+      "kind": null,
+      "musicbrainz_id": "c550e31d-641f-4d96-9818-2263559004fd"
+     },
+     {
+      "position": 20,
+      "title": "Prelude and Fugue no. 20 in C minor, op. 87",
+      "kind": null,
+      "musicbrainz_id": "44c36736-cd66-4420-a7e5-0570791304ae"
+     },
+     {
+      "position": 21,
+      "title": "Prelude and Fugue no. 21 in B-flat major, op. 87",
+      "kind": null,
+      "musicbrainz_id": "d43baab6-0f81-4d6f-901a-61092276fe49"
+     },
+     {
+      "position": 22,
+      "title": "Prelude and Fugue no. 22 in G minor, op. 87",
+      "kind": null,
+      "musicbrainz_id": "00bf8732-8acb-475b-bb48-7682a2a2ac63"
+     },
+     {
+      "position": 23,
+      "title": "Prelude and Fugue no. 23 in F major, op. 87",
+      "kind": null,
+      "musicbrainz_id": "4eaba9a8-1c01-47e1-a48e-f7669a344e4d"
+     },
+     {
+      "position": 24,
+      "title": "Prelude and Fugue no. 24 in D minor, op. 87",
+      "kind": null,
+      "musicbrainz_id": "83ea93be-c8e7-4a22-adae-ee4d504bdb52"
+     }
+    ],
+    "alternative_titles": null,
+    "musicbrainz_id": "72a5eb48-89b8-4fc1-b754-e2ebb3dfc437",
+    "musicbrainz_type": null,
+    "links": {
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q742772"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   }
+  ],
+  "67": [
+   {
+    "id": "6446",
+    "composer_id": "67",
+    "title": "Alexander's Feast, ode for St. Cecilia's Day, HWV.75",
+    "subtitle": null,
+    "genre": "Vocal",
+    "popular": false,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Oratorio",
+    "key": null,
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "hwv",
+      "label": "HWV",
+      "number": "75",
+      "sub_number": null,
+      "alternates": [],
+      "display": "HWV.75",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": "1736",
+     "end": "1736"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "Part I",
+      "kind": null,
+      "musicbrainz_id": "4631d960-834d-47e1-922d-0aaead99a538"
+     },
+     {
+      "position": 2,
+      "title": "Part II",
+      "kind": null,
+      "musicbrainz_id": "c9b06adc-91b5-417d-a022-dca0f98c0886"
+     }
+    ],
+    "alternative_titles": [
+     "Alexander's Feast, HWV 75"
+    ],
+    "musicbrainz_id": "d885e574-bb83-437b-9058-7a69d96911ff",
+    "musicbrainz_type": "Oratorio",
+    "links": {
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q1167136"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "musicbrainz_type",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   }
+  ]
+ },
+ "search_rows": [
+  [
+   "4089",
+   "46",
+   "24 Preludes and Fugues, op. 87",
+   "dmitri shostakovich 24 preludes and fugues op 87 prelude fugue op87 dmitrievitch chostakovitch dmitriii dmitrievich dmitriyevich dimitri dmitrij sostakovic shosty dmitrii shostakovitch dmitrijewitsch schostakowitsch dimitrij dimitrijewitsch schostakovich chostakovich dmitry shostakovic shostokavich dmitrievic shosti dimitrievich sjostakovich d"
+  ],
+  [
+   "9231",
+   "87",
+   "Cello Suite no. 1 in G major, BWV.1007",
+   "johann sebastian bach cello suite no 1 in g major bwv 1007 violoncelle bwv1007 fur violoncello solo dur j s jean sebastien giovanni sebastiano iogann sebastyan bakh i"
+  ],
+  [
+   "6446",
+   "67",
+   "Alexander's Feast, ode for St. Cecilia's Day, HWV.75",
+   "george frideric handel alexander s feast ode for st cecilia day hwv 75 hwv75 g f frederick georg friedrich haendel fridrikh gendel"
+  ],
+  [
+   "11113",
+   "97",
+   "Sonata in F minor, K.466, L.118",
+   "domenico scarlatti sonata in f minor k 466 l 118 sonate k466 l118 andante moderato cembalosonaten moll klaviersonate d domeniko skarlatti dzhuzeppe dominiko"
+  ],
+  [
+   "23629",
+   "196",
+   "Clarinet Concerto in A major, K.622",
+   "wolfgang amadeus mozart clarinet concerto in a major k 622 clarinette concert k622 for english chamber orchestra mostly excerpt and klarinettenkonzert dur kv konzert fur klarinette und orchester クラリネット協奏曲 amade apollo mozzart wolfgango amadeo johann chrysostomos gottlieb volphnkank amedaios motsart joannes chrysostomus wolfgangus mozhate v mocartas chrysostom volfgang amadey"
+  ],
+  [
+   "23310",
+   "196",
+   "Piano Concerto no. 20 in D minor, K.466",
+   "wolfgang amadeus mozart piano concerto no 20 in d minor k 466 concert k466 for ヒアノ協奏曲第20番 amade apollo mozzart wolfgango amadeo johann chrysostomos gottlieb volphnkank amedaios motsart joannes chrysostomus wolfgangus mozhate v a mocartas chrysostom volfgang amadey"
+  ],
+  [
+   "21380",
+   "183",
+   "Piano Sonata no. 21 in B flat major, D.960",
+   "franz schubert piano sonata no 21 in b flat major d 960 sonate d960 for pour en si bemol majeur seraphicus peter frants shubert"
+  ],
+  [
+   "21449",
+   "183",
+   "Marche militaire no. 1 in D flat major",
+   "franz schubert marche militaire no 1 in d flat major op 51 733 3 militarmarsche nr dur militar marsch militarmarsch seraphicus peter frants shubert"
+  ],
+  [
+   "7230",
+   "76",
+   "Bolero: Andante, for piano",
+   "enrique granados bolero andante for piano campina pantaleon joaquin y enric i enrike"
+  ],
+  [
+   "7272",
+   "77",
+   "Symphony no. 10 in F sharp major",
+   "gustav mahler symphony no 10 in f sharp major symphonie gustave maler"
+  ],
+  [
+   "5044",
+   "57",
+   "Boléro",
+   "maurice ravel bolero ballet for orchestra or piano m 81 op poeme choreographique tempo di moderato assai ホレロ joseph moris"
+  ],
+  [
+   "13085",
+   "104",
+   "3 Gymnopédies",
+   "erik satie 3 gymnopedies eric alfred leslie e sati lesli"
+  ],
+  [
+   "13162",
+   "104",
+   "Gymnopedie, for piano no. 1",
+   "erik satie gymnopedie for piano no 1 eric alfred leslie e sati lesli"
+  ],
+  [
+   "256",
+   "4",
+   "Florez och Blanzeflor for voice and orchestra, op. 3",
+   "wilhelm stenhammar florez och blanzeflor for voice and orchestra op 3 op3 carl eugen vilgelm stenkhammar"
+  ],
+  [
+   "16609",
+   "147",
+   "Violin Concerto in E minor, op. 64",
+   "felix mendelssohn violin concerto in e minor op 64 violon concert op64 violinkonzert moll i allegro molto appasionato ii andante iii allegretto non troppo vivace viulukonsertto molli ウァイオリン協奏曲 bartholdy jakob ludwig mendelsohn bartoldy feliks mendelson bartoldi f yakob lyudvig mwv o 14"
+  ],
+  [
+   "7514",
+   "79",
+   "Souvenir de Florence, for string sextet or string orchestra in D major, op. 70",
+   "pyotr ilyich tchaikovsky souvenir de florence for string sextet or orchestra in d major op 70 op70 minor sestetto per archi re minore chajkovskij piotr ilyitch tschaikowsky il ich chaikovskiy chaikovsky tschaikowski yich peter ilich ilitch tchaikovski pjotr iljitsch petr ilʹic cajkovskij ic chaykovsky p i th 118 cw 94"
+  ]
+ ],
+ "redirects": [
+  {
+   "from": "274",
+   "to": "256",
+   "reason": "same composer, folded title, subtitle and genre; title carries a catalogue number",
+   "source": "duplicate_rule_v2"
+  }
+ ]
+}

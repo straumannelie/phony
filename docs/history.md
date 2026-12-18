@@ -21,11 +21,14 @@ Phony is a private journal of classical-music discoveries, in the spirit of Lett
 
 **2026-12-16 — Native iOS app.** Phony becomes a native iOS app: SwiftUI, Swift 6, iOS 26, personal data in SwiftData synchronised through iCloud, and the catalogue bundled as a read-only SQLite database with full-text search, generated from the JSON export. The web plan (React, Supabase, hosting, sign-in) is dropped. The repository is prepared for public release, with the code under the MIT licence.
 
+**2026-12-18 — SQLite catalogue.** A new step turns the export into the read-only SQLite database the app will bundle: every field the app needs, the Wikipedia attributions, full-text search without diacritics on titles, catalogue numbers and composer name variants, and a content digest with a schema version. A check rebuilds every record from the database and compares it with the export, and nine reference searches (`k466`, `chostakovitch`, `boléro`…) must return the right work or composer first (data-pipeline 6.10).
+
 ## Current state
 - Export `phony_export_1`: 25,195 entries, 25,150 works after 45 duplicate redirects, 220 composers with nationality, biographies where Wikipedia has them.
 - 7,230 works linked to MusicBrainz, all among the 55 priority composers: 6,295 confirmed by a series, 511 by catalogue number only (all checked by hand), 424 checked by hand. 2,033 entries keep unlinked candidates.
 - Linked works carry movements (3,949) and composition dates (4,127) where MusicBrainz has them; 22 key conflicts between sources are recorded.
 - `check-export` passes with 0 errors; 232 notes remain, mostly movement positions that MusicBrainz leaves empty or irregular.
+- The SQLite catalogue weighs 14.8 MB (4.6 MB compressed) and `check-sqlite` passes with 0 errors.
 
 ## Known limits
 - The 165 other composers have Open Opus data only: no MusicBrainz links, movements or dates.
@@ -35,6 +38,5 @@ Phony is a private journal of classical-music discoveries, in the spirit of Lett
 - Portraits are linked, not bundled; no licence is stated for them.
 
 ## Next steps
-1. A pipeline step that generates the SQLite catalogue from the export, with FTS5 search and a manifest carrying a schema version and a content digest (data-pipeline 6.10).
-2. The iOS app's first functional slice, after Elie's go (product.md, milestone 3).
-3. Later: sharing with one person through TestFlight; deeper enrichment of the other composers, one at a time.
+1. The iOS app's first functional slice, after Elie's go (product.md, milestone 3).
+2. Later: sharing with one person through TestFlight; deeper enrichment of the other composers, one at a time.

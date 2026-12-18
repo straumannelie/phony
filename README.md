@@ -17,7 +17,7 @@ A journal of discoveries is only useful if it points at the right work. So I cho
 ## Where I am
 The data part is done: 220 composers and about 25,000 works. About 7,200 of them are linked to MusicBrainz, which adds catalogue numbers, composition dates and, for about 3,900, their movements.
 
-Next is the native iOS app, in SwiftUI, with my data synced through iCloud.
+The native iOS app, in SwiftUI, with my data synced through iCloud, has started: its foundations are in `ios/`.
 
 ## For the curious
 The pipeline is in Python. It reads the Open Opus catalogue and cleans the titles (form, key, instruments, catalogue numbers). Then it downloads the MusicBrainz works of the 55 composers I care most about and matches them by catalogue number. It writes a JSON export where each field names its source. My manual corrections live in `decisions/overrides.toml`. A last step turns the export into the read-only SQLite database the app will ship with (about 15 MB, with full-text search).
@@ -27,7 +27,7 @@ uv sync
 uv run phony-data --help
 uv run phony-data export          # build the export into data/build/export/
 uv run phony-data check-export    # check it against its contract
-uv run phony-data sqlite --install  # build the app's SQLite catalogue and copy it into ios/
+uv run phony-data sqlite --install  # build the app's SQLite catalogue and copy it into ios/Phony/Phony/Resources/
 uv run phony-data check-sqlite    # compare it with the export and run the reference searches
 uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy
 ```

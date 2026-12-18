@@ -323,7 +323,7 @@ Population: the clean tier-1 links of the 49 composers after matcher 1.1 (4 221)
 
 **Checks.** At build: FTS5 `rebuild` and `integrity-check` against the content tables, `PRAGMA foreign_key_check`. `phony-data check-sqlite` opens the file read-only and fails on any error: a write is refused, `quick_check` and foreign keys, schema version, one content digest shared by the database, the manifest and the export files, every composer, work (all fields but the two not carried) and redirect rebuilt from the database equal to the export, search rows and catalogue tokens equal to those of the export, prefixes and stop words, and the queries of `config/search_checks.toml`, which must return their expected work or composer first: `k466` (Mozart's K.466 before Scarlatti's), `bwv 1007`, `d960`, `op 64 mendelssohn`, `chaikovsky`, `chostakovitch`, `haendel`, `boléro`, `gymnopédie` (2026-12-18: all nine pass). When `ios/catalogue.sha256` exists, `check-sqlite` also fails if it does not name the built database, or if the installed copy differs from it (a missing copy is only a note).
 
-**Delivery to the app (2026-12-18).** The database is not versioned: no binary file in git, and Xcode never runs Python. `uv run phony-data sqlite --install` builds it, copies it to `ios/Phony/Resources/phony_catalogue.sqlite` (ignored by git; the folder is created if needed) and writes its SHA-256 to `ios/catalogue.sha256`, a one-line text file in `shasum` format that is versioned. The database is regenerated only when the catalogue changes: the build is byte-for-byte reproducible with the same SQLite version, so an unchanged export gives the same digest and no diff. `ios/verify_catalogue.sh` (POSIX shell and `shasum`, both part of macOS, versioned and executable) reads only files inside `ios/`: it fails with a message naming `uv run phony-data sqlite --install` when the checksum file is missing or malformed, when the database is missing from the resources, or when its digest differs. The future Xcode project calls it from a Run Script build phase, before resources are copied, with `ios/catalogue.sha256` and the database declared as the phase's input files (required by user-script sandboxing). The versioned digest thus guarantees that the build ships the catalogue that was checked. A fresh clone builds the app only after the pipeline has produced and installed the database.
+**Delivery to the app (2026-12-18).** The database is not versioned: no binary file in git, and Xcode never runs Python. `uv run phony-data sqlite --install` builds it, copies it to `ios/Phony/Phony/Resources/phony_catalogue.sqlite` (ignored by git; the folder is created if needed) and writes its SHA-256 to `ios/catalogue.sha256`, a one-line text file in `shasum` format that is versioned. The database is regenerated only when the catalogue changes: the build is byte-for-byte reproducible with the same SQLite version, so an unchanged export gives the same digest and no diff. `ios/verify_catalogue.sh` (POSIX shell and `shasum`, both part of macOS, versioned and executable) reads only files inside `ios/`: it fails with a message naming `uv run phony-data sqlite --install` when the checksum file is missing or malformed, when the database is missing from the resources, or when its digest differs. The Xcode project (`ios/Phony`, 2026-12-18) calls it from the `Verify Catalogue` Run Script phase, the target's first build phase and so before resources are copied, with the script, `ios/catalogue.sha256` and the database declared as the phase's input files (required by user-script sandboxing) and a stamp file in the derived files as its output. The database sits in the target's synchronised source folder, `ios/Phony/Phony/Resources/`, so Xcode bundles it without any project entry. Checked on 2026-12-18: a wrong digest fails the build with the script's message. The versioned digest thus guarantees that the build ships the catalogue that was checked. A fresh clone builds the app only after the pipeline has produced and installed the database.
 
 ## 7. Data model
 Superseded for V1 by 5b and 6.8: a work's permanent identifier is its Open Opus ID; every enriched field is nullable and names its source in `sources`; duplicates are reversible redirects (`redirect_to`, `redirects.json`); human corrections live in `decisions/overrides.toml`. Deterministic UUIDs, per-work enrichment states and confidence values were deferred to a Supabase stage that was dropped on 2026-12-16: the iOS app reads a bundled SQLite catalogue (6.10) and keeps personal data in SwiftData with CloudKit (`product.md`).
@@ -343,7 +343,7 @@ Deferred to a V2: links beyond tier 1 for the 51 other priority composers, Strav
 6. End-of-stage audit and its corrections — done (6.9, 2026-12-16).
 7. SQLite catalogue for the iOS app — done (6.10, 2026-12-18).
 
-Next: the iOS app (`docs/product.md`), after Elie's go.
+The iOS app started on 2026-12-18 (`docs/product.md`).
 
 ## 10. Specifications for the remaining steps
 Superseded by 5b on 2026-12-15. What was built is described in 6.1 to 6.9; the original specifications for steps 3 to 14 (classification, matching, precision protocol, retrieval, enrichment, duplicates, PostgreSQL, final report) remain in git history, for instance at commit ce0ad0e.
@@ -354,7 +354,7 @@ Stop and ask Elie, in French and briefly, only here:
 - **G1** before the bulk download: the v1 to v2 comparison, pilot results on six composers, the strategy comparison, the exact request volume, the ensemble-convention question.
 - **G2** before installing system software (Docker or anything system-wide).
 - **G3** for musical judgement: ambiguous matches or duplicates, batched.
-- **G4** at the end: the final report. The iOS app starts only after his go.
+- **G4** at the end: the final report. The iOS app starts only after his go (given on 2026-12-18).
 
 ## 12. Out of scope
 The iOS app itself (`product.md`), any server or cloud resource (the app uses only the user's iCloud), durations, premiere dates, recordings, deep enrichment of the 165 other composers, bulk portrait downloads, MusicBrainz tags, genres, ratings and annotations.
@@ -375,7 +375,7 @@ uv run phony-data precision-score --name dev1  # score against decisions/precisi
 uv run phony-data request-stats --minutes 5    # throttled share of MusicBrainz requests per window
 uv run phony-data export                   # app export into data/build/export (applies decisions/overrides.toml)
 uv run phony-data sqlite                   # read-only SQLite catalogue for the iOS app (6.10)
-uv run phony-data sqlite --install         # same, then copy it into ios/Phony/Resources and write ios/catalogue.sha256
+uv run phony-data sqlite --install         # same, then copy it into ios/Phony/Phony/Resources and write ios/catalogue.sha256
 ios/verify_catalogue.sh                    # what the Xcode build runs: installed database against the versioned digest
 uv run phony-data check-sqlite             # database against the export, and the search checks
 uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run phony-data check-export && uv run phony-data check-sqlite

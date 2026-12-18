@@ -1,0 +1,276 @@
+import Foundation
+import SwiftData
+
+nonisolated struct DiscoveryDetails: Equatable, Sendable {
+    var day: LocalDay?
+    var rating: Rating?
+    var note: String?
+    var heardLive = false
+}
+
+nonisolated enum Redirects {
+    static func target(of workID: String, in redirects: [String: String]) -> String? {
+        var visited: Set<String> = [workID]
+        var current = workID
+        while let next = redirects[current], visited.insert(next).inserted {
+            current = next
+        }
+        return current == workID ? nil : current
+    }
+}
+
+final class PersonalStore {
+    enum Storage {
+        case device
+        case memory
+    }
+
+    private let context: ModelContext
+    private let now: () -> Date
+
+    init(context: ModelContext, now: @escaping () -> Date = Date.init) {
+        self.context = context
+        self.now = now
+    }
+
+    static func container(_ storage: Storage) throws -> ModelContainer {
+        let schema = Schema([WorkRecord.self, TopComposerEntry.self, DailyDiscovery.self])
+        let configuration =
+            switch storage {
+            case .device: ModelConfiguration(schema: schema, cloudKitDatabase: .automatic)
+            case .memory: ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+            }
+        return try ModelContainer(for: schema, configurations: [configuration])
+    }
+
+    func values(for workID: String) throws -> WorkRecordValues? {
+        WorkRecordMerge.merge(try records(for: workID).map(\.values))?.kept
+    }
+
+    func saveDiscovery(workID: String, details: DiscoveryDetails) throws {
+        try update(workID: workID) { values in
+            if !values.isDiscovered {
+                values.isToListen = false
+            }
+            values.isDiscovered = true
+            values.discoveryDay = details.day
+            values.rating = details.rating
+            values.note = Self.cleaned(details.note)
+            values.heardLive = details.heardLive
+        }
+    }
+
+    func removeDiscovery(workID: String) throws {
+        try update(workID: workID) { values in
+            values.isDiscovered = false
+            values.discoveryDay = nil
+            values.rating = nil
+            values.note = nil
+            values.heardLive = false
+        }
+    }
+
+    func setToListen(_ isToListen: Bool, workID: String) throws {
+        try update(workID: workID) { $0.isToListen = isToListen }
+    }
+
+    func setFavourite(_ isFavourite: Bool, movement: FavouriteMovement, workID: String) throws {
+        try update(workID: workID) { values in
+            values.favouriteMovements.removeAll { $0.identity == movement.identity }
+            if isFavourite {
+                values.favouriteMovements.append(movement)
+            }
+        }
+    }
+
+    func discoveredWorkIDs() throws -> Set<String> {
+        let discovered = try context.fetch(FetchDescriptor<WorkRecord>(predicate: #Predicate { $0.isDiscovered }))
+        return Set(discovered.map(\.workID))
+    }
+
+    func topComposerIDs() throws -> [String] {
+        TopComposers.resolve(try context.fetch(FetchDescriptor<TopComposerEntry>()).map(Self.slot))
+    }
+
+    func setTopComposers(_ composerIDs: [String]) throws {
+        let moment = now()
+        for entry in try context.fetch(FetchDescriptor<TopComposerEntry>()) {
+            context.delete(entry)
+        }
+        for (position, composerID) in TopComposers.normalised(composerIDs).enumerated() {
+            context.insert(TopComposerEntry(composerID: composerID, position: position, modifiedAt: moment))
+        }
+        try context.save()
+    }
+
+    func reconcile(redirects: [String: String]) throws {
+        let records = try context.fetch(FetchDescriptor<WorkRecord>())
+        for record in records {
+            if let target = Redirects.target(of: record.workID, in: redirects) {
+                record.workID = target
+            }
+        }
+        for group in Dictionary(grouping: records, by: \.workID).values where group.count > 1 {
+            consolidate(group)
+        }
+        let dailies = try context.fetch(FetchDescriptor<DailyDiscovery>())
+        for daily in dailies {
+            if let target = Redirects.target(of: daily.workID, in: redirects) {
+                daily.workID = target
+            }
+        }
+        for group in Dictionary(grouping: dailies, by: \.day).values where group.count > 1 {
+            keepFirst(group)
+        }
+        let entries = try context.fetch(FetchDescriptor<TopComposerEntry>())
+        var expected = TopComposers.resolve(entries.map(Self.slot))
+        let latest = entries.map(\.modifiedAt).max()
+        for entry in entries.sorted(by: { ($0.position, $0.composerID) < ($1.position, $1.composerID) }) {
+            if entry.modifiedAt == latest, let index = expected.firstIndex(of: entry.composerID) {
+                expected.remove(at: index)
+            } else {
+                context.delete(entry)
+            }
+        }
+        if context.hasChanges {
+            try context.save()
+        }
+    }
+
+    func dailyDiscovery<Generator: RandomNumberGenerator>(
+        on day: LocalDay,
+        catalogue: Catalogue,
+        using generator: inout Generator
+    ) throws -> DailyPick? {
+        let iso = day.iso
+        let stored = try context.fetch(FetchDescriptor<DailyDiscovery>(predicate: #Predicate { $0.day == iso }))
+        if let kept = keepFirst(stored) {
+            if context.hasChanges {
+                try context.save()
+            }
+            return DailyPick(composerID: kept.composerID, workID: kept.workID)
+        }
+        let discovered = try discoveredWorkIDs()
+        let pick = try DailyDiscoveryPicker.pick(
+            composerIDs: try catalogue.priorityComposerIDs(),
+            undiscoveredWorkIDs: { try catalogue.workIDs(composerID: $0).filter { !discovered.contains($0) } },
+            using: &generator
+        )
+        guard let pick else { return nil }
+        context.insert(
+            DailyDiscovery(
+                recordID: UUID().uuidString, day: day, workID: pick.workID, composerID: pick.composerID,
+                createdAt: now()
+            )
+        )
+        try context.save()
+        return pick
+    }
+
+    func export(catalogue: Catalogue) throws -> PersonalExport {
+        let grouped = Dictionary(grouping: try context.fetch(FetchDescriptor<WorkRecord>()).map(\.values), by: \.workID)
+        let works = try grouped.values.compactMap { WorkRecordMerge.merge($0)?.kept }
+            .sorted(by: WorkRecordMerge.isOlder)
+            .map { values in
+                let summary = try catalogue.summary(id: values.workID)
+                return PersonalExport.WorkEntry(
+                    workID: values.workID,
+                    composer: summary?.composerName,
+                    title: summary?.title,
+                    discovered: values.isDiscovered,
+                    discoveryDate: values.discoveryDay,
+                    rating: values.rating?.rawValue,
+                    note: values.note,
+                    heardLive: values.heardLive,
+                    toListen: values.isToListen,
+                    favouriteMovements: values.favouriteMovements,
+                    createdAt: values.createdAt,
+                    modifiedAt: values.modifiedAt
+                )
+            }
+        let topComposers = try topComposerIDs().map {
+            PersonalExport.TopComposer(composerID: $0, name: try catalogue.composer(id: $0)?.name)
+        }
+        let dailies = Dictionary(grouping: try context.fetch(FetchDescriptor<DailyDiscovery>()), by: \.day)
+            .values.compactMap { $0.min(by: Self.isEarlier) }
+            .compactMap { daily in
+                LocalDay(iso: daily.day).map {
+                    PersonalExport.DailyEntry(day: $0, workID: daily.workID, composerID: daily.composerID)
+                }
+            }
+            .sorted { $0.day < $1.day }
+        return PersonalExport(
+            format: PersonalExport.currentFormat,
+            exportedAt: now(),
+            catalogueContentDigest: catalogue.contentDigest,
+            works: works,
+            topComposers: topComposers,
+            dailyDiscoveries: dailies
+        )
+    }
+
+    private func records(for workID: String) throws -> [WorkRecord] {
+        try context.fetch(FetchDescriptor<WorkRecord>(predicate: #Predicate { $0.workID == workID }))
+    }
+
+    private func update(workID: String, _ change: (inout WorkRecordValues) -> Void) throws {
+        let moment = now()
+        let kept = consolidate(try records(for: workID))
+        let before = kept?.values
+        var values =
+            before
+            ?? WorkRecordValues(recordID: UUID().uuidString, workID: workID, createdAt: moment, modifiedAt: moment)
+        change(&values)
+        if values != before {
+            values.modifiedAt = moment
+        }
+        switch (kept, values.isBlank) {
+        case (let kept?, true): context.delete(kept)
+        case (let kept?, false): kept.apply(values)
+        case (nil, false): context.insert(WorkRecord(values: values))
+        case (nil, true): break
+        }
+        if context.hasChanges {
+            try context.save()
+        }
+    }
+
+    @discardableResult
+    private func consolidate(_ records: [WorkRecord]) -> WorkRecord? {
+        guard let merged = WorkRecordMerge.merge(records.map(\.values)) else { return nil }
+        var kept: WorkRecord?
+        for record in records {
+            if record.recordID == merged.kept.recordID, kept == nil {
+                kept = record
+            } else {
+                context.delete(record)
+            }
+        }
+        if let kept, kept.values != merged.kept {
+            kept.apply(merged.kept)
+        }
+        return kept
+    }
+
+    @discardableResult
+    private func keepFirst(_ dailies: [DailyDiscovery]) -> DailyDiscovery? {
+        guard let kept = dailies.min(by: Self.isEarlier) else { return nil }
+        for daily in dailies where daily !== kept {
+            context.delete(daily)
+        }
+        return kept
+    }
+
+    private static func isEarlier(_ left: DailyDiscovery, _ right: DailyDiscovery) -> Bool {
+        (left.createdAt, left.recordID) < (right.createdAt, right.recordID)
+    }
+
+    private static func slot(_ entry: TopComposerEntry) -> TopComposerSlot {
+        TopComposerSlot(composerID: entry.composerID, position: entry.position, modifiedAt: entry.modifiedAt)
+    }
+
+    private static func cleaned(_ note: String?) -> String? {
+        let trimmed = note?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return trimmed.isEmpty ? nil : trimmed
+    }
+}

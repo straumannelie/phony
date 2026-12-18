@@ -1,25 +1,28 @@
 # Phony
 
-Private classical-music discovery journal (Letterboxd-like) for Elie, as a native iOS app (SwiftUI, Swift 6, iOS 26; decided 2026-12-16). This repository holds the Python data pipeline that builds its catalogue, and will hold the app. The data milestone and the SQLite catalogue step are done (`docs/history.md`, `docs/data-pipeline.md` 6.10). Next: the iOS app (`docs/product.md`), which starts only after Elie's go.
+Private classical-music discovery journal (Letterboxd-like) for Elie, as a native iOS app (SwiftUI, Swift 6, iOS 26; decided 2026-12-16). This repository holds the Python data pipeline that builds its catalogue and the app (`ios/Phony`, Xcode project created by Elie on 2026-12-18). The data milestone and the SQLite catalogue step are done (`docs/history.md`, `docs/data-pipeline.md` 6.10). The app's step 1, foundations with deliberately raw screens, is done (2026-12-18, `docs/product.md`). Next: the design step, then TestFlight, each on Elie's go.
 
 ## Non-negotiable rules
 - Talk to Elie in French. Code, docs, commit messages and application data in English.
 - Work through the roadmap without asking for confirmation; stop only at the gates below.
 - Never invent metadata. Unknown stays `null`; every value traces to a source record. Never fill gaps from general knowledge.
 - Frozen, read-only: `scripts/*.py`, `data/processed/**`, `data/normalized/**`, `data/enriched/**`, `data/musicbrainz/pilot/**`. `data/raw/**` is append-only. New pipeline code in `src/phony_data/`, new outputs in `data/build/`.
-- Strict typing, tests on business logic, Ruff, mypy strict. No comments in code: names, types, tests and `docs/` explain. Small diffs and commits.
-- Tests use small extracts of the real files with their real IDs; never a fictitious catalogue.
+- Python: strict typing, tests on business logic, Ruff, mypy strict. No comments in code: names, types, tests and `docs/` explain. Small diffs and commits.
+- Swift: Swift 6 with strict concurrency, no external dependency (Apple frameworks and the system SQLite only), no comments, `swift-format` (`ios/.swift-format`), Swift Testing tests on all business logic.
+- Tests use small extracts of the real files with their real IDs; never a fictitious catalogue. Swift tests read the bundled catalogue.
 - No secrets, personal configuration, personal email addresses or absolute home paths in git: the repository is public. The MusicBrainz contact comes from `PHONY_CONTACT` (environment or the ignored `.env`). Commits use Elie's GitHub noreply address, set in this repository's git config.
 - Report honestly which checks ran and their results.
 
 ## Publication
-- The only remote is `origin`, the public repository github.com/straumannelie/phony. Push to it after each finished step, and only once tests, `check-export`, `check-sqlite`, Ruff (lint and format) and mypy are green.
+- The only remote is `origin`, the public repository github.com/straumannelie/phony. Push to it after each finished step, and only once tests, `check-export`, `check-sqlite`, Ruff (lint and format) and mypy are green, and, when `ios/` changed, `swift-format` and the Xcode tests on the simulator.
 - Any other publication stays forbidden: no other repository, no deployment, no cloud project, no sign-up, no TestFlight or App Store upload without Elie's explicit direction. Ask before installing system-level software.
 
 ## App direction (2026-12-16)
 - SwiftUI, Swift 6, iOS 26. Personal data in SwiftData synchronised by CloudKit (iCloud). No React, Supabase, hosting or sign-in.
+- Tooling constraint (Elie, 2026-12-18): Xcode 26.3, deployment target iOS 26; never change the Xcode version. Elie's iPhone runs iOS 27, which Xcode 26.3 cannot install to by cable, and he has no administrator rights to install Xcode 27. So development and tests run on the simulator only (iOS 26.3 runtime, iPhone 17), and the iPhone gets the app through TestFlight in a later step. Never claim a device test.
+- CloudKit sync is prepared in code but not activated: Elie adds the iCloud capability and the container in Xcode himself (`docs/product.md`).
 - The catalogue is a read-only SQLite database with FTS5 search, generated from the JSON export by a pipeline step; the JSON export stays the source (contract in `docs/data-pipeline.md` 6.8).
-- The database is never committed. `uv run phony-data sqlite --install` copies it into `ios/Phony/Resources/` and writes `ios/catalogue.sha256`, which is committed; the Xcode build runs `ios/verify_catalogue.sh` and never Python (6.10).
+- The database is never committed. `uv run phony-data sqlite --install` copies it into `ios/Phony/Phony/Resources/` (the target's synchronised source folder) and writes `ios/catalogue.sha256`, which is committed; the Xcode build runs `ios/verify_catalogue.sh` in its first build phase and never Python (6.10).
 - CloudKit has no unique constraints: one record per work is guaranteed by code, with a merge; records of a redirected work are migrated.
 - A work's permanent ID is its Open Opus ID; manual additions use a separate ID space; enriched fields are nullable and a null field is not displayed.
 
@@ -29,13 +32,15 @@ Private classical-music discovery journal (Letterboxd-like) for Elie, as a nativ
 - Human corrections go to `decisions/overrides.toml`, applied last.
 
 ## Gates (stop and ask, briefly, in French)
-G2 before installing system software; G3 for musical judgement calls, batched; G4 before starting the iOS app.
+G2 before installing system software or downloading a simulator runtime; G3 for musical judgement calls, batched; G4 (start of the iOS app) passed on 2026-12-18. Each app step ends with checks, commit, push and a short summary, then stops for Elie's go.
 
 ## Commands
 ```sh
 uv sync
 uv run phony-data --help
 uv run pytest && uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run phony-data check-export && uv run phony-data check-sqlite
+xcrun swift-format lint --strict --recursive --configuration ios/.swift-format ios/Phony
+xcodebuild test -project ios/Phony/Phony.xcodeproj -scheme Phony -destination 'platform=iOS Simulator,name=iPhone 17' -derivedDataPath ios/build/DerivedData -parallel-testing-enabled NO
 ```
 
 ## Pointers

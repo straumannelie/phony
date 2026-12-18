@@ -23,6 +23,8 @@ Phony is a private journal of classical-music discoveries, in the spirit of Lett
 
 **2026-12-18 — SQLite catalogue.** A new step turns the export into the read-only SQLite database the app will bundle: every field the app needs, the Wikipedia attributions, full-text search without diacritics on titles, catalogue numbers and composer name variants, and a content digest with a schema version. A check rebuilds every record from the database and compares it with the export, and nine reference searches (`k466`, `chostakovitch`, `boléro`…) must return the right work or composer first (data-pipeline 6.10).
 
+**2026-12-18 — iOS app, foundations.** The Xcode project lives in `ios/Phony`. The app reads the bundled catalogue through the system SQLite with the search rules of the pipeline, keeps personal records in SwiftData (ready for CloudKit, not yet activated), and has five deliberately raw tabs to check everything end to end on the simulator. One record per work, the merge rule, redirects, the daily discovery and the JSON export are covered by Swift Testing tests on the real catalogue.
+
 ## Current state
 - Export `phony_export_1`: 25,195 entries, 25,150 works after 45 duplicate redirects, 220 composers with nationality, biographies where Wikipedia has them.
 - 7,230 works linked to MusicBrainz, all among the 55 priority composers: 6,295 confirmed by a series, 511 by catalogue number only (all checked by hand), 424 checked by hand. 2,033 entries keep unlinked candidates.
@@ -38,5 +40,5 @@ Phony is a private journal of classical-music discoveries, in the spirit of Lett
 - Portraits are linked, not bundled; no licence is stated for them.
 
 ## Next steps
-1. The iOS app's first functional slice, after Elie's go (product.md, milestone 3).
+1. The app's design step, then TestFlight, each after Elie's go (product.md, milestones).
 2. Later: sharing with one person through TestFlight; deeper enrichment of the other composers, one at a time.

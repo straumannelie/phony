@@ -1,0 +1,232 @@
+import Foundation
+
+nonisolated enum CatalogueError: Error, Equatable, CustomStringConvertible {
+    case missingFromBundle
+    case missingMeta(String)
+    case unsupportedSchema(found: Int, supported: Int)
+
+    var description: String {
+        switch self {
+        case .missingFromBundle: "The catalogue database is missing from the app bundle."
+        case .missingMeta(let key): "The catalogue database has no \(key)."
+        case .unsupportedSchema(let found, let supported):
+            "The catalogue database has schema \(found); this build reads schema \(supported)."
+        }
+    }
+}
+
+final class Catalogue {
+    static let supportedSchemaVersion = 1
+    static let resourceName = "phony_catalogue"
+    static let resourceExtension = "sqlite"
+
+    private static let composerColumns = """
+        c.id, c.name, c.complete_name, c.birth_year, c.death_year, c.epoch, c.nationality, c.portrait_url, \
+        c.priority, c.works, c.biography_text, c.biography_source_url, c.biography_revision_url, \
+        c.biography_attribution, c.biography_license, c.biography_license_url
+        """
+    private static let summaryColumns = """
+        w.id, w.composer_id, c.name, w.title, w.subtitle, w.genre, w.popular, w.recommended
+        """
+    private static let summarySource = "works AS w JOIN composers AS c ON c.id = w.composer_id"
+
+    let contentDigest: String
+    let schemaVersion: Int
+
+    private let database: SQLiteDatabase
+    private let prefixes: [String: [String]]
+    private let stopWords: Set<String>
+
+    init(url: URL) throws {
+        let database = try SQLiteDatabase(readOnlyFileAt: url)
+        let meta = try Dictionary(
+            uniqueKeysWithValues: database.rows("SELECT key, value FROM meta") {
+                ($0.requiredText(0), $0.requiredText(1))
+            }
+        )
+        guard let version = meta["schema_version"].flatMap(Int.init) else {
+            throw CatalogueError.missingMeta("schema_version")
+        }
+        guard version == Self.supportedSchemaVersion else {
+            throw CatalogueError.unsupportedSchema(found: version, supported: Self.supportedSchemaVersion)
+        }
+        guard let digest = meta["content_digest"] else { throw CatalogueError.missingMeta("content_digest") }
+        let pairs = try database.rows("SELECT prefix, canonical FROM catalogue_prefixes ORDER BY 1, 2") {
+            ($0.requiredText(0), $0.requiredText(1))
+        }
+        self.database = database
+        schemaVersion = version
+        contentDigest = digest
+        prefixes = Dictionary(grouping: pairs, by: \.0).mapValues { $0.map(\.1) }
+        stopWords = Set(try database.rows("SELECT word FROM search_stop_words") { $0.requiredText(0) })
+    }
+
+    static func bundled(in bundle: Bundle = .main) throws -> Catalogue {
+        guard let url = bundle.url(forResource: resourceName, withExtension: resourceExtension) else {
+            throw CatalogueError.missingFromBundle
+        }
+        return try Catalogue(url: url)
+    }
+
+    func composers() throws -> [Composer] {
+        try database.rows(
+            "SELECT \(Self.composerColumns) FROM composers AS c ORDER BY c.name COLLATE NOCASE, c.num",
+            read: Self.composer
+        )
+    }
+
+    func composer(id: String) throws -> Composer? {
+        try database.rows(
+            "SELECT \(Self.composerColumns) FROM composers AS c WHERE c.id = ?", [.text(id)], read: Self.composer
+        ).first
+    }
+
+    func priorityComposerIDs() throws -> [String] {
+        try database.rows("SELECT id FROM composers WHERE priority = 1 ORDER BY num") { $0.requiredText(0) }
+    }
+
+    func works(composerID: String) throws -> [WorkSummary] {
+        try database.rows(
+            """
+            SELECT \(Self.summaryColumns) FROM \(Self.summarySource) \
+            WHERE w.composer_id = ? AND w.redirect_to IS NULL \
+            ORDER BY w.recommended DESC, w.popular DESC, w.title COLLATE NOCASE, w.num
+            """,
+            [.text(composerID)],
+            read: Self.summary
+        )
+    }
+
+    func workIDs(composerID: String) throws -> [String] {
+        try database.rows(
+            "SELECT id FROM works WHERE composer_id = ? AND redirect_to IS NULL ORDER BY num", [.text(composerID)]
+        ) { $0.requiredText(0) }
+    }
+
+    func summary(id: String) throws -> WorkSummary? {
+        try database.rows(
+            "SELECT \(Self.summaryColumns) FROM \(Self.summarySource) WHERE w.id = ?", [.text(id)], read: Self.summary
+        ).first
+    }
+
+    func work(id: String) throws -> Work? {
+        let instruments = try names("work_instruments", workID: id)
+        let soloInstruments = try names("work_solo_instruments", workID: id)
+        let references = try database.rows(
+            "SELECT display FROM work_catalogue_references WHERE work_id = ? ORDER BY list_order", [.text(id)]
+        ) { $0.requiredText(0) }
+        let movements = try movements(workID: id)
+        return try database.rows(
+            """
+            SELECT \(Self.summaryColumns), w.redirect_to, w.form, w.key_tonic, w.key_mode, w.composition_begin, \
+            w.composition_end, w.musicbrainz_id FROM \(Self.summarySource) WHERE w.id = ?
+            """,
+            [.text(id)]
+        ) { row in
+            Work(
+                summary: Self.summary(row),
+                redirectTo: row.text(8),
+                form: row.text(9),
+                keyTonic: row.text(10),
+                keyMode: row.text(11),
+                compositionBegin: row.text(12),
+                compositionEnd: row.text(13),
+                musicbrainzID: row.text(14),
+                instruments: instruments,
+                soloInstruments: soloInstruments,
+                catalogueReferences: references,
+                movements: movements
+            )
+        }.first
+    }
+
+    func movements(workID: String) throws -> [Movement] {
+        try database.rows(
+            "SELECT list_order, title, kind, musicbrainz_id FROM movements WHERE work_id = ? ORDER BY list_order",
+            [.text(workID)]
+        ) { row in
+            Movement(
+                order: row.integer(0) ?? 0, title: row.requiredText(1), kind: row.text(2),
+                musicbrainzID: row.requiredText(3)
+            )
+        }
+    }
+
+    func redirects() throws -> [String: String] {
+        try Dictionary(
+            uniqueKeysWithValues: database.rows("SELECT from_id, to_id FROM redirects") {
+                ($0.requiredText(0), $0.requiredText(1))
+            }
+        )
+    }
+
+    func searchWorks(_ text: String, limit: Int = 20) throws -> [WorkSummary] {
+        guard let expression = searchExpression(text) else { return [] }
+        return try database.rows(
+            """
+            SELECT \(Self.summaryColumns) FROM works_fts JOIN works AS w ON w.num = works_fts.rowid \
+            JOIN composers AS c ON c.id = w.composer_id WHERE works_fts MATCH ? \
+            ORDER BY (w.popular OR w.recommended) DESC, bm25(works_fts, ?, ?, ?), w.num LIMIT ?
+            """,
+            [.text(expression)] + SearchQuery.workWeights.map(SQLiteValue.real) + [.integer(Int64(limit))],
+            read: Self.summary
+        )
+    }
+
+    func searchComposers(_ text: String, limit: Int = 20) throws -> [Composer] {
+        guard let expression = searchExpression(text) else { return [] }
+        return try database.rows(
+            """
+            SELECT \(Self.composerColumns) FROM composers_fts JOIN composers AS c ON c.num = composers_fts.rowid \
+            WHERE composers_fts MATCH ? ORDER BY c.priority DESC, bm25(composers_fts, ?, ?, ?), c.num LIMIT ?
+            """,
+            [.text(expression)] + SearchQuery.composerWeights.map(SQLiteValue.real) + [.integer(Int64(limit))],
+            read: Self.composer
+        )
+    }
+
+    func searchExpression(_ text: String) -> String? {
+        let terms = SearchQuery.terms(text, prefixes: prefixes, stopWords: stopWords)
+        return terms.isEmpty ? nil : SearchQuery.expression(terms)
+    }
+
+    private func names(_ table: String, workID: String) throws -> [String] {
+        try database.rows("SELECT name FROM \(table) WHERE work_id = ? ORDER BY list_order", [.text(workID)]) {
+            $0.requiredText(0)
+        }
+    }
+
+    private nonisolated static func composer(_ row: SQLiteRow) -> Composer {
+        Composer(
+            id: row.requiredText(0),
+            name: row.requiredText(1),
+            completeName: row.requiredText(2),
+            birthYear: row.integer(3),
+            deathYear: row.integer(4),
+            epoch: row.text(5),
+            nationality: row.text(6),
+            portraitURL: row.text(7),
+            isPriority: row.flag(8),
+            workCount: row.integer(9) ?? 0,
+            biography: row.text(10).map {
+                Biography(
+                    text: $0, sourceURL: row.text(11), revisionURL: row.text(12), attribution: row.text(13),
+                    license: row.text(14), licenseURL: row.text(15)
+                )
+            }
+        )
+    }
+
+    private nonisolated static func summary(_ row: SQLiteRow) -> WorkSummary {
+        WorkSummary(
+            id: row.requiredText(0),
+            composerID: row.requiredText(1),
+            composerName: row.requiredText(2),
+            title: row.requiredText(3),
+            subtitle: row.text(4),
+            genre: row.requiredText(5),
+            isPopular: row.flag(6),
+            isRecommended: row.flag(7)
+        )
+    }
+}

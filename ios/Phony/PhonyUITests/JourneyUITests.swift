@@ -1,0 +1,117 @@
+import XCTest
+
+nonisolated final class JourneyUITests: XCTestCase {
+    @MainActor
+    func testCatalogueAndPersonalDataWorkEndToEnd() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-phony-memory-store"]
+        app.launch()
+
+        let daily = app.descendants(matching: .any)["daily-discovery"]
+        XCTAssertTrue(daily.waitForExistence(timeout: 10))
+        let dailyLabel = daily.label
+        XCTAssertFalse(dailyLabel.isEmpty)
+        XCTAssertTrue(app.staticTexts["No dated discovery yet."].exists)
+        capture("01-home")
+
+        app.tabBars.buttons["Composers"].tap()
+        XCTAssertTrue(app.staticTexts["John Adams"].waitForExistence(timeout: 5))
+        capture("02-composers")
+        search(app, "chostakovitch")
+        XCTAssertTrue(app.staticTexts["Dmitri Shostakovich"].waitForExistence(timeout: 5))
+        capture("03-composers-search")
+        app.staticTexts["Dmitri Shostakovich"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["composer-progress"].waitForExistence(timeout: 5))
+        capture("04-composer")
+
+        app.tabBars.buttons["Explore"].tap()
+        search(app, "kv 466")
+        let concerto = app.staticTexts["Piano Concerto no. 20 in D minor, K.466"]
+        XCTAssertTrue(concerto.waitForExistence(timeout: 5))
+        capture("05-explore-search")
+        concerto.tap()
+        XCTAssertTrue(app.buttons["Mark as discovered"].waitForExistence(timeout: 5))
+        capture("06-work")
+        app.buttons["Mark as discovered"].tap()
+        XCTAssertTrue(app.switches["Set a date"].waitForExistence(timeout: 5))
+        app.switches["Set a date"].switches.firstMatch.tap()
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Rating'")).firstMatch.tap()
+        app.buttons["❤️ Masterpiece"].tap()
+        app.switches["Heard live"].switches.firstMatch.tap()
+        let note = app.textViews["discovery-note"]
+        note.tap()
+        note.typeText("Stormy and operatic.")
+        capture("07-discovery-form")
+        app.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["Discovered"].waitForExistence(timeout: 5))
+        capture("08-work-discovered")
+        let toListen = app.switches["To Listen"]
+        reveal(toListen, in: app)
+        toListen.switches.firstMatch.tap()
+        let romanze = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'II. Romanze'")).firstMatch
+        reveal(romanze, in: app)
+        romanze.tap()
+        XCTAssertTrue(app.images["Favourite"].waitForExistence(timeout: 5))
+        capture("09-work-movements")
+
+        app.tabBars.buttons["Add"].tap()
+        search(app, "boléro ravel")
+        XCTAssertTrue(app.staticTexts["Boléro"].waitForExistence(timeout: 5))
+        capture("10-add-search")
+        app.staticTexts["Boléro"].tap()
+        XCTAssertTrue(app.buttons["Save"].waitForExistence(timeout: 5))
+        app.buttons["Save"].tap()
+        XCTAssertTrue(app.images["Discovered"].waitForExistence(timeout: 5))
+
+        app.tabBars.buttons["Library"].tap()
+        XCTAssertTrue(app.buttons["Edit Top 4"].waitForExistence(timeout: 5))
+        app.buttons["Edit Top 4"].tap()
+        XCTAssertTrue(app.buttons["Isaac Albéniz"].waitForExistence(timeout: 5))
+        app.buttons["Isaac Albéniz"].tap()
+        app.buttons["John Adams"].tap()
+        capture("11-top-4-editor")
+        app.buttons["Save"].tap()
+        XCTAssertTrue(app.buttons["Isaac Albéniz"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Prepare JSON export"].waitForExistence(timeout: 5))
+        app.buttons["Prepare JSON export"].tap()
+        XCTAssertTrue(
+            app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Share phony-export-'"))
+                .firstMatch.waitForExistence(timeout: 5)
+        )
+        capture("12-library")
+        app.staticTexts["Masterpieces"].tap()
+        XCTAssertTrue(app.staticTexts["Piano Concerto no. 20 in D minor, K.466"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Boléro"].exists)
+        capture("13-masterpieces")
+
+        app.tabBars.buttons["Home"].tap()
+        XCTAssertTrue(app.staticTexts["Piano Concerto no. 20 in D minor, K.466"].waitForExistence(timeout: 5))
+        XCTAssertEqual(daily.label, dailyLabel)
+        capture("14-home-after")
+    }
+
+    @MainActor
+    private func search(_ app: XCUIApplication, _ text: String) {
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText(text + "\n")
+    }
+
+    @MainActor
+    private func reveal(_ element: XCUIElement, in app: XCUIApplication) {
+        for _ in 0..<6 where !(element.exists && element.isHittable) {
+            app.swipeUp(velocity: .slow)
+        }
+        XCTAssertTrue(element.isHittable)
+    }
+
+    @MainActor
+    private func capture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}

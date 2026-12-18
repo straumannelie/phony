@@ -331,7 +331,7 @@ def build_parser() -> argparse.ArgumentParser:
     command.add_argument(
         "--install",
         action="store_true",
-        help="Copy it to ios/Phony/Resources and write its expected digest to ios/catalogue.sha256",
+        help="Copy it to ios/Phony/Phony/Resources and write its expected digest to ios/catalogue.sha256",
     )
     command.set_defaults(handler=_sqlite)
     command = commands.add_parser(

@@ -33,10 +33,10 @@ def _verify(ios: Path) -> subprocess.CompletedProcess[str]:
 def test_install_copies_the_database_and_writes_its_digest(built_catalogue: tuple[Path, Path], ios: Path) -> None:
     _, database = built_catalogue
     installed = install_catalogue(database, ios)
-    assert installed.database == ios / "Phony" / "Resources" / "phony_catalogue.sqlite"
+    assert installed.database == ios / "Phony" / "Phony" / "Resources" / "phony_catalogue.sqlite"
     assert installed.digest == file_digest(database) == expected_digest(ios)
     assert checksum_path(ios).read_text(encoding="utf-8") == (
-        f"{installed.digest}  Phony/Resources/phony_catalogue.sqlite\n"
+        f"{installed.digest}  Phony/Phony/Resources/phony_catalogue.sqlite\n"
     )
     result = CheckResult()
     check_installed(database, ios, result)
@@ -83,7 +83,7 @@ def test_the_script_fails_without_a_valid_checksum_file(built_catalogue: tuple[P
 def test_the_check_reports_a_stale_installation(built_catalogue: tuple[Path, Path], ios: Path) -> None:
     _, database = built_catalogue
     install_catalogue(database, ios)
-    checksum_path(ios).write_text(f"{'0' * 64}  Phony/Resources/phony_catalogue.sqlite\n", encoding="utf-8")
+    checksum_path(ios).write_text(f"{'0' * 64}  Phony/Phony/Resources/phony_catalogue.sqlite\n", encoding="utf-8")
     with installed_database(ios).open("ab") as handle:
         handle.write(b"x")
     result = CheckResult()

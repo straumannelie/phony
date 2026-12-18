@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 CATALOGUE_NAME = "phony_catalogue.sqlite"
-RESOURCES = Path("Phony") / "Resources"
+RESOURCES = Path("Phony") / "Phony" / "Resources"
 CHECKSUM_NAME = "catalogue.sha256"
 FIX = "uv run phony-data sqlite --install"
 

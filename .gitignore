@@ -12,5 +12,7 @@ dist/
 build/
 *.egg-info/
 .DS_Store
-/ios/Phony/Resources/phony_catalogue.sqlite
-/ios/Phony/Resources/*.tmp
+/ios/Phony/Phony/Resources/phony_catalogue.sqlite
+/ios/Phony/Phony/Resources/*.tmp
+xcuserdata/
+/ios/build/

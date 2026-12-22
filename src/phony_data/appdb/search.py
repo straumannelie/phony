@@ -9,8 +9,17 @@ from phony_data.catalogue import Registry
 from phony_data.text import fold
 
 GLUED = re.compile(r"([a-z]+)(\d[a-z0-9]*)")
+NUMBER = re.compile(r"[0-9]+")
+NUMBER_LABELS = ("no", "op")
 WORK_WEIGHTS = (10.0, 10.0, 1.0)
 COMPOSER_WEIGHTS = (10.0, 5.0, 1.0)
+
+PLAIN_WORK_ORDER = "(w.popular OR w.recommended) DESC, bm25(works_fts, ?, ?, ?), w.num"
+NUMBERED_WORK_ORDER = (
+    "w.num IN (SELECT rowid FROM works_fts WHERE works_fts MATCH ?) DESC, (w.popular OR w.recommended) DESC, "
+    "w.num IN (SELECT rowid FROM works_fts WHERE works_fts MATCH ?) DESC, w.form IS 'Symphony' DESC, "
+    "bm25(works_fts, ?, ?, ?), w.num"
+)
 
 type Prefixes = Mapping[str, tuple[str, ...]]
 
@@ -71,12 +80,29 @@ def query_terms(text: str, prefixes: Prefixes, stop_words: Collection[str]) -> l
     return terms
 
 
+def _is_number(term: Term) -> bool:
+    return not term.exact and NUMBER.fullmatch(term.alternatives[0]) is not None
+
+
+def _match(term: Term, last: bool) -> str:
+    wildcard = "*" if last and not term.exact else ""
+    quoted = [f'"{alternative}"{wildcard}' for alternative in term.alternatives]
+    return quoted[0] if len(quoted) == 1 else f"({' OR '.join(quoted)})"
+
+
 def fts_expression(terms: Sequence[Term]) -> str:
-    parts = []
-    for index, term in enumerate(terms):
-        wildcard = "*" if index == len(terms) - 1 and not term.exact else ""
-        quoted = [f'"{alternative}"{wildcard}' for alternative in term.alternatives]
-        parts.append(quoted[0] if len(quoted) == 1 else f"({' OR '.join(quoted)})")
+    return " AND ".join(_match(term, index == len(terms) - 1) for index, term in enumerate(terms))
+
+
+def number_expression(terms: Sequence[Term], labels: Sequence[str]) -> str | None:
+    if not any(_is_number(term) for term in terms):
+        return None
+    parts = [
+        "{title} : (" + " OR ".join(f'"{label} {term.alternatives[0]}"' for label in labels) + ")"
+        if _is_number(term)
+        else _match(term, index == len(terms) - 1)
+        for index, term in enumerate(terms)
+    ]
     return " AND ".join(parts)
 
 
@@ -91,19 +117,32 @@ def load_stop_words(connection: sqlite3.Connection) -> frozenset[str]:
     return frozenset(word for (word,) in connection.execute("SELECT word FROM search_stop_words"))
 
 
+def _terms(connection: sqlite3.Connection, text: str) -> list[Term]:
+    return query_terms(text, load_prefixes(connection), load_stop_words(connection))
+
+
 def _expression(connection: sqlite3.Connection, text: str) -> str | None:
-    terms = query_terms(text, load_prefixes(connection), load_stop_words(connection))
+    terms = _terms(connection, text)
     return fts_expression(terms) if terms else None
 
 
+def work_order(terms: Sequence[Term]) -> tuple[str, tuple[str, ...]]:
+    numbered = number_expression(terms, NUMBER_LABELS)
+    titled = number_expression(terms, NUMBER_LABELS[:1])
+    if numbered is None or titled is None:
+        return PLAIN_WORK_ORDER, ()
+    return NUMBERED_WORK_ORDER, (numbered, titled)
+
+
 def search_works(connection: sqlite3.Connection, text: str, limit: int = 20) -> list[str]:
-    expression = _expression(connection, text)
-    if expression is None:
+    terms = _terms(connection, text)
+    if not terms:
         return []
+    order, ranking = work_order(terms)
     rows = connection.execute(
         "SELECT w.id FROM works_fts JOIN works AS w ON w.num = works_fts.rowid WHERE works_fts MATCH ? "
-        "ORDER BY (w.popular OR w.recommended) DESC, bm25(works_fts, ?, ?, ?), w.num LIMIT ?",
-        (expression, *WORK_WEIGHTS, limit),
+        f"ORDER BY {order} LIMIT ?",
+        (fts_expression(terms), *ranking, *WORK_WEIGHTS, limit),
     )
     return [work_id for (work_id,) in rows]
 

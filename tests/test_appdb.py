@@ -9,13 +9,17 @@ from phony_data.appdb.build import CatalogueError, build_catalogue, source_excep
 from phony_data.appdb.check import check_catalogue, load_search_checks, open_read_only
 from phony_data.appdb.schema import STOP_WORDS
 from phony_data.appdb.search import (
+    NUMBER_LABELS,
+    PLAIN_WORK_ORDER,
     Term,
     catalogue_prefixes,
     catalogue_tokens,
     fts_expression,
+    number_expression,
     query_terms,
     search_composers,
     search_works,
+    work_order,
 )
 from phony_data.catalogue import Registry
 from phony_data.jsonio import write_compact_json
@@ -42,6 +46,21 @@ def test_queries_join_catalogue_prefixes_to_their_number(registry: Registry) -> 
     ]
     assert query_terms("Boléro", prefixes, STOP_WORDS) == [Term(("bolero",), exact=False)]
     assert query_terms("the", prefixes, STOP_WORDS) == []
+
+
+def test_a_bare_number_also_asks_for_a_work_numbered_or_opus_exactly_that(registry: Registry) -> None:
+    prefixes = catalogue_prefixes(registry, ["Op."])
+    terms = query_terms("Beethoven 5", prefixes, STOP_WORDS)
+    assert fts_expression(terms) == '"beethoven" AND "5"*'
+    assert number_expression(terms, NUMBER_LABELS) == '"beethoven" AND {title} : ("no 5" OR "op 5")'
+    assert work_order(terms)[1] == (
+        '"beethoven" AND {title} : ("no 5" OR "op 5")',
+        '"beethoven" AND {title} : ("no 5")',
+    )
+    terms = query_terms("9 dvor", prefixes, STOP_WORDS)
+    assert number_expression(terms, NUMBER_LABELS) == '{title} : ("no 9" OR "op 9") AND "dvor"*'
+    for text in ("chopin op 28", "beethoven", "k525", "beethoven 5a"):
+        assert work_order(query_terms(text, prefixes, STOP_WORDS)) == (PLAIN_WORK_ORDER, ())
 
 
 def test_catalogue_tokens_glue_the_label_to_each_number(appdb_sample: dict[str, Any]) -> None:

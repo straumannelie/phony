@@ -115,6 +115,8 @@ struct CatalogueTests {
         ("k466", "23310"), ("mozart k466", "23310"), ("kv 466", "23310"), ("k. 466", "23310"), ("K466", "23310"),
         ("bwv 1007", "9231"), ("d960", "21380"), ("op 64 mendelssohn", "16609"), ("boléro", "5044"),
         ("gymnopédie", "13085"), ("dvorak", "22227"), ("elgar violoncelle", "24527"), ("the art of fugue", "10164"),
+        ("beethoven 5", "16406"), ("beethoven 9", "16238"), ("mozart 40", "23611"), ("dvorak 9", "22368"),
+        ("chopin op 28", "17276"), ("tchaikovsky 6", "7566"), ("rachmaninov 3", "22172"), ("beethoven 7", "16124"),
     ])
     func findsTheExpectedWorkFirst(query: String, expected: String) throws {
         #expect(try catalogue.searchWorks(query).first?.id == expected)

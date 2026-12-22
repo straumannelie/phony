@@ -403,6 +403,39 @@
    ]
   },
   {
+   "id": "145",
+   "name": "Beethoven",
+   "complete_name": "Ludwig van Beethoven",
+   "birth_year": 1770,
+   "death_year": 1827,
+   "epoch": "Early Romantic",
+   "nationality": "German",
+   "portrait": "https://assets.openopus.org/portraits/55910756-1568084860.jpg",
+   "priority": true,
+   "entries": 344,
+   "works": 344,
+   "linked_works": 304,
+   "biography": null,
+   "wikidata_id": "Q255",
+   "name_variants": [
+    "Ludwig van Beethoven",
+    "Ludwik van Beethoven",
+    "Ludwig von Beethoven",
+    "Ludvig van Beethoven",
+    "L. v. Beethoven",
+    "L. van Betkhoven",
+    "L. Bethovenas",
+    "Louis van Beethoven",
+    "lyudvig van betkhoven",
+    "betkhoven, lyudvig van",
+    "lyudvig betkhoven",
+    "betkhoven"
+   ],
+   "musicbrainz_artist_ids": [
+    "1f9df192-a621-4f54-8850-2c5373b7eac9"
+   ]
+  },
+  {
    "id": "147",
    "name": "Mendelssohn",
    "complete_name": "Felix Mendelssohn",
@@ -446,6 +479,35 @@
    ]
   },
   {
+   "id": "152",
+   "name": "Chopin",
+   "complete_name": "Frédéric Chopin",
+   "birth_year": 1810,
+   "death_year": 1849,
+   "epoch": "Romantic",
+   "nationality": "Polish",
+   "portrait": "https://assets.openopus.org/portraits/72753742-1568084874.jpg",
+   "priority": true,
+   "entries": 114,
+   "works": 113,
+   "linked_works": 99,
+   "biography": null,
+   "wikidata_id": "Q1268",
+   "name_variants": [
+    "Frédéric Chopin",
+    "Fryderyk Szopen",
+    "Fridericus Franciscus Choppen",
+    "Friedrich Chopin",
+    "Fryderyk Chopin",
+    "frederik shopen",
+    "shopen, frederik",
+    "friderik shopen"
+   ],
+   "musicbrainz_artist_ids": [
+    "09ff1fe8-d61c-4b98-bb82-18487c74d7b7"
+   ]
+  },
+  {
    "id": "183",
    "name": "Schubert",
    "complete_name": "Franz Schubert",
@@ -470,6 +532,98 @@
    ],
    "musicbrainz_artist_ids": [
     "f91e3a88-24ee-4563-8963-fab73d2765ed"
+   ]
+  },
+  {
+   "id": "188",
+   "name": "Rachmaninoff",
+   "complete_name": "Sergei Rachmaninoff",
+   "birth_year": 1873,
+   "death_year": 1943,
+   "epoch": "Late Romantic",
+   "nationality": "Russian",
+   "portrait": "https://assets.openopus.org/portraits/85784913-1568084937.jpg",
+   "priority": true,
+   "entries": 123,
+   "works": 123,
+   "linked_works": 65,
+   "biography": null,
+   "wikidata_id": "Q131861",
+   "name_variants": [
+    "Sergei Rachmaninoff",
+    "Rachmaninoff",
+    "Sergei Vasilyevich Rachmaninoff",
+    "Rach",
+    "Rachmaninov",
+    "Sergei Vasilievich Rachmaninoff",
+    "Sergueï Rachmaninov",
+    "Rakhmaninov",
+    "Serge Rachmaninoff",
+    "Sergey Rachmaninov",
+    "Serge Rachmaninov",
+    "Sergei Rakhmaninov",
+    "Sergei Rachmaninov",
+    "Sergueï Vassilievitch Rachmaninov",
+    "Sergueï Vassilievitch Rachmaninoff",
+    "Serge Vassilievitch Rachmaninov",
+    "Sergueï Rachmaninoff",
+    "Rakmaninov",
+    "Serguei Rachmaninov",
+    "Sergei Wassiljewitsch Rachmaninow",
+    "Sergej Wassiljewitsch Rachmaninow",
+    "Rachmaninow",
+    "Sergej Rachmaninow",
+    "Sergei Rachmaninow",
+    "Sergej Rachmaninoff",
+    "Sergej Vasil'evič Rachmaninov",
+    "Sergei Vasilevich Rachmaninov",
+    "Sergey Rachmaninoff",
+    "Rakhmaninow",
+    "Rachmaninof",
+    "Sergej Rachmaninov",
+    "Sergei Wassilievitch Rachmaninoff",
+    "sergey vasilyevich rakhmaninov",
+    "rakhmaninov s.",
+    "rakhmaninov, sergey",
+    "rakhmaninov",
+    "sergéy vasílyevich rakhmáninov",
+    "rakhmaninov s. v.",
+    "s. v. rakhmaninov",
+    "rakhmaninov sergey vasilyevich",
+    "rakhmaninov, sergey vasilyevich",
+    "rakhmaninov sergey"
+   ],
+   "musicbrainz_artist_ids": [
+    "44b16e44-da77-4580-b851-0d765904573e"
+   ]
+  },
+  {
+   "id": "189",
+   "name": "Dvořák",
+   "complete_name": "Antonín Dvořák",
+   "birth_year": 1841,
+   "death_year": 1904,
+   "epoch": "Romantic",
+   "nationality": "Czech",
+   "portrait": "https://assets.openopus.org/portraits/32988185-1568084888.jpg",
+   "priority": true,
+   "entries": 153,
+   "works": 152,
+   "linked_works": 126,
+   "biography": null,
+   "wikidata_id": "Q7298",
+   "name_variants": [
+    "Antonín Dvořák",
+    "Dvořák",
+    "Antonin Dvorák",
+    "Antonín Dvorák",
+    "Antonin Dvorak",
+    "Anton Dvorak",
+    "antonin dvorzhak",
+    "dvorzhak antonin"
+   ],
+   "musicbrainz_artist_ids": [
+    "819eaeb2-8dd8-48a5-ad07-0bcd137985ef"
    ]
   },
   {
@@ -853,6 +1007,183 @@
      "alternative_titles": "musicbrainz_title_and_aliases",
      "links": "musicbrainz_url_relations",
      "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   },
+   {
+    "id": "23611",
+    "composer_id": "196",
+    "title": "Symphony no. 40 in G minor, K.550",
+    "subtitle": null,
+    "genre": "Orchestral",
+    "popular": true,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Symphony",
+    "key": {
+     "tonic": "G",
+     "mode": "minor"
+    },
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "kochel",
+      "label": "K.",
+      "number": "550",
+      "sub_number": null,
+      "alternates": [],
+      "display": "K.550",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": "1788",
+     "end": "1788-07-25"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Molto allegro",
+      "kind": "movement",
+      "musicbrainz_id": "70729fa3-654b-4a0b-85ec-5c0ba3b3fb80"
+     },
+     {
+      "position": 2,
+      "title": "II. Andante",
+      "kind": "movement",
+      "musicbrainz_id": "78b8b962-3bb0-3e79-884c-4e773fb0dbc7"
+     },
+     {
+      "position": 3,
+      "title": "III. Minuetto. Allegretto & Trio",
+      "kind": "movement",
+      "musicbrainz_id": "0531510a-165e-369e-bfc0-27f44015df10"
+     },
+     {
+      "position": 4,
+      "title": "IV. Finale. Allegro assai",
+      "kind": "movement",
+      "musicbrainz_id": "21fe54e0-b715-353a-a668-b7d543e8e4a8"
+     }
+    ],
+    "alternative_titles": [
+     "Symphony no. 40 in G minor, K. 550 “Great”",
+     "Sinfonia #40",
+     "Sinfonia N40, KV 550",
+     "Sinfonie No. 40, K. 550: Allegro",
+     "Symphonie Nr. 40 g-Moll, K. 550",
+     "Symphonie Nr. 40, KV 550",
+     "Symphonie n° 40 (extrait)",
+     "Symphony No 40",
+     "Symphony No. 40 (The Living Daylights)",
+     "Symphony No. 40 for Orchestra with clarinets in G minor, K. 550 \"Great\"",
+     "Symphony No. 40 in G minor, K. 550 (Sofia Sinfonietta)",
+     "Symphony No. 40, K. 550",
+     "交響曲第40番"
+    ],
+    "musicbrainz_id": "724cdab2-00ea-4aa2-b2b4-9d246d3672e0",
+    "musicbrainz_type": "Symphony",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Symphony_No.40_in_G_minor,_K.550_(Mozart,_Wolfgang_Amadeus)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q231390"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   },
+   {
+    "id": "23192",
+    "composer_id": "196",
+    "title": "Marches, K. 408",
+    "subtitle": null,
+    "genre": "Orchestral",
+    "popular": false,
+    "recommended": false,
+    "redirect_to": null,
+    "form": "March",
+    "key": null,
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "kochel",
+      "label": "K.",
+      "number": "408",
+      "sub_number": null,
+      "alternates": [],
+      "display": "K. 408",
+      "source": "openopus_text_rule_v2"
+     },
+     {
+      "system": "kochel",
+      "label": "K.",
+      "number": "383e",
+      "sub_number": null,
+      "alternates": [],
+      "display": "K. 383e",
+      "source": "musicbrainz_series"
+     }
+    ],
+    "composition": {
+     "begin": "1782",
+     "end": "1782"
+    },
+    "movements": [
+     {
+      "position": null,
+      "title": "March for Orchestra in C major, K. 383e/KV 408/1",
+      "kind": null,
+      "musicbrainz_id": "96ba17f1-c321-30bc-8c17-337bd3fadf66"
+     },
+     {
+      "position": null,
+      "title": "March for Orchestra in C major, K. 383F/KV 408/3",
+      "kind": null,
+      "musicbrainz_id": "e12a6664-4828-4050-8e30-7b26babed568"
+     },
+     {
+      "position": null,
+      "title": "March for Orchestra in D major, K. 385a/KV 408/2",
+      "kind": null,
+      "musicbrainz_id": "1919e493-5bf9-3d7a-92ec-81c566d670a0"
+     }
+    ],
+    "alternative_titles": [
+     "3 Marches for Orchestra, K. 408"
+    ],
+    "musicbrainz_id": "0f4b04a9-c852-4c8d-b859-a572d8b7aa93",
+    "musicbrainz_type": null,
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/3_Marches,_K.408_(Mozart,_Wolfgang_Amadeus)"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
      "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
     }
    }
@@ -1547,6 +1878,320 @@
      "links": "musicbrainz_url_relations",
      "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
     }
+   },
+   {
+    "id": "7566",
+    "composer_id": "79",
+    "title": "Symphony no. 6 in B minor, op. 74, \"Pathétique\"",
+    "subtitle": null,
+    "genre": "Orchestral",
+    "popular": false,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Symphony",
+    "key": {
+     "tonic": "B",
+     "mode": "minor"
+    },
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "74",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 74",
+      "source": "openopus_text_rule_v2"
+     },
+     {
+      "system": "tchaikovsky_handbook",
+      "label": "TH",
+      "number": "30",
+      "sub_number": null,
+      "alternates": [],
+      "display": "TH 30",
+      "source": "musicbrainz_series"
+     },
+     {
+      "system": "cw_tchaikovsky",
+      "label": "ČW",
+      "number": "27",
+      "sub_number": null,
+      "alternates": [],
+      "display": "ČW 27",
+      "source": "musicbrainz_series"
+     }
+    ],
+    "composition": {
+     "begin": "1893-02",
+     "end": "1893-08"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Adagio – Allegro non troppo",
+      "kind": "movement",
+      "musicbrainz_id": "c2cb4d52-1ea9-31b3-997b-68c0316b0f68"
+     },
+     {
+      "position": 2,
+      "title": "II. Allegro con grazia",
+      "kind": "movement",
+      "musicbrainz_id": "73afaff9-529b-3a85-8707-158cc0af54bb"
+     },
+     {
+      "position": 3,
+      "title": "III. Allegro molto vivace",
+      "kind": "movement",
+      "musicbrainz_id": "86e6b83a-726b-39e9-850e-d7f7c9a1c44c"
+     },
+     {
+      "position": 4,
+      "title": "IV. Finale. Adagio lamentoso",
+      "kind": "movement",
+      "musicbrainz_id": "3caf3331-e9a3-3d3c-8522-0d3f6cc50886"
+     }
+    ],
+    "alternative_titles": [
+     "Excerpts from the Pathetique and Manfred Symphonies",
+     "March (from the 'Pathetique' Symphony)",
+     "Pathetique Symphony",
+     "Symphonie Nr. 6",
+     "Symphonie Nr. 6 h-Moll, Op. 74 \"Pathétique\"",
+     "Symphonie Pathétique",
+     "Symphony No. 6 in B minor, Op. 74 \"Pathétique\" (The Music Lovers)",
+     "Symphony No. 6, Op. 74",
+     "Symphony No. 6, Op. 74 \"Pathétique\"",
+     "Symphony No. 6, Op. 74 \"Pathétique\" (Music Lovers)",
+     "Symphony No. 6, Op. 74 \"Pathétique\" (full version)",
+     "Symphony no. 6 (Andante)",
+     "交響曲第6番"
+    ],
+    "musicbrainz_id": "15e0a721-5332-3452-8a56-e00af7b9e4ca",
+    "musicbrainz_type": "Symphony",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Symphony_No.6,_Op.74_(Tchaikovsky,_Pyotr)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q246589"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   },
+   {
+    "id": "7604",
+    "composer_id": "79",
+    "title": "Pique Dame, op. 68",
+    "subtitle": "Opera",
+    "genre": "Stage",
+    "popular": false,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Opera",
+    "key": null,
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "68",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 68",
+      "source": "openopus_text_rule_v2"
+     },
+     {
+      "system": "tchaikovsky_handbook",
+      "label": "TH",
+      "number": "10",
+      "sub_number": null,
+      "alternates": [],
+      "display": "TH 10",
+      "source": "musicbrainz_series"
+     },
+     {
+      "system": "cw_tchaikovsky",
+      "label": "ČW",
+      "number": "10",
+      "sub_number": null,
+      "alternates": [],
+      "display": "ČW 10",
+      "source": "musicbrainz_series"
+     }
+    ],
+    "composition": {
+     "begin": "1890-01",
+     "end": "1890-06"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "Интродукция",
+      "kind": "number",
+      "musicbrainz_id": "9cdf681e-0d7b-464f-a187-e2d59dd32afc"
+     },
+     {
+      "position": 2,
+      "title": "Действие I",
+      "kind": "act",
+      "musicbrainz_id": "edf84613-54d5-4e3e-8032-bf233ae82e41"
+     },
+     {
+      "position": 3,
+      "title": "Действие II",
+      "kind": "act",
+      "musicbrainz_id": "fac0f1b6-191e-46d7-92f2-94957b1c12b0"
+     },
+     {
+      "position": 4,
+      "title": "Действие III",
+      "kind": "act",
+      "musicbrainz_id": "5f49d5cb-3fe2-4acc-882a-b346a5fdc760"
+     }
+    ],
+    "alternative_titles": [
+     "Пиковая дама, op. 68",
+     "La Dame de pique, op. 68",
+     "Padaemand",
+     "Pique Dame",
+     "The Queen of Spades"
+    ],
+    "musicbrainz_id": "a857e907-38f5-481d-bc78-b643e1459298",
+    "musicbrainz_type": "Opera",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/The_Queen_of_Spades,_Op.68_(Tchaikovsky,_Pyotr)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q221047"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "subtitle": "openopus",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   },
+   {
+    "id": "7570",
+    "composer_id": "79",
+    "title": "6 Romances, op. 6",
+    "subtitle": null,
+    "genre": "Vocal",
+    "popular": false,
+    "recommended": false,
+    "redirect_to": null,
+    "form": "Romance",
+    "key": null,
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "6",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 6",
+      "source": "openopus_text_rule_v2"
+     },
+     {
+      "system": "tchaikovsky_handbook",
+      "label": "TH",
+      "number": "93",
+      "sub_number": null,
+      "alternates": [],
+      "display": "TH 93",
+      "source": "musicbrainz_series"
+     }
+    ],
+    "composition": {
+     "begin": "1869-11",
+     "end": "1869-11"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "6 Romances, op. 6, no. 1: Do Not Believe, My Friend (Не верь, мой друг)",
+      "kind": null,
+      "musicbrainz_id": "73fdf0e1-0efb-494c-924b-8b14bbcdd28f"
+     },
+     {
+      "position": 2,
+      "title": "6 Romances, op. 6, no. 2: Not a Word, O My Friend (Ни слова, о друг мой)",
+      "kind": null,
+      "musicbrainz_id": "38b0afba-2409-335b-a03a-827d31c640a6"
+     },
+     {
+      "position": 3,
+      "title": "6 Romances, op. 6, no. 3: Bitterly and Sweetly (И больно, и сладко)",
+      "kind": null,
+      "musicbrainz_id": "b031363f-a7c4-4b12-9b5b-ab45e44eba26"
+     },
+     {
+      "position": 4,
+      "title": "6 Romances, op. 6, no. 4: A Tear Trembles (Слеза дрожит)",
+      "kind": null,
+      "musicbrainz_id": "0d51cee9-79ba-4ac4-b7d1-f6d99a8ae9b6"
+     },
+     {
+      "position": 5,
+      "title": "6 Romances, op. 6, no. 5: Why? (Отчего?)",
+      "kind": null,
+      "musicbrainz_id": "c091e7ae-c690-304b-9d53-11934a5fa260"
+     },
+     {
+      "position": 6,
+      "title": "None but the Lonely Heart (Нет, только тот, кто знал)",
+      "kind": null,
+      "musicbrainz_id": "a9798921-8527-3cff-9148-4716fd473a95"
+     }
+    ],
+    "alternative_titles": null,
+    "musicbrainz_id": "b90d06df-c853-40f8-9613-f1267e139997",
+    "musicbrainz_type": null,
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/6_Romances,_Op.6_(Tchaikovsky,_Pyotr)"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
    }
   ],
   "46": [
@@ -1812,6 +2457,1174 @@
      "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
     }
    }
+  ],
+  "145": [
+   {
+    "id": "16406",
+    "composer_id": "145",
+    "title": "Symphony no. 5 in C minor, op. 67",
+    "subtitle": null,
+    "genre": "Orchestral",
+    "popular": true,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Symphony",
+    "key": {
+     "tonic": "C",
+     "mode": "minor"
+    },
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "67",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 67",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": "1804",
+     "end": "1808"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Allegro con brio",
+      "kind": "movement",
+      "musicbrainz_id": "b6f9ecc3-24d1-38ed-b8a0-091f7cd0c6b2"
+     },
+     {
+      "position": 2,
+      "title": "II. Andante con moto",
+      "kind": "movement",
+      "musicbrainz_id": "3bc742da-f67b-36c9-b31e-6ed09fdbdadd"
+     },
+     {
+      "position": 3,
+      "title": "III. Scherzo. Allegro",
+      "kind": "movement",
+      "musicbrainz_id": "5831439d-e776-3b0e-ad34-c1a112d96e6d"
+     },
+     {
+      "position": 4,
+      "title": "IV. Allegro",
+      "kind": "movement",
+      "musicbrainz_id": "7eacabfd-c702-3eb6-8738-322555d6a521"
+     }
+    ],
+    "alternative_titles": [
+     "Beethoven, Symphonie n° 5",
+     "Beethovens 5:e Symfoni",
+     "Finale From Symphony no. 5",
+     "Introduction to Symphony no. 5",
+     "Symfonie nr. 5 in c klein, op. 67",
+     "Symphonie No. 5",
+     "Symphonie No. 5 (extrait)",
+     "Symphonie No. 5 c-Moll, Op. 67",
+     "Symphonie Nr. 5 in C-dur, Op. 67",
+     "Symphony No. 5 in C minor, Op. 67 \"Destiny\"",
+     "Symphony No. 5, Op. 67",
+     "Symphony No. 5, Op. 67: Allegro",
+     "The 5th",
+     "交響曲第5番"
+    ],
+    "musicbrainz_id": "d03bff61-26fc-301b-98ac-4d8e85771cbc",
+    "musicbrainz_type": "Symphony",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Symphony_No.5,_Op.67_(Beethoven,_Ludwig_van)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q188709"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   },
+   {
+    "id": "16218",
+    "composer_id": "145",
+    "title": "Piano Concerto no. 5 in E flat major, op. 73, \"Emperor\"",
+    "subtitle": null,
+    "genre": "Orchestral",
+    "popular": true,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Concerto",
+    "key": {
+     "tonic": "E-flat",
+     "mode": "major"
+    },
+    "instruments": [
+     {
+      "name": "Piano",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "solo_instruments": [
+     "Piano"
+    ],
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "73",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 73",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": "1809",
+     "end": "1809"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Allegro",
+      "kind": "movement",
+      "musicbrainz_id": "913bc84d-158b-3ac3-821e-6cc5e46c9bb5"
+     },
+     {
+      "position": 2,
+      "title": "II. Adagio un poco mosso",
+      "kind": "movement",
+      "musicbrainz_id": "ffdf5002-45cc-3533-898e-b43441b8aa3f"
+     },
+     {
+      "position": 3,
+      "title": "III. Rondo. Allegro",
+      "kind": "movement",
+      "musicbrainz_id": "b6b0a615-adf9-3427-a3ba-cd34556d9997"
+     }
+    ],
+    "alternative_titles": [
+     "Concerto for Piano and Orchestra no. 5 in E-flat major, op. 73 “Emperor”",
+     "Concerto No. 5 in E-flat major, Op. 73 \"Emperor\"",
+     "Concerto for Piano No. 5, Op. 73 \"Emperor\"",
+     "Emperor Concerto",
+     "Piano Concerto No. 5 in E-flat major, Op. 73",
+     "Piano Concerto No. 5 in E-flat major, Op. 73 \"Emperor\" (Dubravka Tomsic)",
+     "Piano Concerto No. 5, Op. 73 \"Emperor\"",
+     "ピアノ協奏曲第5番"
+    ],
+    "musicbrainz_id": "e5cfd8b5-74c2-3330-9ca4-42ecd22dffef",
+    "musicbrainz_type": "Concerto",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Piano%20Concerto%20No.5,%20Op.73%20(Beethoven,%20Ludwig%20van)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q239700"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "solo_instruments": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   },
+   {
+    "id": "16184",
+    "composer_id": "145",
+    "title": "Piano Sonata no. 21 in C major, op. 53, \"Waldstein\"",
+    "subtitle": null,
+    "genre": "Keyboard",
+    "popular": true,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Sonata",
+    "key": {
+     "tonic": "C",
+     "mode": "major"
+    },
+    "instruments": [
+     {
+      "name": "Piano",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "53",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 53",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": "1803",
+     "end": "1804"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Allegro con brio",
+      "kind": "movement",
+      "musicbrainz_id": "bd6d9d60-ac80-3cac-9d82-28fb02a7b064"
+     },
+     {
+      "position": 2,
+      "title": "II. Introduzione. Adagio molto",
+      "kind": "movement",
+      "musicbrainz_id": "50587852-9cd7-338a-a41a-131967df2ca4"
+     },
+     {
+      "position": 3,
+      "title": "III. Rondo. Allegretto moderato – Prestissimo",
+      "kind": "movement",
+      "musicbrainz_id": "fe340921-a4cf-3871-939c-bc2e479cacd2"
+     }
+    ],
+    "alternative_titles": [
+     "Sonata for Piano no. 21 in C major, op. 53 “Waldstein”",
+     "Piano Sonata No. 21 in C major, Op. 53",
+     "Sonata for Piano no. 21 in C major, op. 53 “L'Aurora”"
+    ],
+    "musicbrainz_id": "a3c9dc10-0f58-3fcd-9b9f-bd455e386941",
+    "musicbrainz_type": "Sonata",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Piano_Sonata_No.21,_Op.53_(Beethoven,_Ludwig_van)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q146535"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "manual_review",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "override:Checked by hand (catalogue_only check, 2026-12-15): generic entry; the published sonata instead of the 'initial, unpublished version'"
+    }
+   },
+   {
+    "id": "16238",
+    "composer_id": "145",
+    "title": "Symphony no. 9 in D minor, op. 125, \"Choral\"",
+    "subtitle": null,
+    "genre": "Orchestral",
+    "popular": true,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Symphony",
+    "key": {
+     "tonic": "D",
+     "mode": "minor"
+    },
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "125",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 125",
+      "source": "openopus_text_rule_v2"
+     },
+     {
+      "system": "biamonti",
+      "label": "Bia",
+      "number": "787",
+      "sub_number": null,
+      "alternates": [],
+      "display": "Bia 787",
+      "source": "musicbrainz_series"
+     }
+    ],
+    "composition": {
+     "begin": "1822",
+     "end": "1824"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Allegro ma non troppo, un poco maestoso",
+      "kind": "movement",
+      "musicbrainz_id": "3308d248-b287-38e9-9718-0119d7a3bf9d"
+     },
+     {
+      "position": 2,
+      "title": "II. Scherzo. Molto vivace – Presto",
+      "kind": "movement",
+      "musicbrainz_id": "87f3a5a6-fb92-381b-892b-5fc50ed0f2c1"
+     },
+     {
+      "position": 3,
+      "title": "III. Adagio molto e cantabile – Andante moderato – Tempo I – Andante moderato – Adagio – Lo stesso tempo",
+      "kind": "movement",
+      "musicbrainz_id": "4ebf3fc1-4dd4-361b-a441-bf1dc9421e34"
+     },
+     {
+      "position": 4,
+      "title": "IV. Finale. Presto – Allegro assai",
+      "kind": "movement",
+      "musicbrainz_id": "3761b925-82b2-3a61-9581-57751dee2e9e"
+     }
+    ],
+    "alternative_titles": [
+     "\"Orange Mécanique\" Symphonie No. 9",
+     "Sinfonie Nr. 9 d-moll op.125",
+     "Symphonie No. 9",
+     "Symphony No. 9 in D minor, op. 125",
+     "Symphony No. 9, Op. 125 \"Choral\"",
+     "Symphony no. 9, op. 125 (Clockwork Orange)",
+     "交響曲第9番"
+    ],
+    "musicbrainz_id": "c35b4956-d4f8-321a-865b-5b13d9ed192b",
+    "musicbrainz_type": "Symphony",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Symphony_No.9,_Op.125_(Beethoven,_Ludwig_van)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q11989"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   },
+   {
+    "id": "16124",
+    "composer_id": "145",
+    "title": "Symphony no. 7 in A major, op. 92",
+    "subtitle": null,
+    "genre": "Orchestral",
+    "popular": false,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Symphony",
+    "key": {
+     "tonic": "A",
+     "mode": "major"
+    },
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "92",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 92",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": "1811",
+     "end": "1812"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Poco sostenuto – Vivace",
+      "kind": "movement",
+      "musicbrainz_id": "63a41aed-3edb-38a7-a622-1eae0213f83e"
+     },
+     {
+      "position": 2,
+      "title": "II. Allegretto",
+      "kind": "movement",
+      "musicbrainz_id": "04cc89e6-9194-3b2f-b568-132020ebccb8"
+     },
+     {
+      "position": 3,
+      "title": "III. Presto",
+      "kind": "movement",
+      "musicbrainz_id": "1cbad2a8-1735-3d49-a1cc-050b04daa47b"
+     },
+     {
+      "position": 4,
+      "title": "IV. Allegro con brio",
+      "kind": "movement",
+      "musicbrainz_id": "2c6c11d3-bb5f-3016-82f4-62b39487651c"
+     }
+    ],
+    "alternative_titles": [
+     "Sinfonia No. 7",
+     "Sinfonia Nr. 7",
+     "Symphonie No. 7",
+     "Symphonie No. 7 en La majeur, Op. 92",
+     "Symphony No. 7, Op. 92",
+     "交響曲第7番"
+    ],
+    "musicbrainz_id": "c7caedf2-954f-394b-9601-5878b76577ac",
+    "musicbrainz_type": "Symphony",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Symphony_No.7,_Op.92_(Beethoven,_Ludwig_van)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q260957"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   }
+  ],
+  "189": [
+   {
+    "id": "22368",
+    "composer_id": "189",
+    "title": "Symphony no. 9 in E minor, op. 95, \"From the New World\"",
+    "subtitle": null,
+    "genre": "Orchestral",
+    "popular": true,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Symphony",
+    "key": {
+     "tonic": "E",
+     "mode": "minor"
+    },
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "95",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 95",
+      "source": "openopus_text_rule_v2"
+     },
+     {
+      "system": "burghauser",
+      "label": "B.",
+      "number": "178",
+      "sub_number": null,
+      "alternates": [],
+      "display": "B. 178",
+      "source": "musicbrainz_series"
+     }
+    ],
+    "composition": {
+     "begin": "1893-01-10",
+     "end": "1893-05-24"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Adagio — Allegro molto",
+      "kind": "movement",
+      "musicbrainz_id": "aec2489b-051c-4892-8df5-6c601877e5f6"
+     },
+     {
+      "position": 2,
+      "title": "II. Largo",
+      "kind": "movement",
+      "musicbrainz_id": "8596e5aa-85e1-4f76-907f-ea02aee39ea3"
+     },
+     {
+      "position": 3,
+      "title": "III. Scherzo. Molto vivace — Poco sostenuto",
+      "kind": "movement",
+      "musicbrainz_id": "3acb9f1c-9a4a-4421-bcce-2ebdfbf23b00"
+     },
+     {
+      "position": 4,
+      "title": "IV. Allegro con fuoco",
+      "kind": "movement",
+      "musicbrainz_id": "3ac97fc0-6b66-413f-8cba-7ea5803697b3"
+     }
+    ],
+    "alternative_titles": [
+     "Symfonie č. 9 e moll, op. 95 „Z Nového světa“",
+     "\"New World\" Symphony",
+     "De nieuwe wereld",
+     "From the New World",
+     "New World Symphony No. 9",
+     "Sinfonia No 9 em Mi menor, op. 95 \"Do Novo Mundo\"",
+     "Sinfonia No. 9 \"Dal nuovo mondo\"",
+     "Sinfonia nro 9 e-molli, op. 95 \"Uudesta maailmasta\"",
+     "Sinfonie Nr. 9 e-Moll, Op. 95",
+     "Sinfonie Nr. 9 e-Moll, Op. 95 \"Aus der Neuen Welt\"",
+     "Sinfonía No. 9 \"Del Nuevo Mundo\"",
+     "Sinfonía Nº 9 en mi menor, Op. 95 \"Del Nuevo Mundo\"",
+     "Symfoni nr. 9 i E-mol, opus 95 \"Fra den nye verden\"",
+     "Symfonie nr. 9 in E-mineur, Op. 95 \"Uit de nieuwe wereld\"",
+     "Symfonie č. 9 e moll „Z Nového světa“, op. 95",
+     "Symfonie č. 9 e moll, op. 95 „Novosvětská“",
+     "Symphonie No. 9 \"Du nouveau monde\"",
+     "Symphonie Nr. 9 e-Moll, Op. 95 \"Aus der Neuen Welt\"",
+     "Symphonie du Nouveau Monde",
+     "Symphonie du Nouveau Monde (Audi)",
+     "Symphonie n° 9 en mi mineur, op. 95 « Du Nouveau Monde »",
+     "Symphony No. 5 in E minor “From the New World”",
+     "Symphony No. 9 \"From the New World\"",
+     "Symphony No. 9 in E minor, Op. 95",
+     "Symphony No. 9 in E minor, Op. 95 \"New World\"",
+     "交響曲第9番"
+    ],
+    "musicbrainz_id": "aacb1ab0-c740-436a-a782-ed60026cf82b",
+    "musicbrainz_type": "Symphony",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Symphony_No.9,_Op.95_(Dvo%C5%99%C3%A1k,_Anton%C3%ADn)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q11985"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   },
+   {
+    "id": "22274",
+    "composer_id": "189",
+    "title": "In Nature's Realm, B.168, op. 91",
+    "subtitle": null,
+    "genre": "Orchestral",
+    "popular": false,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Overture",
+    "key": {
+     "tonic": "F",
+     "mode": "major"
+    },
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "burghauser",
+      "label": "B.",
+      "number": "168",
+      "sub_number": null,
+      "alternates": [],
+      "display": "B.168",
+      "source": "openopus_text_rule_v2"
+     },
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "91",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 91",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": "1891-03-31",
+     "end": "1891-07-08"
+    },
+    "movements": null,
+    "alternative_titles": [
+     "In Nature's Realm Overture, op. 91, B. 168 \"V přírodě\"",
+     "In Nature's Realm: Concert Overture, Op. 91"
+    ],
+    "musicbrainz_id": "242e1428-78b7-3ca4-b928-970832a6c70e",
+    "musicbrainz_type": "Overture",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/In_Nature's_Realm,_Op.91_(Dvo%C5%99%C3%A1k,_Anton%C3%ADn)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q6010241"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "musicbrainz_type",
+     "key": "musicbrainz_key_attribute",
+     "composition": "musicbrainz_composer_relation_dates",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   },
+   {
+    "id": "22316",
+    "composer_id": "189",
+    "title": "String Quartet no. 5 in F minor, op. 9",
+    "subtitle": null,
+    "genre": "Chamber",
+    "popular": false,
+    "recommended": false,
+    "redirect_to": null,
+    "form": "Quartet",
+    "key": {
+     "tonic": "F",
+     "mode": "minor"
+    },
+    "instruments": [
+     {
+      "name": "Violin",
+      "source": "ensemble_convention"
+     },
+     {
+      "name": "Viola",
+      "source": "ensemble_convention"
+     },
+     {
+      "name": "Cello",
+      "source": "ensemble_convention"
+     }
+    ],
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "9",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 9",
+      "source": "openopus_text_rule_v2"
+     },
+     {
+      "system": "burghauser",
+      "label": "B.",
+      "number": "37",
+      "sub_number": null,
+      "alternates": [],
+      "display": "B. 37",
+      "source": "musicbrainz_series"
+     }
+    ],
+    "composition": {
+     "begin": "1873-09",
+     "end": "1873-10-04"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Moderato",
+      "kind": "movement",
+      "musicbrainz_id": "29ebc308-54c7-3883-b61d-767e1e4faba7"
+     },
+     {
+      "position": 2,
+      "title": "II. Andante con moto quasi allegretto",
+      "kind": "movement",
+      "musicbrainz_id": "9448c4aa-1e22-324f-a42d-4c51ffd36b54"
+     },
+     {
+      "position": 3,
+      "title": "III. Tempo di valse",
+      "kind": "movement",
+      "musicbrainz_id": "0b76444a-39a1-3d82-80ea-d93a13b682ca"
+     },
+     {
+      "position": 4,
+      "title": "IV. Finale: Allegro molto",
+      "kind": "movement",
+      "musicbrainz_id": "59166e7a-3966-364f-9e00-34bd4f3240e4"
+     }
+    ],
+    "alternative_titles": [
+     "String Quartet no. 5 in F minor, op. 9, B. 37"
+    ],
+    "musicbrainz_id": "9942ce7a-6f7a-4aee-8bcc-fe0dc081629b",
+    "musicbrainz_type": "Quartet",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/String_Quartet_No.5,_Op.9_(Dvo%C5%99%C3%A1k,_Anton%C3%ADn)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q2037168"
+     ]
+    },
+    "conflicts": [
+     {
+      "field": "key",
+      "values": [
+       {
+        "value": {
+         "tonic": "F",
+         "mode": "minor"
+        },
+        "source": "openopus_text_rule_v2"
+       },
+       {
+        "value": {
+         "tonic": "F",
+         "mode": "major"
+        },
+        "source": "musicbrainz_key_attribute"
+       }
+      ]
+     }
+    ],
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   }
+  ],
+  "152": [
+   {
+    "id": "17276",
+    "composer_id": "152",
+    "title": "Preludes, op. 28",
+    "subtitle": null,
+    "genre": "Keyboard",
+    "popular": true,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Prelude",
+    "key": null,
+    "instruments": [
+     {
+      "name": "Piano",
+      "source": "musicbrainz_title_rule"
+     }
+    ],
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "28",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 28",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": "1835",
+     "end": "1839"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "Prélude no. 1 in C major, op. 28: Agitato",
+      "kind": null,
+      "musicbrainz_id": "954e6c5e-b4d2-31e8-ad36-e2108e823f80"
+     },
+     {
+      "position": 2,
+      "title": "Prélude no. 2 in A minor, op. 28: Lento",
+      "kind": null,
+      "musicbrainz_id": "e8b29c27-13e9-3220-8faa-6e7f31f48708"
+     },
+     {
+      "position": 3,
+      "title": "Prélude no. 3 in G major, op. 28: Vivace",
+      "kind": null,
+      "musicbrainz_id": "c157a366-5f4c-359d-b59e-61a998e16f19"
+     },
+     {
+      "position": 4,
+      "title": "Prélude no. 4 in E minor, op. 28: Largo",
+      "kind": null,
+      "musicbrainz_id": "f7aea3af-bf76-3bdf-8c59-9cc62e2b8d19"
+     },
+     {
+      "position": 5,
+      "title": "Prélude no. 5 in D major, op. 28: Molto allegro",
+      "kind": null,
+      "musicbrainz_id": "fc99e449-1984-3351-b63d-e156d77e1db7"
+     },
+     {
+      "position": 6,
+      "title": "Prélude no. 6 in B minor, op. 28: Lento assai",
+      "kind": null,
+      "musicbrainz_id": "9e434fce-f530-3b08-89a4-dc9e850c5613"
+     },
+     {
+      "position": 7,
+      "title": "Prélude no. 7 in A major, op. 28: Andantino",
+      "kind": null,
+      "musicbrainz_id": "6ee8d38d-70fb-3442-af41-5669434c494f"
+     },
+     {
+      "position": 8,
+      "title": "Prélude no. 8 in F‐sharp minor, op. 28: Molto agitato",
+      "kind": null,
+      "musicbrainz_id": "31969668-4d97-311c-bb45-b8d1f128209a"
+     },
+     {
+      "position": 9,
+      "title": "Prélude no. 9 in E major, op. 28: Largo",
+      "kind": null,
+      "musicbrainz_id": "e56e2039-c79d-30bc-9b8a-d702660b4c71"
+     },
+     {
+      "position": 10,
+      "title": "Prélude no. 10 in C‐sharp minor, op. 28: Molto allegro",
+      "kind": null,
+      "musicbrainz_id": "a2762aaa-2a4a-3148-8ad3-d237e61c75e6"
+     },
+     {
+      "position": 11,
+      "title": "Prélude no. 11 in B major, op. 28: Vivace",
+      "kind": null,
+      "musicbrainz_id": "82b8b1c4-72ae-3eea-b617-d3b6578be03d"
+     },
+     {
+      "position": 12,
+      "title": "Prélude no. 12 in G‐sharp minor, op. 28: Presto",
+      "kind": null,
+      "musicbrainz_id": "1cc80de0-df39-3411-b64b-3d8088ed1f2a"
+     },
+     {
+      "position": 13,
+      "title": "Prélude no. 13 in F‐sharp major, op. 28: Lento",
+      "kind": null,
+      "musicbrainz_id": "6922b851-604d-32f1-9aa0-4895423e82d9"
+     },
+     {
+      "position": 14,
+      "title": "Prélude no. 14 in E‐flat minor, op. 28: Allegro",
+      "kind": null,
+      "musicbrainz_id": "69ec5ff6-21e6-39a0-9917-be19b9eb2e42"
+     },
+     {
+      "position": 15,
+      "title": "Prélude no. 15 in D‐flat major, op. 28 “Raindrop”: Sostenuto",
+      "kind": null,
+      "musicbrainz_id": "aa57f86d-8701-34f6-9cb6-c892e8028c7c"
+     },
+     {
+      "position": 16,
+      "title": "Prélude no. 16 in B‐flat minor, op. 28: Presto con fuoco",
+      "kind": null,
+      "musicbrainz_id": "9961854d-24c8-342d-b6a1-8200a0ca8946"
+     },
+     {
+      "position": 17,
+      "title": "Prélude no. 17 in A‐flat major, op. 28: Allegretto",
+      "kind": null,
+      "musicbrainz_id": "f6575710-965f-3582-bbf9-28edeb7ef0cc"
+     },
+     {
+      "position": 18,
+      "title": "Prélude no. 18 in F minor, op. 28: Molto allegro",
+      "kind": null,
+      "musicbrainz_id": "d714c12a-4113-32c2-a827-f1d030f153a2"
+     },
+     {
+      "position": 19,
+      "title": "Prélude no. 19 in E‐flat major, op. 28: Vivace",
+      "kind": null,
+      "musicbrainz_id": "8d2d058d-7fae-3bbd-973b-197f051ecfde"
+     },
+     {
+      "position": 20,
+      "title": "Prélude no. 20 in C minor, op. 28: Largo",
+      "kind": null,
+      "musicbrainz_id": "7676afd2-8d47-38f4-bdc3-6e272367e73d"
+     },
+     {
+      "position": 21,
+      "title": "Prélude no. 21 in B‐flat major, op. 28: Cantabile",
+      "kind": null,
+      "musicbrainz_id": "e3de446e-12ce-3580-82e2-badd5dadc05f"
+     },
+     {
+      "position": 22,
+      "title": "Prélude no. 22 in G minor, op. 28: Molto agitato",
+      "kind": null,
+      "musicbrainz_id": "ad7cb2a5-36b9-34e7-9743-21eaeef1a5b8"
+     },
+     {
+      "position": 23,
+      "title": "Prélude no. 23 in F major, op. 28: Moderato",
+      "kind": null,
+      "musicbrainz_id": "7c35607e-c7a6-309d-a961-f3d0f2815bfc"
+     },
+     {
+      "position": 24,
+      "title": "Prélude no. 24 in D minor, op. 28: Allegro appassionato",
+      "kind": null,
+      "musicbrainz_id": "90a9bf2f-16f5-3e27-85e8-614629e29bc3"
+     }
+    ],
+    "alternative_titles": [
+     "24 Préludes pour le piano, op. 28",
+     "24 Preludes, op. 28"
+    ],
+    "musicbrainz_id": "d1f6b371-c9b4-4c6e-bb85-16bcfc369d5e",
+    "musicbrainz_type": null,
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Preludes,_Op.28_(Chopin,_Fr%C3%A9d%C3%A9ric)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q325646"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   }
+  ],
+  "188": [
+   {
+    "id": "22172",
+    "composer_id": "188",
+    "title": "Piano Concerto no. 3 in D minor, op. 30",
+    "subtitle": null,
+    "genre": "Orchestral",
+    "popular": false,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Concerto",
+    "key": {
+     "tonic": "D",
+     "mode": "minor"
+    },
+    "instruments": [
+     {
+      "name": "Piano",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "solo_instruments": [
+     "Piano"
+    ],
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "30",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 30",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": "1909",
+     "end": "1909-09-23"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Allegro ma non tanto",
+      "kind": "movement",
+      "musicbrainz_id": "e55e8d47-c07a-31f5-90e4-404b8e975255"
+     },
+     {
+      "position": 2,
+      "title": "II. Intermezzo. Adagio",
+      "kind": "movement",
+      "musicbrainz_id": "3daf2401-b558-3212-b70e-cb738749e02d"
+     },
+     {
+      "position": 3,
+      "title": "III. Finale. Alla breve",
+      "kind": "movement",
+      "musicbrainz_id": "6910fb86-7ccd-3152-8edf-42c762f29dd1"
+     }
+    ],
+    "alternative_titles": [
+     "Konzert für Klavier und Orchester Nr. 3 d-Moll, Op. 30",
+     "ピアノ協奏曲第3番"
+    ],
+    "musicbrainz_id": "21b5596b-5b70-320c-bf3f-c7285f770783",
+    "musicbrainz_type": "Concerto",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Piano_Concerto_No.3,_Op.30_(Rachmaninoff,_Sergei)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q223337"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "solo_instruments": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   },
+   {
+    "id": "22105",
+    "composer_id": "188",
+    "title": "Morceaux de fantaisie, op. 3",
+    "subtitle": null,
+    "genre": "Keyboard",
+    "popular": false,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Fantasia",
+    "key": null,
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "3",
+      "sub_number": null,
+      "alternates": [],
+      "display": "op. 3",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": "1892",
+     "end": "1892"
+    },
+    "movements": [
+     {
+      "position": null,
+      "title": "No. 1. Elégie in E-flat minor",
+      "kind": null,
+      "musicbrainz_id": "fb5fda5d-864c-315b-912b-8ba94ef836ce"
+     },
+     {
+      "position": null,
+      "title": "No. 2. Prélude in C‐sharp minor",
+      "kind": null,
+      "musicbrainz_id": "d0261eb5-7e04-3804-94f6-11f1439442a8"
+     },
+     {
+      "position": null,
+      "title": "No. 3. Mélodie in E major",
+      "kind": null,
+      "musicbrainz_id": "5aae00ec-e455-33a1-a582-45947316a87a"
+     },
+     {
+      "position": null,
+      "title": "No. 4. Polichinelle in F-sharp minor",
+      "kind": null,
+      "musicbrainz_id": "e75572e0-f1e8-31be-9370-df780be38de3"
+     },
+     {
+      "position": null,
+      "title": "No. 5. Sérénade in B-flat minor",
+      "kind": null,
+      "musicbrainz_id": "bc2c07bf-e4d9-3139-b732-9130c387392e"
+     }
+    ],
+    "alternative_titles": null,
+    "musicbrainz_id": "8391d2e2-52e8-4a26-bcab-da13a17d9ba7",
+    "musicbrainz_type": null,
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Morceaux_de_fantaisie,_Op.3_(Rachmaninoff,_Sergei)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q386896"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "series_confirmed",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
+   }
   ]
  },
  "search_rows": [
@@ -1910,6 +3723,102 @@
    "79",
    "Souvenir de Florence, for string sextet or string orchestra in D major, op. 70",
    "pyotr ilyich tchaikovsky souvenir de florence for string sextet or orchestra in d major op 70 op70 minor sestetto per archi re minore chajkovskij piotr ilyitch tschaikowsky il ich chaikovskiy chaikovsky tschaikowski yich peter ilich ilitch tchaikovski pjotr iljitsch petr ilʹic cajkovskij ic chaykovsky p i th 118 cw 94"
+  ],
+  [
+   "16406",
+   "145",
+   "Symphony no. 5 in C minor, op. 67",
+   "ludwig van beethoven symphony no 5 in c minor op 67 symphonie op67 n beethovens e symfoni finale from introduction to symfonie nr klein extrait moll dur destiny allegro the 5th 交響曲第5番 ludwik von ludvig l v betkhoven bethovenas louis lyudvig"
+  ],
+  [
+   "16218",
+   "145",
+   "Piano Concerto no. 5 in E flat major, op. 73, \"Emperor\"",
+   "ludwig van beethoven piano concerto no 5 in e flat major op 73 emperor concert op73 for and orchestra dubravka tomsic ヒアノ協奏曲第5番 ludwik von ludvig l v betkhoven bethovenas louis lyudvig"
+  ],
+  [
+   "16184",
+   "145",
+   "Piano Sonata no. 21 in C major, op. 53, \"Waldstein\"",
+   "ludwig van beethoven piano sonata no 21 in c major op 53 waldstein sonate op53 for l aurora ludwik von ludvig v betkhoven bethovenas louis lyudvig"
+  ],
+  [
+   "16238",
+   "145",
+   "Symphony no. 9 in D minor, op. 125, \"Choral\"",
+   "ludwig van beethoven symphony no 9 in d minor op 125 choral symphonie op125 orange mecanique sinfonie nr moll clockwork 交響曲第9番 ludwik von ludvig l v betkhoven bethovenas louis lyudvig bia 787"
+  ],
+  [
+   "16124",
+   "145",
+   "Symphony no. 7 in A major, op. 92",
+   "ludwig van beethoven symphony no 7 in a major op 92 symphonie op92 sinfonia nr en la majeur 交響曲第7番 ludwik von ludvig l v betkhoven bethovenas louis lyudvig"
+  ],
+  [
+   "23611",
+   "196",
+   "Symphony no. 40 in G minor, K.550",
+   "wolfgang amadeus mozart symphony no 40 in g minor k 550 symphonie k550 great sinfonia n40 kv sinfonie allegro nr moll n extrait the living daylights for orchestra with clarinets sofia sinfonietta 交響曲第40番 amade apollo mozzart wolfgango amadeo johann chrysostomos gottlieb volphnkank amedaios motsart joannes chrysostomus wolfgangus mozhate v a mocartas chrysostom volfgang amadey"
+  ],
+  [
+   "23192",
+   "196",
+   "Marches, K. 408",
+   "wolfgang amadeus mozart marches k 408 march k408 3 for orchestra amade apollo mozzart wolfgango amadeo johann chrysostomos gottlieb volphnkank amedaios motsart joannes chrysostomus wolfgangus mozhate v a mocartas chrysostom volfgang amadey 383e"
+  ],
+  [
+   "22368",
+   "189",
+   "Symphony no. 9 in E minor, op. 95, \"From the New World\"",
+   "antonin dvorak symphony no 9 in e minor op 95 from the new world symphonie op95 symfonie c moll z noveho sveta de nieuwe wereld sinfonia em mi menor do novo mundo dal nuovo mondo nro molli uudesta maailmasta sinfonie nr aus der neuen welt del nuevo en symfoni i mol opus fra den nye verden mineur uit novosvetska du nouveau monde audi n 5 交響曲第9番 anton dvorzhak b 178"
+  ],
+  [
+   "22274",
+   "189",
+   "In Nature's Realm, B.168, op. 91",
+   "antonin dvorak in nature s realm b 168 op 91 b168 op91 overture v prirode concert anton dvorzhak"
+  ],
+  [
+   "22316",
+   "189",
+   "String Quartet no. 5 in F minor, op. 9",
+   "antonin dvorak string quartet no 5 in f minor op 9 violin viola cello violon alto violoncelle quatuor op9 b 37 anton dvorzhak"
+  ],
+  [
+   "17276",
+   "152",
+   "Preludes, op. 28",
+   "frederic chopin preludes op 28 prelude op28 24 pour le piano fryderyk szopen fridericus franciscus choppen friedrich frederik shopen friderik"
+  ],
+  [
+   "22172",
+   "188",
+   "Piano Concerto no. 3 in D minor, op. 30",
+   "sergei rachmaninoff piano concerto no 3 in d minor op 30 concert op30 konzert fur klavier und orchester nr moll ヒアノ協奏曲第3番 vasilyevich rach rachmaninov vasilievich serguei rakhmaninov serge sergey vassilievitch rakmaninov wassiljewitsch rachmaninow sergej vasil evic vasilevich rakhmaninow rachmaninof wassilievitch s v"
+  ],
+  [
+   "22105",
+   "188",
+   "Morceaux de fantaisie, op. 3",
+   "sergei rachmaninoff morceaux de fantaisie op 3 fantasia op3 vasilyevich rach rachmaninov vasilievich serguei rakhmaninov serge sergey vassilievitch rakmaninov wassiljewitsch rachmaninow sergej vasil evic vasilevich rakhmaninow rachmaninof wassilievitch s v"
+  ],
+  [
+   "7566",
+   "79",
+   "Symphony no. 6 in B minor, op. 74, \"Pathétique\"",
+   "pyotr ilyich tchaikovsky symphony no 6 in b minor op 74 pathetique symphonie op74 excerpts from the and manfred symphonies march nr h moll music lovers full version andante 交響曲第6番 chajkovskij piotr ilyitch tschaikowsky il ich chaikovskiy chaikovsky tschaikowski yich peter ilich ilitch tchaikovski pjotr iljitsch petr ilʹic cajkovskij ic chaykovsky p i th 30 cw 27"
+  ],
+  [
+   "7604",
+   "79",
+   "Pique Dame, op. 68",
+   "pyotr ilyich tchaikovsky pique dame op 68 opera op68 пиковая дама la de padaemand the queen of spades chajkovskij piotr ilyitch tschaikowsky il ich chaikovskiy chaikovsky tschaikowski yich peter ilich ilitch tchaikovski pjotr iljitsch petr ilʹic cajkovskij ic chaykovsky p i th 10 cw"
+  ],
+  [
+   "7570",
+   "79",
+   "6 Romances, op. 6",
+   "pyotr ilyich tchaikovsky 6 romances op romance op6 chajkovskij piotr ilyitch tschaikowsky il ich chaikovskiy chaikovsky tschaikowski yich peter ilich ilitch tchaikovski pjotr iljitsch petr ilʹic cajkovskij ic chaykovsky p i th 93"
   ]
  ],
  "redirects": [

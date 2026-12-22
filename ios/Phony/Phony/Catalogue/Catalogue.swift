@@ -161,14 +161,16 @@ final class Catalogue {
     }
 
     func searchWorks(_ text: String, limit: Int = 20) throws -> [WorkSummary] {
-        guard let expression = searchExpression(text) else { return [] }
+        let terms = SearchQuery.terms(text, prefixes: prefixes, stopWords: stopWords)
+        guard !terms.isEmpty else { return [] }
+        let (order, ranking) = SearchQuery.workOrder(terms)
         return try database.rows(
             """
             SELECT \(Self.summaryColumns) FROM works_fts JOIN works AS w ON w.num = works_fts.rowid \
-            JOIN composers AS c ON c.id = w.composer_id WHERE works_fts MATCH ? \
-            ORDER BY (w.popular OR w.recommended) DESC, bm25(works_fts, ?, ?, ?), w.num LIMIT ?
+            JOIN composers AS c ON c.id = w.composer_id WHERE works_fts MATCH ? ORDER BY \(order) LIMIT ?
             """,
-            [.text(expression)] + SearchQuery.workWeights.map(SQLiteValue.real) + [.integer(Int64(limit))],
+            [.text(SearchQuery.expression(terms))] + ranking.map(SQLiteValue.text)
+                + SearchQuery.workWeights.map(SQLiteValue.real) + [.integer(Int64(limit))],
             read: Self.summary
         )
     }

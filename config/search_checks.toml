@@ -54,3 +54,45 @@ query = "gymnopédie"
 kind = "work"
 expect = "13085"
 note = "Satie, 3 Gymnopédies, found by prefix on the last word"
+
+[[search]]
+query = "beethoven 5"
+kind = "work"
+expect = "16406"
+note = "Beethoven, Symphony no. 5, op. 67: an exact no. 5 before op. 53 (prefix match); before the Piano Concerto no. 5, also no. 5 and popular, by the symphony convention"
+
+[[search]]
+query = "beethoven 9"
+kind = "work"
+expect = "16238"
+note = "Beethoven, Symphony no. 9, op. 125, before the Symphony no. 7, op. 92 (prefix match)"
+
+[[search]]
+query = "mozart 40"
+kind = "work"
+expect = "23611"
+note = "Mozart, Symphony no. 40 in G minor, K.550"
+
+[[search]]
+query = "dvorak 9"
+kind = "work"
+expect = "22368"
+note = "Dvořák, Symphony no. 9, op. 95, before In Nature's Realm, op. 91 (prefix match)"
+
+[[search]]
+query = "chopin op 28"
+kind = "work"
+expect = "17276"
+note = "Chopin, Preludes, op. 28"
+
+[[search]]
+query = "tchaikovsky 6"
+kind = "work"
+expect = "7566"
+note = "Tchaikovsky, Symphony no. 6, op. 74, before Pique Dame, op. 68 (prefix match) and 6 Romances, op. 6 (exact opus, neither popular nor recommended)"
+
+[[search]]
+query = "rachmaninov 3"
+kind = "work"
+expect = "22172"
+note = "Rachmaninoff, Piano Concerto no. 3, op. 30: an exact no. 3 before Morceaux de fantaisie, op. 3, both recommended"

@@ -38,6 +38,26 @@ struct SearchQueryTests {
         #expect(SearchQuery.expression(terms) == expected)
     }
 
+    @Test func aBareNumberAlsoAsksForAWorkNumberedOrOpusExactlyThat() {
+        let terms = SearchQuery.terms("Beethoven 5", prefixes: Self.prefixes, stopWords: Self.stopWords)
+        #expect(SearchQuery.expression(terms) == #""beethoven" AND "5"*"#)
+        #expect(
+            SearchQuery.workOrder(terms).ranking == [
+                #""beethoven" AND {title} : ("no 5" OR "op 5")"#, #""beethoven" AND {title} : ("no 5")"#,
+            ])
+        let reversed = SearchQuery.terms("9 dvor", prefixes: Self.prefixes, stopWords: Self.stopWords)
+        #expect(
+            SearchQuery.numberExpression(reversed, labels: SearchQuery.numberLabels)
+                == #"{title} : ("no 9" OR "op 9") AND "dvor"*"#)
+    }
+
+    @Test(arguments: ["chopin op 28", "beethoven", "k525", "beethoven 5a"])
+    func aQueryWithoutBareNumberKeepsThePlainOrder(text: String) {
+        let terms = SearchQuery.terms(text, prefixes: Self.prefixes, stopWords: Self.stopWords)
+        #expect(SearchQuery.workOrder(terms).order == SearchQuery.plainWorkOrder)
+        #expect(SearchQuery.workOrder(terms).ranking.isEmpty)
+    }
+
     @Test func aQueryOfStopWordsHasNoTerm() {
         #expect(SearchQuery.terms("the  of", prefixes: Self.prefixes, stopWords: Self.stopWords).isEmpty)
     }

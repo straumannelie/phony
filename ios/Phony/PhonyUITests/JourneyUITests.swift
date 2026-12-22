@@ -39,12 +39,14 @@ nonisolated final class JourneyUITests: XCTestCase {
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Rating'")).firstMatch.tap()
         app.buttons["❤️ Masterpiece"].tap()
         app.switches["Heard live"].switches.firstMatch.tap()
+        XCTAssertEqual(app.switches["Heard live"].value as? String, "1")
         let note = app.textViews["discovery-note"]
         note.tap()
         note.typeText("Stormy and operatic.")
         capture("07-discovery-form")
         app.buttons["Save"].tap()
         XCTAssertTrue(app.staticTexts["Discovered"].waitForExistence(timeout: 5))
+        reveal(app.staticTexts["Heard live"], in: app)
         capture("08-work-discovered")
         let toListen = app.switches["To Listen"]
         reveal(toListen, in: app)
@@ -54,6 +56,15 @@ nonisolated final class JourneyUITests: XCTestCase {
         romanze.tap()
         XCTAssertTrue(app.images["Favourite"].waitForExistence(timeout: 5))
         capture("09-work-movements")
+        let remove = app.buttons["Remove discovery"]
+        reveal(remove, in: app)
+        remove.tap()
+        let warning = app.staticTexts["Its date, rating, note and “Heard live” will be erased."]
+        XCTAssertTrue(warning.waitForExistence(timeout: 5))
+        capture("09b-remove-confirmation")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.3)).tap()
+        XCTAssertTrue(warning.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Discovered"].exists)
 
         app.tabBars.buttons["Add"].tap()
         search(app, "boléro ravel")

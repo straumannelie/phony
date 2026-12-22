@@ -84,6 +84,12 @@ struct PersonalStoreTests {
         #expect(try store.discoveredWorkIDs() == [Self.concerto])
     }
 
+    @Test func keepsHeardLiveInTheStoredRecord() throws {
+        try store.saveDiscovery(workID: Self.concerto, details: DiscoveryDetails(heardLive: true))
+        #expect(try fixture.records().map(\.heardLive) == [true])
+        #expect(try #require(try store.values(for: Self.concerto)).heardLive)
+    }
+
     @Test func aDiscoveryNeedsNeitherDateNorRating() throws {
         try store.saveDiscovery(workID: Self.concerto, details: DiscoveryDetails())
         let values = try #require(try store.values(for: Self.concerto))
@@ -120,13 +126,18 @@ struct PersonalStoreTests {
     }
 
     @Test func removingADiscoveryKeepsToListenAndFavourites() throws {
-        try store.saveDiscovery(workID: Self.concerto, details: DiscoveryDetails(rating: .lovedIt, note: "Note"))
+        let details = DiscoveryDetails(
+            day: LocalDay(iso: "2026-12-18"), rating: .lovedIt, note: "Note", heardLive: true
+        )
+        try store.saveDiscovery(workID: Self.concerto, details: details)
         try store.setFavourite(true, movement: Self.allegro, workID: Self.concerto)
         try store.removeDiscovery(workID: Self.concerto)
         let values = try #require(try store.values(for: Self.concerto))
         #expect(!values.isDiscovered)
+        #expect(values.discoveryDay == nil)
         #expect(values.rating == nil)
         #expect(values.note == nil)
+        #expect(!values.heardLive)
         #expect(values.favouriteMovements == [Self.allegro])
         #expect(try store.discoveredWorkIDs().isEmpty)
     }

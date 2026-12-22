@@ -78,10 +78,14 @@ struct WorkDetailView: View {
                 }
                 Button("Edit discovery") { isEditing = true }
                 Button("Remove discovery", role: .destructive) { isConfirmingRemoval = true }
-                    .confirmationDialog("Remove this discovery?", isPresented: $isConfirmingRemoval) {
-                        Button("Remove discovery, rating and note", role: .destructive) {
+                    .confirmationDialog(
+                        "Remove this discovery?", isPresented: $isConfirmingRemoval, titleVisibility: .visible
+                    ) {
+                        Button("Remove discovery", role: .destructive) {
                             services.write { try $0.removeDiscovery(workID: workID) }
                         }
+                    } message: {
+                        Text("Its date, rating, note and “Heard live” will be erased.")
                     }
             } else {
                 Button("Mark as discovered") { isEditing = true }

@@ -129,6 +129,7 @@ struct TopComposersEditor: View {
             }
             .environment(\.editMode, .constant(.active))
             .searchable(text: $query, prompt: "Composer")
+            .searchPresentationToolbarBehavior(.avoidHidingContent)
             .navigationTitle("Top 4 composers")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

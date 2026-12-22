@@ -1,23 +1,38 @@
 import SwiftUI
 
+nonisolated struct DiscoveryDraft: Equatable, Sendable {
+    var hasDate: Bool
+    var date: Date
+    var rating: Rating?
+    var note: String
+    var heardLive: Bool
+
+    init(values: WorkRecordValues?, now: Date, timeZone: TimeZone) {
+        let discovery = values.flatMap { $0.isDiscovered ? $0 : nil }
+        hasDate = discovery.map { $0.discoveryDay != nil } ?? true
+        date = discovery?.discoveryDay?.date(in: timeZone) ?? now
+        rating = discovery?.rating
+        note = discovery?.note ?? ""
+        heardLive = discovery?.heardLive ?? false
+    }
+
+    func details(in timeZone: TimeZone) -> DiscoveryDetails {
+        DiscoveryDetails(
+            day: hasDate ? LocalDay(date: date, timeZone: timeZone) : nil, rating: rating, note: note,
+            heardLive: heardLive
+        )
+    }
+}
+
 struct DiscoveryForm: View {
     @Environment(AppServices.self) private var services
     @Environment(\.dismiss) private var dismiss
     private let work: WorkSummary
-    @State private var hasDate: Bool
-    @State private var date: Date
-    @State private var rating: Rating?
-    @State private var note: String
-    @State private var heardLive: Bool
+    @State private var draft: DiscoveryDraft
 
     init(work: WorkSummary, values: WorkRecordValues?) {
-        let discovery = values.flatMap { $0.isDiscovered ? $0 : nil }
         self.work = work
-        _hasDate = State(initialValue: discovery?.discoveryDay != nil)
-        _date = State(initialValue: discovery?.discoveryDay?.date(in: .current) ?? .now)
-        _rating = State(initialValue: discovery?.rating)
-        _note = State(initialValue: discovery?.note ?? "")
-        _heardLive = State(initialValue: discovery?.heardLive ?? false)
+        _draft = State(initialValue: DiscoveryDraft(values: values, now: .now, timeZone: .current))
     }
 
     var body: some View {
@@ -27,20 +42,20 @@ struct DiscoveryForm: View {
                     WorkLabel(work: work)
                 }
                 Section {
-                    Toggle("Set a date", isOn: $hasDate)
-                    if hasDate {
-                        DatePicker("Date", selection: $date, displayedComponents: .date)
+                    Toggle("Set a date", isOn: $draft.hasDate)
+                    if draft.hasDate {
+                        DatePicker("Date", selection: $draft.date, displayedComponents: .date)
                     }
-                    Picker("Rating", selection: $rating) {
+                    Picker("Rating", selection: $draft.rating) {
                         Text("No rating").tag(Rating?.none)
                         ForEach(Rating.allCases) { rating in
                             Text(rating.label).tag(Rating?.some(rating))
                         }
                     }
-                    Toggle("Heard live", isOn: $heardLive)
+                    Toggle("Heard live", isOn: $draft.heardLive)
                 }
                 Section("Note") {
-                    TextEditor(text: $note)
+                    TextEditor(text: $draft.note)
                         .frame(minHeight: 120)
                         .accessibilityIdentifier("discovery-note")
                 }
@@ -62,10 +77,7 @@ struct DiscoveryForm: View {
     }
 
     private func save() {
-        let details = DiscoveryDetails(
-            day: hasDate ? LocalDay(date: date, timeZone: .current) : nil, rating: rating, note: note,
-            heardLive: heardLive
-        )
+        let details = draft.details(in: .current)
         services.write { try $0.saveDiscovery(workID: work.id, details: details) }
     }
 }

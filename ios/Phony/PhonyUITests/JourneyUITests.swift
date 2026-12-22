@@ -24,6 +24,18 @@ nonisolated final class JourneyUITests: XCTestCase {
         app.staticTexts["Dmitri Shostakovich"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["composer-progress"].waitForExistence(timeout: 5))
         capture("04-composer")
+        let symphony = "Symphony no. 5 in D minor, op. 47"
+        XCTAssertTrue(app.staticTexts[symphony].waitForExistence(timeout: 5))
+        app.staticTexts[symphony].tap()
+        XCTAssertTrue(app.navigationBars[symphony].waitForExistence(timeout: 5))
+        let composerLink = app.collectionViews.buttons["Shostakovich"]
+        reveal(composerLink, in: app)
+        composerLink.tap()
+        XCTAssertTrue(app.navigationBars["Shostakovich"].waitForExistence(timeout: 5))
+        swipeBack(app)
+        XCTAssertTrue(app.navigationBars[symphony].waitForExistence(timeout: 5))
+        swipeBack(app)
+        XCTAssertTrue(app.navigationBars["Shostakovich"].waitForExistence(timeout: 5))
 
         app.tabBars.buttons["Explore"].tap()
         search(app, "kv 466")
@@ -114,6 +126,14 @@ nonisolated final class JourneyUITests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
         field.typeText(text + "\n")
+    }
+
+    @MainActor
+    private func swipeBack(_ app: XCUIApplication) {
+        let edge = app.coordinate(withNormalizedOffset: CGVector(dx: 0.005, dy: 0.5))
+        edge.press(
+            forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)),
+            withVelocity: .slow, thenHoldForDuration: 0.05)
     }
 
     @MainActor

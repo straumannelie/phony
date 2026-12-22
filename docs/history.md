@@ -40,5 +40,5 @@ Phony is a private journal of classical-music discoveries, in the spirit of Lett
 - Portraits are linked, not bundled; no licence is stated for them.
 
 ## Next steps
-1. The app's design step, then TestFlight, each after Elie's go (product.md, milestones).
+1. TestFlight for Elie's iPhone, prepared on 2026-12-22 before the design step (Elie uploads the build), then the app's design step after Elie's go (product.md, milestones).
 2. Later: sharing with one person through TestFlight; deeper enrichment of the other composers, one at a time.

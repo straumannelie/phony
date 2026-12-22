@@ -1,6 +1,6 @@
 # Phony
 
-Private classical-music discovery journal (Letterboxd-like) for Elie, as a native iOS app (SwiftUI, Swift 6, iOS 26; decided 2026-12-16). This repository holds the Python data pipeline that builds its catalogue and the app (`ios/Phony`, Xcode project created by Elie on 2026-12-18). The data milestone and the SQLite catalogue step are done (`docs/history.md`, `docs/data-pipeline.md` 6.10). The app's step 1, foundations with deliberately raw screens, is done (2026-12-18, `docs/product.md`). Next: the design step, then TestFlight, each on Elie's go.
+Private classical-music discovery journal (Letterboxd-like) for Elie, as a native iOS app (SwiftUI, Swift 6, iOS 26; decided 2026-12-16). This repository holds the Python data pipeline that builds its catalogue and the app (`ios/Phony`, Xcode project created by Elie on 2026-12-18). The data milestone and the SQLite catalogue step are done (`docs/history.md`, `docs/data-pipeline.md` 6.10). The app's step 1, foundations with deliberately raw screens, is done (2026-12-18, `docs/product.md`). TestFlight was prepared on 2026-12-22, before the design step (version 0.1, provisional icon); Elie uploads the build himself. Next: the design step, on Elie's go.
 
 ## Non-negotiable rules
 - Talk to Elie in French. Code, docs, commit messages and application data in English.
@@ -20,7 +20,7 @@ Private classical-music discovery journal (Letterboxd-like) for Elie, as a nativ
 ## App direction (2026-12-16)
 - SwiftUI, Swift 6, iOS 26. Personal data in SwiftData synchronised by CloudKit (iCloud). No React, Supabase, hosting or sign-in.
 - Tooling constraint (Elie, 2026-12-18): Xcode 26.3, deployment target iOS 26; never change the Xcode version. Elie's iPhone runs iOS 27, which Xcode 26.3 cannot install to by cable, and he has no administrator rights to install Xcode 27. So development and tests run on the simulator only (iOS 26.3 runtime, iPhone 17), and the iPhone gets the app through TestFlight in a later step. Never claim a device test.
-- CloudKit sync is prepared in code but not activated: Elie adds the iCloud capability and the container in Xcode himself (`docs/product.md`).
+- CloudKit is activated (container `iCloud.com.straumannelie.Phony`, 2026-12-22). The development schema comes from the debug-only `-phony-initialize-cloudkit-schema` launch argument; Elie deploys it to production in the CloudKit console (`docs/product.md`).
 - The catalogue is a read-only SQLite database with FTS5 search, generated from the JSON export by a pipeline step; the JSON export stays the source (contract in `docs/data-pipeline.md` 6.8).
 - The database is never committed. `uv run phony-data sqlite --install` copies it into `ios/Phony/Phony/Resources/` (the target's synchronised source folder) and writes `ios/catalogue.sha256`, which is committed; the Xcode build runs `ios/verify_catalogue.sh` in its first build phase and never Python (6.10).
 - CloudKit has no unique constraints: one record per work is guaranteed by code, with a merge; records of a redirected work are migrated.

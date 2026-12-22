@@ -1,3 +1,4 @@
+import CoreData
 import Foundation
 import SwiftData
 
@@ -33,15 +34,50 @@ final class PersonalStore {
         self.now = now
     }
 
+    static let cloudKitContainerIdentifier = "iCloud.com.straumannelie.Phony"
+    private static let models: [any PersistentModel.Type] = [
+        WorkRecord.self, TopComposerEntry.self, DailyDiscovery.self,
+    ]
+
     static func container(_ storage: Storage) throws -> ModelContainer {
-        let schema = Schema([WorkRecord.self, TopComposerEntry.self, DailyDiscovery.self])
+        let schema = Schema(models)
         let configuration =
             switch storage {
-            case .device: ModelConfiguration(schema: schema, cloudKitDatabase: .automatic)
+            case .device: ModelConfiguration(schema: schema, cloudKitDatabase: .private(cloudKitContainerIdentifier))
             case .memory: ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
             }
         return try ModelContainer(for: schema, configurations: [configuration])
     }
+
+    #if DEBUG
+        static func initializeCloudKitSchema() throws {
+            guard let model = NSManagedObjectModel.makeManagedObjectModel(for: models) else {
+                throw CloudKitSchemaError.noManagedObjectModel
+            }
+            let description = NSPersistentStoreDescription(
+                url: URL.temporaryDirectory.appending(path: "phony-cloudkit-schema.store")
+            )
+            description.cloudKitContainerOptions = NSPersistentCloudKitContainerOptions(
+                containerIdentifier: cloudKitContainerIdentifier
+            )
+            description.shouldAddStoreAsynchronously = false
+            let container = NSPersistentCloudKitContainer(name: "PhonySchema", managedObjectModel: model)
+            container.persistentStoreDescriptions = [description]
+            var loadError: (any Error)?
+            container.loadPersistentStores { _, error in loadError = error }
+            if let loadError {
+                throw loadError
+            }
+            try container.initializeCloudKitSchema()
+            for store in container.persistentStoreCoordinator.persistentStores {
+                try container.persistentStoreCoordinator.remove(store)
+            }
+        }
+
+        enum CloudKitSchemaError: Error {
+            case noManagedObjectModel
+        }
+    #endif
 
     func values(for workID: String) throws -> WorkRecordValues? {
         WorkRecordMerge.merge(try records(for: workID).map(\.values))?.kept

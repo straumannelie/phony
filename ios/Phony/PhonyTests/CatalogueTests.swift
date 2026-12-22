@@ -29,6 +29,17 @@ struct CatalogueTests {
         #expect(try catalogue.redirects().count == 45)
     }
 
+    @Test func opensACopyWhosePathNeedsEscaping() throws {
+        let source = try #require(Bundle.main.url(forResource: "phony_catalogue", withExtension: "sqlite"))
+        let folder = URL(filePath: NSTemporaryDirectory()).appending(path: "catalogue copy #1 ?%")
+        try? FileManager.default.removeItem(at: folder)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let copy = folder.appending(path: "phony_catalogue.sqlite")
+        try FileManager.default.copyItem(at: source, to: copy)
+        #expect(try Catalogue(url: copy).contentDigest == catalogue.contentDigest)
+    }
+
     @Test func failsOnAMissingFile() {
         #expect(throws: SQLiteError.self) {
             try Catalogue(url: URL(filePath: NSTemporaryDirectory()).appending(path: "no-catalogue.sqlite"))

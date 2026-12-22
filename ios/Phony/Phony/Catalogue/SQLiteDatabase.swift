@@ -40,8 +40,14 @@ nonisolated final class SQLiteDatabase {
     private let handle: OpaquePointer
 
     init(readOnlyFileAt url: URL) throws {
+        var components = URLComponents()
+        components.scheme = "file"
+        components.path = url.path
+        components.queryItems = [URLQueryItem(name: "immutable", value: "1")]
         var opened: OpaquePointer?
-        let code = sqlite3_open_v2(url.path, &opened, SQLITE_OPEN_READONLY, nil)
+        let code = sqlite3_open_v2(
+            components.string ?? url.path, &opened, SQLITE_OPEN_READONLY | SQLITE_OPEN_URI, nil
+        )
         guard code == SQLITE_OK, let opened else {
             let message = opened.map { String(cString: sqlite3_errmsg($0)) } ?? "cannot open \(url.lastPathComponent)"
             sqlite3_close(opened)

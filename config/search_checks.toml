@@ -1,5 +1,5 @@
 # Queries the bundled SQLite catalogue must answer with this first result (`phony-data check-sqlite`).
-# kind: work or composer. expect: the Open Opus ID of the first result. note: what it is, for the reader.
+# kind: work or composer. expect: the Open Opus ID of the first result, or of one of the first `within` results. note: what it is, for the reader.
 
 [[search]]
 query = "k466"
@@ -96,3 +96,28 @@ query = "rachmaninov 3"
 kind = "work"
 expect = "22172"
 note = "Rachmaninoff, Piano Concerto no. 3, op. 30: an exact no. 3 before Morceaux de fantaisie, op. 3, both recommended"
+
+[[search]]
+query = "beethoven"
+kind = "work"
+expect = "16406"
+note = "Beethoven, Symphony no. 5: a work by Beethoven before Schmidt's Variations on a Theme of Beethoven, which names him in its title"
+
+[[search]]
+query = "le sacre"
+kind = "work"
+expect = "22505"
+note = "Stravinsky, The Rite of Spring (Le Sacre du printemps among its search terms): the whole word before Verdi's Quattro pezzi sacri, a prefix match"
+
+[[search]]
+query = "clair de lune"
+kind = "work"
+expect = "13297"
+within = 5
+note = "Debussy, Suite bergamasque, found by its movement III. Clair de lune, among the first five, below the works whose own titles match"
+
+[[search]]
+query = "tchaikowsky"
+kind = "composer"
+expect = "79"
+note = "Tchaikovsky, by the approximate fallback on composer names: one edit from the aliases Tchaikovsky and Tschaikowsky"

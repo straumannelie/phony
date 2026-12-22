@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from phony_data.appdb.schema import DDL, DEFAULT_SOURCES, NOT_CARRIED, SCHEMA_VERSION, STOP_WORDS, TOKENIZER
-from phony_data.appdb.search import catalogue_prefixes, catalogue_tokens
+from phony_data.appdb.search import catalogue_prefixes, catalogue_tokens, movement_tokens
 from phony_data.catalogue import Registry
 from phony_data.export.build import EXPORT_VERSION
 from phony_data.export.digest import content_digest
@@ -162,7 +162,13 @@ def child_rows(work: Record) -> dict[str, list[Row]]:
 
 
 def search_row(work: Record, keywords: str) -> Row:
-    return (int(work["id"]), work["title"], catalogue_tokens(work["catalogue_references"]), keywords)
+    return (
+        int(work["id"]),
+        work["title"],
+        catalogue_tokens(work["catalogue_references"]),
+        keywords,
+        movement_tokens(work["movements"]),
+    )
 
 
 def meta_rows(export: ExportData, counts: Mapping[str, int]) -> list[Row]:
@@ -221,7 +227,7 @@ def _fill(connection: sqlite3.Connection, export: ExportData, registry: Registry
 
 
 def _check_built(connection: sqlite3.Connection) -> None:
-    for table in ("works_fts", "composers_fts"):
+    for table in ("works_fts", "movements_fts", "composers_fts"):
         connection.execute(f"INSERT INTO {table}({table}) VALUES ('rebuild')")
         connection.execute(f"INSERT INTO {table}({table}, rank) VALUES ('integrity-check', 1)")
     broken = connection.execute("PRAGMA foreign_key_check").fetchall()

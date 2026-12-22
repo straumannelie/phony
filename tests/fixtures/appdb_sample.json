@@ -55,6 +55,32 @@
    ]
   },
   {
+   "id": "35",
+   "name": "Verdi",
+   "complete_name": "Giuseppe Verdi",
+   "birth_year": 1813,
+   "death_year": 1901,
+   "epoch": "Romantic",
+   "nationality": "Italian",
+   "portrait": "https://assets.openopus.org/portraits/20193752-1568084957.jpg",
+   "priority": true,
+   "entries": 67,
+   "works": 67,
+   "linked_works": 12,
+   "biography": null,
+   "wikidata_id": "Q7317",
+   "name_variants": [
+    "Giuseppe Verdi",
+    "Giuseppe Fortunino Francesco Verdi",
+    "Verdi",
+    "dzhuzeppe verdi",
+    "verdi, dzhuzeppe"
+   ],
+   "musicbrainz_artist_ids": [
+    "f1bedf1f-4445-4651-9c35-f4a3f3860a13"
+   ]
+  },
+  {
    "id": "46",
    "name": "Shostakovich",
    "complete_name": "Dmitri Shostakovich",
@@ -403,6 +429,43 @@
    ]
   },
   {
+   "id": "105",
+   "name": "Debussy",
+   "complete_name": "Claude Debussy",
+   "birth_year": 1862,
+   "death_year": 1918,
+   "epoch": "Late Romantic",
+   "nationality": "French",
+   "portrait": "https://assets.openopus.org/portraits/58875477-1568084877.jpg",
+   "priority": true,
+   "entries": 142,
+   "works": 142,
+   "linked_works": 100,
+   "biography": null,
+   "wikidata_id": "Q4700",
+   "name_variants": [
+    "Claude Debussy",
+    "Achille Claude Debussy",
+    "Claude-Achille Debussy",
+    "Achille-Claude Debussy",
+    "A. Cl. Debussy",
+    "Achille-Claude",
+    "C. Debussy",
+    "Debussy",
+    "Claudio Debussy",
+    "Claude Débussy",
+    "klod debyussi",
+    "debyussi, klod",
+    "debyussi klod",
+    "debyussi k.",
+    "ashil-klod debyussi",
+    "debyussi klod ashil"
+   ],
+   "musicbrainz_artist_ids": [
+    "be50643c-0377-4968-b48c-47e06b2e2a3b"
+   ]
+  },
+  {
    "id": "145",
    "name": "Beethoven",
    "complete_name": "Ludwig van Beethoven",
@@ -505,6 +568,30 @@
    ],
    "musicbrainz_artist_ids": [
     "09ff1fe8-d61c-4b98-bb82-18487c74d7b7"
+   ]
+  },
+  {
+   "id": "160",
+   "name": "Schmidt",
+   "complete_name": "Franz Schmidt",
+   "birth_year": 1874,
+   "death_year": 1939,
+   "epoch": "Late Romantic",
+   "nationality": "Austrian",
+   "portrait": "https://assets.openopus.org/portraits/76840236-1568084943.jpg",
+   "priority": false,
+   "entries": 31,
+   "works": 31,
+   "linked_works": 0,
+   "biography": null,
+   "wikidata_id": "Q434601",
+   "name_variants": [
+    "Franz Schmidt",
+    "frants shmidt",
+    "shmidt, frants"
+   ],
+   "musicbrainz_artist_ids": [
+    "c481ad0e-7135-4d5d-a61e-210ff61da964"
    ]
   },
   {
@@ -624,6 +711,86 @@
    ],
    "musicbrainz_artist_ids": [
     "819eaeb2-8dd8-48a5-ad07-0bcd137985ef"
+   ]
+  },
+  {
+   "id": "190",
+   "name": "Stravinsky",
+   "complete_name": "Igor Stravinsky",
+   "birth_year": 1882,
+   "death_year": 1971,
+   "epoch": "20th Century",
+   "nationality": "Russian",
+   "portrait": "https://assets.openopus.org/portraits/84229197-1568084952.jpg",
+   "priority": true,
+   "entries": 107,
+   "works": 106,
+   "linked_works": 82,
+   "biography": null,
+   "wikidata_id": "Q7314",
+   "name_variants": [
+    "Igor Stravinsky",
+    "I. Strawinsky",
+    "Igor Feodorovich Stravinsky",
+    "Igor Fedorovich Stravinsky",
+    "Igor Strawinski",
+    "Jgor Strawinsky",
+    "Igor Stravinski",
+    "Igor Strawinsky",
+    "Stravinsky",
+    "Igor Strawinskij",
+    "Igor Fyodorovich Stravinsky",
+    "Igor Stravinskii",
+    "Igor Fjodorowitsch Strawinski",
+    "Igor Fjodorowitsch Strawinsky",
+    "Strawinsky",
+    "Igor' Fëdorovič Stravinskij",
+    "Igor Stravinskij",
+    "Stravinskij",
+    "Igor Fyodorovich Stravinskij",
+    "igor stravinsky",
+    "i. f. stravinsky",
+    "i. stravinsky",
+    "igor fyodorovich stravinsky",
+    "stravinsky, igor",
+    "stravinsky, igor fyodorovich"
+   ],
+   "musicbrainz_artist_ids": [
+    "c278de2c-9696-4fdf-a919-0781cd945e2c"
+   ]
+  },
+  {
+   "id": "194",
+   "name": "Leoncavallo",
+   "complete_name": "Ruggero Leoncavallo",
+   "birth_year": 1857,
+   "death_year": 1919,
+   "epoch": "Late Romantic",
+   "nationality": "Italian",
+   "portrait": "https://assets.openopus.org/portraits/87508609-1568084918.jpg",
+   "priority": false,
+   "entries": 31,
+   "works": 31,
+   "linked_works": 0,
+   "biography": null,
+   "wikidata_id": "Q189015",
+   "name_variants": [
+    "Ruggero Leoncavallo",
+    "Ruggiero Leoncavallo",
+    "Ruggiero Giacomo Maria Giuseppe Emmanuele Raffaele Domenico Vincenzo Francesco Donato Leoncavallo",
+    "R. Léoncavallo",
+    "Leoncavallo",
+    "rudzhero leonkavallo",
+    "leonkavallo r.",
+    "leonkavallo rudzhiyero",
+    "leonkavallo, rudzhiyero",
+    "leonkavallo rudzhero",
+    "leonkavallo",
+    "rudzhiyero leonkavallo",
+    "leonkavallo, rudzhero"
+   ],
+   "musicbrainz_artist_ids": [
+    "9bfbcb17-bd72-444e-be7d-0129b6389ca1"
    ]
   },
   {
@@ -2926,6 +3093,124 @@
      "musicbrainz_type": "musicbrainz_type",
      "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
     }
+   },
+   {
+    "id": "16375",
+    "composer_id": "145",
+    "title": "Piano Sonata no. 14 in C sharp minor, op. 27 no. 2, \"Moonlight\"",
+    "subtitle": null,
+    "genre": "Keyboard",
+    "popular": true,
+    "recommended": false,
+    "redirect_to": null,
+    "form": "Sonata",
+    "key": {
+     "tonic": "C-sharp",
+     "mode": "minor"
+    },
+    "instruments": [
+     {
+      "name": "Piano",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "opus",
+      "label": "Op.",
+      "number": "27",
+      "sub_number": "2",
+      "alternates": [],
+      "display": "op. 27 no. 2",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": "1801",
+     "end": "1801"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Adagio sostenuto",
+      "kind": "movement",
+      "musicbrainz_id": "11e7e520-f430-306c-90b8-183cbf3cc761"
+     },
+     {
+      "position": 2,
+      "title": "II. Allegretto",
+      "kind": "movement",
+      "musicbrainz_id": "670cf65d-db7d-3ef0-936b-f0817fe647b2"
+     },
+     {
+      "position": 3,
+      "title": "III. Presto agitato",
+      "kind": "movement",
+      "musicbrainz_id": "9632b37d-010b-3936-9293-36053e95e146"
+     }
+    ],
+    "alternative_titles": [
+     "Sonata for Piano no. 14 in C‐sharp minor, op. 27 no. 2 “Moonlight”",
+     "'Moonlight' Piano Sonata",
+     "'Moonlight' Sonata (Immortal Beloved)",
+     "Immortal Beloved (Moonlight Sonata, Op. 27 No. 2)",
+     "Klaviersonate No. 14 in cis-Moll, Op. 27 No. 2 \"Mondschein\"",
+     "Klaviersonate Nr. 14 cis-Moll, Op. 27 Nr. 2 \"Mondscheinsonate\"",
+     "Mondschein Sonate",
+     "Mondscheinsonate",
+     "Mondscheinsonate Cis-Moll op. 272",
+     "Mondscheinsonate, Op. 27 No. 2",
+     "Moonlight (Sonata No. 14 Op. 27 No. 2)",
+     "Moonlight Piano Sonata No. 14",
+     "Moonlight Sonata",
+     "Moonlight Sonata (Quasi Una Fantasia)",
+     "Moonlight Sonata (from The Pianist)",
+     "Moonlight Sonata in C-sharp minor",
+     "Moonlight Sonata in C-sharp minor, Op. 27 No. 2",
+     "Moonlight Sonata: Theme",
+     "Moonlightsonata",
+     "Måneskinnssonaten",
+     "Piano Sonata No. 14 in C-sharp minor",
+     "Piano Sonata No. 14 in C-sharp minor \"Quasi una fantasia\", Op. 27 No. 2 \"Moonlight\"",
+     "Piano Sonata No. 14 in C-sharp minor, Op. 27 No. 2",
+     "Piano Sonata No. 14 in C-sharp minor, Op. 27 No. 2 \"Moonlight\" (Adagio/Presto)",
+     "Piano Sonata No. 14, Op. 27 No. 2",
+     "Piano Sonata No. 14, Op. 27 No. 2 \"Moonlight Sonata\"",
+     "Piano Sonata No. 14, Op. 27 No. 2 \"Moonlight\"",
+     "Sonata ao luar, Op. 27 N°2",
+     "Sonata no. 14 in C-sharp minor, op. 27 no. 2",
+     "Sonata quasi una Fantasia per il Clavicembalo o Piano=Forte composta, e dedicata alla Damigella Contessa Giulietta Guicciardi da Luigi van Beethoven",
+     "Sonata, Op. 27, #2",
+     "Sonate No. 14 cis-Moll, Op. 27 No. 2",
+     "Sonate No. 14, Op. 27 No. 2",
+     "Sonate für Klavier Nr. 14 cis-Moll, Op. 27 Nr. 2 \"Mondscheinsonate\"",
+     "Sonate pour piano n° 14 en do dièse mineur, opus 27 n° 2 dite \"Sonate au clair de lune\""
+    ],
+    "musicbrainz_id": "d754d820-2036-39f6-9fd5-636cda85b3b2",
+    "musicbrainz_type": "Sonata",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Piano_Sonata_No.14,_Op.27%20No.2_(Beethoven,_Ludwig_van)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q12008"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "catalogue_only",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "key": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
+    }
    }
   ],
   "189": [
@@ -3625,6 +3910,299 @@
      "musicbrainz_id": "musicbrainz_matcher_1.1_tier_1"
     }
    }
+  ],
+  "160": [
+   {
+    "id": "17911",
+    "composer_id": "160",
+    "title": "Variations on a Theme of Beethoven, for piano left hand and orchestra",
+    "subtitle": null,
+    "genre": "Orchestral",
+    "popular": false,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Variation",
+    "key": null,
+    "instruments": [
+     {
+      "name": "Piano",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "solo_instruments": null,
+    "catalogue_references": null,
+    "composition": null,
+    "movements": null,
+    "alternative_titles": null,
+    "musicbrainz_id": null,
+    "musicbrainz_type": null,
+    "links": null,
+    "conflicts": null,
+    "link_basis": null,
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2"
+    }
+   }
+  ],
+  "35": [
+   {
+    "id": "2712",
+    "composer_id": "35",
+    "title": "Quattro pezzi sacri",
+    "subtitle": "For soloists, choir and orchestra",
+    "genre": "Vocal",
+    "popular": false,
+    "recommended": true,
+    "redirect_to": null,
+    "form": null,
+    "key": null,
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": null,
+    "composition": {
+     "begin": "1889",
+     "end": "1897"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "Ave Maria",
+      "kind": null,
+      "musicbrainz_id": "16dcfd19-e429-478e-8fe2-2f46349f0952"
+     },
+     {
+      "position": 2,
+      "title": "Stabat Mater",
+      "kind": null,
+      "musicbrainz_id": "58e4c955-5340-4580-8d05-905d08a73d38"
+     },
+     {
+      "position": 3,
+      "title": "Lauda alla Vergine Maria",
+      "kind": null,
+      "musicbrainz_id": "de3b075a-bef4-4bd6-85f9-f86790c664a5"
+     },
+     {
+      "position": 4,
+      "title": "Te Deum",
+      "kind": null,
+      "musicbrainz_id": "1249a835-dfde-4474-823b-ccbbe32ee334"
+     }
+    ],
+    "alternative_titles": [
+     "Four Sacred Pieces"
+    ],
+    "musicbrainz_id": "f2019482-1a4c-4c51-bcc8-9e6946481515",
+    "musicbrainz_type": null,
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/4_Pezzi_sacri_(Verdi,_Giuseppe)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q1416456"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "manual_review",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "subtitle": "openopus",
+     "musicbrainz_id": "override:Quattro pezzi sacri: the MusicBrainz work with its four pieces (review of popular unlinked works, 2026-12-16)"
+    }
+   }
+  ],
+  "190": [
+   {
+    "id": "22505",
+    "composer_id": "190",
+    "title": "The Rite of Spring",
+    "subtitle": "Ballet",
+    "genre": "Stage",
+    "popular": true,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Ballet",
+    "key": null,
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "kirchmeyer",
+      "label": "K.",
+      "number": "015",
+      "sub_number": null,
+      "alternates": [],
+      "display": "K015",
+      "source": "musicbrainz_series"
+     }
+    ],
+    "composition": {
+     "begin": "1911",
+     "end": "1913"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. L’Adoration de la terre",
+      "kind": null,
+      "musicbrainz_id": "56d71673-5103-46b1-8c0f-d81d19eaced8"
+     },
+     {
+      "position": 2,
+      "title": "II. Le Sacrifice",
+      "kind": null,
+      "musicbrainz_id": "6cfef07d-7152-4c86-8db7-614f73767549"
+     }
+    ],
+    "alternative_titles": [
+     "Le Sacre du printemps",
+     "春の祭典"
+    ],
+    "musicbrainz_id": "54dacada-b00c-34b6-bbbb-e89855c7219f",
+    "musicbrainz_type": "Ballet",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/The_Rite_of_Spring_(Stravinsky,_Igor)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q206015"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "manual_review",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "subtitle": "openopus",
+     "musicbrainz_id": "override:Checked by hand on the MusicBrainz record (manual review, 2026-12-15): 'Le Sacre du printemps'; the ballet itself (Wikidata Q206015), not Leyetchkiss's piano arrangement"
+    }
+   }
+  ],
+  "194": [
+   {
+    "id": "23056",
+    "composer_id": "194",
+    "title": "Sérénade française, \"Au clair de la lune, mon gentil Pierrot\"",
+    "subtitle": null,
+    "genre": "Vocal",
+    "popular": false,
+    "recommended": false,
+    "redirect_to": null,
+    "form": "Serenade",
+    "key": null,
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": null,
+    "composition": null,
+    "movements": null,
+    "alternative_titles": null,
+    "musicbrainz_id": null,
+    "musicbrainz_type": null,
+    "links": null,
+    "conflicts": null,
+    "link_basis": null,
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2"
+    }
+   }
+  ],
+  "105": [
+   {
+    "id": "13297",
+    "composer_id": "105",
+    "title": "Suite Bergamasque, L.75",
+    "subtitle": null,
+    "genre": "Keyboard",
+    "popular": true,
+    "recommended": true,
+    "redirect_to": null,
+    "form": "Suite",
+    "key": null,
+    "instruments": null,
+    "solo_instruments": null,
+    "catalogue_references": [
+     {
+      "system": "lesure",
+      "label": "L.",
+      "number": "75",
+      "sub_number": null,
+      "alternates": [],
+      "display": "L.75",
+      "source": "openopus_text_rule_v2"
+     }
+    ],
+    "composition": {
+     "begin": "1890",
+     "end": "1905"
+    },
+    "movements": [
+     {
+      "position": 1,
+      "title": "I. Prélude",
+      "kind": null,
+      "musicbrainz_id": "fe4cfa64-156a-3d74-bf2e-7c12f01908bb"
+     },
+     {
+      "position": 2,
+      "title": "II. Menuet",
+      "kind": null,
+      "musicbrainz_id": "82ea1cd4-1692-3b55-99a8-9b387cfa2ba3"
+     },
+     {
+      "position": 3,
+      "title": "III. Clair de lune",
+      "kind": null,
+      "musicbrainz_id": "8d331505-4d88-39ae-81c7-bec5da77af96"
+     },
+     {
+      "position": 4,
+      "title": "IV. Passepied",
+      "kind": null,
+      "musicbrainz_id": "59cce5c6-5483-32c4-8823-5841ae4e8a69"
+     }
+    ],
+    "alternative_titles": [
+     "Suite bergamasque, L. 75, CD 82"
+    ],
+    "musicbrainz_id": "51c5a474-470e-48d8-a138-df81f568896a",
+    "musicbrainz_type": "Suite",
+    "links": {
+     "imslp": [
+      "https://imslp.org/wiki/Suite_bergamasque_(Debussy,_Claude)"
+     ],
+     "wikidata": [
+      "https://www.wikidata.org/wiki/Q1367599"
+     ]
+    },
+    "conflicts": null,
+    "link_basis": "manual_review",
+    "sources": {
+     "title": "openopus",
+     "genre": "openopus",
+     "form": "openopus_text_rule_v2",
+     "composition": "musicbrainz_composer_relation_dates",
+     "movements": "musicbrainz_parts",
+     "alternative_titles": "musicbrainz_title_and_aliases",
+     "links": "musicbrainz_url_relations",
+     "musicbrainz_type": "musicbrainz_type",
+     "musicbrainz_id": "override:MusicBrainz 'Suite bergamasque, L. 75, CD 82' (for piano) (review of popular unlinked works, 2026-12-16)"
+    }
+   }
   ]
  },
  "search_rows": [
@@ -3819,6 +4397,42 @@
    "79",
    "6 Romances, op. 6",
    "pyotr ilyich tchaikovsky 6 romances op romance op6 chajkovskij piotr ilyitch tschaikowsky il ich chaikovskiy chaikovsky tschaikowski yich peter ilich ilitch tchaikovski pjotr iljitsch petr ilʹic cajkovskij ic chaykovsky p i th 93"
+  ],
+  [
+   "17911",
+   "160",
+   "Variations on a Theme of Beethoven, for piano left hand and orchestra",
+   "franz schmidt variations on a theme of beethoven for piano left hand and orchestra variation frants shmidt"
+  ],
+  [
+   "2712",
+   "35",
+   "Quattro pezzi sacri",
+   "giuseppe verdi quattro pezzi sacri for soloists choir and orchestra four sacred pieces fortunino francesco dzhuzeppe"
+  ],
+  [
+   "22505",
+   "190",
+   "The Rite of Spring",
+   "igor stravinsky the rite of spring ballet le sacre du printemps 春の祭典 i strawinsky feodorovich fedorovich strawinski jgor stravinski strawinskij fyodorovich stravinskii fjodorowitsch fedorovic stravinskij f k015"
+  ],
+  [
+   "16375",
+   "145",
+   "Piano Sonata no. 14 in C sharp minor, op. 27 no. 2, \"Moonlight\"",
+   "ludwig van beethoven piano sonata no 14 in c sharp minor op 27 2 moonlight sonate op27 for immortal beloved klaviersonate cis moll mondschein nr mondscheinsonate 272 quasi una fantasia from the pianist theme moonlightsonata maneskinnssonaten adagio presto ao luar n per il clavicembalo o forte composta e dedicata alla damigella contessa giulietta guicciardi da luigi fur klavier pour en do diese mineur opus dite au clair de lune ludwik von ludvig l v betkhoven bethovenas louis lyudvig"
+  ],
+  [
+   "23056",
+   "194",
+   "Sérénade française, \"Au clair de la lune, mon gentil Pierrot\"",
+   "ruggero leoncavallo serenade francaise au clair de la lune mon gentil pierrot ruggiero giacomo maria giuseppe emmanuele raffaele domenico vincenzo francesco donato r rudzhero leonkavallo rudzhiyero"
+  ],
+  [
+   "13297",
+   "105",
+   "Suite Bergamasque, L.75",
+   "claude debussy suite bergamasque l 75 l75 cd 82 achille a cl c claudio klod debyussi k ashil"
   ]
  ],
  "redirects": [

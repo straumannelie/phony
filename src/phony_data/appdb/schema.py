@@ -1,4 +1,4 @@
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 TOKENIZER = "unicode61 remove_diacritics 2"
 
 DEFAULT_SOURCES = {
@@ -178,12 +178,17 @@ CREATE TABLE work_search (
     num INTEGER PRIMARY KEY REFERENCES works(num),
     title TEXT NOT NULL,
     catalogue_tokens TEXT NOT NULL,
-    keywords TEXT NOT NULL
+    keywords TEXT NOT NULL,
+    movements TEXT NOT NULL
 );
 
 CREATE VIRTUAL TABLE works_fts USING fts5(
     title, catalogue_tokens, keywords,
     content='work_search', content_rowid='num', tokenize='{TOKENIZER}'
+);
+
+CREATE VIRTUAL TABLE movements_fts USING fts5(
+    keywords, movements, content='work_search', content_rowid='num', tokenize='{TOKENIZER}'
 );
 
 CREATE VIRTUAL TABLE composers_fts USING fts5(

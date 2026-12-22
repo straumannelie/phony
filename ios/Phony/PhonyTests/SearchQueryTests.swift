@@ -43,7 +43,8 @@ struct SearchQueryTests {
         #expect(SearchQuery.expression(terms) == #""beethoven" AND "5"*"#)
         #expect(
             SearchQuery.workOrder(terms).ranking == [
-                #""beethoven" AND {title} : ("no 5" OR "op 5")"#, #""beethoven" AND {title} : ("no 5")"#,
+                #""beethoven" AND {title} : ("no 5" OR "op 5")"#, #""beethoven" OR "5""#, #""beethoven" AND "5""#,
+                #""beethoven" AND {title} : ("no 5")"#,
             ])
         let reversed = SearchQuery.terms("9 dvor", prefixes: Self.prefixes, stopWords: Self.stopWords)
         #expect(
@@ -54,8 +55,35 @@ struct SearchQueryTests {
     @Test(arguments: ["chopin op 28", "beethoven", "k525", "beethoven 5a"])
     func aQueryWithoutBareNumberKeepsThePlainOrder(text: String) {
         let terms = SearchQuery.terms(text, prefixes: Self.prefixes, stopWords: Self.stopWords)
-        #expect(SearchQuery.workOrder(terms).order == SearchQuery.plainWorkOrder)
-        #expect(SearchQuery.workOrder(terms).ranking.isEmpty)
+        #expect(!SearchQuery.workOrder(terms).order.contains(SearchQuery.symphony))
+        #expect(SearchQuery.workOrder(terms).ranking.count == 2)
+    }
+
+    @Test func worksRankByTheirComposerThenWholeWords() {
+        let sacre = SearchQuery.terms("Le Sacre", prefixes: Self.prefixes, stopWords: ["le"])
+        #expect(SearchQuery.expression(sacre) == #""sacre"*"#)
+        #expect(SearchQuery.wholeWordsExpression(sacre) == #""sacre""#)
+        let mendelssohn = SearchQuery.terms("op 64 mendelssohn", prefixes: Self.prefixes, stopWords: Self.stopWords)
+        #expect(SearchQuery.composerNamesExpression(mendelssohn) == #""op64" OR "op 64" OR "mendelssohn""#)
+        #expect(SearchQuery.workOrder(mendelssohn).order.hasPrefix("found.partial, w.composer_id IN"))
+    }
+
+    @Test func theComposerFallbackAllowsAFewEditsByWordLength() {
+        #expect(SearchQuery.editDistance("tchaikowsky", "tchaikovsky") == 1)
+        #expect(SearchQuery.editDistance("tchaikowsky", "tschaikowsky") == 1)
+        #expect(SearchQuery.editDistance("", "bach") == 4)
+        #expect(["bah", "mozzart", "tchaikowsky"].map(SearchQuery.allowedEdits) == [0, 1, 2])
+        let tchaikovsky = ComposerForms(
+            id: "79",
+            forms: SearchQuery.composerForms(["Tchaikovsky", "Pyotr Ilyich Tchaikovsky", "Tschaikowsky\nPeter"]),
+            priority: 1, num: 79)
+        let bach = ComposerForms(
+            id: "87", forms: SearchQuery.composerForms(["Bach", "Johann Sebastian Bach", nil]), priority: 1, num: 87)
+        #expect(SearchQuery.closestComposers(words: ["tchaikowsky"], candidates: [bach, tchaikovsky]) == ["79"])
+        #expect(SearchQuery.closestComposers(words: ["mozart", "tchaikowsky"], candidates: [tchaikovsky]).isEmpty)
+        #expect(SearchQuery.closestComposers(words: ["piotr", "tchaikowsky"], candidates: [tchaikovsky]) == ["79"])
+        #expect(SearchQuery.closestComposers(words: ["bahc"], candidates: [bach]).isEmpty)
+        #expect(SearchQuery.closestComposers(words: [], candidates: [bach]).isEmpty)
     }
 
     @Test func aQueryOfStopWordsHasNoTerm() {

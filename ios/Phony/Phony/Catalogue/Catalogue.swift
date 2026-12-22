@@ -16,7 +16,7 @@ nonisolated enum CatalogueError: Error, Equatable, CustomStringConvertible {
 }
 
 final class Catalogue {
-    static let supportedSchemaVersion = 1
+    static let supportedSchemaVersion = 2
     static let resourceName = "phony_catalogue"
     static let resourceExtension = "sqlite"
 
@@ -164,27 +164,43 @@ final class Catalogue {
         let terms = SearchQuery.terms(text, prefixes: prefixes, stopWords: stopWords)
         guard !terms.isEmpty else { return [] }
         let (order, ranking) = SearchQuery.workOrder(terms)
+        let expression = SearchQuery.expression(terms)
         return try database.rows(
             """
-            SELECT \(Self.summaryColumns) FROM works_fts JOIN works AS w ON w.num = works_fts.rowid \
-            JOIN composers AS c ON c.id = w.composer_id WHERE works_fts MATCH ? ORDER BY \(order) LIMIT ?
+            \(SearchQuery.workMatches) SELECT \(Self.summaryColumns) FROM found JOIN works AS w ON w.num = found.num \
+            JOIN composers AS c ON c.id = w.composer_id ORDER BY \(order) LIMIT ?
             """,
-            [.text(SearchQuery.expression(terms))] + ranking.map(SQLiteValue.text)
-                + SearchQuery.workWeights.map(SQLiteValue.real) + [.integer(Int64(limit))],
+            SearchQuery.workWeights.map(SQLiteValue.real) + [.text(expression), .text(expression)]
+                + ranking.map(SQLiteValue.text) + [.integer(Int64(limit))],
             read: Self.summary
         )
     }
 
     func searchComposers(_ text: String, limit: Int = 20) throws -> [Composer] {
-        guard let expression = searchExpression(text) else { return [] }
-        return try database.rows(
+        let terms = SearchQuery.terms(text, prefixes: prefixes, stopWords: stopWords)
+        guard !terms.isEmpty else { return [] }
+        let found = try database.rows(
             """
             SELECT \(Self.composerColumns) FROM composers_fts JOIN composers AS c ON c.num = composers_fts.rowid \
             WHERE composers_fts MATCH ? ORDER BY c.priority DESC, bm25(composers_fts, ?, ?, ?), c.num LIMIT ?
             """,
-            [.text(expression)] + SearchQuery.composerWeights.map(SQLiteValue.real) + [.integer(Int64(limit))],
+            [.text(SearchQuery.expression(terms))] + SearchQuery.composerWeights.map(SQLiteValue.real)
+                + [.integer(Int64(limit))],
             read: Self.composer
         )
+        guard found.isEmpty else { return found }
+        let candidates = try database.rows(
+            "SELECT id, name, complete_name, name_variants, priority, num FROM composers"
+        ) {
+            ComposerForms(
+                id: $0.requiredText(0), forms: SearchQuery.composerForms([$0.text(1), $0.text(2), $0.text(3)]),
+                priority: $0.integer(4) ?? 0, num: $0.integer(5) ?? 0
+            )
+        }
+        let words = terms.filter { !$0.isExact }.map { $0.alternatives[0] }
+        let closest = SearchQuery.closestComposers(words: words, candidates: candidates).prefix(limit)
+        let byID = Dictionary(uniqueKeysWithValues: try composers().map { ($0.id, $0) })
+        return closest.compactMap { byID[$0] }
     }
 
     func searchExpression(_ text: String) -> String? {

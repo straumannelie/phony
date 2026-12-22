@@ -14,6 +14,7 @@ from phony_data.appdb.search import (
     catalogue_tokens,
     load_prefixes,
     load_stop_words,
+    movement_tokens,
     search_composers,
     search_works,
 )
@@ -34,6 +35,7 @@ class SearchCheck:
     kind: str
     expect: str
     note: str
+    within: int = 1
 
 
 @dataclass(frozen=True, slots=True)
@@ -43,12 +45,15 @@ class SearchOutcome:
 
     @property
     def passed(self) -> bool:
-        return bool(self.results) and self.results[0] == self.check.expect
+        return self.check.expect in self.results[: self.check.within]
 
 
 def load_search_checks(path: Path) -> list[SearchCheck]:
     data = tomllib.loads(path.read_text(encoding="utf-8"))
-    checks = [SearchCheck(i["query"], i["kind"], i["expect"], i.get("note", "")) for i in data.get("search", [])]
+    checks = [
+        SearchCheck(i["query"], i["kind"], i["expect"], i.get("note", ""), i.get("within", 1))
+        for i in data.get("search", [])
+    ]
     for check in checks:
         if check.kind not in SEARCHERS:
             raise ValueError(f"Unknown search kind {check.kind!r} for {check.query!r}")
@@ -218,12 +223,17 @@ def _check_search_tables(
 ) -> None:
     by_id = {w["id"]: w for w in export.works}
     expected = {
-        row[0]: (by_id[row[0]]["title"], catalogue_tokens(by_id[row[0]]["catalogue_references"]), row[3])
+        row[0]: (
+            by_id[row[0]]["title"],
+            catalogue_tokens(by_id[row[0]]["catalogue_references"]),
+            row[3],
+            movement_tokens(by_id[row[0]]["movements"]),
+        )
         for row in export.search_rows
     }
     actual = {
-        str(num): (title, tokens, keywords)
-        for num, title, tokens, keywords in connection.execute("SELECT * FROM work_search")
+        str(num): (title, tokens, keywords, movements)
+        for num, title, tokens, keywords, movements in connection.execute("SELECT * FROM work_search")
     }
     _compare("search_row", expected, actual, result)
     labels = {r["label"] for w in export.works for r in w["catalogue_references"] or []}
@@ -251,7 +261,7 @@ def check_installed(database: Path, ios: Path, result: CheckResult) -> None:
 
 
 def run_search_checks(connection: sqlite3.Connection, checks: list[SearchCheck]) -> list[SearchOutcome]:
-    return [SearchOutcome(c, SEARCHERS[c.kind](connection, c.query, SHOWN_RESULTS)) for c in checks]
+    return [SearchOutcome(c, SEARCHERS[c.kind](connection, c.query, max(SHOWN_RESULTS, c.within))) for c in checks]
 
 
 def check_catalogue(

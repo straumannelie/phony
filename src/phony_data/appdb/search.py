@@ -14,11 +14,19 @@ NUMBER_LABELS = ("no", "op")
 WORK_WEIGHTS = (10.0, 10.0, 1.0)
 COMPOSER_WEIGHTS = (10.0, 5.0, 1.0)
 
-PLAIN_WORK_ORDER = "(w.popular OR w.recommended) DESC, bm25(works_fts, ?, ?, ?), w.num"
-NUMBERED_WORK_ORDER = (
-    "w.num IN (SELECT rowid FROM works_fts WHERE works_fts MATCH ?) DESC, (w.popular OR w.recommended) DESC, "
-    "w.num IN (SELECT rowid FROM works_fts WHERE works_fts MATCH ?) DESC, w.form IS 'Symphony' DESC, "
-    "bm25(works_fts, ?, ?, ?), w.num"
+IN_WORKS = "w.num IN (SELECT rowid FROM works_fts WHERE works_fts MATCH ?) DESC"
+BY_COMPOSER = (
+    "w.composer_id IN (SELECT named.id FROM composers_fts JOIN composers AS named "
+    "ON named.num = composers_fts.rowid WHERE composers_fts MATCH ?) DESC"
+)
+POPULAR = "(w.popular OR w.recommended) DESC"
+SYMPHONY = "w.form IS 'Symphony' DESC"
+RELEVANCE = "found.score, w.num"
+WORK_MATCHES = (
+    "WITH hit AS MATERIALIZED (SELECT rowid AS num, bm25(works_fts, ?, ?, ?) AS score FROM works_fts "
+    "WHERE works_fts MATCH ?), part AS MATERIALIZED (SELECT rowid AS num, bm25(movements_fts) AS score "
+    "FROM movements_fts WHERE movements_fts MATCH ? AND rowid NOT IN (SELECT num FROM hit)), "
+    "found AS (SELECT num, score, 0 AS partial FROM hit UNION ALL SELECT num, score, 1 FROM part)"
 )
 
 type Prefixes = Mapping[str, tuple[str, ...]]
@@ -94,6 +102,51 @@ def fts_expression(terms: Sequence[Term]) -> str:
     return " AND ".join(_match(term, index == len(terms) - 1) for index, term in enumerate(terms))
 
 
+def whole_words_expression(terms: Sequence[Term]) -> str:
+    return " AND ".join(_match(term, False) for term in terms)
+
+
+def composer_names_expression(terms: Sequence[Term]) -> str:
+    return " OR ".join(f'"{alternative}"' for term in terms for alternative in term.alternatives)
+
+
+def movement_tokens(movements: Sequence[Mapping[str, Any]] | None) -> str:
+    return " ".join(dict.fromkeys(token for m in movements or [] for token in fold(m["title"]).casefold().split()))
+
+
+def allowed_edits(word: str) -> int:
+    return 0 if len(word) < 4 else 1 if len(word) < 8 else 2
+
+
+def edit_distance(left: str, right: str) -> int:
+    previous = list(range(len(right) + 1))
+    for row, letter in enumerate(left, 1):
+        current = [row]
+        for column, other in enumerate(right, 1):
+            current.append(min(previous[column] + 1, current[column - 1] + 1, previous[column - 1] + (letter != other)))
+        previous = current
+    return previous[-1]
+
+
+def composer_forms(*names: str | None) -> frozenset[str]:
+    return frozenset(token for name in names for token in fold(name).casefold().split())
+
+
+def closest_composers(words: Sequence[str], candidates: Iterable[tuple[str, frozenset[str], int, int]]) -> list[str]:
+    scored: list[tuple[int, int, int, str]] = []
+    for composer_id, forms, priority, num in candidates:
+        total = 0
+        for word in words:
+            best = min((edit_distance(word, form) for form in forms), default=len(word))
+            if best > allowed_edits(word):
+                break
+            total += best
+        else:
+            if words:
+                scored.append((total, -priority, num, composer_id))
+    return [composer_id for *_, composer_id in sorted(scored)]
+
+
 def number_expression(terms: Sequence[Term], labels: Sequence[str]) -> str | None:
     if not any(_is_number(term) for term in terms):
         return None
@@ -129,9 +182,18 @@ def _expression(connection: sqlite3.Connection, text: str) -> str | None:
 def work_order(terms: Sequence[Term]) -> tuple[str, tuple[str, ...]]:
     numbered = number_expression(terms, NUMBER_LABELS)
     titled = number_expression(terms, NUMBER_LABELS[:1])
-    if numbered is None or titled is None:
-        return PLAIN_WORK_ORDER, ()
-    return NUMBERED_WORK_ORDER, (numbered, titled)
+    keys: list[tuple[str, str | None]] = [("found.partial", None)]
+    if numbered is not None:
+        keys.append((IN_WORKS, numbered))
+    keys += [
+        (BY_COMPOSER, composer_names_expression(terms)),
+        (POPULAR, None),
+        (IN_WORKS, whole_words_expression(terms)),
+    ]
+    if titled is not None:
+        keys += [(IN_WORKS, titled), (SYMPHONY, None)]
+    keys.append((RELEVANCE, None))
+    return ", ".join(key for key, _ in keys), tuple(value for _, value in keys if value is not None)
 
 
 def search_works(connection: sqlite3.Connection, text: str, limit: int = 20) -> list[str]:
@@ -139,21 +201,31 @@ def search_works(connection: sqlite3.Connection, text: str, limit: int = 20) -> 
     if not terms:
         return []
     order, ranking = work_order(terms)
+    expression = fts_expression(terms)
     rows = connection.execute(
-        "SELECT w.id FROM works_fts JOIN works AS w ON w.num = works_fts.rowid WHERE works_fts MATCH ? "
-        f"ORDER BY {order} LIMIT ?",
-        (fts_expression(terms), *ranking, *WORK_WEIGHTS, limit),
+        f"{WORK_MATCHES} SELECT w.id FROM found JOIN works AS w ON w.num = found.num ORDER BY {order} LIMIT ?",
+        (*WORK_WEIGHTS, expression, expression, *ranking, limit),
     )
     return [work_id for (work_id,) in rows]
 
 
 def search_composers(connection: sqlite3.Connection, text: str, limit: int = 20) -> list[str]:
-    expression = _expression(connection, text)
-    if expression is None:
+    terms = _terms(connection, text)
+    if not terms:
         return []
     rows = connection.execute(
         "SELECT c.id FROM composers_fts JOIN composers AS c ON c.num = composers_fts.rowid "
         "WHERE composers_fts MATCH ? ORDER BY c.priority DESC, bm25(composers_fts, ?, ?, ?), c.num LIMIT ?",
-        (expression, *COMPOSER_WEIGHTS, limit),
+        (fts_expression(terms), *COMPOSER_WEIGHTS, limit),
     )
-    return [composer_id for (composer_id,) in rows]
+    found = [composer_id for (composer_id,) in rows]
+    if found:
+        return found
+    candidates = [
+        (composer_id, composer_forms(name, complete_name, variants), priority, num)
+        for composer_id, name, complete_name, variants, priority, num in connection.execute(
+            "SELECT id, name, complete_name, name_variants, priority, num FROM composers"
+        )
+    ]
+    words = [term.alternatives[0] for term in terms if not term.exact]
+    return closest_composers(words, candidates)[:limit]

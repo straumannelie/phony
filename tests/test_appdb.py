@@ -10,15 +10,22 @@ from phony_data.appdb.check import check_catalogue, load_search_checks, open_rea
 from phony_data.appdb.schema import STOP_WORDS
 from phony_data.appdb.search import (
     NUMBER_LABELS,
-    PLAIN_WORK_ORDER,
+    SYMPHONY,
     Term,
+    allowed_edits,
     catalogue_prefixes,
     catalogue_tokens,
+    closest_composers,
+    composer_forms,
+    composer_names_expression,
+    edit_distance,
     fts_expression,
+    movement_tokens,
     number_expression,
     query_terms,
     search_composers,
     search_works,
+    whole_words_expression,
     work_order,
 )
 from phony_data.catalogue import Registry
@@ -55,12 +62,46 @@ def test_a_bare_number_also_asks_for_a_work_numbered_or_opus_exactly_that(regist
     assert number_expression(terms, NUMBER_LABELS) == '"beethoven" AND {title} : ("no 5" OR "op 5")'
     assert work_order(terms)[1] == (
         '"beethoven" AND {title} : ("no 5" OR "op 5")',
+        '"beethoven" OR "5"',
+        '"beethoven" AND "5"',
         '"beethoven" AND {title} : ("no 5")',
     )
     terms = query_terms("9 dvor", prefixes, STOP_WORDS)
     assert number_expression(terms, NUMBER_LABELS) == '{title} : ("no 9" OR "op 9") AND "dvor"*'
     for text in ("chopin op 28", "beethoven", "k525", "beethoven 5a"):
-        assert work_order(query_terms(text, prefixes, STOP_WORDS)) == (PLAIN_WORK_ORDER, ())
+        order, ranking = work_order(query_terms(text, prefixes, STOP_WORDS))
+        assert SYMPHONY not in order
+        assert len(ranking) == 2
+
+
+def test_works_rank_by_their_composer_then_whole_words(registry: Registry) -> None:
+    prefixes = catalogue_prefixes(registry, ["Op."])
+    terms = query_terms("Le Sacre", prefixes, STOP_WORDS)
+    assert fts_expression(terms) == '"sacre"*'
+    assert whole_words_expression(terms) == '"sacre"'
+    terms = query_terms("op 64 mendelssohn", prefixes, STOP_WORDS)
+    assert composer_names_expression(terms) == '"op64" OR "op 64" OR "mendelssohn"'
+    assert work_order(terms)[0].startswith("found.partial, w.composer_id IN")
+
+
+def test_movement_titles_are_folded_tokens_without_repeats() -> None:
+    movements = [{"title": "III. Clair de lune"}, {"title": "IV. Passepied"}, {"title": "Clair de lune (reprise)"}]
+    assert movement_tokens(movements) == "iii clair de lune iv passepied reprise"
+    assert movement_tokens(None) == ""
+
+
+def test_the_composer_fallback_allows_a_few_edits_by_word_length() -> None:
+    assert edit_distance("tchaikowsky", "tchaikovsky") == 1
+    assert edit_distance("tchaikowsky", "tschaikowsky") == 1
+    assert edit_distance("", "bach") == 4
+    assert [allowed_edits(word) for word in ("bah", "mozzart", "tchaikowsky")] == [0, 1, 2]
+    tchaikovsky = ("79", composer_forms("Tchaikovsky", "Pyotr Ilyich Tchaikovsky", "Tschaikowsky\nPeter"), 1, 79)
+    bach = ("87", composer_forms("Bach", "Johann Sebastian Bach", None), 1, 87)
+    assert closest_composers(["tchaikowsky"], [bach, tchaikovsky]) == ["79"]
+    assert closest_composers(["mozart", "tchaikowsky"], [tchaikovsky]) == []
+    assert closest_composers(["piotr", "tchaikowsky"], [tchaikovsky]) == ["79"]
+    assert closest_composers(["bahc"], [bach]) == []
+    assert closest_composers([], [bach]) == []
 
 
 def test_catalogue_tokens_glue_the_label_to_each_number(appdb_sample: dict[str, Any]) -> None:
@@ -90,6 +131,9 @@ def test_the_catalogue_round_trips_and_answers_the_search_checks(
     connection = open_read_only(database)
     assert search_works(connection, "kv 466")[:2] == ["23310", "11113"]
     assert search_composers(connection, "Tschaikowsky") == ["79"]
+    assert search_composers(connection, "tchaikowsky") == ["79"]
+    assert search_composers(connection, "xyzzyq") == []
+    assert search_works(connection, "debussy clair de lune") == ["13297"]
     assert connection.execute("SELECT count(*) FROM work_search WHERE num = 274").fetchone()[0] == 0
     assert connection.execute("SELECT redirect_to FROM works WHERE id = '274'").fetchone()[0] == "256"
     assert connection.execute(

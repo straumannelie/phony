@@ -11,7 +11,7 @@ struct CatalogueTests {
     }
 
     @Test func opensTheBundledCatalogue() throws {
-        #expect(catalogue.schemaVersion == 1)
+        #expect(catalogue.schemaVersion == 2)
         #expect(catalogue.contentDigest.count == 64)
         #expect(try catalogue.composers().count == 220)
         #expect(try catalogue.priorityComposerIDs().count == 55)
@@ -117,9 +117,16 @@ struct CatalogueTests {
         ("gymnopédie", "13085"), ("dvorak", "22227"), ("elgar violoncelle", "24527"), ("the art of fugue", "10164"),
         ("beethoven 5", "16406"), ("beethoven 9", "16238"), ("mozart 40", "23611"), ("dvorak 9", "22368"),
         ("chopin op 28", "17276"), ("tchaikovsky 6", "7566"), ("rachmaninov 3", "22172"), ("beethoven 7", "16124"),
+        ("beethoven", "16406"), ("le sacre", "22505"), ("debussy clair de lune", "13297"), ("la mer", "13331"),
     ])
     func findsTheExpectedWorkFirst(query: String, expected: String) throws {
         #expect(try catalogue.searchWorks(query).first?.id == expected)
+    }
+
+    @Test func findsAWorkByOneOfItsMovementsBelowTheWorkTitles() throws {
+        let results = try catalogue.searchWorks("clair de lune", limit: 5).map(\.id)
+        #expect(results.first == "16375")
+        #expect(results.contains("13297"))
     }
 
     @Test func ranksMozartBeforeScarlattiForK466() throws {
@@ -128,6 +135,7 @@ struct CatalogueTests {
 
     @Test(arguments: [
         ("chaikovsky", "79"), ("chostakovitch", "46"), ("haendel", "67"), ("dvorak", "189"), ("bach", "87"),
+        ("tchaikowsky", "79"), ("piotr tchaikowsky", "79"),
     ])
     func findsTheExpectedComposerFirst(query: String, expected: String) throws {
         #expect(try catalogue.searchComposers(query).first?.id == expected)
@@ -138,6 +146,7 @@ struct CatalogueTests {
         #expect(try catalogue.searchWorks("the").isEmpty)
         #expect(try catalogue.searchWorks("Straße").isEmpty)
         #expect(try catalogue.searchComposers("").isEmpty)
+        #expect(try catalogue.searchComposers("xyzzyq").isEmpty)
     }
 
     @Test func neverReturnsARedirectedWork() throws {

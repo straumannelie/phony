@@ -40,7 +40,7 @@ struct RootView: View {
     @Environment(AppServices.self) private var services
     @Environment(\.scenePhase) private var scenePhase
     @State private var selection = AppTab.home
-    @State private var isAdding = false
+    @State private var adding = AddPresenter()
 
     var body: some View {
         TabView(selection: tabSelection) {
@@ -54,20 +54,10 @@ struct RootView: View {
             Tab("Catalogue", image: "TabCatalogue", value: .catalogue) { stack { CatalogueView() } }
             Tab("Library", image: "TabLibrary", value: .library) { stack { LibraryView() } }
         }
-        .sheet(isPresented: $isAdding) {
-            NavigationStack {
-                AddView()
-                    .searchPresentationToolbarBehavior(.avoidHidingContent)
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button("Close") { isAdding = false }
-                                .accessibilityIdentifier("close-add")
-                        }
-                    }
-            }
-            .presentationDetents([.large])
-            .presentationDragIndicator(.visible)
+        .sheet(item: $adding.entry) { entry in
+            AddSheet(entry: entry, close: adding.close)
         }
+        .environment(adding)
         .alert("Something went wrong", isPresented: isShowingFailure) {
             Button("OK") {}
         } message: {
@@ -85,7 +75,7 @@ struct RootView: View {
             get: { selection },
             set: { tab in
                 if tab == .add {
-                    isAdding = true
+                    adding.present(.search)
                 } else {
                     selection = tab
                 }

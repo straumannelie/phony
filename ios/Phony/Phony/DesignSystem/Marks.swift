@@ -76,6 +76,7 @@ struct RatingMark: View {
                         .renderingMode(.template)
                         .resizable()
                         .foregroundStyle(Palette.sanguine)
+                        .accessibilityHidden(true)
                 }
             }
             .overlay(alignment: .bottom) {
@@ -86,6 +87,7 @@ struct RatingMark: View {
                         .frame(height: 6)
                         .foregroundStyle(Palette.sanguine)
                         .offset(y: 3)
+                        .accessibilityHidden(true)
                 }
             }
             .rotationEffect(.degrees(rating == .masterpiece ? -4 : 0))

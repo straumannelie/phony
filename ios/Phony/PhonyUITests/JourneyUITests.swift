@@ -46,53 +46,82 @@ nonisolated final class JourneyUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Mark as discovered"].waitForExistence(timeout: 5))
         capture("06-work")
         app.buttons["Mark as discovered"].tap()
-        XCTAssertTrue(app.switches["Set a date"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.switches["Set a date"].value as? String, "1")
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Rating'")).firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["New Discovery"].waitForExistence(timeout: 5))
+        let closeAdd = app.buttons["close-add"]
+        XCTAssertTrue(closeAdd.exists)
+        XCTAssertEqual(app.buttons["discovery-date"].label, "Today")
         app.buttons["Masterpiece"].tap()
-        app.switches["Heard live"].switches.firstMatch.tap()
-        XCTAssertEqual(app.switches["Heard live"].value as? String, "1")
-        let note = app.textViews["discovery-note"]
+        expect(app.buttons["Masterpiece"], value: "Selected")
+        app.buttons["Enjoyed it"].tap()
+        app.buttons["Enjoyed it"].tap()
+        expect(app.buttons["Enjoyed it"], value: "")
+        app.buttons["Masterpiece"].tap()
+        app.switches["Heard in concert"].switches.firstMatch.tap()
+        XCTAssertEqual(app.switches["Heard in concert"].value as? String, "1")
+        let romanze = app.buttons["Movement II, Romanze"]
+        reveal(romanze, in: app)
+        romanze.tap()
+        expect(romanze, value: "Favorite")
+        let note = app.descendants(matching: .any)["discovery-note"]
+        reveal(note, in: app)
         note.tap()
         note.typeText("Stormy and operatic.")
-        capture("07-discovery-form")
+        capture("07-new-discovery")
         app.buttons["Save"].tap()
+        XCTAssertTrue(closeAdd.waitForNonExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Discovered"].waitForExistence(timeout: 5))
-        reveal(app.staticTexts["Heard live"], in: app)
+        reveal(app.staticTexts["Heard in concert"], in: app)
+        let rating = NSPredicate(format: "label CONTAINS 'Masterpiece' OR value CONTAINS 'Masterpiece'")
+        XCTAssertTrue(app.descendants(matching: .any).matching(rating).firstMatch.exists)
         capture("08-work-discovered")
         let toListen = app.switches["To Listen"]
         reveal(toListen, in: app)
         toListen.switches.firstMatch.tap()
-        let romanze = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'II. Romanze'")).firstMatch
-        reveal(romanze, in: app)
-        romanze.tap()
-        XCTAssertTrue(app.images["Favourite"].waitForExistence(timeout: 5))
+        reveal(app.images["Favourite"], in: app)
         capture("09-work-movements")
-        let remove = app.buttons["Remove discovery"]
+        let edit = app.buttons["Edit discovery"]
+        reveal(edit, in: app)
+        edit.tap()
+        XCTAssertTrue(app.navigationBars["Edit Discovery"].waitForExistence(timeout: 5))
+        expect(app.buttons["Masterpiece"], value: "Selected")
+        expect(app.buttons["Movement II, Romanze"], value: "Favorite")
+        let remove = app.buttons["Remove from discoveries"]
         reveal(remove, in: app)
         remove.tap()
-        let warning = app.staticTexts["Its date, rating, note and “Heard live” will be erased."]
+        let warning = app.staticTexts["Its date, rating, note and “Heard in concert” will be erased."]
         XCTAssertTrue(warning.waitForExistence(timeout: 5))
         capture("09b-remove-confirmation")
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.3)).tap()
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15)).tap()
         XCTAssertTrue(warning.waitForNonExistence(timeout: 5))
+        closeAdd.tap()
+        XCTAssertTrue(closeAdd.waitForNonExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Discovered"].exists)
 
         app.tabBars.buttons["Add"].tap()
-        let closeAdd = app.buttons["close-add"]
-        XCTAssertTrue(closeAdd.waitForExistence(timeout: 5))
-        search(app, "boléro ravel")
-        XCTAssertTrue(app.staticTexts["Boléro"].waitForExistence(timeout: 5))
+        let addSearch = app.textFields["add-search"]
+        XCTAssertTrue(addSearch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Catalogue"].isSelected)
+        addSearch.tap()
+        addSearch.typeText("boléro ravel")
+        let bolero = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Boléro'")).firstMatch
+        XCTAssertTrue(bolero.waitForExistence(timeout: 5))
         capture("10-add-search")
-        app.staticTexts["Boléro"].tap()
-        XCTAssertTrue(app.buttons["Save"].waitForExistence(timeout: 5))
+        bolero.tap()
+        XCTAssertTrue(app.navigationBars["New Discovery"].waitForExistence(timeout: 5))
+        app.navigationBars["New Discovery"].buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(addSearch.waitForExistence(timeout: 5))
+        XCTAssertEqual(addSearch.value as? String, "boléro ravel")
+        XCTAssertTrue(bolero.exists)
+        bolero.tap()
+        XCTAssertTrue(app.buttons["Remove date"].waitForExistence(timeout: 5))
+        app.buttons["Remove date"].tap()
+        XCTAssertTrue(app.buttons["Add date"].exists)
+        capture("10a-new-discovery-undated")
         app.buttons["Save"].tap()
-        XCTAssertTrue(app.images["Discovered"].waitForExistence(timeout: 5))
-        XCTAssertTrue(closeAdd.isHittable)
-        closeAdd.tap()
-        XCTAssertTrue(closeAdd.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(addSearch.waitForNonExistence(timeout: 5))
         XCTAssertTrue(app.tabBars.buttons["Catalogue"].isSelected)
         XCTAssertFalse(app.tabBars.buttons["Add"].isSelected)
+        XCTAssertTrue(app.staticTexts["Discovered"].exists)
         capture("10b-tab-kept")
 
         app.tabBars.buttons["Library"].tap()
@@ -126,6 +155,14 @@ nonisolated final class JourneyUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Piano Concerto no. 20 in D minor, K.466"].waitForExistence(timeout: 5))
         XCTAssertEqual(daily.label, dailyLabel)
         capture("14-home-after")
+    }
+
+    @MainActor
+    private func expect(_ element: XCUIElement, value: String) {
+        let predicate = NSPredicate(format: "value == %@", value)
+        let expectation = XCTNSPredicateExpectation(predicate: predicate, object: element)
+        let result = XCTWaiter.wait(for: [expectation], timeout: 5)
+        XCTAssertEqual(result, .completed, "\(element) value")
     }
 
     @MainActor

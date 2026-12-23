@@ -6,8 +6,7 @@ struct WorkDetailView: View {
     @Query private var records: [WorkRecord]
     private let workID: String
     @State private var work: Work?
-    @State private var isEditing = false
-    @State private var isConfirmingRemoval = false
+    @Environment(AddPresenter.self) private var adding
 
     init(workID: String) {
         self.workID = workID
@@ -31,11 +30,6 @@ struct WorkDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task(id: workID) {
             work = services.read(nil) { try $0.work(id: workID) }
-        }
-        .sheet(isPresented: $isEditing) {
-            if let work {
-                DiscoveryForm(work: work.summary, values: values)
-            }
         }
     }
 
@@ -71,24 +65,14 @@ struct WorkDetailView: View {
                 optionalRow("Date", values.discoveryDay?.iso)
                 optionalRow("Rating", values.rating?.label)
                 if values.heardLive {
-                    Text("Heard live")
+                    Text("Heard in concert")
                 }
                 if let note = values.note {
                     Text(note)
                 }
-                Button("Edit discovery") { isEditing = true }
-                Button("Remove discovery", role: .destructive) { isConfirmingRemoval = true }
-                    .confirmationDialog(
-                        "Remove this discovery?", isPresented: $isConfirmingRemoval, titleVisibility: .visible
-                    ) {
-                        Button("Remove discovery", role: .destructive) {
-                            services.write { try $0.removeDiscovery(workID: workID) }
-                        }
-                    } message: {
-                        Text("Its date, rating, note and “Heard live” will be erased.")
-                    }
+                Button("Edit discovery") { adding.present(.work(workID)) }
             } else {
-                Button("Mark as discovered") { isEditing = true }
+                Button("Mark as discovered") { adding.present(.work(workID)) }
             }
             Toggle("To Listen", isOn: toListen)
         }

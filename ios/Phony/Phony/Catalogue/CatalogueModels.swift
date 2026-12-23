@@ -44,6 +44,7 @@ nonisolated struct WorkSummary: Identifiable, Hashable, Sendable {
     let keyTonic: String?
     let keyMode: String?
     let references: [String]
+    let composerFullName: String
 
     var displayTitle: WorkTitle {
         WorkTitle(title: title, keyTonic: keyTonic, keyMode: keyMode, references: references)

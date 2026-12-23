@@ -26,6 +26,16 @@ final class AppServices {
         attempt(()) { try body(store) }
     }
 
+    func save(_ body: (PersonalStore) throws -> Void) -> String? {
+        do {
+            try body(store)
+            return nil
+        } catch {
+            store.discardChanges()
+            return String(describing: error)
+        }
+    }
+
     func recordValues(workID: String) -> WorkRecordValues? {
         attempt(nil) { try store.values(for: workID) }
     }

@@ -28,7 +28,7 @@ final class Catalogue {
     private static let summaryColumns = """
         w.id, w.composer_id, c.name, w.title, w.subtitle, w.genre, w.popular, w.recommended, w.key_tonic, \
         w.key_mode, (SELECT group_concat(r.display, char(31)) FROM work_catalogue_references AS r \
-        WHERE r.work_id = w.id)
+        WHERE r.work_id = w.id), c.complete_name
         """
     private static let summarySource = "works AS w JOIN composers AS c ON c.id = w.composer_id"
 
@@ -127,11 +127,11 @@ final class Catalogue {
         ) { row in
             Work(
                 summary: Self.summary(row),
-                redirectTo: row.text(11),
-                form: row.text(12),
-                compositionBegin: row.text(13),
-                compositionEnd: row.text(14),
-                musicbrainzID: row.text(15),
+                redirectTo: row.text(12),
+                form: row.text(13),
+                compositionBegin: row.text(14),
+                compositionEnd: row.text(15),
+                musicbrainzID: row.text(16),
                 instruments: instruments,
                 soloInstruments: soloInstruments,
                 catalogueReferences: references,
@@ -247,7 +247,8 @@ final class Catalogue {
             isRecommended: row.flag(7),
             keyTonic: row.text(8),
             keyMode: row.text(9),
-            references: row.text(10)?.split(separator: "\u{1F}").map(String.init) ?? []
+            references: row.text(10)?.split(separator: "\u{1F}").map(String.init) ?? [],
+            composerFullName: row.requiredText(11)
         )
     }
 }

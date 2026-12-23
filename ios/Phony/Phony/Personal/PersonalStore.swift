@@ -7,6 +7,7 @@ nonisolated struct DiscoveryDetails: Equatable, Sendable {
     var rating: Rating?
     var note: String?
     var heardLive = false
+    var favouriteMovements: [FavouriteMovement]?
 }
 
 nonisolated enum Redirects {
@@ -102,6 +103,9 @@ final class PersonalStore {
             values.rating = details.rating
             values.note = Self.cleaned(details.note)
             values.heardLive = details.heardLive
+            if let favourites = details.favouriteMovements {
+                values.favouriteMovements = favourites
+            }
         }
     }
 
@@ -135,6 +139,10 @@ final class PersonalStore {
                 values.favouriteMovements.append(movement)
             }
         }
+    }
+
+    func discardChanges() {
+        context.rollback()
     }
 
     func discoveredWorkIDs() throws -> Set<String> {

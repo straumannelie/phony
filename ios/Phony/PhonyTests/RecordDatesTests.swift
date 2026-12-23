@@ -166,4 +166,13 @@ struct RecordDatesTests {
         #expect(stored.masterpieceAt == fixture.clock.now)
         #expect(stored.toListenAddedAt == fixture.clock.now)
     }
+
+    @Test func favouriteMovementsAreSavedWithTheDiscoveryOrKeptWhenNotGiven() throws {
+        let romanze = FavouriteMovement(musicbrainzID: nil, title: "II. Romanze")
+        try store.setFavourite(true, movement: romanze, workID: Self.concerto)
+        try store.saveDiscovery(workID: Self.concerto, details: DiscoveryDetails(rating: .lovedIt))
+        #expect(try values().favouriteMovements == [romanze])
+        try store.saveDiscovery(workID: Self.concerto, details: DiscoveryDetails(favouriteMovements: []))
+        #expect(try values().favouriteMovements == [])
+    }
 }

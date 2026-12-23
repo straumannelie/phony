@@ -12,6 +12,22 @@ nonisolated struct WorkRecordValues: Equatable, Sendable {
     var heardLive = false
     var isToListen = false
     var favouriteMovements: [FavouriteMovement] = []
+    var discoveredAt: Date?
+    var masterpieceAt: Date?
+    var toListenAddedAt: Date?
+
+    func effectiveDiscoveredAt(in timeZone: TimeZone) -> Date? {
+        guard isDiscovered else { return nil }
+        return discoveredAt ?? discoveryDay?.date(in: timeZone) ?? createdAt
+    }
+
+    var effectiveMasterpieceAt: Date? {
+        isDiscovered && rating == .masterpiece ? masterpieceAt ?? createdAt : nil
+    }
+
+    var effectiveToListenAddedAt: Date? {
+        isToListen ? toListenAddedAt ?? createdAt : nil
+    }
 
     var isBlank: Bool {
         !isDiscovered && !isToListen && !heardLive && discoveryDay == nil && rating == nil && note == nil
@@ -38,12 +54,20 @@ nonisolated enum WorkRecordMerge {
         kept.modifiedAt = latest.modifiedAt
         kept.isDiscovered = records.contains(where: \.isDiscovered)
         kept.discoveryDay = records.compactMap(\.discoveryDay).min()
-        kept.rating = byRecency.compactMap(\.rating).first
+        let rated = byRecency.first { $0.rating != nil }
+        kept.rating = rated?.rating
+        kept.masterpieceAt = kept.rating == .masterpiece ? rated?.masterpieceAt : nil
         kept.note = notes.isEmpty ? nil : notes.joined(separator: "\n\n")
         kept.heardLive = records.contains(where: \.heardLive)
         kept.isToListen = records.contains(where: \.isToListen)
+        kept.discoveredAt = earliest(records.filter(\.isDiscovered).map(\.discoveredAt))
+        kept.toListenAddedAt = earliest(records.filter(\.isToListen).map(\.toListenAddedAt))
         kept.favouriteMovements = byCreation.map(\.favouriteMovements).reduce([], union)
         return MergedWorkRecords(kept: kept, deletedRecordIDs: byCreation.dropFirst().map(\.recordID))
+    }
+
+    private static func earliest(_ dates: [Date?]) -> Date? {
+        dates.contains(nil) ? nil : dates.compactMap(\.self).min()
     }
 
     static func union(_ first: [FavouriteMovement], _ second: [FavouriteMovement]) -> [FavouriteMovement] {
@@ -72,5 +96,24 @@ nonisolated enum TopComposers {
     static func normalised(_ composerIDs: [String]) -> [String] {
         var seen: Set<String> = []
         return Array(composerIDs.filter { !$0.isEmpty && seen.insert($0).inserted }.prefix(limit))
+    }
+}
+
+nonisolated struct ProfileValues: Equatable, Sendable {
+    var givenName: String?
+    var onboardedAt: Date?
+    var modifiedAt = Date.distantPast
+
+    static let empty = ProfileValues()
+}
+
+nonisolated enum ProfileMerge {
+    static func merge(_ profiles: [ProfileValues]) -> ProfileValues? {
+        let latest = profiles.max {
+            ($0.modifiedAt, $0.givenName ?? "") < ($1.modifiedAt, $1.givenName ?? "")
+        }
+        guard var merged = latest else { return nil }
+        merged.onboardedAt = profiles.compactMap(\.onboardedAt).min()
+        return merged
     }
 }

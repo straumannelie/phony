@@ -16,6 +16,9 @@ nonisolated struct PersonalExport: Codable, Equatable, Sendable {
         var favouriteMovements: [FavouriteMovement]
         var createdAt: Date
         var modifiedAt: Date
+        var discoveredAt: Date?
+        var masterpieceAt: Date?
+        var toListenAddedAt: Date?
 
         enum CodingKeys: String, CodingKey {
             case workID = "work_id"
@@ -30,6 +33,19 @@ nonisolated struct PersonalExport: Codable, Equatable, Sendable {
             case favouriteMovements = "favourite_movements"
             case createdAt = "created_at"
             case modifiedAt = "modified_at"
+            case discoveredAt = "discovered_at"
+            case masterpieceAt = "masterpiece_at"
+            case toListenAddedAt = "to_listen_added_at"
+        }
+    }
+
+    struct ProfileEntry: Codable, Equatable, Sendable {
+        var givenName: String?
+        var onboardedAt: Date?
+
+        enum CodingKeys: String, CodingKey {
+            case givenName = "given_name"
+            case onboardedAt = "onboarded_at"
         }
     }
 
@@ -61,6 +77,7 @@ nonisolated struct PersonalExport: Codable, Equatable, Sendable {
     var works: [WorkEntry]
     var topComposers: [TopComposer]
     var dailyDiscoveries: [DailyEntry]
+    var profile: ProfileEntry?
 
     enum CodingKeys: String, CodingKey {
         case format
@@ -69,6 +86,7 @@ nonisolated struct PersonalExport: Codable, Equatable, Sendable {
         case works
         case topComposers = "top_composers"
         case dailyDiscoveries = "daily_discoveries"
+        case profile
     }
 
     func json() throws -> Data {

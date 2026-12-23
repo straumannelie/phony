@@ -46,6 +46,9 @@ final class WorkRecord {
     var heardLive: Bool = false
     var isToListen: Bool = false
     var favouriteMovementsData: Data?
+    var discoveredAt: Date?
+    var masterpieceAt: Date?
+    var toListenAddedAt: Date?
 
     init(values: WorkRecordValues) {
         recordID = values.recordID
@@ -66,7 +69,10 @@ final class WorkRecord {
             isToListen: isToListen,
             favouriteMovements: favouriteMovementsData.flatMap {
                 try? JSONDecoder().decode([FavouriteMovement].self, from: $0)
-            } ?? []
+            } ?? [],
+            discoveredAt: discoveredAt,
+            masterpieceAt: masterpieceAt,
+            toListenAddedAt: toListenAddedAt
         )
     }
 
@@ -82,6 +88,9 @@ final class WorkRecord {
         isToListen = values.isToListen
         favouriteMovementsData =
             values.favouriteMovements.isEmpty ? nil : try? JSONEncoder().encode(values.favouriteMovements)
+        discoveredAt = values.discoveredAt
+        masterpieceAt = values.masterpieceAt
+        toListenAddedAt = values.toListenAddedAt
     }
 }
 
@@ -112,5 +121,26 @@ final class DailyDiscovery {
         self.workID = workID
         self.composerID = composerID
         self.createdAt = createdAt
+    }
+}
+
+@Model
+final class Profile {
+    var givenName: String?
+    var onboardedAt: Date?
+    var modifiedAt: Date = Date.distantPast
+
+    init(values: ProfileValues) {
+        apply(values)
+    }
+
+    var values: ProfileValues {
+        ProfileValues(givenName: givenName, onboardedAt: onboardedAt, modifiedAt: modifiedAt)
+    }
+
+    func apply(_ values: ProfileValues) {
+        givenName = values.givenName
+        onboardedAt = values.onboardedAt
+        modifiedAt = values.modifiedAt
     }
 }

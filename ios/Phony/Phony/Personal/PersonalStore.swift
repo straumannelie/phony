@@ -24,6 +24,7 @@ final class PersonalStore {
     enum Storage {
         case device
         case memory
+        case file(URL)
     }
 
     private let context: ModelContext
@@ -36,7 +37,7 @@ final class PersonalStore {
 
     static let cloudKitContainerIdentifier = "iCloud.com.straumannelie.Phony"
     private static let models: [any PersistentModel.Type] = [
-        WorkRecord.self, TopComposerEntry.self, DailyDiscovery.self,
+        WorkRecord.self, TopComposerEntry.self, DailyDiscovery.self, Profile.self,
     ]
 
     static func container(_ storage: Storage) throws -> ModelContainer {
@@ -45,6 +46,7 @@ final class PersonalStore {
             switch storage {
             case .device: ModelConfiguration(schema: schema, cloudKitDatabase: .private(cloudKitContainerIdentifier))
             case .memory: ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+            case .file(let url): ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)
             }
         return try ModelContainer(for: schema, configurations: [configuration])
     }
@@ -84,9 +86,16 @@ final class PersonalStore {
     }
 
     func saveDiscovery(workID: String, details: DiscoveryDetails) throws {
-        try update(workID: workID) { values in
+        try update(workID: workID) { values, moment in
             if !values.isDiscovered {
                 values.isToListen = false
+                values.toListenAddedAt = nil
+                values.discoveredAt = moment
+            }
+            if details.rating != .masterpiece {
+                values.masterpieceAt = nil
+            } else if !values.isDiscovered || values.rating != .masterpiece {
+                values.masterpieceAt = moment
             }
             values.isDiscovered = true
             values.discoveryDay = details.day
@@ -97,21 +106,30 @@ final class PersonalStore {
     }
 
     func removeDiscovery(workID: String) throws {
-        try update(workID: workID) { values in
+        try update(workID: workID) { values, _ in
             values.isDiscovered = false
+            values.discoveredAt = nil
             values.discoveryDay = nil
             values.rating = nil
+            values.masterpieceAt = nil
             values.note = nil
             values.heardLive = false
         }
     }
 
     func setToListen(_ isToListen: Bool, workID: String) throws {
-        try update(workID: workID) { $0.isToListen = isToListen }
+        try update(workID: workID) { values, moment in
+            if !isToListen {
+                values.toListenAddedAt = nil
+            } else if !values.isToListen {
+                values.toListenAddedAt = moment
+            }
+            values.isToListen = isToListen
+        }
     }
 
     func setFavourite(_ isFavourite: Bool, movement: FavouriteMovement, workID: String) throws {
-        try update(workID: workID) { values in
+        try update(workID: workID) { values, _ in
             values.favouriteMovements.removeAll { $0.identity == movement.identity }
             if isFavourite {
                 values.favouriteMovements.append(movement)
@@ -137,6 +155,27 @@ final class PersonalStore {
             context.insert(TopComposerEntry(composerID: composerID, position: position, modifiedAt: moment))
         }
         try context.save()
+    }
+
+    func profile() throws -> ProfileValues {
+        try consolidateProfiles()?.values ?? .empty
+    }
+
+    func setGivenName(_ givenName: String?) throws {
+        let cleaned = Self.cleaned(givenName)
+        try updateProfile { profile in
+            guard profile.givenName != cleaned else { return }
+            profile.givenName = cleaned
+            profile.modifiedAt = now()
+        }
+    }
+
+    func markOnboarded() throws {
+        try updateProfile { profile in
+            if profile.onboardedAt == nil {
+                profile.onboardedAt = now()
+            }
+        }
     }
 
     func reconcile(redirects: [String: String]) throws {
@@ -168,6 +207,7 @@ final class PersonalStore {
                 context.delete(entry)
             }
         }
+        try consolidateProfiles()
         if context.hasChanges {
             try context.save()
         }
@@ -221,7 +261,10 @@ final class PersonalStore {
                     toListen: values.isToListen,
                     favouriteMovements: values.favouriteMovements,
                     createdAt: values.createdAt,
-                    modifiedAt: values.modifiedAt
+                    modifiedAt: values.modifiedAt,
+                    discoveredAt: values.discoveredAt,
+                    masterpieceAt: values.masterpieceAt,
+                    toListenAddedAt: values.toListenAddedAt
                 )
             }
         let topComposers = try topComposerIDs().map {
@@ -235,13 +278,16 @@ final class PersonalStore {
                 }
             }
             .sorted { $0.day < $1.day }
+        let profile = try profile()
         return PersonalExport(
             format: PersonalExport.currentFormat,
             exportedAt: now(),
             catalogueContentDigest: catalogue.contentDigest,
             works: works,
             topComposers: topComposers,
-            dailyDiscoveries: dailies
+            dailyDiscoveries: dailies,
+            profile: profile == .empty
+                ? nil : PersonalExport.ProfileEntry(givenName: profile.givenName, onboardedAt: profile.onboardedAt)
         )
     }
 
@@ -249,14 +295,14 @@ final class PersonalStore {
         try context.fetch(FetchDescriptor<WorkRecord>(predicate: #Predicate { $0.workID == workID }))
     }
 
-    private func update(workID: String, _ change: (inout WorkRecordValues) -> Void) throws {
+    private func update(workID: String, _ change: (inout WorkRecordValues, Date) -> Void) throws {
         let moment = now()
         let kept = consolidate(try records(for: workID))
         let before = kept?.values
         var values =
             before
             ?? WorkRecordValues(recordID: UUID().uuidString, workID: workID, createdAt: moment, modifiedAt: moment)
-        change(&values)
+        change(&values, moment)
         if values != before {
             values.modifiedAt = moment
         }
@@ -284,6 +330,33 @@ final class PersonalStore {
         }
         if let kept, kept.values != merged.kept {
             kept.apply(merged.kept)
+        }
+        return kept
+    }
+
+    private func updateProfile(_ change: (inout ProfileValues) -> Void) throws {
+        let kept = try consolidateProfiles()
+        var values = kept?.values ?? .empty
+        change(&values)
+        switch kept {
+        case let kept? where kept.values != values: kept.apply(values)
+        case nil where values != .empty: context.insert(Profile(values: values))
+        default: break
+        }
+        if context.hasChanges {
+            try context.save()
+        }
+    }
+
+    @discardableResult
+    private func consolidateProfiles() throws -> Profile? {
+        let profiles = try context.fetch(FetchDescriptor<Profile>())
+        guard let merged = ProfileMerge.merge(profiles.map(\.values)), let kept = profiles.first else { return nil }
+        for profile in profiles.dropFirst() {
+            context.delete(profile)
+        }
+        if kept.values != merged {
+            kept.apply(merged)
         }
         return kept
     }

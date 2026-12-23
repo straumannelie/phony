@@ -88,10 +88,7 @@ nonisolated final class JourneyUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Save"].waitForExistence(timeout: 5))
         app.buttons["Save"].tap()
         XCTAssertTrue(app.images["Discovered"].waitForExistence(timeout: 5))
-        if !closeAdd.exists {
-            app.buttons["Close"].firstMatch.tap()
-        }
-        XCTAssertTrue(closeAdd.waitForExistence(timeout: 5))
+        XCTAssertTrue(closeAdd.isHittable)
         closeAdd.tap()
         XCTAssertTrue(closeAdd.waitForNonExistence(timeout: 5))
         XCTAssertTrue(app.tabBars.buttons["Catalogue"].isSelected)

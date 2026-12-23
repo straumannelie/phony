@@ -57,6 +57,7 @@ struct RootView: View {
         .sheet(isPresented: $isAdding) {
             NavigationStack {
                 AddView()
+                    .searchPresentationToolbarBehavior(.avoidHidingContent)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
                             Button("Close") { isAdding = false }

@@ -1,0 +1,66 @@
+# Phony — Design decisions
+
+Elie's decisions on the design reference, taken on 2026-12-23 after the phase 0 review. **This file prevails over [DESIGN.md](DESIGN.md) and [Tokens.json](Tokens.json) whenever they disagree.** The existing business rules of [docs/product.md](../docs/product.md) prevail over suggestions in the guide; the decisions below are the exceptions Elie chose.
+
+The design reference lives in `design/`: the guide, tokens, credits and assets are in git; `design/References/` (screens, boards, PDF) stays local and is ignored by git. The app never reads these files at run time; the assets it needs are copied into the iOS target. Mock-up names, dates, counts and works are examples, never values to hard-code.
+
+## Decisions
+
+1. **Daily discovery (the musical work).** The current rule stays: a composer drawn at random among the 55 priority composers, then an undiscovered work of that composer, stable for the local day, independent of taste. The guide's uniform draw over all works does not apply.
+2. **Daily painting.** Drawn independently of the musical work, with no repetition before the collection is exhausted (a permutation per cycle computed from the local date), stable for the local day, with no permanent link to any work. From the caption: the full image, its details, credits and a link to the museum record. For now the 24 paintings are bundled, recompressed, and described by `artworks.json`; the logic must accept a larger manifest without change.
+   Later, as a separate, unplanned project: a collection of 500 to 1,000 CC0 works selected through a Python pipeline tool (Cleveland Museum of Art, the Met and the Art Institute of Chicago APIs, systematic rights checks, selection sheets validated by hand, decisions in a versioned file), resized images hosted on GitHub Pages, download of the day's image and the next ones with a cache, the 24 bundled paintings kept as the offline fallback. Selection direction: landscapes, seascapes, scenes of daily life, interiors, watercolours, paintings and prints; contemplative; varied periods and origins; landscape framing; no generated illustrations and no clichés associated with classical music.
+3. **Score colours.** Permanent per composer, in Masterpieces, the Library spines, To Listen and every typographic representation of a work; independent of sorting, filtering, adding and reinstalling. Rule: a stable digest (for example 32-bit FNV-1a, never `hashValue`) of the composer's Open Opus ID, modulo 8, on these slots: `#274653`, `#274653`, `#B6CAD3`, `#B6CAD3`, `#D5DFE0`, `#D5DFE0`, `#EAE5D9`, `#E5CB94`. Ink `#F4F0E7` on `#274653`, `#203F4C` on the others. No green. A tested Swift function; the catalogue is not changed. `coverSequence` in Tokens.json is abandoned.
+4. **Library.** The three scores are the three works most recently rated Masterpiece (new date `masterpieceAt`, distinct from the discovery date; existing records fall back to `createdAt`). Tapping a score opens its work page; tapping the Masterpieces title opens the collection.
+5. **To Listen.** Sorted by date added by default (new date `toListenAddedAt`; fallback `createdAt`), or by composer, or by title. The Roman numeral is the position in the sorted list. Swipe left to remove. A work leaves the list automatically when it is discovered (existing rule). The empty list invites the user to open the Catalogue.
+6. **All Discoveries.** An index grouped by composer; sorts Composer (default), Title and Date added (the record's creation date); the search is kept; every discovered work, dated or not; only the Masterpiece rating is shown.
+7. **Journal.** A monthly view; tapping the displayed month navigates between months and years; works of the same day are grouped, dates in the margin; notes in roman type with a sanguine quotation mark; a discreet "In concert" mention. Tapping a date opens that day's programme. Going back keeps the month and the scroll position. Undated discoveries are excluded.
+8. **Add.** A central action and a single sheet (search, then New Discovery). Today's date by default; tapping Today opens the date picker; the cross removes the date; "Add date" restores it to today. A second tap on the selected rating removes it. A second tap on a favourite movement removes its circle. No circle on unselected movements. Saving works without rating, date, movement or note. Editing reuses the sheet ("Edit Discovery"), with "Remove from discoveries" at the bottom and the current confirmation.
+9. **Home.** Recent Discoveries sorted by date added, every entry included, with an empty date margin for undated entries.
+10. **Composers.** The search, the era filter and the position are kept as far as possible when switching between gallery and list.
+11. **Catalogue.** The "Open the Catalogue" button is always present. Results sort By Composer (default) or By Title; no sort by year (16 % coverage). The Instrument filter is the union of solo instruments and listed instruments.
+12. **Titles.** Split into title, key and reference only when the end of the source title exactly matches the structured fields; otherwise the whole title is shown. "Op." and "No." are displayed with capitals.
+13. **Essential works.** `recommended` or `popular`, both on the composer page and as the denominator in Statistics.
+14. **Favourite composers.** Manual Top 4 only; no Most Discovered mode.
+15. **First launch.** Two optional pages: the first name, then the four favourite composers. The first name can be changed by tapping it at the top of Library. New model type `Profile` (`givenName`, `onboardedAt`, `modifiedAt`; merge: the most recent wins). Without a first name, Library shows its title alone.
+16. **About.** At the foot of Library, with Your name, Your data (the JSON export moves there) and Credits & licences (Wikipedia, Open Opus, MusicBrainz, Wikidata, Cleveland Museum of Art, the OFL fonts, Bravura).
+17. **Appearance.** Light mode forced, even when the iPhone is in dark mode; iPhone locked to portrait; the app icon comes from the 1024 px PNG.
+18. **Already in place and kept.** iCloud sync, editing and removal with confirmation, the merge rules of the records.
+19. **Still excluded.** Score excerpts, social features, repeat listens, performances, recordings, badges, streaks, time filters in Statistics, manual work additions, free entry of movements.
+
+Also decided in the phase 0 brief (2026-12-23): the Wikipedia attribution (CC BY-SA 4.0) stays displayed as today, and the "Beethovenfest Bonn" link of the mock-ups is only an example; the design step absorbs the former "remaining features" step (Journal, Statistics, Catalogue filters, Spotify and YouTube links); the existing business rules prevail over the guide's suggestions.
+
+## Model changes
+
+Only these, all in phase 1 so that the CloudKit production schema is redeployed once:
+- a new type `Profile`: `givenName`, `onboardedAt`, `modifiedAt`;
+- in `WorkRecord`: `masterpieceAt` and `toListenAddedAt`.
+
+Every field is optional, as CloudKit requires. The daily painting needs no stored data.
+
+## Implementation rules proposed by Claude, not decided by Elie
+
+- Movement numerals: the column of Roman numerals takes the number already present in the source title ("I. Adagio – Moderato"); no number is invented for acts, numbers or untitled parts, which then show their title alone.
+- A discovered work's page keeps a To Listen bookmark next to Edit, since the existing rule allows adding a discovered work back.
+- Given name and surname are split as `complete_name` minus the short `name`; when `name` is not a suffix of `complete_name` (5 composers, such as "Bach, J.C."), the complete name is shown in one piece.
+- Portraits: centre-top crop; a placeholder that keeps the name and dates when the image is missing or offline.
+
+## Phases
+
+| Phase | Content |
+|---|---|
+| 1 | Colours, fonts, masthead, shared components, tab bar with Add as an action, forced light mode and portrait lock; the model changes with their merge rules and tests; the tested pure functions (score colour, title split, daily painting); Home; the whole Add sheet (search, New Discovery, Edit Discovery, removal) |
+| 2 | Composers (gallery, list, index, eras), portrait cache, composer page, All Works, My Discoveries, work page (three states), Spotify and YouTube links |
+| 3 | Catalogue: filters, discovered status, results by composer or title, natural title or "Catalogue", empty state |
+| 4 | Library (frame, first name, Top 4 sheet), Masterpieces, To Listen, All Discoveries, Journal and the day's programme |
+| 5 | Statistics |
+| 6 | First-launch welcome, icon, launch screen, About, version bump, schema redeployment request, TestFlight preparation |
+
+## Ideas not retained or to discuss again
+
+- Dark mode (next update).
+- Settings.
+- Theme customisation.
+- Composer lifespan timeline.
+- "Pin to Library" (pin up to three works).
+- Sorting the Catalogue by year.
+- Enlarging the painting collection (see decision 2).

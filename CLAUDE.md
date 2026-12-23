@@ -1,6 +1,6 @@
 # Phony
 
-Private classical-music discovery journal (Letterboxd-like) for Elie, as a native iOS app (SwiftUI, Swift 6, iOS 26; decided 2026-12-16). This repository holds the Python data pipeline that builds its catalogue and the app (`ios/Phony`, Xcode project created by Elie on 2026-12-18). The data milestone and the SQLite catalogue step are done (`docs/history.md`, `docs/data-pipeline.md` 6.10). The app's step 1, foundations with deliberately raw screens, is done (2026-12-18, `docs/product.md`). TestFlight was prepared on 2026-12-22, before the design step (version 0.1, provisional icon); Elie uploads the build himself. Next: the design step, on Elie's go.
+Private classical-music discovery journal (Letterboxd-like) for Elie, as a native iOS app (SwiftUI, Swift 6, iOS 26; decided 2026-12-16). This repository holds the Python data pipeline that builds its catalogue and the app (`ios/Phony`, Xcode project created by Elie on 2026-12-18). The data milestone and the SQLite catalogue step are done (`docs/history.md`, `docs/data-pipeline.md` 6.10). The app's step 1, foundations with deliberately raw screens, is done (2026-12-18, `docs/product.md`). TestFlight was prepared on 2026-12-22, before the design step (version 0.1, provisional icon); Elie uploads the build himself. Next: the design step, on Elie's go, in six phases; its decisions are in `design/DECISIONS.md`, which prevails over `design/DESIGN.md` and `design/Tokens.json`.
 
 ## Non-negotiable rules
 - Talk to Elie in French. Code, docs, commit messages and application data in English.
@@ -24,7 +24,7 @@ Private classical-music discovery journal (Letterboxd-like) for Elie, as a nativ
 - The catalogue is a read-only SQLite database with FTS5 search, generated from the JSON export by a pipeline step; the JSON export stays the source (contract in `docs/data-pipeline.md` 6.8).
 - The database is never committed. `uv run phony-data sqlite --install` copies it into `ios/Phony/Phony/Resources/` (the target's synchronised source folder) and writes `ios/catalogue.sha256`, which is committed; the Xcode build runs `ios/verify_catalogue.sh` in its first build phase and never Python (6.10).
 - CloudKit has no unique constraints: one record per work is guaranteed by code, with a merge; records of a redirected work are migrated.
-- A work's permanent ID is its Open Opus ID; manual additions use a separate ID space; enriched fields are nullable and a null field is not displayed.
+- A work's permanent ID is its Open Opus ID; the app sticks to the bundled catalogue (manual additions dropped, 2026-12-23); enriched fields are nullable and a null field is not displayed.
 
 ## Data decisions still in force
 - Matcher 1.1 is frozen at tag `matcher-1.1`; change it only for a real bug, then check again.
@@ -47,5 +47,6 @@ xcodebuild test -project ios/Phony/Phony.xcodeproj -scheme Phony -destination 'p
 - `docs/history.md`: five-minute overview of the project and its decisions.
 - `docs/data-pipeline.md`: sources, audit, decisions, stages, specifications, gates.
 - `docs/product.md`: product scope, iOS architecture and milestones.
+- `design/DECISIONS.md`: Elie's design decisions, model changes and phases; prevails over `design/DESIGN.md` (visual guide) and `design/Tokens.json`. `design/References/` stays local, ignored by git, and never goes into the iOS target.
 - `docs/data-report.md`: data figures, link checks, known limits and every pipeline command (the README stays short).
 - `config/`: priority composers and catalogue-system registry. `decisions/`: versioned human decisions.

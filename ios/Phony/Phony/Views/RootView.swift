@@ -87,15 +87,19 @@ struct RootView: View {
         Binding(get: { services.failure != nil }, set: { if !$0 { services.failure = nil } })
     }
 
-    private func stack(@ViewBuilder content: () -> some View) -> some View {
-        NavigationStack {
+    private func stack(@ViewBuilder content: @escaping () -> some View) -> some View {
+        MastheadStack {
             content()
+                .compactsMasthead()
                 .navigationDestination(for: Route.self) { route in
-                    switch route {
-                    case .composer(let id): ComposerDetailView(composerID: id)
-                    case .work(let id): WorkDetailView(workID: id)
-                    case .records(let list): RecordListView(list: list)
+                    Group {
+                        switch route {
+                        case .composer(let id): ComposerDetailView(composerID: id)
+                        case .work(let id): WorkDetailView(workID: id)
+                        case .records(let list): RecordListView(list: list)
+                        }
                     }
+                    .compactsMasthead()
                 }
         }
     }

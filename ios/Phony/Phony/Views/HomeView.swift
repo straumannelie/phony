@@ -4,6 +4,9 @@ import UIKit
 
 struct HomeView: View {
     static let recentCount = 10
+    static let minimumPainting: CGFloat = 56
+    static let captionHeight: CGFloat = 46
+    static let shortScreen: CGFloat = 560
 
     @Environment(AppServices.self) private var services
     @Environment(AddPresenter.self) private var adding
@@ -15,11 +18,21 @@ struct HomeView: View {
     @State private var artwork: Artwork?
     @State private var painting: UIImage?
     @State private var summaries: [String: WorkSummary] = [:]
-    @State private var compaction: CGFloat = 0
     @State private var isShowingArtwork = false
+    @State private var viewport = CGSize.zero
+    @State private var headerHeight: CGFloat = 0
+    @State private var recentHeight: CGFloat = 0
 
     private var recent: [WorkRecordValues] {
         RecentDiscoveries.ordered(records.map(\.values), timeZone: .current)
+    }
+
+    private func paintingHeight(isEmpty: Bool) -> CGFloat {
+        let natural = max(viewport.width - 2 * Layout.homeFrame, 0) * 249 / 410
+        guard isEmpty, viewport.height > 0, headerHeight > 0, recentHeight > 0 else { return natural }
+        let others = 2 * Layout.homeFrame + headerHeight + Self.captionHeight + Spacing.large + recentHeight
+        let available = viewport.height - others - Spacing.small
+        return available < Self.minimumPainting ? 0 : min(natural, available)
     }
 
     var body: some View {
@@ -34,6 +47,9 @@ struct HomeView: View {
                     toggleToListen: toggleToListen,
                     artwork: artwork,
                     painting: painting,
+                    paintingHeight: paintingHeight(isEmpty: recent.isEmpty),
+                    isShortScreen: viewport.height > 0 && viewport.height < Self.shortScreen,
+                    headerHeight: $headerHeight,
                     showArtwork: { isShowingArtwork = true }
                 )
                 .padding(Layout.homeFrame)
@@ -41,19 +57,22 @@ struct HomeView: View {
                     adding.present(.search)
                 }
                 .padding(.horizontal, margin)
+                .onGeometryChange(for: CGFloat.self) {
+                    $0.size.height
+                } action: {
+                    recentHeight = $0
+                }
                 .padding(.top, Spacing.large)
                 .padding(.bottom, Spacing.xHuge)
             }
         }
-        .contentMargins(.top, Layout.mastheadHeight, for: .scrollContent)
-        .contentMargins(.top, Layout.mastheadHeight, for: .scrollIndicators)
-        .onScrollGeometryChange(for: CGFloat.self) { geometry in
-            geometry.contentOffset.y + geometry.contentInsets.top
-        } action: { _, offset in
-            compaction = offset / 60
-        }
-        .overlay(alignment: .top) {
-            Masthead(compaction: compaction)
+        .onGeometryChange(for: CGSize.self) { proxy in
+            CGSize(
+                width: proxy.size.width,
+                height: proxy.size.height - proxy.safeAreaInsets.top
+            )
+        } action: { size in
+            viewport = size
         }
         .background(Palette.paper)
         .toolbar(.hidden, for: .navigationBar)
@@ -112,6 +131,9 @@ struct DailyCard: View {
     let toggleToListen: () -> Void
     let artwork: Artwork?
     let painting: UIImage?
+    let paintingHeight: CGFloat
+    let isShortScreen: Bool
+    @Binding var headerHeight: CGFloat
     let showArtwork: () -> Void
 
     var body: some View {
@@ -140,6 +162,11 @@ struct DailyCard: View {
             .padding(.horizontal, Spacing.large)
             .padding(.top, Spacing.large)
             .padding(.bottom, Spacing.xLarge)
+            .onGeometryChange(for: CGFloat.self) {
+                $0.size.height
+            } action: {
+                headerHeight = $0
+            }
             if let artwork {
                 paintingView(artwork)
             }
@@ -172,7 +199,12 @@ struct DailyCard: View {
             NavigationLink(value: Route.work(work.id)) {
                 VStack(alignment: .leading, spacing: Spacing.xxSmall) {
                     Text(title.main)
-                        .textStyle(.workTitle)
+                        .font(
+                            .custom(
+                                TextStyle.workTitle.postScriptName, size: isShortScreen ? 30 : 39,
+                                relativeTo: .largeTitle)
+                        )
+                        .tracking(TextStyle.workTitle.tracking)
                         .fixedSize(horizontal: false, vertical: true)
                     if !subtitle.isEmpty {
                         Text(subtitle).font(.custom("Lora-Italic", size: 22, relativeTo: .title3))
@@ -214,7 +246,7 @@ struct DailyCard: View {
     private func paintingView(_ artwork: Artwork) -> some View {
         VStack(spacing: 0) {
             Color.clear
-                .aspectRatio(410 / 249, contentMode: .fit)
+                .frame(height: paintingHeight)
                 .overlay {
                     if let painting {
                         Image(uiImage: painting).resizable().scaledToFill()
@@ -236,7 +268,7 @@ struct DailyCard: View {
                 }
                 .foregroundStyle(Palette.paper)
                 .padding(.horizontal, Spacing.large)
-                .frame(minHeight: 46)
+                .frame(minHeight: HomeView.captionHeight)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)

@@ -18,6 +18,27 @@ struct MovementTitleTests {
         #expect(MovementTitle(title) == MovementTitle(numeral: nil, text: title))
     }
 
+    @Test(arguments: [
+        ("1. Allegro vivace", "I", "Allegro vivace"),
+        ("4. Moderato", "IV", "Moderato"),
+        ("2. Havasi legelőn", "II", "Havasi legelőn"),
+    ])
+    func aLeadingArabicNumberBecomesTheSameRomanNumeral(title: String, numeral: String, text: String) {
+        #expect(MovementTitle(title) == MovementTitle(numeral: numeral, text: text))
+    }
+
+    @Test func romanNumeralsAreWrittenOutAndBounded() {
+        #expect(MovementTitle.roman(9) == "IX")
+        #expect(MovementTitle.roman(14) == "XIV")
+        #expect(MovementTitle.roman(1994) == "MCMXCIV")
+        #expect(MovementTitle.roman(0) == nil)
+    }
+
+    @Test func theRealArabicNumberedMovementsAreConverted() throws {
+        let work = try #require(try Catalogue.bundled().work(id: "14641"))
+        #expect(work.movements.map { MovementTitle($0.title).numeral } == ["I", "II", "III", "IV", "V"])
+    }
+
     @Test func theRealMovementsOfElgarsConcertoAreNumbered() throws {
         let work = try #require(try Catalogue.bundled().work(id: "24527"))
         #expect(work.movements.map { MovementTitle($0.title).numeral } == ["I", "II", "III", "IV"])

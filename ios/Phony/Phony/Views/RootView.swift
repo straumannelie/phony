@@ -24,11 +24,14 @@ enum RecordList: String, Hashable, CaseIterable {
 
 enum Route: Hashable {
     case composer(String)
+    case allWorks(String)
+    case genre(String, String)
+    case myDiscoveries(String)
     case work(String)
     case records(RecordList)
 }
 
-enum AppTab: Hashable {
+enum AppTab: String, Hashable {
     case home
     case composers
     case add
@@ -47,7 +50,10 @@ struct RootView: View {
             Tab("Home", image: "TabHome", value: .home) { stack { HomeView() } }
             Tab("Composers", image: "TabComposers", value: .composers) { stack { ComposersView() } }
             Tab(value: .add) {
-                Color.clear
+                VStack(spacing: 0) {
+                    Masthead(compaction: 0)
+                    Palette.paper
+                }
             } label: {
                 Label("Add", image: "TabAddSanguine")
             }
@@ -58,6 +64,13 @@ struct RootView: View {
             AddSheet(entry: entry, close: adding.close)
         }
         .environment(adding)
+        #if DEBUG
+            .onAppear {
+                if let tab = UserDefaults.standard.string(forKey: "phony-tab").flatMap(AppTab.init(rawValue:)) {
+                    selection = tab
+                }
+            }
+        #endif
         .alert("Something went wrong", isPresented: isShowingFailure) {
             Button("OK") {}
         } message: {
@@ -75,7 +88,10 @@ struct RootView: View {
             get: { selection },
             set: { tab in
                 if tab == .add {
+                    let previous = selection
+                    selection = .add
                     adding.present(.search)
+                    Task { selection = previous }
                 } else {
                     selection = tab
                 }
@@ -94,8 +110,11 @@ struct RootView: View {
                 .navigationDestination(for: Route.self) { route in
                     Group {
                         switch route {
-                        case .composer(let id): ComposerDetailView(composerID: id)
-                        case .work(let id): WorkDetailView(workID: id)
+                        case .composer(let id): ComposerDetailView(services: services, composerID: id)
+                        case .allWorks(let id): AllWorksView(services: services, composerID: id)
+                        case .genre(let id, let genre): GenreWorksView(services: services, composerID: id, genre: genre)
+                        case .myDiscoveries(let id): MyDiscoveriesView(services: services, composerID: id)
+                        case .work(let id): WorkDetailView(workID: id, services: services, adding: adding)
                         case .records(let list): RecordListView(list: list)
                         }
                     }

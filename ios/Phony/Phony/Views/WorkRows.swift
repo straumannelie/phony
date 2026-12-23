@@ -81,3 +81,9 @@ struct WorkSearch<Row: View>: View {
         }
     }
 }
+
+extension Collection {
+    nonisolated var nilIfEmpty: Self? {
+        isEmpty ? nil : self
+    }
+}

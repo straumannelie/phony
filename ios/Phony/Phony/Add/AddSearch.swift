@@ -65,6 +65,7 @@ struct SearchField: View {
     let prompt: String
     @Binding var text: String
     var isFocused: FocusState<Bool>.Binding
+    var identifier = "add-search"
 
     var body: some View {
         HStack(spacing: Spacing.xSmall) {
@@ -79,7 +80,7 @@ struct SearchField: View {
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.never)
                 .onSubmit { isFocused.wrappedValue = false }
-                .accessibilityIdentifier("add-search")
+                .accessibilityIdentifier(identifier)
             if !text.isEmpty {
                 Button {
                     text = ""

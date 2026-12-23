@@ -73,3 +73,83 @@ struct PortraitCacheTests {
         #expect(await cache.cachedData(for: URL(string: "https://assets.openopus.org/portraits/missing.jpg")!) == nil)
     }
 }
+
+struct ComposerWorksTests {
+    static let base = Date(timeIntervalSince1970: 1_766_000_000)
+    static let zurich = TimeZone(identifier: "Europe/Zurich")!
+
+    static func record(_ workID: String, _ id: String, _ change: (inout WorkRecordValues) -> Void) -> WorkRecordValues {
+        var values = WorkRecordValues(recordID: id, workID: workID, createdAt: base, modifiedAt: base)
+        values.isDiscovered = true
+        change(&values)
+        return values
+    }
+
+    @Test func essentialWorksAreTheRecommendedOrPopularOnes() throws {
+        let works = try Catalogue.bundled().works(composerID: "198")
+        let essential = ComposerWorks.essential(works)
+        #expect(works.count == 174)
+        #expect(
+            Set(essential.map(\.id)) == ["24460", "24483", "24488", "24494", "24497", "24521", "24527"])
+        #expect(ComposerWorks.essential(try Catalogue.bundled().works(composerID: "145")).count == 35)
+    }
+
+    @Test func genresAreCountedInAlphabeticalOrder() throws {
+        let genres = ComposerWorks.genres(try Catalogue.bundled().works(composerID: "145"))
+        #expect(
+            genres == [
+                GenreCount(genre: "Chamber", count: 108), GenreCount(genre: "Keyboard", count: 98),
+                GenreCount(genre: "Orchestral", count: 44), GenreCount(genre: "Stage", count: 7),
+                GenreCount(genre: "Vocal", count: 87),
+            ])
+    }
+
+    @Test func theAlphabeticalOrderUsesTheDisplayedTitle() throws {
+        let works = ComposerWorks.alphabetical(try Catalogue.bundled().works(composerID: "198"))
+        #expect(works.count == 174)
+        let titles = works.map(\.displayTitle.main)
+        #expect(titles == titles.sorted { $0.localizedStandardCompare($1) != .orderedDescending })
+        #expect(works.firstIndex { $0.id == "24527" }! < works.firstIndex { $0.id == "24494" }!)
+    }
+
+    @Test func discoveriesAreMergedPerWorkAndLimitedToTheComposer() throws {
+        let workIDs = Set(try Catalogue.bundled().workIDs(composerID: "198"))
+        let first = Self.record("24527", "a") { $0.discoveryDay = LocalDay(iso: "2026-12-12") }
+        let duplicate = Self.record("24527", "b") { $0.rating = .masterpiece }
+        let toListen = Self.record("24494", "c") {
+            $0.isDiscovered = false
+            $0.isToListen = true
+        }
+        let other = Self.record("5044", "d") { _ in }
+        let discovered = ComposerWorks.discovered([first, duplicate, toListen, other], among: workIDs)
+        #expect(discovered.map(\.workID) == ["24527"])
+        #expect(discovered.first?.rating == .masterpiece)
+    }
+
+    @Test func discoveriesAreGroupedByYearWithUndatedLast() {
+        let cello = Self.record("24527", "a") { $0.discoveryDay = LocalDay(iso: "2026-12-12") }
+        let enigma = Self.record("24494", "b") { $0.discoveryDay = LocalDay(iso: "2025-03-01") }
+        let violin = Self.record("24488", "c") { $0.discoveryDay = LocalDay(iso: "2026-06-21") }
+        let gerontius = Self.record("24483", "d") { $0.discoveredAt = Self.base + 60 }
+        let cockaigne = Self.record("24497", "e") { $0.discoveredAt = Self.base + 120 }
+        let sections = DiscoveriesByDate.sections(
+            [gerontius, enigma, cello, cockaigne, violin], timeZone: Self.zurich)
+        #expect(sections.map(\.year) == [2026, 2025, nil])
+        #expect(sections.map { $0.discoveries.map(\.workID) } == [["24527", "24488"], ["24494"], ["24497", "24483"]])
+    }
+
+    @Test func theDetailJoinsTheKeyAndTheReference() throws {
+        let cello = try #require(try Catalogue.bundled().summary(id: "24527"))
+        #expect(cello.displayTitle.detail == "E minor, Op. 85")
+    }
+}
+
+struct CompositionYearsTests {
+    @Test(arguments: [
+        ("24527", "1919"), ("3916", "1937"), ("16112", "1798–1822"), ("1601", "1892"),
+    ])
+    func onlyTheYearsOfTheCompositionAreShown(id: String, years: String) throws {
+        let work = try #require(try Catalogue.bundled().work(id: id))
+        #expect(work.compositionYears == years)
+    }
+}

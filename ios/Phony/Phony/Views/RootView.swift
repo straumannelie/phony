@@ -28,17 +28,44 @@ enum Route: Hashable {
     case records(RecordList)
 }
 
+enum AppTab: Hashable {
+    case home
+    case composers
+    case add
+    case catalogue
+    case library
+}
+
 struct RootView: View {
     @Environment(AppServices.self) private var services
     @Environment(\.scenePhase) private var scenePhase
+    @State private var selection = AppTab.home
+    @State private var isAdding = false
 
     var body: some View {
-        TabView {
-            Tab("Home", systemImage: "house") { stack { HomeView() } }
-            Tab("Composers", systemImage: "person.2") { stack { ComposersView() } }
-            Tab("Add", systemImage: "plus.circle") { stack { AddView() } }
-            Tab("Explore", systemImage: "magnifyingglass") { stack { ExploreView() } }
-            Tab("Library", systemImage: "books.vertical") { stack { LibraryView() } }
+        TabView(selection: tabSelection) {
+            Tab("Home", image: "TabHome", value: .home) { stack { HomeView() } }
+            Tab("Composers", image: "TabComposers", value: .composers) { stack { ComposersView() } }
+            Tab(value: .add) {
+                Color.clear
+            } label: {
+                Label("Add", image: "TabAddSanguine")
+            }
+            Tab("Catalogue", image: "TabCatalogue", value: .catalogue) { stack { CatalogueView() } }
+            Tab("Library", image: "TabLibrary", value: .library) { stack { LibraryView() } }
+        }
+        .sheet(isPresented: $isAdding) {
+            NavigationStack {
+                AddView()
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button("Close") { isAdding = false }
+                                .accessibilityIdentifier("close-add")
+                        }
+                    }
+            }
+            .presentationDetents([.large])
+            .presentationDragIndicator(.visible)
         }
         .alert("Something went wrong", isPresented: isShowingFailure) {
             Button("OK") {}
@@ -50,6 +77,19 @@ struct RootView: View {
                 services.reconcile()
             }
         }
+    }
+
+    private var tabSelection: Binding<AppTab> {
+        Binding(
+            get: { selection },
+            set: { tab in
+                if tab == .add {
+                    isAdding = true
+                } else {
+                    selection = tab
+                }
+            }
+        )
     }
 
     private var isShowingFailure: Binding<Bool> {

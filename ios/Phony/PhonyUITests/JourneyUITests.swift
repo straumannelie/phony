@@ -37,11 +37,11 @@ nonisolated final class JourneyUITests: XCTestCase {
         swipeBack(app)
         XCTAssertTrue(app.navigationBars["Shostakovich"].waitForExistence(timeout: 5))
 
-        app.tabBars.buttons["Explore"].tap()
+        app.tabBars.buttons["Catalogue"].tap()
         search(app, "kv 466")
         let concerto = app.staticTexts["Piano Concerto no. 20 in D minor, K.466"]
         XCTAssertTrue(concerto.waitForExistence(timeout: 5))
-        capture("05-explore-search")
+        capture("05-catalogue-search")
         concerto.tap()
         XCTAssertTrue(app.buttons["Mark as discovered"].waitForExistence(timeout: 5))
         capture("06-work")
@@ -79,6 +79,8 @@ nonisolated final class JourneyUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Discovered"].exists)
 
         app.tabBars.buttons["Add"].tap()
+        let closeAdd = app.buttons["close-add"]
+        XCTAssertTrue(closeAdd.waitForExistence(timeout: 5))
         search(app, "boléro ravel")
         XCTAssertTrue(app.staticTexts["Boléro"].waitForExistence(timeout: 5))
         capture("10-add-search")
@@ -86,6 +88,15 @@ nonisolated final class JourneyUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Save"].waitForExistence(timeout: 5))
         app.buttons["Save"].tap()
         XCTAssertTrue(app.images["Discovered"].waitForExistence(timeout: 5))
+        if !closeAdd.exists {
+            app.buttons["Close"].firstMatch.tap()
+        }
+        XCTAssertTrue(closeAdd.waitForExistence(timeout: 5))
+        closeAdd.tap()
+        XCTAssertTrue(closeAdd.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Catalogue"].isSelected)
+        XCTAssertFalse(app.tabBars.buttons["Add"].isSelected)
+        capture("10b-tab-kept")
 
         app.tabBars.buttons["Library"].tap()
         XCTAssertTrue(app.buttons["Edit Top 4"].waitForExistence(timeout: 5))

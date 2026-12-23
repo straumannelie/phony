@@ -22,7 +22,7 @@ struct AddView: View {
     }
 }
 
-struct ExploreView: View {
+struct CatalogueView: View {
     @Query(filter: #Predicate<WorkRecord> { $0.isDiscovered }) private var discovered: [WorkRecord]
 
     var body: some View {
@@ -31,6 +31,6 @@ struct ExploreView: View {
                 WorkLabel(work: work, isDiscovered: discovered.contains { $0.workID == work.id })
             }
         }
-        .navigationTitle("Explore")
+        .navigationTitle("Catalogue")
     }
 }

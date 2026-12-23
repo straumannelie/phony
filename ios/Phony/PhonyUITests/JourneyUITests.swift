@@ -12,8 +12,22 @@ nonisolated final class JourneyUITests: XCTestCase {
         XCTAssertTrue(daily.waitForExistence(timeout: 10))
         let dailyLabel = daily.label
         XCTAssertFalse(dailyLabel.isEmpty)
-        XCTAssertTrue(app.staticTexts["No dated discovery yet."].exists)
         capture("01-home")
+        app.buttons["artwork-caption"].tap()
+        XCTAssertTrue(app.buttons["View the museum record"].waitForExistence(timeout: 5))
+        capture("01a-artwork")
+        app.buttons["Close"].tap()
+        XCTAssertTrue(app.buttons["View the museum record"].waitForNonExistence(timeout: 5))
+        let addFirst = app.buttons["Add your first discovery"]
+        reveal(addFirst, in: app)
+        addFirst.tap()
+        let homeSearch = app.textFields["add-search"]
+        XCTAssertTrue(homeSearch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Home"].isSelected)
+        capture("01b-add-from-home")
+        app.buttons["close-add"].tap()
+        XCTAssertTrue(homeSearch.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Home"].isSelected)
 
         app.tabBars.buttons["Composers"].tap()
         XCTAssertTrue(app.staticTexts["John Adams"].waitForExistence(timeout: 5))
@@ -152,9 +166,34 @@ nonisolated final class JourneyUITests: XCTestCase {
         capture("13-masterpieces")
 
         app.tabBars.buttons["Home"].tap()
-        XCTAssertTrue(app.staticTexts["Piano Concerto no. 20 in D minor, K.466"].waitForExistence(timeout: 5))
+        let concertoRow = row(app, "Piano Concerto No. 20")
+        let boleroRow = row(app, "Boléro")
+        XCTAssertTrue(concertoRow.waitForExistence(timeout: 5))
+        XCTAssertTrue(boleroRow.exists)
+        XCTAssertLessThan(boleroRow.frame.minY, concertoRow.frame.minY)
         XCTAssertEqual(daily.label, dailyLabel)
+
+        app.tabBars.buttons["Add"].tap()
+        XCTAssertTrue(addSearch.waitForExistence(timeout: 5))
+        addSearch.tap()
+        addSearch.typeText("elgar cello concerto")
+        let elgar = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Cello Concerto in E minor'")).firstMatch
+        XCTAssertTrue(elgar.waitForExistence(timeout: 5))
+        elgar.tap()
+        XCTAssertTrue(app.navigationBars["New Discovery"].waitForExistence(timeout: 5))
+        app.buttons["Save"].tap()
+        XCTAssertTrue(addSearch.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.tabBars.buttons["Home"].isSelected)
+        let elgarRow = row(app, "Cello Concerto")
+        XCTAssertTrue(elgarRow.waitForExistence(timeout: 5))
+        XCTAssertLessThan(elgarRow.frame.minY, boleroRow.frame.minY)
+        app.swipeUp(velocity: .slow)
         capture("14-home-after")
+    }
+
+    @MainActor
+    private func row(_ app: XCUIApplication, _ title: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label CONTAINS %@", title + ",")).firstMatch
     }
 
     @MainActor

@@ -46,6 +46,9 @@ Every field is optional, as CloudKit requires. The daily painting needs no store
 - Given name and surname are split as `complete_name` minus the short `name`; when `name` is not a suffix of `complete_name` (5 composers, such as "Bach, J.C."), the complete name is shown in one piece.
 - Portraits: centre-top crop; a placeholder that keeps the name and dates when the image is missing or offline.
 - Merging the other new dates: `toListenAddedAt` keeps the earliest date among the records that are in To Listen; `masterpieceAt` comes from the record whose rating is kept, and is cleared when the kept rating is not Masterpiece.
+- Phase 1a details: when one of the merged records in a state has no stored date (a record written by build 0.1), the merged `discoveredAt` or `toListenAddedAt` stays empty and the fallback applies, so a legacy record's older date is never hidden by a newer stored one. `masterpieceAt` is set when a work is first discovered as a Masterpiece or when its rating becomes Masterpiece, kept while it stays Masterpiece, and falls back to `createdAt` for existing records. The profile merge keeps the most recently modified given name and the earliest `onboardedAt`; marking the welcome as done does not count as a modification of the name.
+- Title split: the reference is removed from the end of the title (`", Op. 85"`) and then the key (`" in E minor"`) only when they match the catalogue's fields exactly; `op.` and `no.` are capitalised; a key or a reference that stays inside the title is not repeated below it. Titles that do not match are shown whole.
+- Daily painting: the 24 paintings are shown in a shuffled order that is the same on every device, each once per 24-day cycle, never the same painting two days running across cycles.
 
 ## Phases
 

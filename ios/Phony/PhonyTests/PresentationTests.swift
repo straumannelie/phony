@@ -139,3 +139,40 @@ struct DailyArtworkTests {
         #expect(DailyArtwork.index(on: day, count: 2) != DailyArtwork.index(on: next, count: 2))
     }
 }
+
+struct ArtworksTests {
+    @Test func theBundledManifestDescribesTwentyFourPaintingsThatAreAllBundled() throws {
+        let artworks = try Artworks.bundled()
+        #expect(artworks.count == 24)
+        #expect(Set(artworks.map(\.id)).count == 24)
+        for artwork in artworks {
+            #expect(Artworks.imageURL(of: artwork) != nil, "\(artwork.id)")
+            #expect(artwork.license == "CC0")
+            #expect(artwork.museum == "Cleveland Museum of Art")
+        }
+        let homer = try #require(artworks.first { $0.id == "cma-132366" })
+        #expect(homer.artist == "Winslow Homer")
+        #expect(homer.resourceName == "cma-132366")
+    }
+
+    @Test func theDailyPaintingFollowsTheOrderOfTheManifest() throws {
+        let artworks = try Artworks.bundled()
+        let day = try #require(LocalDay(iso: "2026-12-23"))
+        #expect(Artworks.artwork(on: day, in: artworks) == artworks[12])
+        #expect(Artworks.artwork(on: day, in: []) == nil)
+    }
+
+    @Test func aLargerManifestNeedsNoOtherChange() throws {
+        let one = """
+            {"id": "x-1", "filename": "images/x-1.jpg", "title": "T", "shortTitle": "T", "artist": "A", "date": "1900",
+             "medium": "m", "museum": "M", "credit": "c", "accessionNumber": "1", "source": "s", "imageSource": "i",
+             "width": 900, "height": 600, "license": "CC0", "licenseURL": "l", "altText": "a"}
+            """
+        let many = "[" + Array(repeating: one, count: 600).joined(separator: ",") + "]"
+        let artworks = try Artworks.decode(Data(many.utf8))
+        #expect(artworks.count == 600)
+        let day = try #require(LocalDay(iso: "2026-12-23"))
+        let index = try #require(DailyArtwork.index(on: day, count: 600))
+        #expect((0..<600).contains(index))
+    }
+}

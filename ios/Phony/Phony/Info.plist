@@ -4,9 +4,20 @@
 <dict>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Caveat_400Regular.ttf</string>
+		<string>CormorantGaramond_400Regular.ttf</string>
+		<string>CormorantGaramond_700Bold.ttf</string>
+		<string>Inter_400Regular.ttf</string>
+		<string>Lora_400Regular.ttf</string>
+		<string>Lora_400Regular_Italic.ttf</string>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
 	</array>
+	<key>UIUserInterfaceStyle</key>
+	<string>Light</string>
 </dict>
 </plist>

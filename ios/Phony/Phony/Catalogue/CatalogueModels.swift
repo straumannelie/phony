@@ -41,6 +41,13 @@ nonisolated struct WorkSummary: Identifiable, Hashable, Sendable {
     let genre: String
     let isPopular: Bool
     let isRecommended: Bool
+    let keyTonic: String?
+    let keyMode: String?
+    let references: [String]
+
+    var displayTitle: WorkTitle {
+        WorkTitle(title: title, keyTonic: keyTonic, keyMode: keyMode, references: references)
+    }
 }
 
 nonisolated struct Movement: Identifiable, Hashable, Sendable {
@@ -56,8 +63,6 @@ nonisolated struct Work: Identifiable, Hashable, Sendable {
     let summary: WorkSummary
     let redirectTo: String?
     let form: String?
-    let keyTonic: String?
-    let keyMode: String?
     let compositionBegin: String?
     let compositionEnd: String?
     let musicbrainzID: String?
@@ -67,6 +72,9 @@ nonisolated struct Work: Identifiable, Hashable, Sendable {
     let movements: [Movement]
 
     var id: String { summary.id }
+
+    var keyTonic: String? { summary.keyTonic }
+    var keyMode: String? { summary.keyMode }
 
     var key: String? {
         guard let keyTonic else { return nil }

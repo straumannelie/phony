@@ -26,7 +26,9 @@ final class Catalogue {
         c.biography_attribution, c.biography_license, c.biography_license_url
         """
     private static let summaryColumns = """
-        w.id, w.composer_id, c.name, w.title, w.subtitle, w.genre, w.popular, w.recommended
+        w.id, w.composer_id, c.name, w.title, w.subtitle, w.genre, w.popular, w.recommended, w.key_tonic, \
+        w.key_mode, (SELECT group_concat(r.display, char(31)) FROM work_catalogue_references AS r \
+        WHERE r.work_id = w.id)
         """
     private static let summarySource = "works AS w JOIN composers AS c ON c.id = w.composer_id"
 
@@ -118,20 +120,18 @@ final class Catalogue {
         let movements = try movements(workID: id)
         return try database.rows(
             """
-            SELECT \(Self.summaryColumns), w.redirect_to, w.form, w.key_tonic, w.key_mode, w.composition_begin, \
-            w.composition_end, w.musicbrainz_id FROM \(Self.summarySource) WHERE w.id = ?
+            SELECT \(Self.summaryColumns), w.redirect_to, w.form, w.composition_begin, w.composition_end, \
+            w.musicbrainz_id FROM \(Self.summarySource) WHERE w.id = ?
             """,
             [.text(id)]
         ) { row in
             Work(
                 summary: Self.summary(row),
-                redirectTo: row.text(8),
-                form: row.text(9),
-                keyTonic: row.text(10),
-                keyMode: row.text(11),
-                compositionBegin: row.text(12),
-                compositionEnd: row.text(13),
-                musicbrainzID: row.text(14),
+                redirectTo: row.text(11),
+                form: row.text(12),
+                compositionBegin: row.text(13),
+                compositionEnd: row.text(14),
+                musicbrainzID: row.text(15),
                 instruments: instruments,
                 soloInstruments: soloInstruments,
                 catalogueReferences: references,
@@ -244,7 +244,10 @@ final class Catalogue {
             subtitle: row.text(4),
             genre: row.requiredText(5),
             isPopular: row.flag(6),
-            isRecommended: row.flag(7)
+            isRecommended: row.flag(7),
+            keyTonic: row.text(8),
+            keyMode: row.text(9),
+            references: row.text(10)?.split(separator: "\u{1F}").map(String.init) ?? []
         )
     }
 }

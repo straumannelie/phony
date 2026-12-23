@@ -12,10 +12,10 @@ The design reference lives in `design/`: the guide, tokens, credits and assets a
 3. **Score colours.** Permanent per composer, in Masterpieces, the Library spines, To Listen and every typographic representation of a work; independent of sorting, filtering, adding and reinstalling. Rule: a stable digest (for example 32-bit FNV-1a, never `hashValue`) of the composer's Open Opus ID, modulo 8, on these slots: `#274653`, `#274653`, `#B6CAD3`, `#B6CAD3`, `#D5DFE0`, `#D5DFE0`, `#EAE5D9`, `#E5CB94`. Ink `#F4F0E7` on `#274653`, `#203F4C` on the others. No green. A tested Swift function; the catalogue is not changed. `coverSequence` in Tokens.json is abandoned.
 4. **Library.** The three scores are the three works most recently rated Masterpiece (new date `masterpieceAt`, distinct from the discovery date; existing records fall back to `createdAt`). Tapping a score opens its work page; tapping the Masterpieces title opens the collection.
 5. **To Listen.** Sorted by date added by default (new date `toListenAddedAt`; fallback `createdAt`), or by composer, or by title. The Roman numeral is the position in the sorted list. Swipe left to remove. A work leaves the list automatically when it is discovered (existing rule). The empty list invites the user to open the Catalogue.
-6. **All Discoveries.** An index grouped by composer; sorts Composer (default), Title and Date added (the record's creation date); the search is kept; every discovered work, dated or not; only the Masterpiece rating is shown.
+6. **All Discoveries.** An index grouped by composer; sorts Composer (default), Title and Date added (`discoveredAt`, see Model changes); the search is kept; every discovered work, dated or not; only the Masterpiece rating is shown.
 7. **Journal.** A monthly view; tapping the displayed month navigates between months and years; works of the same day are grouped, dates in the margin; notes in roman type with a sanguine quotation mark; a discreet "In concert" mention. Tapping a date opens that day's programme. Going back keeps the month and the scroll position. Undated discoveries are excluded.
 8. **Add.** A central action and a single sheet (search, then New Discovery). Today's date by default; tapping Today opens the date picker; the cross removes the date; "Add date" restores it to today. A second tap on the selected rating removes it. A second tap on a favourite movement removes its circle. No circle on unselected movements. Saving works without rating, date, movement or note. Editing reuses the sheet ("Edit Discovery"), with "Remove from discoveries" at the bottom and the current confirmation.
-9. **Home.** Recent Discoveries sorted by date added, every entry included, with an empty date margin for undated entries.
+9. **Home.** Recent Discoveries sorted by date added (`discoveredAt`, see Model changes), every entry included, with an empty date margin for undated entries.
 10. **Composers.** The search, the era filter and the position are kept as far as possible when switching between gallery and list.
 11. **Catalogue.** The "Open the Catalogue" button is always present. Results sort By Composer (default) or By Title; no sort by year (16 % coverage). The Instrument filter is the union of solo instruments and listed instruments.
 12. **Titles.** Split into title, key and reference only when the end of the source title exactly matches the structured fields; otherwise the whole title is shown. "Op." and "No." are displayed with capitals.
@@ -33,7 +33,9 @@ Also decided in the phase 0 brief (2026-12-23): the Wikipedia attribution (CC BY
 
 Only these, all in phase 1 so that the CloudKit production schema is redeployed once:
 - a new type `Profile`: `givenName`, `onboardedAt`, `modifiedAt`;
-- in `WorkRecord`: `masterpieceAt` and `toListenAddedAt`.
+- in `WorkRecord`: `masterpieceAt`, `toListenAddedAt` and `discoveredAt`.
+
+`discoveredAt` (Elie, 2026-12-23) is the moment the work becomes discovered. It is cleared when the discovery is removed and set again by a later discovery; editing a discovered work leaves it unchanged. Existing records fall back to their discovery date when they have one (the start of that local day), otherwise to `createdAt`. When records are merged, the earliest `discoveredAt` is kept. Recent Discoveries on Home and the Date added sort of All Discoveries use it.
 
 Every field is optional, as CloudKit requires. The daily painting needs no stored data.
 
@@ -43,17 +45,23 @@ Every field is optional, as CloudKit requires. The daily painting needs no store
 - A discovered work's page keeps a To Listen bookmark next to Edit, since the existing rule allows adding a discovered work back.
 - Given name and surname are split as `complete_name` minus the short `name`; when `name` is not a suffix of `complete_name` (5 composers, such as "Bach, J.C."), the complete name is shown in one piece.
 - Portraits: centre-top crop; a placeholder that keeps the name and dates when the image is missing or offline.
+- Merging the other new dates: `toListenAddedAt` keeps the earliest date among the records that are in To Listen; `masterpieceAt` comes from the record whose rating is kept, and is cleared when the kept rating is not Masterpiece.
 
 ## Phases
 
-| Phase | Content |
-|---|---|
-| 1 | Colours, fonts, masthead, shared components, tab bar with Add as an action, forced light mode and portrait lock; the model changes with their merge rules and tests; the tested pure functions (score colour, title split, daily painting); Home; the whole Add sheet (search, New Discovery, Edit Discovery, removal) |
-| 2 | Composers (gallery, list, index, eras), portrait cache, composer page, All Works, My Discoveries, work page (three states), Spotify and YouTube links |
-| 3 | Catalogue: filters, discovered status, results by composer or title, natural title or "Catalogue", empty state |
-| 4 | Library (frame, first name, Top 4 sheet), Masterpieces, To Listen, All Discoveries, Journal and the day's programme |
-| 5 | Statistics |
-| 6 | First-launch welcome, icon, launch screen, About, version bump, schema redeployment request, TestFlight preparation |
+Estimates are Claude's working hours, including the simulator test runs.
+
+| Phase | Content | Estimate |
+|---|---|---|
+| 1a | Colours, fonts, masthead, shared components; the model changes with their merge rules and tests; the tested pure functions (score colour, title split, daily painting); tab bar with Add as an action; forced light mode and portrait lock | ~5 h |
+| 1b | Home; the whole Add sheet (search, New Discovery, Edit Discovery, removal) | ~4 h |
+| 2 | Composers (gallery, list, index, eras), portrait cache, composer page, All Works, My Discoveries, work page (three states), Spotify and YouTube links | ~6 h |
+| 3 | Catalogue: filters, discovered status, results by composer or title, natural title or "Catalogue", empty state | ~5 h |
+| 4 | Library (frame, first name, Top 4 sheet), Masterpieces, To Listen, All Discoveries, Journal and the day's programme | ~7 h |
+| 5 | Statistics | ~4 h |
+| 6 | First-launch welcome, icon, launch screen, About, version bump, schema redeployment request, TestFlight preparation | ~4 h |
+
+Comparison with the mock-ups (Elie, 2026-12-23): one pass per screen, then a report of the remaining differences. No pixel-perfect loop: Elie validates on the iPhone and what matters is corrected afterwards.
 
 ## Ideas not retained or to discuss again
 

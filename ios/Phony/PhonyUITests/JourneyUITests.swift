@@ -49,7 +49,7 @@ nonisolated final class JourneyUITests: XCTestCase {
         XCTAssertTrue(app.switches["Set a date"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.switches["Set a date"].value as? String, "1")
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Rating'")).firstMatch.tap()
-        app.buttons["❤️ Masterpiece"].tap()
+        app.buttons["Masterpiece"].tap()
         app.switches["Heard live"].switches.firstMatch.tap()
         XCTAssertEqual(app.switches["Heard live"].value as? String, "1")
         let note = app.textViews["discovery-note"]

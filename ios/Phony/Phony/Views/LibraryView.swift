@@ -71,7 +71,7 @@ struct RecordListView: View {
     var body: some View {
         let works = RecordList.works(in: records, list: list)
         List(works, id: \.recordID) { values in
-            WorkLink(workID: values.workID, detail: values.rating.map { String($0.label.prefix(1)) })
+            WorkLink(workID: values.workID, detail: values.rating?.label)
         }
         .overlay {
             if works.isEmpty {

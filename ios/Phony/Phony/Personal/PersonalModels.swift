@@ -11,10 +11,10 @@ nonisolated enum Rating: Int, CaseIterable, Codable, Sendable, Identifiable {
 
     var label: String {
         switch self {
-        case .notForMe: "😐 Not for me"
-        case .enjoyedIt: "🙂 Enjoyed it"
-        case .lovedIt: "😍 Loved it"
-        case .masterpiece: "❤️ Masterpiece"
+        case .notForMe: "Not for me"
+        case .enjoyedIt: "Enjoyed it"
+        case .lovedIt: "Loved it"
+        case .masterpiece: "Masterpiece"
         }
     }
 }

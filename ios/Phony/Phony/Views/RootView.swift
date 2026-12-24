@@ -1,34 +1,17 @@
 import SwiftUI
 
-enum RecordList: String, Hashable, CaseIterable {
-    case masterpieces
-    case toListen
-    case discoveries
-
-    var title: String {
-        switch self {
-        case .masterpieces: "Masterpieces"
-        case .toListen: "To Listen"
-        case .discoveries: "All discoveries"
-        }
-    }
-
-    func includes(_ values: WorkRecordValues) -> Bool {
-        switch self {
-        case .masterpieces: values.isDiscovered && values.rating == .masterpiece
-        case .toListen: values.isToListen
-        case .discoveries: values.isDiscovered
-        }
-    }
-}
-
 enum Route: Hashable {
     case composer(String)
     case allWorks(String)
     case genre(String, String)
     case myDiscoveries(String)
     case work(String)
-    case records(RecordList)
+    case masterpieces
+    case toListen
+    case allDiscoveries
+    case journal
+    case journalDay(LocalDay)
+    case statistics
     case catalogueResults
     case catalogueOptions(FilterFamily)
 }
@@ -120,7 +103,12 @@ struct RootView: View {
                         case .genre(let id, let genre): GenreWorksView(services: services, composerID: id, genre: genre)
                         case .myDiscoveries(let id): MyDiscoveriesView(services: services, composerID: id)
                         case .work(let id): WorkDetailView(workID: id, services: services, adding: adding)
-                        case .records(let list): RecordListView(list: list)
+                        case .masterpieces: MasterpiecesView(services: services)
+                        case .toListen: ToListenView(services: services) { selection = .catalogue }
+                        case .allDiscoveries: AllDiscoveriesView(services: services)
+                        case .journal: JournalView(services: services)
+                        case .journalDay(let day): JournalDayView(services: services, day: day)
+                        case .statistics: StatisticsView()
                         case .catalogueResults: CatalogueResultsView(services: services, browser: catalogue)
                         case .catalogueOptions(let family): FilterOptionsView(browser: catalogue, family: family)
                         }

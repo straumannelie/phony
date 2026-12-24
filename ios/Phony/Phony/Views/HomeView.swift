@@ -313,7 +313,7 @@ struct RecentList: View {
                 .buttonStyle(.plain)
                 .padding(.top, Spacing.xLarge)
             } else {
-                NavigationLink(value: Route.records(.discoveries)) {
+                NavigationLink(value: Route.allDiscoveries) {
                     HStack(spacing: Spacing.small) {
                         Text("Recent Discoveries").textStyle(.heading)
                         Image(systemName: "chevron.right").font(.system(size: 18, weight: .regular))

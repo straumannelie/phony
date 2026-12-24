@@ -36,7 +36,13 @@ enum Launch {
                 }
             #endif
             let catalogue = try Catalogue.bundled()
-            let container = try PersonalStore.container(arguments.contains(memoryStoreArgument) ? .memory : .device)
+            let isInMemory = arguments.contains(memoryStoreArgument)
+            let container = try PersonalStore.container(isInMemory ? .memory : .device)
+            #if DEBUG
+                if isInMemory && arguments.contains(SampleCollection.argument) {
+                    try SampleCollection.fill(container.mainContext)
+                }
+            #endif
             let services = AppServices(catalogue: catalogue, store: PersonalStore(context: container.mainContext))
             services.reconcile()
             services.startCloudSync()

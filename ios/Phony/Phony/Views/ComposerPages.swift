@@ -262,7 +262,7 @@ struct DiscoveredCounter: View {
 
     private func label(showsChevron: Bool) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.small) {
-            Text("\(count)").textStyle(.personalNumber).foregroundStyle(Palette.sanguine)
+            PersonalNumber(value: count)
             Text(count == 1 ? "work discovered" : "works discovered").textStyle(.ui).foregroundStyle(Palette.blue)
             DiscoveredDot()
                 .alignmentGuide(.firstTextBaseline) { $0.height + 2 }
@@ -397,7 +397,7 @@ struct WorkCountLine<Control: View>: View {
             HStack(alignment: .center, spacing: Spacing.small) {
                 HStack(alignment: .firstTextBaseline, spacing: Spacing.xSmall) {
                     if isPersonal {
-                        Text("\(count)").textStyle(.personalNumber).foregroundStyle(Palette.sanguine)
+                        PersonalNumber(value: count)
                         Text(count == 1 ? "work" : "works")
                     } else {
                         Text(count == 1 ? "1 work" : "\(count) works")
@@ -670,11 +670,11 @@ struct MyDiscoveriesView: View {
 }
 
 extension Array where Element == TopComposerEntry {
-    var composerIDs: Set<String> {
-        Set(
-            TopComposers.resolve(
-                map { TopComposerSlot(composerID: $0.composerID, position: $0.position, modifiedAt: $0.modifiedAt) }
-            )
+    var orderedComposerIDs: [String] {
+        TopComposers.resolve(
+            map { TopComposerSlot(composerID: $0.composerID, position: $0.position, modifiedAt: $0.modifiedAt) }
         )
     }
+
+    var composerIDs: Set<String> { Set(orderedComposerIDs) }
 }

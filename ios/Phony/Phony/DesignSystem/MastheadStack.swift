@@ -6,6 +6,7 @@ final class MastheadState {
     static let compactionDistance: CGFloat = 60
 
     var compaction: CGFloat = 0
+    var width: CGFloat = Layout.referenceWidth
 
     func follow(offset: CGFloat) {
         compaction = min(max(offset / Self.compactionDistance, 0), 1)
@@ -22,6 +23,11 @@ struct MastheadStack<Root: View>: View {
         VStack(spacing: 0) {
             Masthead(compaction: masthead.compaction)
                 .zIndex(1)
+                .onGeometryChange(for: CGFloat.self) {
+                    $0.size.width
+                } action: {
+                    masthead.width = $0
+                }
             NavigationStack(path: path ?? $ownPath) {
                 root()
             }

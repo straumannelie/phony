@@ -156,6 +156,10 @@ nonisolated final class JourneyUITests: XCTestCase {
         note.typeText("Stormy and operatic.")
         capture("07-new-discovery")
         app.buttons["Save"].tap()
+        let saved = app.descendants(matching: .any)["saved-confirmation"]
+        XCTAssertTrue(saved.exists)
+        capture("07a-saved")
+        XCTAssertTrue(saved.waitForNonExistence(timeout: 5))
         XCTAssertTrue(closeAdd.waitForNonExistence(timeout: 5))
         let discoveredBlock = app.descendants(matching: .any)["work-discovered"]
         XCTAssertTrue(discoveredBlock.waitForExistence(timeout: 5))
@@ -278,6 +282,85 @@ nonisolated final class JourneyUITests: XCTestCase {
     }
 
     @MainActor
+    func testLeavingAModifiedDiscoveryAsksFirst() throws {
+        continueAfterFailure = false
+        let app = launchSample()
+
+        XCTAssertTrue(app.buttons["spine-24527"].waitForExistence(timeout: 10))
+        seek(app.buttons["spine-24527"], in: app)
+        app.buttons["spine-24527"].tap()
+        let edit = app.buttons["edit-discovery"]
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+        let editing = app.navigationBars["Edit Discovery"]
+        let question = app.alerts["Discard your changes?"]
+        edit.tap()
+        XCTAssertTrue(editing.waitForExistence(timeout: 5))
+        dragDown(editing, in: app)
+        XCTAssertTrue(editing.waitForNonExistence(timeout: 5))
+        XCTAssertFalse(question.exists)
+
+        edit.tap()
+        XCTAssertTrue(editing.waitForExistence(timeout: 5))
+        app.buttons["Enjoyed it"].tap()
+        dragDown(editing, in: app)
+        XCTAssertTrue(question.waitForExistence(timeout: 5))
+        capture("09c-discard-question")
+        question.buttons["Keep Editing"].tap()
+        XCTAssertTrue(question.waitForNonExistence(timeout: 5))
+        expect(app.buttons["Enjoyed it"], value: "Selected")
+        app.buttons["close-add"].tap()
+        XCTAssertTrue(question.waitForExistence(timeout: 5))
+        question.buttons["Discard"].tap()
+        XCTAssertTrue(editing.waitForNonExistence(timeout: 5))
+        XCTAssertFalse(app.descendants(matching: .any)["saved-confirmation"].exists)
+
+        edit.tap()
+        XCTAssertTrue(editing.waitForExistence(timeout: 5))
+        expect(app.buttons["Enjoyed it"], value: "")
+        app.buttons["Enjoyed it"].tap()
+        dragDown(editing, in: app)
+        XCTAssertTrue(question.waitForExistence(timeout: 5))
+        question.buttons["Discard"].tap()
+        XCTAssertTrue(editing.waitForNonExistence(timeout: 5))
+
+        app.tabBars.buttons["Add"].tap()
+        let search = app.textFields["add-search"]
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("boléro ravel")
+        let bolero = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Boléro'")).firstMatch
+        XCTAssertTrue(bolero.waitForExistence(timeout: 5))
+        bolero.tap()
+        let adding = app.navigationBars["New Discovery"]
+        XCTAssertTrue(adding.waitForExistence(timeout: 5))
+        app.buttons["Loved it"].tap()
+        adding.buttons["Back"].tap()
+        XCTAssertTrue(question.waitForExistence(timeout: 5))
+        question.buttons["Discard"].tap()
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        XCTAssertEqual(search.value as? String, "boléro ravel")
+        app.buttons["close-add"].tap()
+        XCTAssertTrue(search.waitForNonExistence(timeout: 5))
+    }
+
+    @MainActor
+    private func dragDown(_ bar: XCUIElement, in app: XCUIApplication) {
+        let start = bar.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3))
+        start.press(
+            forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)),
+            withVelocity: .fast, thenHoldForDuration: 0)
+    }
+
+    @MainActor
+    private func expectAddSearch(_ app: XCUIApplication, from identifier: String) {
+        app.buttons[identifier].tap()
+        let search = app.textFields["add-search"]
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        app.buttons["close-add"].tap()
+        XCTAssertTrue(search.waitForNonExistence(timeout: 5))
+    }
+
+    @MainActor
     func testCatalogueFiltersFindTheControlCases() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -301,6 +384,9 @@ nonisolated final class JourneyUITests: XCTestCase {
         let formRow = app.buttons["filter-form"]
         XCTAssertTrue(formRow.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["catalogue-reset"].exists)
+        let openCatalogue = app.buttons["open-catalogue"]
+        XCTAssertTrue(openCatalogue.isHittable)
+        XCTAssertLessThanOrEqual(openCatalogue.frame.maxY, app.tabBars.firstMatch.frame.minY)
         capture("20-catalogue")
         choose(app, family: "form", values: ["Concerto"])
         choose(app, family: "instrument", values: ["Cello"])
@@ -402,9 +488,12 @@ nonisolated final class JourneyUITests: XCTestCase {
         app.buttons["library-journal"].tap()
         XCTAssertTrue(app.staticTexts["No dated discovery yet"].waitForExistence(timeout: 5))
         capture("30a-journal-empty")
+        expectAddSearch(app, from: "journal-add")
         back(app)
         app.buttons["library-all-discoveries"].tap()
         XCTAssertTrue(app.staticTexts["Nothing discovered yet"].waitForExistence(timeout: 5))
+        capture("30b-all-discoveries-empty")
+        expectAddSearch(app, from: "discoveries-add")
         back(app)
         app.buttons["library-to-listen"].tap()
         let openCatalogue = app.buttons["to-listen-open-catalogue"]
@@ -825,11 +914,11 @@ nonisolated final class JourneyUITests: XCTestCase {
         app.buttons["all-works"].tap()
         XCTAssertTrue(app.buttons["A–Z"].waitForExistence(timeout: 5))
         app.buttons["A–Z"].tap()
-        expectClearBar(app, name: "all-works", at: 0.82)
+        expectClearBar(app, name: "all-works", at: 0.87)
         app.tabBars.buttons["Catalogue"].tap()
         XCTAssertTrue(app.buttons["filter-form"].waitForExistence(timeout: 5))
         app.buttons["filter-form"].tap()
-        XCTAssertTrue(app.buttons["option-Concerto"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["option-Anthem"].waitForExistence(timeout: 5))
         expectClearBar(app, name: "options")
         back(app)
         open(app)
@@ -948,6 +1037,7 @@ nonisolated final class JourneyUITests: XCTestCase {
 
     @MainActor
     private func choose(_ app: XCUIApplication, family: String, values: [String]) {
+        seek(app.buttons["filter-\(family)"], in: app)
         app.buttons["filter-\(family)"].tap()
         let optionsSearch = app.textFields["options-search"]
         for value in values {
@@ -1004,7 +1094,10 @@ nonisolated final class JourneyUITests: XCTestCase {
             guard element.exists, element.isHittable else { return false }
             let bar = app.tabBars.firstMatch
             let next = app.buttons["welcome-continue"]
-            let bottom = bar.exists ? bar.frame.minY : next.exists ? next.frame.minY : app.frame.maxY
+            let pinned = app.buttons["open-catalogue"]
+            let bottom =
+                pinned.exists
+                ? pinned.frame.minY : bar.exists ? bar.frame.minY : next.exists ? next.frame.minY : app.frame.maxY
             return element.frame.midY > app.frame.height * 0.16 && element.frame.midY < bottom
         }
         for _ in 0..<10 where !isShown() {
@@ -1012,6 +1105,9 @@ nonisolated final class JourneyUITests: XCTestCase {
         }
         for _ in 0..<20 where !isShown() {
             drag(app, from: 0.35, to: 0.7)
+        }
+        for _ in 0..<15 where !isShown() {
+            drag(app, from: 0.5, to: 0.42)
         }
         XCTAssertTrue(isShown(), "\(element) is not reachable by scrolling")
     }

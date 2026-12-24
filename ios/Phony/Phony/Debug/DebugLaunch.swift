@@ -36,7 +36,10 @@
                 Task {
                     try await Task.sleep(for: .seconds(6))
                     context.insert(
-                        Profile(values: ProfileValues(givenName: "Elie", onboardedAt: .now, modifiedAt: .now)))
+                        Profile(
+                            values: ProfileValues(
+                                recordID: UUID().uuidString, createdAt: .now, givenName: "Elie", onboardedAt: .now,
+                                modifiedAt: .now)))
                     try context.save()
                 }
             }

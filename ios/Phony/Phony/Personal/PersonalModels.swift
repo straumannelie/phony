@@ -126,19 +126,25 @@ final class DailyDiscovery {
 
 @Model
 final class Profile {
+    var recordID: String = ""
+    var createdAt: Date = ProfileValues.neverModified
     var givenName: String?
     var onboardedAt: Date?
-    var modifiedAt: Date = Date.distantPast
+    var modifiedAt: Date = ProfileValues.neverModified
 
     init(values: ProfileValues) {
         apply(values)
     }
 
     var values: ProfileValues {
-        ProfileValues(givenName: givenName, onboardedAt: onboardedAt, modifiedAt: modifiedAt)
+        ProfileValues(
+            recordID: recordID, createdAt: createdAt, givenName: givenName, onboardedAt: onboardedAt,
+            modifiedAt: modifiedAt)
     }
 
     func apply(_ values: ProfileValues) {
+        recordID = values.recordID
+        createdAt = values.createdAt
         givenName = values.givenName
         onboardedAt = values.onboardedAt
         modifiedAt = values.modifiedAt

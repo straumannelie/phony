@@ -124,8 +124,8 @@ struct StoreMigrationTests {
         #expect(after.dailyDiscoveries == before.dailyDiscoveries)
         #expect(
             try context.fetch(FetchDescriptor<TopComposerEntry>()).allSatisfy { $0.modifiedAt == Self.created })
-        #expect(try store.profile().givenName == (isSkipped ? nil : "Elie"))
-        #expect(try store.profile().onboardedAt != nil)
+        #expect(try store.profile()?.givenName == (isSkipped ? nil : "Elie"))
+        #expect(try store.profile()?.onboardedAt != nil)
         #expect(try context.fetchCount(FetchDescriptor<Profile>()) == 1)
     }
 
@@ -166,11 +166,11 @@ struct StoreMigrationTests {
         let dailies = try container.mainContext.fetch(FetchDescriptor<DailyDiscovery>())
         #expect(dailies.map(\.day) == ["2026-12-20"])
         #expect(dailies.map(\.workID) == [Self.concerto])
-        #expect(try store.profile() == .empty)
+        #expect(try store.profile() == nil)
 
         try store.saveDiscovery(workID: Self.boleroID, details: DiscoveryDetails(rating: .lovedIt))
         try store.setGivenName("Elie")
         #expect(try store.values(for: Self.boleroID)?.discoveredAt != nil)
-        #expect(try store.profile().givenName == "Elie")
+        #expect(try store.profile()?.givenName == "Elie")
     }
 }

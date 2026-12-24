@@ -168,23 +168,23 @@ final class PersonalStore {
         }
     }
 
-    func profile() throws -> ProfileValues {
-        try consolidateProfiles()?.values ?? .empty
+    func profile() throws -> ProfileValues? {
+        try consolidateProfiles()?.values
     }
 
     func setGivenName(_ givenName: String?) throws {
         let cleaned = Self.cleaned(givenName)
-        try updateProfile { profile in
+        try updateProfile { profile, moment in
             guard profile.givenName != cleaned else { return }
             profile.givenName = cleaned
-            profile.modifiedAt = now()
+            profile.modifiedAt = moment
         }
     }
 
     func markOnboarded() throws {
-        try updateProfile { profile in
+        try updateProfile { profile, moment in
             if profile.onboardedAt == nil {
-                profile.onboardedAt = now()
+                profile.onboardedAt = moment
             }
         }
     }
@@ -200,8 +200,8 @@ final class PersonalStore {
         context.insert(
             Profile(
                 values: ProfileValues(
-                    givenName: name, onboardedAt: moment,
-                    modifiedAt: name == nil ? .distantPast : Welcome.yielding(moment))))
+                    recordID: UUID().uuidString, createdAt: moment, givenName: name, onboardedAt: moment,
+                    modifiedAt: name == nil ? ProfileValues.neverModified : Welcome.yielding(moment))))
         try context.save()
     }
 
@@ -306,7 +306,6 @@ final class PersonalStore {
                 }
             }
             .sorted { $0.day < $1.day }
-        let profile = try profile()
         return PersonalExport(
             format: PersonalExport.currentFormat,
             exportedAt: now(),
@@ -314,8 +313,11 @@ final class PersonalStore {
             works: works,
             topComposers: topComposers,
             dailyDiscoveries: dailies,
-            profile: profile == .empty
-                ? nil : PersonalExport.ProfileEntry(givenName: profile.givenName, onboardedAt: profile.onboardedAt)
+            profile: try profile().map {
+                PersonalExport.ProfileEntry(
+                    recordID: $0.recordID, createdAt: $0.createdAt, givenName: $0.givenName,
+                    onboardedAt: $0.onboardedAt)
+            }
         )
     }
 
@@ -362,14 +364,18 @@ final class PersonalStore {
         return kept
     }
 
-    private func updateProfile(_ change: (inout ProfileValues) -> Void) throws {
+    private func updateProfile(_ change: (inout ProfileValues, Date) -> Void) throws {
+        let moment = now()
         let kept = try consolidateProfiles()
-        var values = kept?.values ?? .empty
-        change(&values)
-        switch kept {
-        case let kept? where kept.values != values: kept.apply(values)
-        case nil where values != .empty: context.insert(Profile(values: values))
-        default: break
+        let before = kept?.values ?? ProfileValues(recordID: UUID().uuidString, createdAt: moment)
+        var values = before
+        change(&values, moment)
+        if values != before {
+            if let kept {
+                kept.apply(values)
+            } else {
+                context.insert(Profile(values: values))
+            }
         }
         if context.hasChanges {
             try context.save()
@@ -379,8 +385,10 @@ final class PersonalStore {
     @discardableResult
     private func consolidateProfiles() throws -> Profile? {
         let profiles = try context.fetch(FetchDescriptor<Profile>())
-        guard let merged = ProfileMerge.merge(profiles.map(\.values)), let kept = profiles.first else { return nil }
-        for profile in profiles.dropFirst() {
+        guard let merged = ProfileMerge.merge(profiles.map(\.values)),
+            let kept = profiles.first(where: { $0.recordID == merged.recordID && $0.createdAt == merged.createdAt })
+        else { return nil }
+        for profile in profiles where profile !== kept {
             context.delete(profile)
         }
         if kept.values != merged {

@@ -100,11 +100,13 @@ nonisolated enum TopComposers {
 }
 
 nonisolated struct ProfileValues: Equatable, Sendable {
+    static let neverModified = Date(timeIntervalSince1970: -2_208_988_800)
+
+    var recordID: String
+    var createdAt: Date
     var givenName: String?
     var onboardedAt: Date?
-    var modifiedAt = Date.distantPast
-
-    static let empty = ProfileValues()
+    var modifiedAt = Self.neverModified
 }
 
 nonisolated enum ProfileMerge {
@@ -112,7 +114,10 @@ nonisolated enum ProfileMerge {
         let latest = profiles.max {
             ($0.modifiedAt, $0.givenName ?? "") < ($1.modifiedAt, $1.givenName ?? "")
         }
-        guard var merged = latest else { return nil }
+        let oldest = profiles.min { ($0.createdAt, $0.recordID) < ($1.createdAt, $1.recordID) }
+        guard var merged = latest, let oldest else { return nil }
+        merged.recordID = oldest.recordID
+        merged.createdAt = oldest.createdAt
         merged.onboardedAt = profiles.compactMap(\.onboardedAt).min()
         return merged
     }

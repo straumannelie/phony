@@ -40,10 +40,14 @@ nonisolated struct PersonalExport: Codable, Equatable, Sendable {
     }
 
     struct ProfileEntry: Codable, Equatable, Sendable {
+        var recordID: String
+        var createdAt: Date
         var givenName: String?
         var onboardedAt: Date?
 
         enum CodingKeys: String, CodingKey {
+            case recordID = "record_id"
+            case createdAt = "created_at"
             case givenName = "given_name"
             case onboardedAt = "onboarded_at"
         }

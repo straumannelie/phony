@@ -25,17 +25,21 @@ struct WelcomeTests {
         let selection = try fixture.context.fetch(FetchDescriptor<TopComposerEntry>()).map(\.modifiedAt)
         fixture.clock.advance()
         try store.completeWelcome(givenName: nil, topComposers: nil)
+        let profile = try #require(try store.profile())
+        #expect(!profile.recordID.isEmpty)
         #expect(
-            try store.profile()
-                == ProfileValues(givenName: nil, onboardedAt: fixture.clock.now, modifiedAt: .distantPast))
+            profile
+                == ProfileValues(
+                    recordID: profile.recordID, createdAt: fixture.clock.now, onboardedAt: fixture.clock.now,
+                    modifiedAt: ProfileValues.neverModified))
         #expect(try store.topComposerIDs() == ["145", "79"])
         #expect(try fixture.context.fetch(FetchDescriptor<TopComposerEntry>()).map(\.modifiedAt) == selection)
     }
 
     @Test func theAnswersAreSaved() throws {
         try store.completeWelcome(givenName: "  Elie ", topComposers: ["196", "57"])
-        #expect(try store.profile().givenName == "Elie")
-        #expect(try store.profile().onboardedAt == fixture.clock.now)
+        #expect(try store.profile()?.givenName == "Elie")
+        #expect(try store.profile()?.onboardedAt == fixture.clock.now)
         #expect(try store.topComposerIDs() == ["196", "57"])
     }
 
@@ -57,7 +61,9 @@ struct WelcomeTests {
     }
 
     @Test func nothingIsWrittenOnceAProfileHasArrived() throws {
-        let synced = ProfileValues(givenName: "Elie", onboardedAt: fixture.clock.now, modifiedAt: fixture.clock.now)
+        let now = fixture.clock.now
+        let synced = ProfileValues(
+            recordID: "synced", createdAt: now, givenName: "Elie", onboardedAt: now, modifiedAt: now)
         fixture.context.insert(Profile(values: synced))
         try store.setTopComposers(["145", "79"])
         fixture.clock.advance()
@@ -70,14 +76,14 @@ struct WelcomeTests {
         let earlier = fixture.clock.now
         fixture.clock.advance()
         try store.completeWelcome(givenName: "Someone", topComposers: ["196", "57"])
-        fixture.context.insert(
-            Profile(values: ProfileValues(givenName: "Elie", onboardedAt: earlier, modifiedAt: earlier)))
+        let synced = ProfileValues(
+            recordID: "synced", createdAt: earlier, givenName: "Elie", onboardedAt: earlier, modifiedAt: earlier)
+        fixture.context.insert(Profile(values: synced))
         fixture.context.insert(TopComposerEntry(composerID: "145", position: 0, modifiedAt: earlier))
         fixture.context.insert(TopComposerEntry(composerID: "79", position: 1, modifiedAt: earlier))
         try fixture.context.save()
         try store.reconcile(redirects: [:])
-        #expect(try profiles().count == 1)
-        #expect(try store.profile() == ProfileValues(givenName: "Elie", onboardedAt: earlier, modifiedAt: earlier))
+        #expect(try profiles().map(\.values) == [synced])
         #expect(try store.topComposerIDs() == ["145", "79"])
     }
 
@@ -85,10 +91,11 @@ struct WelcomeTests {
         try store.completeWelcome(givenName: "Elie", topComposers: nil)
         fixture.context.insert(
             Profile(
-                values: ProfileValues(givenName: nil, onboardedAt: fixture.clock.now + 60, modifiedAt: .distantPast)))
+                values: ProfileValues(
+                    recordID: "skipped", createdAt: fixture.clock.now + 60, onboardedAt: fixture.clock.now + 60)))
         try fixture.context.save()
         try store.reconcile(redirects: [:])
-        #expect(try store.profile().givenName == "Elie")
+        #expect(try store.profile()?.givenName == "Elie")
     }
 
     @Test func theStoredComposersArePrefilledAndReplaceADraftWhenTheyArriveLate() throws {

@@ -17,7 +17,7 @@ struct ProfileTests {
     }
 
     @Test func thereIsNoProfileUntilSomethingIsSet() throws {
-        #expect(try store.profile() == .empty)
+        #expect(try store.profile() == nil)
         try store.setGivenName("   ")
         #expect(try profiles().isEmpty)
     }
@@ -25,14 +25,22 @@ struct ProfileTests {
     @Test func theGivenNameIsTrimmedAndDatedWhenItChanges() throws {
         try store.setGivenName("  Elie \n")
         let named = fixture.clock.now
-        #expect(try store.profile() == ProfileValues(givenName: "Elie", onboardedAt: nil, modifiedAt: named))
+        let first = try #require(try store.profile())
+        #expect(!first.recordID.isEmpty)
+        #expect(
+            first
+                == ProfileValues(
+                    recordID: first.recordID, createdAt: named, givenName: "Elie", onboardedAt: nil, modifiedAt: named))
         fixture.clock.advance()
         try store.setGivenName("Elie")
-        #expect(try store.profile().modifiedAt == named)
+        #expect(try store.profile() == first)
         fixture.clock.advance()
         try store.setGivenName("")
-        #expect(try store.profile().givenName == nil)
-        #expect(try store.profile().modifiedAt == fixture.clock.now)
+        let cleared = try #require(try store.profile())
+        #expect(cleared.recordID == first.recordID)
+        #expect(cleared.createdAt == named)
+        #expect(cleared.givenName == nil)
+        #expect(cleared.modifiedAt == fixture.clock.now)
         #expect(try profiles().count == 1)
     }
 
@@ -41,33 +49,40 @@ struct ProfileTests {
         let onboarded = fixture.clock.now
         fixture.clock.advance()
         try store.markOnboarded()
-        let profile = try store.profile()
+        let profile = try #require(try store.profile())
         #expect(profile.onboardedAt == onboarded)
-        #expect(profile.modifiedAt == .distantPast)
+        #expect(profile.modifiedAt == ProfileValues.neverModified)
         #expect(profile.givenName == nil)
     }
 
-    @Test func theMostRecentNameWinsAndTheEarliestOnboardingIsKept() throws {
+    @Test(arguments: [false, true])
+    func theOldestProfileIsKeptWithTheMostRecentNameInAnyInsertionOrder(isReversed: Bool) throws {
         let base = fixture.clock.now
-        fixture.context.insert(
-            Profile(values: ProfileValues(givenName: "Elie", onboardedAt: base + 100, modifiedAt: base + 10))
-        )
-        fixture.context.insert(
-            Profile(values: ProfileValues(givenName: nil, onboardedAt: base + 50, modifiedAt: .distantPast))
-        )
-        fixture.context.insert(
-            Profile(values: ProfileValues(givenName: "Élie", onboardedAt: nil, modifiedAt: base + 20))
-        )
-        try fixture.context.save()
+        let profiles = [
+            ProfileValues(
+                recordID: "c", createdAt: base + 5, givenName: "Elie", onboardedAt: base + 100, modifiedAt: base + 10),
+            ProfileValues(recordID: "a", createdAt: base, onboardedAt: base + 50),
+            ProfileValues(recordID: "b", createdAt: base, givenName: "Élie", modifiedAt: base + 20),
+        ]
+        for values in isReversed ? profiles.reversed() : profiles {
+            fixture.context.insert(Profile(values: values))
+            try fixture.context.save()
+        }
         try store.reconcile(redirects: [:])
-        let stored = try profiles()
-        #expect(stored.count == 1)
-        #expect(stored.first?.values == ProfileValues(givenName: "Élie", onboardedAt: base + 50, modifiedAt: base + 20))
+        let expected = ProfileValues(
+            recordID: "a", createdAt: base, givenName: "Élie", onboardedAt: base + 50, modifiedAt: base + 20)
+        #expect(try self.profiles().map(\.values) == [expected])
+    }
+
+    @Test func theDateOfAnUntouchedProfileIsOlderThanAnyWelcomeAnswer() {
+        #expect(ProfileValues.neverModified < Welcome.yielding(Date(timeIntervalSince1970: 1_797_000_000)))
+        #expect(ProfileValues.neverModified.ISO8601Format() == "1900-01-01T00:00:00Z")
     }
 
     @Test func aSkippedOnboardingOnAnotherDeviceDoesNotEraseTheName() throws {
-        let named = ProfileValues(givenName: "Elie", onboardedAt: nil, modifiedAt: fixture.clock.now)
-        let skipped = ProfileValues(givenName: nil, onboardedAt: fixture.clock.now + 60, modifiedAt: .distantPast)
+        let now = fixture.clock.now
+        let named = ProfileValues(recordID: "a", createdAt: now, givenName: "Elie", modifiedAt: now)
+        let skipped = ProfileValues(recordID: "b", createdAt: now + 60, onboardedAt: now + 60)
         let merged = try #require(ProfileMerge.merge([skipped, named]))
         #expect(merged.givenName == "Elie")
         #expect(merged.onboardedAt == skipped.onboardedAt)
@@ -78,10 +93,17 @@ struct ProfileTests {
         try store.setGivenName("Elie")
         try store.markOnboarded()
         let export = try store.export(catalogue: fixture.catalogue)
-        #expect(export.profile == PersonalExport.ProfileEntry(givenName: "Elie", onboardedAt: fixture.clock.now))
+        let stored = try #require(try store.profile())
+        #expect(
+            export.profile
+                == PersonalExport.ProfileEntry(
+                    recordID: stored.recordID, createdAt: fixture.clock.now, givenName: "Elie",
+                    onboardedAt: fixture.clock.now))
         let root = try #require(try JSONSerialization.jsonObject(with: export.json()) as? [String: Any])
         let profile = try #require(root["profile"] as? [String: Any])
         #expect(profile["given_name"] as? String == "Elie")
+        #expect(profile["record_id"] as? String == stored.recordID)
+        #expect(profile["created_at"] as? String == "2026-12-11T14:40:00Z")
         #expect(try PersonalExport.decode(export.json()) == export)
     }
 }

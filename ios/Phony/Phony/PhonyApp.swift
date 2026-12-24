@@ -42,6 +42,9 @@ enum Launch {
                 if isInMemory && arguments.contains(SampleCollection.argument) {
                     try SampleCollection.fill(container.mainContext)
                 }
+                if isInMemory && arguments.contains(SampleCollection.wideArgument) {
+                    try SampleCollection.fillWidely(container.mainContext, catalogue: catalogue)
+                }
             #endif
             let services = AppServices(catalogue: catalogue, store: PersonalStore(context: container.mainContext))
             services.reconcile()

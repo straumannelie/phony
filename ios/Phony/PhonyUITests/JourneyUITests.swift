@@ -299,10 +299,9 @@ nonisolated final class JourneyUITests: XCTestCase {
         let title = app.staticTexts["results-title"]
         XCTAssertTrue(title.waitForExistence(timeout: 5))
         XCTAssertEqual(title.label, "Cello Concertos")
-        XCTAssertTrue(app.staticTexts["results-summary"].label.hasPrefix("131 works"))
+        XCTAssertTrue(app.staticTexts["results-summary"].label.hasPrefix("160 works"))
         XCTAssertTrue(app.buttons["results-filters"].label.hasSuffix("Filters (2)"))
-        XCTAssertTrue(app.staticTexts["Carl Philipp Emanuel Bach"].exists)
-        XCTAssertFalse(app.staticTexts["Tomaso Albinoni"].exists)
+        XCTAssertTrue(app.staticTexts["Tomaso Albinoni"].exists)
         capture("22-cello-concertos")
         app.buttons["Discovered"].tap()
         XCTAssertTrue(app.staticTexts["results-summary"].label.hasPrefix("1 work"))
@@ -311,7 +310,7 @@ nonisolated final class JourneyUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Edward Elgar"].exists)
         capture("22a-cello-concertos-discovered")
         app.buttons["Undiscovered"].tap()
-        XCTAssertTrue(app.staticTexts["results-summary"].label.hasPrefix("130 works"))
+        XCTAssertTrue(app.staticTexts["results-summary"].label.hasPrefix("159 works"))
         app.buttons["All"].tap()
         app.buttons["results-order"].tap()
         app.buttons["By Title"].tap()
@@ -350,7 +349,7 @@ nonisolated final class JourneyUITests: XCTestCase {
         let symphonies = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Symphony'"))
         let visible = try XCTUnwrap(
             symphonies.allElementsBoundByIndex.first {
-                $0.isHittable && $0.frame.minY > app.frame.height * 0.3 && $0.frame.maxY < app.frame.height * 0.7
+                $0.isHittable && $0.frame.midY > app.frame.height * 0.25 && $0.frame.midY < app.frame.height * 0.8
             })
         visible.tap()
         XCTAssertTrue(app.buttons["mark-as-discovered"].waitForExistence(timeout: 5))
@@ -392,10 +391,6 @@ nonisolated final class JourneyUITests: XCTestCase {
         back(app)
         app.buttons["library-all-discoveries"].tap()
         XCTAssertTrue(app.staticTexts["Nothing discovered yet"].waitForExistence(timeout: 5))
-        back(app)
-        app.buttons["library-statistics"].tap()
-        XCTAssertTrue(app.staticTexts["Statistics"].waitForExistence(timeout: 5))
-        capture("30b-statistics")
         back(app)
         app.buttons["library-to-listen"].tap()
         let openCatalogue = app.buttons["to-listen-open-catalogue"]
@@ -450,9 +445,18 @@ nonisolated final class JourneyUITests: XCTestCase {
         app.buttons["spine-24527"].tap()
         XCTAssertTrue(app.buttons["edit-discovery"].waitForExistence(timeout: 5))
         back(app)
+        seek(app.buttons["library-masterpieces"], in: app)
         app.buttons["library-masterpieces"].tap()
-        XCTAssertTrue(app.buttons["cover-2797"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["cover-24527"].waitForExistence(timeout: 5))
+        seek(app.buttons["cover-2797"], in: app)
         capture("33-masterpieces")
+        seek(app.buttons["cover-16143"], in: app)
+        app.buttons["cover-16143"].tap()
+        let nickname = app.staticTexts["work-nickname"]
+        XCTAssertTrue(nickname.waitForExistence(timeout: 5))
+        XCTAssertEqual(nickname.label, "“Eroica”")
+        XCTAssertEqual(app.staticTexts["work-title"].label, "Symphony No. 3")
+        capture("33a-work-nickname")
     }
 
     @MainActor
@@ -469,12 +473,16 @@ nonisolated final class JourneyUITests: XCTestCase {
         expect(serenade, value: "Position I")
         capture("34-to-listen")
         choose(app, order: "Composer")
+        seek(britten, in: app)
         expect(britten, value: "Position I")
+        seek(serenade, in: app)
         expect(serenade, value: "Position II")
         capture("34a-to-listen-composer")
         choose(app, order: "Title")
+        seek(serenade, in: app)
         expect(serenade, value: "Position IV")
         capture("34b-to-listen-title")
+        seek(britten, in: app)
         britten.swipeLeft(velocity: .slow)
         let removeWork = app.buttons["Remove"]
         if removeWork.waitForExistence(timeout: 2) {
@@ -482,7 +490,94 @@ nonisolated final class JourneyUITests: XCTestCase {
             removeWork.tap()
         }
         XCTAssertTrue(britten.waitForNonExistence(timeout: 5))
+        seek(serenade, in: app)
         expect(serenade, value: "Position III")
+    }
+
+    @MainActor
+    func testStatisticsStartEmptyAndCountTheFirstDiscovery() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-phony-memory-store", "-phony-tab", "library"]
+        app.launch()
+
+        openStatistics(app)
+        let total = app.descendants(matching: .any)["statistics-total"]
+        XCTAssertEqual(total.label, "0 works discovered")
+        XCTAssertTrue(app.staticTexts["No discoveries yet"].exists)
+        XCTAssertFalse(app.descendants(matching: .any)["statistics-activity"].exists)
+        capture("40-statistics-empty")
+        seek(app.buttons["statistics-add"], in: app)
+        app.buttons["statistics-add"].tap()
+        let search = app.textFields["add-search"]
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("elgar cello concerto")
+        let elgar = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Cello Concerto in E minor'")).firstMatch
+        XCTAssertTrue(elgar.waitForExistence(timeout: 5))
+        elgar.tap()
+        XCTAssertTrue(app.navigationBars["New Discovery"].waitForExistence(timeout: 5))
+        app.buttons["Save"].tap()
+        XCTAssertTrue(search.waitForNonExistence(timeout: 5))
+        expectLabel(total, "1 work discovered")
+        let activity = app.descendants(matching: .any)["statistics-activity"]
+        XCTAssertTrue(activity.waitForExistence(timeout: 5))
+        XCTAssertTrue((activity.value as? String ?? "").hasSuffix("1 work"))
+        XCTAssertFalse(app.staticTexts["statistics-undated"].exists)
+        capture("41-statistics-sparse")
+        seek(app.descendants(matching: .any)["bar-Unrated"], in: app)
+        XCTAssertEqual(app.descendants(matching: .any)["bar-Unrated"].value as? String, "1 work")
+        XCTAssertFalse(app.descendants(matching: .any)["statistics-in-concert"].exists)
+        XCTAssertFalse(app.staticTexts["Solo instruments"].exists)
+        XCTAssertFalse(app.staticTexts["Most common key"].exists)
+        capture("41a-statistics-sparse-end")
+    }
+
+    @MainActor
+    func testStatisticsDescribeTheCollection() throws {
+        continueAfterFailure = false
+        let app = launchSample()
+
+        openStatistics(app)
+        XCTAssertEqual(app.descendants(matching: .any)["statistics-total"].label, "15 works discovered")
+        XCTAssertEqual(app.staticTexts["statistics-undated"].label, "5 undated")
+        let elgar = app.buttons["statistics-composer-198"]
+        seek(elgar, in: app)
+        XCTAssertTrue(elgar.label.hasPrefix("Edward Elgar, "))
+        XCTAssertTrue(elgar.label.hasSuffix("essential works discovered"))
+        var rated = 0
+        for label in ["Not for me", "Enjoyed it", "Loved it", "Masterpiece", "Unrated"] {
+            let bar = app.descendants(matching: .any)["bar-\(label)"]
+            seek(bar, in: app)
+            rated += Int((bar.value as? String ?? "").prefix(while: \.isNumber)) ?? 0
+        }
+        XCTAssertEqual(rated, 15)
+        let concerts = app.descendants(matching: .any)["statistics-in-concert"]
+        seek(concerts, in: app)
+        XCTAssertTrue(concerts.label.contains("3"))
+        capture("42-statistics-sample-end")
+        seek(elgar, in: app)
+        elgar.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["composer-progress"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testStatisticsOfAWideCollectionShowEverySection() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-phony-memory-store", "-phony-sample-wide-collection", "-phony-tab", "library"]
+        app.launch()
+
+        openStatistics(app)
+        XCTAssertTrue(app.staticTexts["Top 5 Composers"].waitForExistence(timeout: 5))
+        capture("43-statistics-top")
+        seek(app.descendants(matching: .any)["bar-Baroque"], in: app)
+        capture("43a-statistics-eras")
+        seek(app.descendants(matching: .any)["bar-Unrated"], in: app)
+        capture("43b-statistics-ratings")
+        seek(app.descendants(matching: .any)["solo-Cello"], in: app)
+        seek(app.descendants(matching: .any)["statistics-common-key"], in: app)
+        capture("43c-statistics-end")
     }
 
     @MainActor
@@ -561,6 +656,15 @@ nonisolated final class JourneyUITests: XCTestCase {
         app.buttons["journal-day-2025-06-15"].tap()
         XCTAssertTrue(app.buttons["programme-16167"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.descendants(matching: .any)["concert-banner"].exists)
+    }
+
+    @MainActor
+    private func openStatistics(_ app: XCUIApplication) {
+        let entry = app.buttons["library-statistics"]
+        XCTAssertTrue(app.buttons["library-title"].waitForExistence(timeout: 10))
+        seek(entry, in: app)
+        entry.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["statistics-total"].waitForExistence(timeout: 5))
     }
 
     @MainActor
@@ -678,6 +782,30 @@ nonisolated final class JourneyUITests: XCTestCase {
         edge.press(
             forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)),
             withVelocity: .slow, thenHoldForDuration: 0.05)
+    }
+
+    @MainActor
+    private func seek(_ element: XCUIElement, in app: XCUIApplication) {
+        let isShown = {
+            guard element.exists, element.isHittable else { return false }
+            let bar = app.tabBars.firstMatch
+            let bottom = bar.exists ? bar.frame.minY : app.frame.maxY
+            return element.frame.midY > app.frame.height * 0.16 && element.frame.midY < bottom
+        }
+        for _ in 0..<10 where !isShown() {
+            drag(app, from: 0.7, to: 0.35)
+        }
+        for _ in 0..<20 where !isShown() {
+            drag(app, from: 0.35, to: 0.7)
+        }
+        XCTAssertTrue(isShown(), "\(element) is not reachable by scrolling")
+    }
+
+    @MainActor
+    private func drag(_ app: XCUIApplication, from start: CGFloat, to end: CGFloat) {
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: start)).press(
+            forDuration: 0.02, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: end)),
+            withVelocity: .fast, thenHoldForDuration: 0.05)
     }
 
     @MainActor

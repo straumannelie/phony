@@ -4,6 +4,7 @@
 
     enum SampleCollection {
         static let argument = "-phony-sample-collection"
+        static let wideArgument = "-phony-sample-wide-collection"
 
         private struct Discovery {
             let workID: String
@@ -39,6 +40,33 @@
             Discovery(workID: "13331", day: "2026-12-21"),
         ]
         private static let toListen = ["4544", "22259", "7562", "5058", "19469", "22221"]
+
+        private static let wideComposers = [
+            ("Bach", 18), ("Beethoven", 15), ("Dvořák", 9), ("Brahms", 7), ("Elgar", 6), ("Mozart", 6), ("Vivaldi", 5),
+            ("Chopin", 5), ("Ravel", 4), ("Debussy", 3), ("Monteverdi", 2), ("Shostakovich", 4), ("Britten", 1),
+        ]
+        private static let wideRatings: [Rating?] = [
+            .enjoyedIt, nil, .lovedIt, .masterpiece, .enjoyedIt, .lovedIt, .notForMe, .enjoyedIt, .lovedIt, .lovedIt,
+        ]
+
+        static func fillWidely(_ context: ModelContext, catalogue: Catalogue) throws {
+            let store = PersonalStore(context: context)
+            let composers = try catalogue.composers()
+            let works = try wideComposers.flatMap { name, count in
+                try composers.first { $0.name == name }
+                    .map { try catalogue.works(composerID: $0.id).prefix(count) } ?? []
+            }
+            for (index, work) in works.enumerated() {
+                let day = Calendar.current.date(byAdding: .day, value: -(index * index * 7) % 400, to: .now)
+                try store.saveDiscovery(
+                    workID: work.id,
+                    details: DiscoveryDetails(
+                        day: index.isMultiple(of: 14)
+                            ? nil : day.map { LocalDay(date: $0, timeZone: .current) },
+                        rating: wideRatings[index % wideRatings.count], heardLive: index.isMultiple(of: 5)))
+            }
+            try store.setGivenName("Elie")
+        }
 
         static func fill(_ context: ModelContext) throws {
             var moment = Date(timeIntervalSince1970: 1_797_000_000)

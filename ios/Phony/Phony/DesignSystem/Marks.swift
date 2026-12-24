@@ -64,11 +64,12 @@ struct MovementNumeral: View {
 struct RatingMark: View {
     let rating: Rating
     var scale: CGFloat = 1
+    var ink = Palette.sanguine
 
     var body: some View {
-        Text(rating.label)
+        Text(verbatim: rating.label + PersonalNumber.overhang)
             .font(.custom(TextStyle.rating.postScriptName, size: TextStyle.rating.size * scale, relativeTo: .title3))
-            .foregroundStyle(Palette.sanguine)
+            .foregroundStyle(ink)
             .padding(.horizontal, rating == .masterpiece ? 8 * scale : 0)
             .padding(.vertical, rating == .masterpiece ? 4 * scale : 0)
             .background {

@@ -39,7 +39,10 @@ struct LibraryPageTitle: View {
                     mark(.markUnderline).frame(height: 7).padding(.trailing, -Spacing.xxSmall).offset(y: 3)
                 }
             case .soundholes:
-                Soundholes { text }
+                ViewThatFits(in: .horizontal) {
+                    Soundholes { text.fixedSize() }
+                    text
+                }
             }
         }
         .frame(maxWidth: .infinity)

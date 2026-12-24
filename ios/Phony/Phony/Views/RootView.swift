@@ -108,7 +108,7 @@ struct RootView: View {
                         case .allDiscoveries: AllDiscoveriesView(services: services)
                         case .journal: JournalView(services: services)
                         case .journalDay(let day): JournalDayView(services: services, day: day)
-                        case .statistics: StatisticsView()
+                        case .statistics: StatisticsView(services: services, adding: adding)
                         case .catalogueResults: CatalogueResultsView(services: services, browser: catalogue)
                         case .catalogueOptions(let family): FilterOptionsView(browser: catalogue, family: family)
                         }

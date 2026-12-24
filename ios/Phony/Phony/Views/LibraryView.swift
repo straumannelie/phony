@@ -452,25 +452,3 @@ struct DataExport: View {
         .contentShape(Rectangle())
     }
 }
-
-struct StatisticsView: View {
-    @Environment(\.pageMargin) private var margin
-
-    var body: some View {
-        ScrollView {
-            VStack(spacing: Spacing.xxLarge) {
-                LibraryPageTitle(title: "Statistics", ornament: .soundholes)
-                Text("The statistics of your collection come with the next version.")
-                    .textStyle(.ui)
-                    .foregroundStyle(Palette.secondary)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(.horizontal, margin)
-        }
-        .background(Palette.paper)
-        .navigationTitle("Statistics")
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1) } }
-    }
-}

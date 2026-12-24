@@ -15,12 +15,21 @@ final class CloudSyncMonitor {
 
     static let deviceFile = URL.applicationSupportDirectory.appending(path: "last-sent-to-icloud.json")
 
-    func observe() {
-        NotificationCenter.default.addObserver(
-            forName: NSPersistentCloudKitContainer.eventChangedNotification, object: nil, queue: .main
-        ) { [weak self] notification in
-            guard let event = CloudSyncEvent(notification) else { return }
-            MainActor.assumeIsolated { self?.receive(event) }
+    func observe(
+        _ center: NotificationCenter = .default,
+        reading: @escaping @Sendable (Notification) -> CloudSyncEvent? = { CloudSyncEvent($0) }
+    ) {
+        let (events, continuation) = AsyncStream.makeStream(of: CloudSyncEvent.self, bufferingPolicy: .unbounded)
+        center.addObserver(
+            forName: NSPersistentCloudKitContainer.eventChangedNotification, object: nil, queue: nil
+        ) { notification in
+            guard let event = reading(notification) else { return }
+            continuation.yield(event)
+        }
+        Task { [weak self] in
+            for await event in events {
+                self?.receive(event)
+            }
         }
     }
 

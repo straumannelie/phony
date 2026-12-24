@@ -20,31 +20,36 @@ struct ComposersView: View {
 
     private var topIDs: Set<String> { topEntries.composerIDs }
 
-    private var shown: [Composer] {
-        (found ?? all).filter { era == nil || $0.epoch == era }
+    private var sections: [ComposerSection] {
+        ComposerSections.sections(all: all, found: found, era: era)
     }
 
     private var isFiltering: Bool { found != nil }
 
     var body: some View {
-        let shown = shown
+        let sections = sections
         ScrollViewReader { reader in
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     header
-                    if shown.isEmpty {
+                    if sections.isEmpty {
                         Text(found == nil ? "" : "No composer found.")
                             .textStyle(.ui)
                             .foregroundStyle(Palette.secondary)
                             .padding(.top, Spacing.large)
                     }
-                    Group {
-                        switch mode {
-                        case .gallery: gallery(shown)
-                        case .list: list(shown)
+                    ForEach(sections, id: \.title) { section in
+                        SectionHeader(section.title, rule: .below)
+                            .padding(.top, Spacing.large)
+                            .padding(.bottom, mode == .gallery ? Spacing.xSmall : 0)
+                        Group {
+                            switch mode {
+                            case .gallery: gallery(section.composers)
+                            case .list: list(section.composers)
+                            }
                         }
+                        .scrollTargetLayout()
                     }
-                    .scrollTargetLayout()
                 }
                 .padding(.leading, margin)
                 .padding(.trailing, isFiltering ? margin : margin + Self.indexWidth)
@@ -53,9 +58,11 @@ struct ComposersView: View {
             .scrollPosition(id: $position, anchor: .top)
             .scrollDismissesKeyboard(.immediately)
             .overlay(alignment: .trailing) {
-                if !isFiltering && !shown.isEmpty {
-                    AlphabetIndex(letters: Self.letters(of: shown), current: currentLetter(in: shown)) { letter in
-                        if let target = shown.first(where: { Self.initial(of: $0) == letter }) {
+                if !isFiltering && !sections.isEmpty {
+                    AlphabetIndex(letters: ComposerSections.letters(in: sections), current: currentLetter(in: sections))
+                    {
+                        letter in
+                        if let target = ComposerSections.target(for: letter, in: sections) {
                             reader.scrollTo(target.id, anchor: .top)
                         }
                     }
@@ -80,11 +87,12 @@ struct ComposersView: View {
 
     static let indexWidth: CGFloat = 18
 
-    private func currentLetter(in composers: [Composer]) -> String? {
+    private func currentLetter(in sections: [ComposerSection]) -> String? {
+        let composers = sections.flatMap(\.composers)
         guard let position, let composer = composers.first(where: { $0.id == position }) else {
-            return composers.first.map(Self.initial)
+            return composers.first.map(ComposerSections.initial)
         }
-        return Self.initial(of: composer)
+        return ComposerSections.initial(of: composer)
     }
 
     private var header: some View {
@@ -112,9 +120,6 @@ struct ComposersView: View {
                 }
                 .accessibilityLabel(mode == .gallery ? "Show as list" : "Show as gallery")
                 .accessibilityIdentifier("composers-mode")
-            }
-            if mode == .list {
-                Rectangle().fill(Palette.blue).frame(height: Layout.rule).accessibilityHidden(true)
             }
         }
         .padding(.top, Spacing.large)
@@ -170,22 +175,6 @@ struct ComposersView: View {
                 .id(composer.id)
             }
         }
-    }
-
-    static func initial(of composer: Composer) -> String {
-        let folded = composer.name.folding(options: [.diacriticInsensitive, .caseInsensitive], locale: nil)
-        return folded.first.map { String($0).uppercased() } ?? "#"
-    }
-
-    static func letters(of composers: [Composer]) -> [String] {
-        var seen: [String] = []
-        for composer in composers {
-            let letter = initial(of: composer)
-            if seen.last != letter && !seen.contains(letter) {
-                seen.append(letter)
-            }
-        }
-        return seen
     }
 }
 

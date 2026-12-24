@@ -153,3 +153,37 @@ struct CompositionYearsTests {
         #expect(work.compositionYears == years)
     }
 }
+
+struct ComposerSectionsTests {
+    static let all = try! Catalogue.bundled().composers()
+
+    @Test func theMainComposersComeFirstThenTheOthersAlphabetically() {
+        let sections = ComposerSections.sections(all: Self.all, found: nil, era: nil)
+        #expect(sections.map(\.title) == ["Main Composers", "More Composers"])
+        #expect(sections.map(\.composers.count) == [55, 165])
+        #expect(sections[0].composers.prefix(2).map(\.id) == ["27", "87"])
+        #expect(sections[1].composers.prefix(3).map(\.id) == ["149", "130", "216"])
+    }
+
+    @Test func theEraFilterAndTheSearchApplyToBothSections() throws {
+        let baroque = ComposerSections.sections(all: Self.all, found: nil, era: "Baroque")
+        #expect(baroque.map { $0.composers.count } == [6, 16])
+        let found = try Catalogue.bundled().searchComposers("bach", limit: 60)
+        let bach = ComposerSections.sections(all: Self.all, found: found, era: nil)
+        #expect(bach.map { $0.composers.map(\.id) } == [["87"], ["192", "109"]])
+    }
+
+    @Test func anEmptySectionIsHidden() {
+        let sections = ComposerSections.sections(all: Self.all, found: nil, era: "21st Century")
+        #expect(sections.map(\.title) == ["More Composers"])
+        #expect(sections.first?.composers.count == 4)
+    }
+
+    @Test func theIndexJumpsToTheMainComposersFirst() {
+        let sections = ComposerSections.sections(all: Self.all, found: nil, era: nil)
+        #expect(ComposerSections.target(for: "A", in: sections)?.id == "27")
+        #expect(ComposerSections.target(for: "J", in: sections)?.id == "96")
+        #expect(ComposerSections.letters(in: sections).first == "A")
+        #expect(!ComposerSections.letters(in: sections).contains("Q"))
+    }
+}

@@ -111,6 +111,46 @@ final class Catalogue {
         ).first
     }
 
+    func summaries(ids: Set<String>) throws -> [String: WorkSummary] {
+        guard !ids.isEmpty else { return [:] }
+        let found = try database.rows(
+            """
+            SELECT \(Self.summaryColumns) FROM \(Self.summarySource) \
+            WHERE w.id IN (SELECT value FROM json_each(?))
+            """,
+            [.text(try Self.json(ids))],
+            read: Self.summary
+        )
+        return Dictionary(found.map { ($0.id, $0) }) { first, _ in first }
+    }
+
+    func workIDs(matching text: String, among ids: Set<String>) throws -> Set<String> {
+        let terms = SearchQuery.terms(text, prefixes: prefixes, stopWords: stopWords)
+        guard !terms.isEmpty else { return ids }
+        let isNamed = """
+            (w.num IN (SELECT rowid FROM works_fts WHERE works_fts MATCH ?) OR w.composer_id IN \
+            (SELECT named.id FROM composers_fts JOIN composers AS named ON named.num = composers_fts.rowid \
+            WHERE composers_fts MATCH ?))
+            """
+        let parameters = terms.flatMap { term in
+            let expression = SearchQuery.expression([term])
+            return [SQLiteValue.text("{title catalogue_tokens} : \(expression)"), .text(expression)]
+        }
+        return Set(
+            try database.rows(
+                """
+                SELECT w.id FROM works AS w WHERE w.id IN (SELECT value FROM json_each(?)) \
+                AND \(Array(repeating: isNamed, count: terms.count).joined(separator: " AND "))
+                """,
+                [.text(try Self.json(ids))] + parameters
+            ) { $0.requiredText(0) }
+        )
+    }
+
+    private static func json(_ ids: Set<String>) throws -> String {
+        String(decoding: try JSONEncoder().encode(ids.sorted()), as: UTF8.self)
+    }
+
     func work(id: String) throws -> Work? {
         let instruments = try names("work_instruments", workID: id)
         let soloInstruments = try names("work_solo_instruments", workID: id)

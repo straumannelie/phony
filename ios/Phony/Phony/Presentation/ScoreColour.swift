@@ -2,7 +2,8 @@ import Foundation
 
 nonisolated enum ScoreColour {
     static let blue: UInt32 = 0x274653
-    static let papers: [UInt32] = [blue, blue, 0xB6CAD3, 0xB6CAD3, 0xD5DFE0, 0xD5DFE0, 0xEAE5D9, 0xE5CB94]
+    static let ivory: UInt32 = 0xEAE5D9
+    static let papers: [UInt32] = [blue, blue, 0xB6CAD3, 0xB6CAD3, 0xD5DFE0, 0xD5DFE0, ivory, 0xE5CB94]
     static let inkOnBlue: UInt32 = 0xF4F0E7
     static let inkOnLight: UInt32 = 0x203F4C
 
@@ -20,5 +21,9 @@ nonisolated enum ScoreColour {
 
     static func ink(composerID: String) -> UInt32 {
         paper(composerID: composerID) == blue ? inkOnBlue : inkOnLight
+    }
+
+    static func needsOutline(composerID: String) -> Bool {
+        paper(composerID: composerID) == ivory
     }
 }

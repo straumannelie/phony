@@ -30,21 +30,22 @@ nonisolated final class JourneyUITests: XCTestCase {
         XCTAssertTrue(app.tabBars.buttons["Home"].isSelected)
 
         app.tabBars.buttons["Composers"].tap()
-        let adams = button(app, containing: "Adams")
-        XCTAssertTrue(adams.waitForExistence(timeout: 5))
+        let bartok = button(app, containing: "Bartók")
+        XCTAssertTrue(bartok.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Main Composers"].exists)
         capture("02-composers")
         app.buttons["Era, All Eras"].tap()
         app.buttons["Baroque"].tap()
         XCTAssertTrue(app.buttons["Era, Baroque"].waitForExistence(timeout: 5))
         XCTAssertTrue(button(app, containing: "Albinoni").waitForExistence(timeout: 5))
-        XCTAssertFalse(adams.exists)
+        XCTAssertFalse(bartok.exists)
         app.buttons["composers-mode"].tap()
         XCTAssertTrue(button(app, containing: "Tomaso Albinoni").waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Era, Baroque"].exists)
         capture("02b-composers-list-baroque")
         app.buttons["Era, Baroque"].tap()
         app.buttons["All Eras"].tap()
-        XCTAssertTrue(button(app, containing: "John Adams").waitForExistence(timeout: 5))
+        XCTAssertTrue(button(app, containing: "Béla Bartók").waitForExistence(timeout: 5))
         let composerSearch = app.textFields["composer-search"]
         composerSearch.tap()
         composerSearch.typeText("chostakovitch\n")
@@ -53,7 +54,7 @@ nonisolated final class JourneyUITests: XCTestCase {
         app.buttons["composers-mode"].tap()
         XCTAssertTrue(button(app, containing: "Shostakovich").waitForExistence(timeout: 5))
         XCTAssertEqual(composerSearch.value as? String, "chostakovitch")
-        XCTAssertFalse(adams.exists)
+        XCTAssertFalse(bartok.exists)
         capture("03-composers-search-gallery")
         button(app, containing: "Shostakovich").tap()
         let progress = app.descendants(matching: .any)["composer-progress"]
@@ -88,8 +89,11 @@ nonisolated final class JourneyUITests: XCTestCase {
         XCTAssertTrue(app.buttons["mark-as-discovered"].waitForExistence(timeout: 5))
 
         app.tabBars.buttons["Catalogue"].tap()
-        search(app, "kv 466")
-        let concerto = app.staticTexts["Piano Concerto no. 20 in D minor, K.466"]
+        let catalogueSearch = app.textFields["catalogue-search"]
+        XCTAssertTrue(catalogueSearch.waitForExistence(timeout: 5))
+        catalogueSearch.tap()
+        catalogueSearch.typeText("kv 466\n")
+        let concerto = row(app, "Piano Concerto No. 20")
         XCTAssertTrue(concerto.waitForExistence(timeout: 5))
         capture("05-catalogue-search")
         concerto.tap()
@@ -243,6 +247,142 @@ nonisolated final class JourneyUITests: XCTestCase {
     }
 
     @MainActor
+    func testCatalogueFiltersFindTheControlCases() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-phony-memory-store"]
+        app.launch()
+
+        app.tabBars.buttons["Add"].tap()
+        let addSearch = app.textFields["add-search"]
+        XCTAssertTrue(addSearch.waitForExistence(timeout: 10))
+        addSearch.tap()
+        addSearch.typeText("elgar cello concerto")
+        let elgar = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Cello Concerto in E minor'")).firstMatch
+        XCTAssertTrue(elgar.waitForExistence(timeout: 5))
+        elgar.tap()
+        XCTAssertTrue(app.navigationBars["New Discovery"].waitForExistence(timeout: 5))
+        app.buttons["Masterpiece"].tap()
+        app.buttons["Save"].tap()
+        XCTAssertTrue(addSearch.waitForNonExistence(timeout: 5))
+
+        app.tabBars.buttons["Catalogue"].tap()
+        let formRow = app.buttons["filter-form"]
+        XCTAssertTrue(formRow.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["catalogue-reset"].exists)
+        capture("20-catalogue")
+        choose(app, family: "form", values: ["Concerto"])
+        choose(app, family: "instrument", values: ["Cello"])
+        expect(formRow, value: "Concerto")
+        expect(app.buttons["filter-instrument"], value: "Cello")
+        XCTAssertTrue(app.buttons["catalogue-reset"].exists)
+        XCTAssertTrue(app.buttons["clear-form"].exists)
+        capture("21-catalogue-filters")
+        open(app)
+        let title = app.staticTexts["results-title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertEqual(title.label, "Cello Concertos")
+        XCTAssertTrue(app.staticTexts["results-summary"].label.hasPrefix("182 works"))
+        XCTAssertTrue(app.buttons["results-filters"].label.hasSuffix("Filters (2)"))
+        XCTAssertTrue(app.staticTexts["Tomaso Albinoni"].exists)
+        capture("22-cello-concertos")
+        app.buttons["Discovered"].tap()
+        XCTAssertTrue(app.staticTexts["results-summary"].label.hasPrefix("1 work"))
+        let elgarRow = row(app, "Cello Concerto")
+        XCTAssertTrue(elgarRow.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Edward Elgar"].exists)
+        capture("22a-cello-concertos-discovered")
+        app.buttons["Undiscovered"].tap()
+        XCTAssertTrue(app.staticTexts["results-summary"].label.hasPrefix("181 works"))
+        app.buttons["All"].tap()
+        app.buttons["results-order"].tap()
+        app.buttons["By Title"].tap()
+        XCTAssertTrue(app.buttons["Order, By Title"].waitForExistence(timeout: 5))
+        capture("22b-cello-concertos-by-title")
+        app.buttons["results-filters"].tap()
+        XCTAssertTrue(formRow.waitForExistence(timeout: 5))
+        expect(formRow, value: "Concerto")
+        open(app)
+        XCTAssertTrue(app.buttons["Order, By Title"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        app.buttons["catalogue-reset"].tap()
+        XCTAssertFalse(app.buttons["catalogue-reset"].waitForExistence(timeout: 2))
+        expect(formRow, value: "Any")
+        expect(app.buttons["filter-instrument"], value: "Any")
+        choose(app, family: "form", values: ["Symphony"])
+        choose(app, family: "era", values: ["Romantic"])
+        app.buttons["Undiscovered"].tap()
+        open(app)
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertEqual(title.label, "Romantic Symphonies")
+        XCTAssertTrue(app.staticTexts["results-summary"].label.hasPrefix("113 works"))
+        capture("23-romantic-symphonies-undiscovered")
+        let top = title.frame.minY
+        app.swipeUp(velocity: .slow)
+        app.swipeUp(velocity: .slow)
+        var scrolled = title.frame.minY
+        for _ in 0..<10 {
+            sleep(1)
+            let now = title.frame.minY
+            if now == scrolled { break }
+            scrolled = now
+        }
+        XCTAssertLessThan(scrolled, top - 200)
+        let symphonies = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Symphony'"))
+        let visible = try XCTUnwrap(
+            symphonies.allElementsBoundByIndex.first {
+                $0.isHittable && $0.frame.minY > app.frame.height * 0.3 && $0.frame.maxY < app.frame.height * 0.7
+            })
+        visible.tap()
+        XCTAssertTrue(app.buttons["mark-as-discovered"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["results-filters"].waitForExistence(timeout: 5))
+        XCTAssertEqual(title.frame.minY, scrolled, accuracy: 2)
+        capture("23a-position-kept")
+        app.buttons["results-filters"].tap()
+
+        app.buttons["clear-form"].tap()
+        let search = app.textFields["catalogue-search"]
+        search.tap()
+        search.typeText("zzzz qqqq")
+        open(app)
+        XCTAssertEqual(app.staticTexts["results-title"].label, "Catalogue")
+        let review = app.buttons["results-review"]
+        XCTAssertTrue(review.waitForExistence(timeout: 5))
+        capture("24-catalogue-empty")
+        review.tap()
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        XCTAssertEqual(search.value as? String, "zzzz qqqq")
+    }
+
+    @MainActor
+    private func choose(_ app: XCUIApplication, family: String, values: [String]) {
+        app.buttons["filter-\(family)"].tap()
+        let optionsSearch = app.textFields["options-search"]
+        for value in values {
+            let option = app.buttons["option-\(value)"]
+            if optionsSearch.waitForExistence(timeout: 2) {
+                optionsSearch.tap()
+                optionsSearch.typeText(value)
+            }
+            XCTAssertTrue(option.waitForExistence(timeout: 5))
+            option.tap()
+            XCTAssertTrue((option.value as? String ?? "").hasPrefix("Selected"))
+        }
+        capture("options-\(family)")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["filter-\(family)"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    private func open(_ app: XCUIApplication) {
+        let open = app.buttons["open-catalogue"]
+        reveal(open, in: app)
+        open.tap()
+    }
+
+    @MainActor
     private func button(_ app: XCUIApplication, containing text: String) -> XCUIElement {
         app.buttons.matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
     }
@@ -258,14 +398,6 @@ nonisolated final class JourneyUITests: XCTestCase {
         let expectation = XCTNSPredicateExpectation(predicate: predicate, object: element)
         let result = XCTWaiter.wait(for: [expectation], timeout: 5)
         XCTAssertEqual(result, .completed, "\(element) value")
-    }
-
-    @MainActor
-    private func search(_ app: XCUIApplication, _ text: String) {
-        let field = app.searchFields.firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
-        field.tap()
-        field.typeText(text + "\n")
     }
 
     @MainActor

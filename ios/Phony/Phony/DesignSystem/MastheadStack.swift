@@ -14,13 +14,15 @@ final class MastheadState {
 
 struct MastheadStack<Root: View>: View {
     @State private var masthead = MastheadState()
+    @State private var ownPath: [Route] = []
+    var path: Binding<[Route]>?
     @ViewBuilder let root: () -> Root
 
     var body: some View {
         VStack(spacing: 0) {
             Masthead(compaction: masthead.compaction)
                 .zIndex(1)
-            NavigationStack {
+            NavigationStack(path: path ?? $ownPath) {
                 root()
             }
         }

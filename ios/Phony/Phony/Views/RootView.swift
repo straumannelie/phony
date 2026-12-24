@@ -29,6 +29,8 @@ enum Route: Hashable {
     case myDiscoveries(String)
     case work(String)
     case records(RecordList)
+    case catalogueResults
+    case catalogueOptions(FilterFamily)
 }
 
 enum AppTab: String, Hashable {
@@ -44,6 +46,7 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var selection = AppTab.home
     @State private var adding = AddPresenter()
+    @State private var catalogue = CatalogueBrowser()
 
     var body: some View {
         TabView(selection: tabSelection) {
@@ -57,7 +60,9 @@ struct RootView: View {
             } label: {
                 Label("Add", image: "TabAddSanguine")
             }
-            Tab("Catalogue", image: "TabCatalogue", value: .catalogue) { stack { CatalogueView() } }
+            Tab("Catalogue", image: "TabCatalogue", value: .catalogue) {
+                stack(path: $catalogue.path) { CatalogueView(browser: catalogue) }
+            }
             Tab("Library", image: "TabLibrary", value: .library) { stack { LibraryView() } }
         }
         .sheet(item: $adding.entry) { entry in
@@ -103,8 +108,8 @@ struct RootView: View {
         Binding(get: { services.failure != nil }, set: { if !$0 { services.failure = nil } })
     }
 
-    private func stack(@ViewBuilder content: @escaping () -> some View) -> some View {
-        MastheadStack {
+    private func stack(path: Binding<[Route]>? = nil, @ViewBuilder content: @escaping () -> some View) -> some View {
+        MastheadStack(path: path) {
             content()
                 .compactsMasthead()
                 .navigationDestination(for: Route.self) { route in
@@ -116,6 +121,8 @@ struct RootView: View {
                         case .myDiscoveries(let id): MyDiscoveriesView(services: services, composerID: id)
                         case .work(let id): WorkDetailView(workID: id, services: services, adding: adding)
                         case .records(let list): RecordListView(list: list)
+                        case .catalogueResults: CatalogueResultsView(services: services, browser: catalogue)
+                        case .catalogueOptions(let family): FilterOptionsView(browser: catalogue, family: family)
                         }
                     }
                     .compactsMasthead()

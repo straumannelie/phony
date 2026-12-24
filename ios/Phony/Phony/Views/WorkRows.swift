@@ -50,38 +50,6 @@ struct WorkLink: View {
     }
 }
 
-struct WorkSearch<Row: View>: View {
-    @Environment(AppServices.self) private var services
-    let prompt: String
-    @ViewBuilder let row: (WorkSummary) -> Row
-    @State private var query = ""
-    @State private var results: [WorkSummary] = []
-
-    var body: some View {
-        List(results) { work in
-            row(work)
-        }
-        .overlay {
-            if results.isEmpty {
-                if query.allSatisfy(\.isWhitespace) {
-                    ContentUnavailableView(
-                        "Search the catalogue", systemImage: "magnifyingglass",
-                        description: Text("Title, composer or catalogue number, such as “mozart k466”.")
-                    )
-                } else {
-                    ContentUnavailableView.search(text: query)
-                }
-            }
-        }
-        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: prompt)
-        .autocorrectionDisabled()
-        .textInputAutocapitalization(.never)
-        .task(id: query) {
-            results = services.read([]) { try $0.searchWorks(query, limit: 50) }
-        }
-    }
-}
-
 extension Collection {
     nonisolated var nilIfEmpty: Self? {
         isEmpty ? nil : self

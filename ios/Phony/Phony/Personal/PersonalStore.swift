@@ -127,6 +127,8 @@ final class PersonalStore {
                 values.isToListen = false
                 values.toListenAddedAt = nil
                 values.discoveredAt = moment
+            } else if values.discoveryDay != details.day {
+                values.discoveredAt = values.effectiveDiscoveredAt(in: .current)
             }
             if details.rating != .masterpiece {
                 values.masterpieceAt = nil

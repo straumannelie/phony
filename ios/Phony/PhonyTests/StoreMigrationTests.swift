@@ -132,6 +132,41 @@ struct StoreMigrationTests {
         #expect(try context.fetchCount(FetchDescriptor<Profile>()) == 1)
     }
 
+    @Test func changingTheDateOfABuild01DiscoveryKeepsTheDateItWasAdded() throws {
+        let folder = URL.temporaryDirectory.appending(path: "phony-legacy-date-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appending(path: "Phony.store")
+        try Self.writeVersion1Store(at: url)
+        let container = try PersonalStore.container(.file(url))
+        let store = PersonalStore(context: container.mainContext)
+
+        let before = try #require(try store.values(for: Self.concerto))
+        #expect(before.discoveredAt == nil)
+        let added = try #require(before.effectiveDiscoveredAt(in: .current))
+        let opening = DiscoveryDraft(values: before, now: .now, timeZone: .current)
+
+        var draft = opening
+        draft.note = "Stormy."
+        try store.saveDiscovery(
+            workID: Self.concerto, details: draft.details(in: .current), since: opening.details(in: .current))
+        #expect(try store.values(for: Self.concerto)?.discoveredAt == nil)
+
+        draft.date = Self.created - 400 * 86_400
+        try store.saveDiscovery(
+            workID: Self.concerto, details: draft.details(in: .current), since: opening.details(in: .current))
+        let after = try #require(try store.values(for: Self.concerto))
+        #expect(after.discoveryDay == LocalDay(date: draft.date, timeZone: .current))
+        #expect(after.discoveredAt == added)
+        #expect(after.effectiveDiscoveredAt(in: .current) == added)
+
+        draft.removeDate()
+        try store.saveDiscovery(
+            workID: Self.concerto, details: draft.details(in: .current), since: opening.details(in: .current))
+        #expect(try store.values(for: Self.concerto)?.discoveryDay == nil)
+        #expect(try store.values(for: Self.concerto)?.discoveredAt == added)
+    }
+
     @Test func aStoreWrittenWithTheVersion1ModelKeepsEverythingAfterTheMigration() throws {
         let folder = URL.temporaryDirectory.appending(path: "phony-migration-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)

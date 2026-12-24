@@ -14,6 +14,11 @@ nonisolated struct JournalMonth: Hashable, Comparable, Sendable {
         self.init(year: parts[0], month: parts[1])
     }
 
+    func adding(months: Int) -> JournalMonth {
+        let index = year * 12 + month - 1 + months
+        return JournalMonth(year: index / 12, month: index % 12 + 1)
+    }
+
     static func < (left: JournalMonth, right: JournalMonth) -> Bool {
         (left.year, left.month) < (right.year, right.month)
     }

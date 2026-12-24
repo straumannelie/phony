@@ -126,6 +126,34 @@ final class Catalogue {
         return Dictionary(found.map { ($0.id, $0) }) { first, _ in first }
     }
 
+    func statisticsFacts(ids: Set<String>) throws -> StatisticsFacts {
+        let summaries = try summaries(ids: ids)
+        let rows = try database.rows(
+            """
+            SELECT w.id, w.form, (SELECT group_concat(name, char(31)) FROM (SELECT DISTINCT s.name AS name \
+            FROM work_solo_instruments AS s WHERE s.work_id = w.id)) FROM works AS w \
+            WHERE w.id IN (SELECT value FROM json_each(?))
+            """,
+            [.text(try Self.json(ids))]
+        ) { ($0.requiredText(0), $0.text(1), $0.text(2)?.split(separator: "\u{1F}").map(String.init) ?? []) }
+        let works = rows.compactMap { id, form, soloists in
+            summaries[id].map { (id, StatisticsWork(summary: $0, form: form, soloInstruments: soloists)) }
+        }
+        let essentials = try database.rows(
+            """
+            SELECT composer_id, count(*) FROM works WHERE redirect_to IS NULL AND (popular OR recommended) \
+            GROUP BY composer_id
+            """
+        ) { ($0.requiredText(0), $0.integer(1) ?? 0) }
+        let composers = try composers()
+        return StatisticsFacts(
+            works: Dictionary(works) { first, _ in first },
+            composers: Dictionary(composers.map { ($0.id, $0) }) { first, _ in first },
+            essentialCounts: Dictionary(essentials) { first, _ in first },
+            eras: Eras.ordered(composers)
+        )
+    }
+
     func workIDs(matching text: String, among ids: Set<String>) throws -> Set<String> {
         let terms = SearchQuery.terms(text, prefixes: prefixes, stopWords: stopWords)
         guard !terms.isEmpty else { return ids }

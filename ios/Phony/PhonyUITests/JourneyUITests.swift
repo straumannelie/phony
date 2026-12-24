@@ -90,6 +90,28 @@ nonisolated final class JourneyUITests: XCTestCase {
     }
 
     @MainActor
+    func testHomeWithoutDiscoveryKeepsThePaintingAndTheFirstAction() throws {
+        continueAfterFailure = false
+        for (index, daily) in [("16901", "cma-122351"), ("22279", "cma-131338"), ("5044", "cma-83462")].enumerated() {
+            let app = XCUIApplication()
+            app.launchArguments = [
+                "-phony-memory-store", "-phony-daily-work", daily.0, "-phony-artwork", daily.1,
+            ]
+            app.launch()
+            let painting = app.images["daily-painting"]
+            XCTAssertTrue(painting.waitForExistence(timeout: 10))
+            let addFirst = app.buttons["Add your first discovery"]
+            XCTAssertTrue(addFirst.waitForExistence(timeout: 5))
+            sleep(1)
+            capture("02-home-long-title-\(index + 1)")
+            XCTAssertGreaterThanOrEqual(painting.frame.height, 119)
+            if app.frame.width >= 402 && addFirst.frame.height < 60 {
+                XCTAssertLessThanOrEqual(addFirst.frame.maxY, app.tabBars.firstMatch.frame.minY)
+            }
+        }
+    }
+
+    @MainActor
     func testADiscoveryIsKeptFromTheCatalogueToTheLibrary() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -211,14 +233,6 @@ nonisolated final class JourneyUITests: XCTestCase {
         XCTAssertEqual(app.buttons["favorite-2"].label, "Dmitri Shostakovich")
         XCTAssertTrue(app.buttons["spine-23310"].exists)
         capture("12-library")
-        let export = app.buttons["library-export"]
-        reveal(export, in: app)
-        export.tap()
-        XCTAssertTrue(
-            app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Share phony-export-'"))
-                .firstMatch.waitForExistence(timeout: 5)
-        )
-        app.swipeDown(velocity: .slow)
         app.buttons["library-masterpieces"].tap()
         XCTAssertTrue(app.buttons["cover-23310"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'cover-'")).count, 1)
@@ -346,7 +360,7 @@ nonisolated final class JourneyUITests: XCTestCase {
             scrolled = now
         }
         XCTAssertLessThan(scrolled, top - 200)
-        let symphonies = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Symphony'"))
+        let symphonies = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] 'symphon'"))
         let visible = try XCTUnwrap(
             symphonies.allElementsBoundByIndex.first {
                 $0.isHittable && $0.frame.midY > app.frame.height * 0.25 && $0.frame.midY < app.frame.height * 0.8
@@ -362,9 +376,9 @@ nonisolated final class JourneyUITests: XCTestCase {
         app.buttons["clear-form"].tap()
         let search = app.textFields["catalogue-search"]
         search.tap()
-        search.typeText("zzzz qqqq")
-        open(app)
-        XCTAssertEqual(app.staticTexts["results-title"].label, "Catalogue")
+        search.typeText("zzzz qqqq\n")
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertEqual(title.label, "Catalogue")
         let review = app.buttons["results-review"]
         XCTAssertTrue(review.waitForExistence(timeout: 5))
         capture("24-catalogue-empty")
@@ -659,6 +673,206 @@ nonisolated final class JourneyUITests: XCTestCase {
     }
 
     @MainActor
+    func testTheWelcomeKeepsTheAnswersOfAFirstLaunch() throws {
+        continueAfterFailure = false
+        let app = launchWelcome([])
+
+        let name = app.textFields["welcome-name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["welcome-continue"].isEnabled)
+        capture("60-welcome-name")
+        name.tap()
+        name.typeText("Clara")
+        capture("60a-welcome-name-typed")
+        app.buttons["welcome-continue"].tap()
+        XCTAssertTrue(app.staticTexts["Your four favorite composers"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["welcome-continue"].isEnabled)
+        capture("61-welcome-composers")
+        addFavorite(app, search: "albeniz", name: "Isaac Albéniz")
+        addFavorite(app, search: "chostakovitch", name: "Dmitri Shostakovich")
+        capture("61a-welcome-composers-chosen")
+        app.buttons["welcome-continue"].tap()
+        XCTAssertTrue(app.buttons["Clara’s Library"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["favorite-1"].label, "Isaac Albéniz")
+        XCTAssertEqual(app.buttons["favorite-2"].label, "Dmitri Shostakovich")
+        XCTAssertFalse(app.buttons["favorite-3"].exists)
+    }
+
+    @MainActor
+    func testTheWelcomeCanBeSkippedWithoutTouchingTheCollection() throws {
+        continueAfterFailure = false
+        let app = launchWelcome(["-phony-sample-collection"])
+
+        let name = app.textFields["welcome-name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 10))
+        name.tap()
+        name.typeText("Clara")
+        app.buttons["welcome-skip"].tap()
+        XCTAssertTrue(app.buttons["top-1"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["top-1"].label, "Edward Elgar")
+        capture("62-welcome-composers-prefilled")
+        seek(app.buttons["top-4"], in: app)
+        app.buttons["top-4"].tap()
+        XCTAssertTrue(app.buttons["top-remove"].waitForExistence(timeout: 5))
+        app.buttons["top-remove"].tap()
+        XCTAssertTrue(app.buttons["top-add"].waitForExistence(timeout: 5))
+        app.buttons["welcome-skip"].tap()
+        XCTAssertTrue(app.buttons["favorite-4"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["library-title"].label, "Library")
+        XCTAssertTrue(app.descendants(matching: .any)["library-counts"].label.contains("15"))
+    }
+
+    @MainActor
+    func testTheWelcomeClosesWhenASyncedProfileArrives() throws {
+        continueAfterFailure = false
+        let app = launchWelcome(["-phony-sample-collection", "-phony-welcome-synced-profile"])
+
+        let name = app.textFields["welcome-name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.tap()
+        name.typeText("Clara")
+        XCTAssertTrue(app.buttons["Elie’s Library"].waitForExistence(timeout: 15))
+        XCTAssertFalse(name.exists)
+        XCTAssertTrue(app.buttons["favorite-4"].exists)
+    }
+
+    @MainActor
+    func testAboutHoldsTheNameTheDataAndTheCredits() throws {
+        continueAfterFailure = false
+        let app = launchSample()
+
+        XCTAssertTrue(app.buttons["library-title"].waitForExistence(timeout: 10))
+        seek(app.buttons["library-about"], in: app)
+        app.buttons["library-about"].tap()
+        let name = app.buttons["about-name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        XCTAssertTrue(name.label.contains("Elie"))
+        capture("70-about")
+        name.tap()
+        let field = app.textFields["given-name"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.typeText("nor")
+        app.buttons["sheet-save"].tap()
+        XCTAssertTrue(field.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(name.label.contains("Elienor"))
+        seek(app.buttons["about-export"], in: app)
+        app.buttons["about-export"].tap()
+        XCTAssertTrue(
+            app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Share phony-export-'"))
+                .firstMatch.waitForExistence(timeout: 5)
+        )
+        seek(app.buttons["about-credits"], in: app)
+        app.buttons["about-credits"].tap()
+        XCTAssertTrue(app.staticTexts["Open Opus"].waitForExistence(timeout: 5))
+        capture("71-credits")
+        for font in ["Lora", "Cormorant Garamond", "Inter", "Caveat", "Bravura"] {
+            seek(app.buttons["font-\(font)"], in: app)
+        }
+        capture("71a-credits-end")
+        app.buttons["font-Bravura"].tap()
+        let text = app.staticTexts["license-text"]
+        XCTAssertTrue(text.waitForExistence(timeout: 5))
+        XCTAssertTrue(text.label.contains("Steinberg"))
+        capture("72-license")
+        back(app)
+        back(app)
+        back(app)
+        XCTAssertTrue(app.buttons["Elienor’s Library"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    private func launchWelcome(_ arguments: [String]) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-phony-memory-store", "-phony-welcome", "-phony-tab", "library"] + arguments
+        app.launch()
+        return app
+    }
+
+    @MainActor
+    func testScrolledLibraryPagesStayClearOfTheirButtons() throws {
+        continueAfterFailure = false
+        let app = launchSample()
+
+        XCTAssertTrue(app.buttons["library-title"].waitForExistence(timeout: 10))
+        let pages = [
+            "library-masterpieces", "library-to-listen", "library-all-discoveries", "library-journal",
+            "library-statistics", "library-about",
+        ]
+        for page in pages {
+            seek(app.buttons[page], in: app)
+            app.buttons[page].tap()
+            expectClearBar(app, name: page)
+            back(app)
+            XCTAssertTrue(app.buttons["library-title"].waitForExistence(timeout: 5))
+        }
+    }
+
+    @MainActor
+    func testScrolledWorkComposerAndCataloguePagesStayClearOfTheirButtons() throws {
+        continueAfterFailure = false
+        let app = launchSample()
+
+        XCTAssertTrue(app.buttons["library-title"].waitForExistence(timeout: 10))
+        seek(app.buttons["spine-24527"], in: app)
+        app.buttons["spine-24527"].tap()
+        XCTAssertTrue(app.buttons["edit-discovery"].waitForExistence(timeout: 5))
+        expectClearBar(app, name: "work")
+        seek(app.buttons["Edward Elgar"], in: app)
+        app.buttons["Edward Elgar"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["composer-progress"].waitForExistence(timeout: 5))
+        expectClearBar(app, name: "composer")
+        seek(app.buttons["all-works"], in: app)
+        app.buttons["all-works"].tap()
+        XCTAssertTrue(app.buttons["A–Z"].waitForExistence(timeout: 5))
+        app.buttons["A–Z"].tap()
+        expectClearBar(app, name: "all-works", at: 0.82)
+        app.tabBars.buttons["Catalogue"].tap()
+        XCTAssertTrue(app.buttons["filter-form"].waitForExistence(timeout: 5))
+        app.buttons["filter-form"].tap()
+        XCTAssertTrue(app.buttons["option-Concerto"].waitForExistence(timeout: 5))
+        expectClearBar(app, name: "options")
+        back(app)
+        open(app)
+        XCTAssertTrue(app.staticTexts["results-title"].waitForExistence(timeout: 5))
+        expectClearBar(app, name: "results")
+    }
+
+    @MainActor
+    private func expectClearBar(_ app: XCUIApplication, name: String, at start: CGFloat = 0.3) {
+        for offset in 1...3 {
+            drag(app, from: 0.7, to: 0.5)
+            usleep(500_000)
+            let bar = app.navigationBars.firstMatch.frame
+            let screenshot = XCUIScreen.main.screenshot()
+            if offset == 2 {
+                capture("50-scrolled-\(name)")
+            }
+            guard let image = screenshot.image.cgImage else { return XCTFail("No screenshot") }
+            let scale = CGFloat(image.width) / app.frame.width
+            let strip = CGRect(x: bar.width * start, y: bar.minY + 4, width: bar.width * 0.12, height: bar.height - 8)
+                .applying(CGAffineTransform(scaleX: scale, y: scale))
+            guard let pixels = image.cropping(to: strip) else { return XCTFail("No bar in \(name)") }
+            XCTAssertLessThan(contrast(of: pixels), 12, "\(name) shows through its bar")
+        }
+    }
+
+    private func contrast(of image: CGImage) -> Int {
+        var bytes = [UInt8](repeating: 0, count: image.width * image.height)
+        let drawn = bytes.withUnsafeMutableBytes { buffer in
+            guard
+                let context = CGContext(
+                    data: buffer.baseAddress, width: image.width, height: image.height, bitsPerComponent: 8,
+                    bytesPerRow: image.width, space: CGColorSpaceCreateDeviceGray(),
+                    bitmapInfo: CGImageAlphaInfo.none.rawValue)
+            else { return false }
+            context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+            return true
+        }
+        guard drawn, let darkest = bytes.min(), let lightest = bytes.max() else { return 255 }
+        return Int(lightest) - Int(darkest)
+    }
+
+    @MainActor
     private func openStatistics(_ app: XCUIApplication) {
         let entry = app.buttons["library-statistics"]
         XCTAssertTrue(app.buttons["library-title"].waitForExistence(timeout: 10))
@@ -789,7 +1003,8 @@ nonisolated final class JourneyUITests: XCTestCase {
         let isShown = {
             guard element.exists, element.isHittable else { return false }
             let bar = app.tabBars.firstMatch
-            let bottom = bar.exists ? bar.frame.minY : app.frame.maxY
+            let next = app.buttons["welcome-continue"]
+            let bottom = bar.exists ? bar.frame.minY : next.exists ? next.frame.minY : app.frame.maxY
             return element.frame.midY > app.frame.height * 0.16 && element.frame.midY < bottom
         }
         for _ in 0..<10 where !isShown() {

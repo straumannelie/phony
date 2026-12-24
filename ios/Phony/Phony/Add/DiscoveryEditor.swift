@@ -199,11 +199,14 @@ struct DiscoveryEditor: View {
             Image(systemName: "pencil")
                 .foregroundStyle(Palette.sanguine)
                 .accessibilityHidden(true)
-            TextField("Add a note…", text: draft.note, axis: .vertical)
-                .textStyle(.prose)
-                .foregroundStyle(Palette.ink)
-                .lineLimit(3...)
-                .accessibilityIdentifier("discovery-note")
+            TextField(
+                "Add a note…", text: draft.note, prompt: Text("Add a note…").foregroundStyle(Palette.secondary),
+                axis: .vertical
+            )
+            .textStyle(.prose)
+            .foregroundStyle(Palette.ink)
+            .lineLimit(3...)
+            .accessibilityIdentifier("discovery-note")
         }
         .padding(.vertical, Spacing.large)
     }

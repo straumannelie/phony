@@ -29,13 +29,21 @@ enum Launch {
         do {
             let catalogue = try Catalogue.bundled()
             #if DEBUG
+                let cloudSync = CloudSyncMonitor(
+                    file: arguments.contains(DebugLaunch.memoryStore) ? nil : CloudSyncMonitor.deviceFile)
+            #else
+                let cloudSync = CloudSyncMonitor(file: CloudSyncMonitor.deviceFile)
+            #endif
+            cloudSync.observe()
+            #if DEBUG
                 let container = try DebugLaunch.container(arguments: arguments, catalogue: catalogue)
             #else
                 let container = try PersonalStore.container(.device)
             #endif
-            let services = AppServices(catalogue: catalogue, store: PersonalStore(context: container.mainContext))
+            let services = AppServices(
+                catalogue: catalogue, store: PersonalStore(context: container.mainContext), cloudSync: cloudSync)
             services.reconcile()
-            services.startCloudSync()
+            services.reconcileAfterImports()
             return .ready(services, container)
         } catch {
             return .failed(String(describing: error))

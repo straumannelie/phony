@@ -844,6 +844,7 @@ nonisolated final class JourneyUITests: XCTestCase {
         app.buttons["sheet-save"].tap()
         XCTAssertTrue(field.waitForNonExistence(timeout: 5))
         XCTAssertTrue(name.label.contains("Elienor"))
+        XCTAssertEqual(app.staticTexts["about-icloud"].label, "Waiting for the first confirmation from iCloud.")
         seek(app.buttons["about-export"], in: app)
         app.buttons["about-export"].tap()
         XCTAssertTrue(

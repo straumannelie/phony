@@ -11,7 +11,7 @@ struct GivenNameSheet: View {
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading, spacing: Spacing.small) {
-                TextField("First name", text: $givenName)
+                TextField("First name", text: $givenName, prompt: Text("First name").foregroundStyle(Palette.secondary))
                     .font(.custom("Lora-Regular", size: 25, relativeTo: .title2))
                     .foregroundStyle(Palette.ink)
                     .textContentType(.givenName)

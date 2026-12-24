@@ -84,6 +84,26 @@ struct AboutRowLabel: View {
     }
 }
 
+nonisolated extension CloudSyncStatus.Summary {
+    func text(locale: Locale = .current, timeZone: TimeZone = .current) -> String {
+        switch self {
+        case .waiting:
+            return "Waiting for the first confirmation from iCloud."
+        case .sent(let date):
+            var style = Date.FormatStyle(date: .long, time: .shortened)
+            style.locale = locale
+            style.timeZone = timeZone
+            return "Last sent to your iCloud: \(date.formatted(style))."
+        case .failed:
+            return "The last exchange with iCloud did not succeed. "
+                + "Your collection is still on this iPhone, and Phony will try again."
+        case .noAccount:
+            return "iCloud is not available, so your changes stay on this iPhone. "
+                + "Check in Settings that you are signed in to iCloud."
+        }
+    }
+}
+
 struct DataExport: View {
     let services: AppServices
     @State private var file: URL?
@@ -92,11 +112,15 @@ struct DataExport: View {
         VStack(alignment: .leading, spacing: Spacing.xSmall) {
             Text("Your data").textStyle(.workRow).foregroundStyle(Palette.blue)
                 .accessibilityAddTraits(.isHeader)
-            Text("Your collection is stored on this iPhone and in your own iCloud. You can keep a copy as a JSON file.")
-                .textStyle(.meta)
-                .lineSpacing(3)
-                .foregroundStyle(Palette.secondary)
-                .fixedSize(horizontal: false, vertical: true)
+            Group {
+                Text("Your collection is stored on this iPhone. You can keep a copy as a JSON file.")
+                Text(services.cloudSync.status.summary.text())
+                    .accessibilityIdentifier("about-icloud")
+            }
+            .textStyle(.meta)
+            .lineSpacing(3)
+            .foregroundStyle(Palette.secondary)
+            .fixedSize(horizontal: false, vertical: true)
             Group {
                 if let file {
                     ShareLink(item: file) { label("Share \(file.lastPathComponent)", symbol: "square.and.arrow.up") }

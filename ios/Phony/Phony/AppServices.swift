@@ -17,11 +17,12 @@ final class AppServices {
     let store: PersonalStore
     var failure: String?
 
-    @ObservationIgnored private let cloudSync = CloudSyncMonitor()
+    let cloudSync: CloudSyncMonitor
 
-    init(catalogue: Catalogue, store: PersonalStore) {
+    init(catalogue: Catalogue, store: PersonalStore, cloudSync: CloudSyncMonitor = CloudSyncMonitor()) {
         self.catalogue = catalogue
         self.store = store
+        self.cloudSync = cloudSync
     }
 
     var today: LocalDay {
@@ -91,8 +92,8 @@ final class AppServices {
         }
     }
 
-    func startCloudSync() {
-        cloudSync.start { [weak self] in self?.reconcile() }
+    func reconcileAfterImports() {
+        cloudSync.onImport = { [weak self] in self?.reconcile() }
     }
 
     private func attempt<Value>(_ fallback: Value, _ body: () throws -> Value) -> Value {

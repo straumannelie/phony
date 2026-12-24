@@ -75,21 +75,23 @@ struct WelcomeName: View {
             VStack(alignment: .leading, spacing: Spacing.large) {
                 WelcomeTitle(text: "What should we call you?")
                 VStack(alignment: .leading, spacing: Spacing.small) {
-                    TextField("First name", text: $givenName)
-                        .font(.custom("Lora-Regular", size: 25, relativeTo: .title2))
-                        .foregroundStyle(Palette.ink)
-                        .textContentType(.givenName)
-                        .textInputAutocapitalization(.words)
-                        .autocorrectionDisabled()
-                        .submitLabel(.continue)
-                        .focused($isFocused)
-                        .onSubmit {
-                            if canContinue {
-                                next()
-                            }
+                    TextField(
+                        "First name", text: $givenName, prompt: Text("First name").foregroundStyle(Palette.secondary)
+                    )
+                    .font(.custom("Lora-Regular", size: 25, relativeTo: .title2))
+                    .foregroundStyle(Palette.ink)
+                    .textContentType(.givenName)
+                    .textInputAutocapitalization(.words)
+                    .autocorrectionDisabled()
+                    .submitLabel(.continue)
+                    .focused($isFocused)
+                    .onSubmit {
+                        if canContinue {
+                            next()
                         }
-                        .frame(minHeight: Layout.minimumHit)
-                        .accessibilityIdentifier("welcome-name")
+                    }
+                    .frame(minHeight: Layout.minimumHit)
+                    .accessibilityIdentifier("welcome-name")
                     Rectangle().fill(Palette.blue).frame(height: Layout.rule).accessibilityHidden(true)
                     Text("Shown at the top of your Library, where you can change it.")
                         .textStyle(.meta)

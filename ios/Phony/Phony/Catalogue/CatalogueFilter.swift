@@ -69,8 +69,10 @@ nonisolated struct CatalogueFilter: Hashable, Sendable {
                     "EXISTS (SELECT 1 FROM work_solo_instruments AS s WHERE s.work_id = w.id AND s.name IN (\(marks)))"
                 let isListed =
                     "EXISTS (SELECT 1 FROM work_instruments AS i WHERE i.work_id = w.id AND i.name IN (\(marks)))"
+                let hasSoloist = "EXISTS (SELECT 1 FROM work_solo_instruments AS s WHERE s.work_id = w.id)"
                 let listedApplies =
-                    self.values(of: .form).contains(Self.soloistForm) ? "w.form <> '\(Self.soloistForm)' AND " : ""
+                    self.values(of: .form).contains(Self.soloistForm)
+                    ? "(w.form <> '\(Self.soloistForm)' OR NOT \(hasSoloist)) AND " : ""
                 sql.append("(\(isSolo) OR (\(listedApplies)\(isListed)))")
                 parameters += values.map(SQLiteValue.text)
             }

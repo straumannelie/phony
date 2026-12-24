@@ -17,7 +17,7 @@ struct CatalogueFilterTests {
     @Test func allCelloConcertosAreFound() throws {
         let filter = Self.filter([(.form, "Concerto"), (.instrument, "Cello")])
         let works = try Self.catalogue.catalogueWorks(filter)
-        #expect(works.count == 131)
+        #expect(works.count == 160)
         #expect(Set(["24527", "22248", "22300", "15105"]).isSubset(of: Set(works.map(\.id))))
         #expect(CatalogueTitle.natural(filter) == "Cello Concertos")
         let groups = CatalogueResults.byComposer(works, isRanked: false)
@@ -25,6 +25,12 @@ struct CatalogueFilterTests {
         #expect(dvorak.composerName == "Antonín Dvořák")
         let names = groups.map(\.composerName)
         #expect(names.firstIndex(of: "Antonín Dvořák")! < names.firstIndex(of: "Edward Elgar")!)
+    }
+
+    @Test func aConcertoWithoutKnownSoloistsMatchesItsListedInstruments() throws {
+        let concertos = try Self.catalogue.catalogueWorks(Self.filter([(.form, "Concerto"), (.instrument, "Cello")]))
+        #expect(concertos.count == 160)
+        #expect(Set(["22374", "17290", "12155", "24527"]).isSubset(of: Set(concertos.map(\.id))))
     }
 
     @Test func concertosMatchTheirSoloistsOnlyWhenTheFormIsChosen() throws {

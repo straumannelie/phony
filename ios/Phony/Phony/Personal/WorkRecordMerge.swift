@@ -49,15 +49,13 @@ nonisolated enum WorkRecordMerge {
         let byCreation = records.sorted(by: isOlder)
         let byRecency = records.sorted { ($0.modifiedAt, $0.recordID) > ($1.modifiedAt, $1.recordID) }
         guard var kept = byCreation.first, let latest = byRecency.first else { return nil }
-        var seenNotes: Set<String> = []
-        let notes = byRecency.compactMap(\.note).filter { seenNotes.insert($0).inserted }
         kept.modifiedAt = latest.modifiedAt
         kept.isDiscovered = records.contains(where: \.isDiscovered)
         kept.discoveryDay = records.compactMap(\.discoveryDay).min()
         let rated = byRecency.first { $0.rating != nil }
         kept.rating = rated?.rating
         kept.masterpieceAt = kept.rating == .masterpiece ? rated?.masterpieceAt : nil
-        kept.note = notes.isEmpty ? nil : notes.joined(separator: "\n\n")
+        kept.note = joined(byRecency.map(\.note))
         kept.heardLive = records.contains(where: \.heardLive)
         kept.isToListen = records.contains(where: \.isToListen)
         kept.discoveredAt = earliest(records.filter(\.isDiscovered).map(\.discoveredAt))
@@ -68,6 +66,12 @@ nonisolated enum WorkRecordMerge {
 
     private static func earliest(_ dates: [Date?]) -> Date? {
         dates.contains(nil) ? nil : dates.compactMap(\.self).min()
+    }
+
+    static func joined(_ notes: [String?]) -> String? {
+        var seen: Set<String> = []
+        let distinct = notes.compactMap(\.self).filter { seen.insert($0).inserted }
+        return distinct.isEmpty ? nil : distinct.joined(separator: "\n\n")
     }
 
     static func union(_ first: [FavouriteMovement], _ second: [FavouriteMovement]) -> [FavouriteMovement] {
@@ -96,6 +100,17 @@ nonisolated enum TopComposers {
     static func normalised(_ composerIDs: [String]) -> [String] {
         var seen: Set<String> = []
         return Array(composerIDs.filter { !$0.isEmpty && seen.insert($0).inserted }.prefix(limit))
+    }
+}
+
+nonisolated struct TopComposersDraft: Equatable, Sendable {
+    var composers: [Composer] = []
+    private(set) var storedIDs: [String] = []
+
+    mutating func receive(storedIDs ids: [String], composers stored: [Composer]) {
+        guard ids != storedIDs else { return }
+        storedIDs = ids
+        composers = stored
     }
 }
 

@@ -63,10 +63,10 @@ struct LibraryView: View {
             summaries = services.read([:]) { try $0.summaries(ids: ids) }
         }
         .task(id: topIDs) {
-            topComposers = services.read([]) { catalogue in try topIDs.compactMap { try catalogue.composer(id: $0) } }
+            topComposers = services.composers(ids: topIDs)
         }
         .sheet(isPresented: $isEditingTop) {
-            FavoriteComposersSheet(composers: topComposers)
+            FavoriteComposersSheet()
         }
         .sheet(isPresented: $isEditingName) {
             GivenNameSheet(givenName: givenName ?? "")

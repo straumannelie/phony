@@ -1,3 +1,4 @@
+import SwiftData
 import SwiftUI
 
 struct GivenNameSheet: View {
@@ -90,17 +91,22 @@ extension View {
 struct FavoriteComposersSheet: View {
     @Environment(AppServices.self) private var services
     @Environment(\.dismiss) private var dismiss
-    @State var composers: [Composer]
+    @Query private var topEntries: [TopComposerEntry]
+    @State private var draft = TopComposersDraft()
     @State private var failure: String?
 
     var body: some View {
-        FavoriteComposersEditor(composers: $composers) {
+        let topIDs = topEntries.orderedComposerIDs
+        FavoriteComposersEditor(composers: $draft.composers) {
             heading
         } decorate: { list in
             list
                 .navigationTitle("Favorite Composers")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { SheetToolbar(cancel: { dismiss() }, save: save) }
+        }
+        .onChange(of: topIDs, initial: true) {
+            draft.receive(storedIDs: topIDs, composers: services.composers(ids: topIDs))
         }
         .presentationDetents([.fraction(0.7), .large])
         .presentationDragIndicator(.visible)
@@ -121,8 +127,11 @@ struct FavoriteComposersSheet: View {
     }
 
     private func save() {
-        failure = services.save { try $0.setTopComposers(composers.map(\.id)) }
-        if failure == nil {
+        let result = services.saveTopComposers(&draft) { store, draft in
+            try store.setTopComposers(draft.composers.map(\.id), replacing: draft.storedIDs)
+        }
+        failure = result.failure
+        if result == .saved {
             dismiss()
         }
     }

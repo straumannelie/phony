@@ -110,12 +110,15 @@ struct StoreMigrationTests {
         let before = try store.export(catalogue: catalogue)
 
         var welcome = Welcome()
-        welcome.receive(storedComposers: try store.topComposerIDs().compactMap { try catalogue.composer(id: $0) })
-        #expect(welcome.composers.map(\.id) == ["145", "79"])
+        let storedIDs = try store.topComposerIDs()
+        welcome.top.receive(
+            storedIDs: storedIDs, composers: try storedIDs.compactMap { try catalogue.composer(id: $0) })
+        #expect(welcome.top.composers.map(\.id) == ["145", "79"])
         welcome.givenName = "Elie"
         welcome.leaveNamePage(keepingName: !isSkipped)
         try store.completeWelcome(
-            givenName: welcome.keptName, topComposers: isSkipped ? nil : welcome.composers.map(\.id))
+            givenName: welcome.keptName, topComposers: isSkipped ? nil : welcome.top.composers.map(\.id),
+            replacing: welcome.top.storedIDs)
 
         let after = try store.export(catalogue: catalogue)
         #expect(after.works == before.works)

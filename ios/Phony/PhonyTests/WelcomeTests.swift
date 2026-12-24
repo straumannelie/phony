@@ -108,15 +108,16 @@ struct WelcomeTests {
         #expect(welcome.keptName == nil)
         #expect(welcome.page == .composers)
         #expect(!welcome.canContinue)
-        welcome.composers = [try composer("196")]
+        welcome.top.composers = [try composer("196")]
         #expect(welcome.canContinue)
-        welcome.receive(storedComposers: [])
-        #expect(try welcome.composers == [composer("196")])
-        welcome.receive(storedComposers: [try composer("145"), try composer("79")])
-        #expect(welcome.composers.map(\.id) == ["145", "79"])
-        welcome.composers.removeAll()
-        welcome.receive(storedComposers: [try composer("145"), try composer("79")])
-        #expect(welcome.composers.isEmpty)
+        welcome.top.receive(storedIDs: [], composers: [])
+        #expect(try welcome.top.composers == [composer("196")])
+        let stored = [try composer("145"), try composer("79")]
+        welcome.top.receive(storedIDs: ["145", "79"], composers: stored)
+        #expect(welcome.top.composers == stored)
+        welcome.top.composers.removeAll()
+        welcome.top.receive(storedIDs: ["145", "79"], composers: stored)
+        #expect(welcome.top.composers.isEmpty)
         #expect(welcome.canContinue)
     }
 }

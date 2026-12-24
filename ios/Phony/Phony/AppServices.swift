@@ -1,6 +1,16 @@
 import Foundation
 import Observation
 
+enum TopComposersSave: Equatable {
+    case saved
+    case reloaded
+    case failed(String)
+
+    var failure: String? {
+        if case .failed(let message) = self { message } else { nil }
+    }
+}
+
 @Observable
 final class AppServices {
     let catalogue: Catalogue
@@ -34,6 +44,25 @@ final class AppServices {
             store.discardChanges()
             return String(describing: error)
         }
+    }
+
+    func composers(ids: [String]) -> [Composer] {
+        read([]) { catalogue in try ids.compactMap { try catalogue.composer(id: $0) } }
+    }
+
+    func saveTopComposers(
+        _ draft: inout TopComposersDraft, _ body: (PersonalStore, TopComposersDraft) throws -> Bool
+    ) -> TopComposersSave {
+        var isSaved = false
+        let failure = save { isSaved = try body($0, draft) }
+        if let failure {
+            return .failed(failure)
+        }
+        if !isSaved {
+            let stored = attempt([]) { try store.topComposerIDs() }
+            draft.receive(storedIDs: stored, composers: composers(ids: stored))
+        }
+        return isSaved ? .saved : .reloaded
     }
 
     func recordValues(workID: String) -> WorkRecordValues? {

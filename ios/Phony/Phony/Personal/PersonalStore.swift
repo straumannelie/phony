@@ -8,6 +8,40 @@ nonisolated struct DiscoveryDetails: Equatable, Sendable {
     var note: String?
     var heardLive = false
     var favouriteMovements: [FavouriteMovement]?
+
+    func rebased(from opening: DiscoveryDetails, onto stored: WorkRecordValues) -> DiscoveryDetails {
+        var result = self
+        if let favouriteMovements {
+            let before = Set((opening.favouriteMovements ?? []).map(\.identity))
+            let after = Set(favouriteMovements.map(\.identity))
+            result.favouriteMovements = WorkRecordMerge.union(
+                stored.favouriteMovements.filter { !before.contains($0.identity) || after.contains($0.identity) },
+                favouriteMovements.filter { !before.contains($0.identity) })
+        }
+        guard stored.isDiscovered else { return result }
+        if day == opening.day {
+            result.day = stored.discoveryDay
+        }
+        if rating == opening.rating {
+            result.rating = stored.rating
+        }
+        if heardLive == opening.heardLive {
+            result.heardLive = stored.heardLive
+        }
+        if note?.trimmedOrNil == opening.note?.trimmedOrNil {
+            result.note = stored.note
+        } else if stored.note != opening.note?.trimmedOrNil {
+            result.note = WorkRecordMerge.joined([note?.trimmedOrNil, stored.note])
+        }
+        return result
+    }
+}
+
+nonisolated extension String {
+    var trimmedOrNil: String? {
+        let trimmed = trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? nil : trimmed
+    }
 }
 
 nonisolated enum Redirects {
@@ -86,8 +120,9 @@ final class PersonalStore {
         WorkRecordMerge.merge(try records(for: workID).map(\.values))?.kept
     }
 
-    func saveDiscovery(workID: String, details: DiscoveryDetails) throws {
+    func saveDiscovery(workID: String, details: DiscoveryDetails, since opening: DiscoveryDetails? = nil) throws {
         try update(workID: workID) { values, moment in
+            let details = opening.map { details.rebased(from: $0, onto: values) } ?? details
             if !values.isDiscovered {
                 values.isToListen = false
                 values.toListenAddedAt = nil
@@ -101,7 +136,7 @@ final class PersonalStore {
             values.isDiscovered = true
             values.discoveryDay = details.day
             values.rating = details.rating
-            values.note = Self.cleaned(details.note)
+            values.note = details.note?.trimmedOrNil
             values.heardLive = details.heardLive
             if let favourites = details.favouriteMovements {
                 values.favouriteMovements = favourites
@@ -154,9 +189,14 @@ final class PersonalStore {
         TopComposers.resolve(try context.fetch(FetchDescriptor<TopComposerEntry>()).map(Self.slot))
     }
 
-    func setTopComposers(_ composerIDs: [String]) throws {
+    @discardableResult
+    func setTopComposers(_ composerIDs: [String], replacing shown: [String]? = nil) throws -> Bool {
+        if let shown, try topComposerIDs() != shown {
+            return false
+        }
         try replaceTopComposers(composerIDs, at: now())
         try context.save()
+        return true
     }
 
     private func replaceTopComposers(_ composerIDs: [String], at moment: Date) throws {
@@ -173,7 +213,7 @@ final class PersonalStore {
     }
 
     func setGivenName(_ givenName: String?) throws {
-        let cleaned = Self.cleaned(givenName)
+        let cleaned = givenName?.trimmedOrNil
         try updateProfile { profile, moment in
             guard profile.givenName != cleaned else { return }
             profile.givenName = cleaned
@@ -189,20 +229,25 @@ final class PersonalStore {
         }
     }
 
-    func completeWelcome(givenName: String?, topComposers: [String]?) throws {
-        guard try context.fetchCount(FetchDescriptor<Profile>()) == 0 else { return }
+    @discardableResult
+    func completeWelcome(givenName: String?, topComposers: [String]?, replacing shown: [String]? = nil) throws -> Bool {
+        guard try context.fetchCount(FetchDescriptor<Profile>()) == 0 else { return true }
         let moment = now()
         let stored = try topComposerIDs()
         if let topComposers, TopComposers.normalised(topComposers) != stored {
+            if let shown, shown != stored {
+                return false
+            }
             try replaceTopComposers(topComposers, at: stored.isEmpty ? Welcome.yielding(moment) : moment)
         }
-        let name = Self.cleaned(givenName)
+        let name = givenName?.trimmedOrNil
         context.insert(
             Profile(
                 values: ProfileValues(
                     recordID: UUID().uuidString, createdAt: moment, givenName: name, onboardedAt: moment,
                     modifiedAt: name == nil ? ProfileValues.neverModified : Welcome.yielding(moment))))
         try context.save()
+        return true
     }
 
     func reconcile(redirects: [String: String]) throws {
@@ -412,10 +457,5 @@ final class PersonalStore {
 
     private static func slot(_ entry: TopComposerEntry) -> TopComposerSlot {
         TopComposerSlot(composerID: entry.composerID, position: entry.position, modifiedAt: entry.modifiedAt)
-    }
-
-    private static func cleaned(_ note: String?) -> String? {
-        let trimmed = note?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        return trimmed.isEmpty ? nil : trimmed
     }
 }

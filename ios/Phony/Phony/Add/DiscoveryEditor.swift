@@ -229,10 +229,11 @@ struct DiscoveryEditor: View {
     }
 
     private func save() {
-        guard let draft, !isSaving else { return }
+        guard let draft, let initial, !isSaving else { return }
         isSaving = true
         let details = draft.details(in: .current)
-        failure = services.save { try $0.saveDiscovery(workID: workID, details: details) }
+        let opening = initial.details(in: .current)
+        failure = services.save { try $0.saveDiscovery(workID: workID, details: details, since: opening) }
         if failure == nil {
             saved()
         } else {

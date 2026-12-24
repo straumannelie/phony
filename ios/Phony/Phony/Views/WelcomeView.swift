@@ -41,23 +41,25 @@ struct WelcomeView: View {
                 )
             case .composers:
                 WelcomeComposers(
-                    composers: $welcome.composers, canContinue: welcome.canContinue,
-                    next: { finish(topComposers: welcome.composers.map(\.id)) }, skip: { finish(topComposers: nil) }
+                    composers: $welcome.top.composers, canContinue: welcome.canContinue,
+                    next: { finish(topComposers: welcome.top.composers.map(\.id)) }, skip: { finish(topComposers: nil) }
                 )
             }
         }
         .background(Palette.paper)
         .task(id: topIDs) {
-            welcome.receive(
-                storedComposers: services.read([]) { catalogue in
-                    try topIDs.compactMap { try catalogue.composer(id: $0) }
-                })
+            welcome.top.receive(storedIDs: topIDs, composers: services.composers(ids: topIDs))
         }
         .saveFailureAlert($failure)
     }
 
     private func finish(topComposers: [String]?) {
-        failure = services.save { try $0.completeWelcome(givenName: welcome.keptName, topComposers: topComposers) }
+        let name = welcome.keptName
+        failure =
+            services.saveTopComposers(&welcome.top) { store, draft in
+                try store.completeWelcome(givenName: name, topComposers: topComposers, replacing: draft.storedIDs)
+            }
+            .failure
     }
 }
 

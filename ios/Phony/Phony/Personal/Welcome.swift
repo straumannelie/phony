@@ -8,26 +8,19 @@ nonisolated struct Welcome: Equatable, Sendable {
 
     private(set) var page = Page.name
     var givenName = ""
-    var composers: [Composer] = []
-    private(set) var storedComposers: [Composer] = []
+    var top = TopComposersDraft()
     private(set) var keptName: String?
 
     var canContinue: Bool {
         switch page {
         case .name: givenName.contains { !$0.isWhitespace }
-        case .composers: !composers.isEmpty || !storedComposers.isEmpty
+        case .composers: !top.composers.isEmpty || !top.storedIDs.isEmpty
         }
     }
 
     mutating func leaveNamePage(keepingName: Bool) {
         keptName = keepingName ? givenName : nil
         page = .composers
-    }
-
-    mutating func receive(storedComposers stored: [Composer]) {
-        guard stored != storedComposers else { return }
-        storedComposers = stored
-        composers = stored
     }
 
     static func yielding(_ moment: Date) -> Date {

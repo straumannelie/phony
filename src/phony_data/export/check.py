@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from phony_data.export.biographies import ORPHANED_PUNCTUATION
 from phony_data.export.digest import content_digest
 from phony_data.export.duplicates import DUPLICATE_RULE
 from phony_data.text import fold
@@ -98,6 +99,12 @@ def _known_source(value: str) -> bool:
     return value in SOURCES or value.startswith(OVERRIDE_SOURCE)
 
 
+def check_biography(composer: Mapping[str, Any], result: CheckResult) -> None:
+    biography = composer["biography"]
+    if biography and (orphan := ORPHANED_PUNCTUATION.search(biography["text"])):
+        result.error("biography_orphaned_punctuation", f"{composer['id']} {composer['name']} {orphan.group()!r}")
+
+
 def _check_composers(composers: list[dict[str, Any]], result: CheckResult) -> None:
     ids = [c["id"] for c in composers]
     for composer_id, count in Counter(ids).items():
@@ -110,6 +117,7 @@ def _check_composers(composers: list[dict[str, Any]], result: CheckResult) -> No
         for name in ("birth_year", "nationality", "biography", "portrait", "wikidata_id"):
             if not c[name]:
                 result.note(f"composer_{name}_missing", f"{c['id']} {c['name']}")
+        check_biography(c, result)
         variants = c["name_variants"]
         if variants is not None and (
             not variants

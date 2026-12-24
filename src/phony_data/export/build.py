@@ -7,6 +7,7 @@ from typing import Any
 from phony_data.catalogue import CatalogueReference, Registry
 from phony_data.composers import ComposerIdentity, load_identities
 from phony_data.config import load_priority
+from phony_data.export.biographies import without_orphaned_punctuation
 from phony_data.export.digest import content_digest
 from phony_data.export.duplicates import Redirect, duplicate_redirects
 from phony_data.export.enrich import load_series_systems, series_references, work_fields
@@ -29,7 +30,8 @@ SOURCES = {
     "openopus_text_rule_v2": "Phony rules applied to Open Opus titles",
     "ensemble_convention": "Instruments implied by a named ensemble (string quartet, piano trio...)",
     "musicbrainz": "MusicBrainz works, CC0",
-    "wikipedia": "Composer biographies, CC BY-SA 4.0, with revision link and attribution",
+    "wikipedia": "Composer biographies, CC BY-SA 4.0, with revision link and attribution; "
+    "punctuation orphaned at the start of a parenthesis removed",
     "wikidata": "Composer identifiers, CC0",
 }
 
@@ -93,18 +95,19 @@ def apply_field_overrides(works: dict[str, dict[str, Any]], overrides: Overrides
         record["conflicts"] = [*(record["conflicts"] or []), {"field": conflict.field, "values": [mine, theirs]}]
 
 
-def _biography(record: Mapping[str, Any]) -> dict[str, Any] | None:
+def biography(record: Mapping[str, Any]) -> dict[str, Any] | None:
     text, page = record.get("biography"), record.get("wikipedia")
     if not text or not page:
         return None
+    cleaned = without_orphaned_punctuation(text)
     return {
-        "text": text,
+        "text": cleaned,
         "source_url": page.get("url"),
         "revision_url": page.get("revision_url"),
         "attribution": page.get("attribution"),
         "license": page.get("license"),
         "license_url": page.get("license_url"),
-        "modified": page.get("extract_modified"),
+        "modified": cleaned != text or page.get("extract_modified"),
     }
 
 
@@ -241,7 +244,7 @@ def build_export(paths: Paths, registry: Registry) -> ExportResult:
                 "entries": len(own),
                 "works": sum(1 for w in own if w["redirect_to"] is None),
                 "linked_works": sum(1 for w in own if w["musicbrainz_id"] and w["redirect_to"] is None),
-                "biography": _biography(source),
+                "biography": biography(source),
                 "wikidata_id": source.get("wikidata_id"),
                 "name_variants": names.get(source["id"]) or None,
                 "musicbrainz_artist_ids": list(source.get("musicbrainz_artist_ids") or []),

@@ -41,8 +41,9 @@ nonisolated enum Credits {
             license: "CC0 1.0", source: "https://www.wikidata.org", licenseURL: publicDomain),
         Credit(
             "Wikipedia",
-            detail: "Composer biographies: the opening sentences of each English article, unmodified, "
-                + "by its contributors. Every biography links to the version it comes from.",
+            detail: "Composer biographies: the opening sentences of each English article, by its contributors. "
+                + "Modified: punctuation left at the start of a parenthesis by a missing pronunciation is removed. "
+                + "Every biography links to the version it comes from.",
             license: "CC BY-SA 4.0", source: "https://www.wikipedia.org",
             licenseURL: "https://creativecommons.org/licenses/by-sa/4.0/"),
     ]

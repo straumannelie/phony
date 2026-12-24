@@ -1,0 +1,47 @@
+{
+  "note": "Openings of three Wikipedia biographies as downloaded, cut after the dates; CC BY-SA 4.0, see each revision link",
+  "composers": [
+    {
+      "id": "199",
+      "name": "Purcell",
+      "biography": "Henry Purcell (, rare: ; c. 10 September 1659 – 21 November 1695)",
+      "wikipedia": {
+        "title": "Henry Purcell",
+        "url": "https://en.wikipedia.org/wiki/Henry_Purcell",
+        "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1389433535",
+        "attribution": "Wikipedia contributors",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "extract_modified": false
+      }
+    },
+    {
+      "id": "198",
+      "name": "Elgar",
+      "biography": "Sir Edward William Elgar, 1st Baronet ( ; 2 June 1857 – 23 February 1934)",
+      "wikipedia": {
+        "title": "Edward Elgar",
+        "url": "https://en.wikipedia.org/wiki/Edward_Elgar",
+        "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1389618499",
+        "attribution": "Wikipedia contributors",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "extract_modified": false
+      }
+    },
+    {
+      "id": "16",
+      "name": "Górecki",
+      "biography": "Henryk Mikołaj Górecki ( gə-RET-skee; Polish: [ˈxɛnrɨk miˈkɔwaj ɡuˈrɛt͡skʲi] ; 6 December 1933 – 12 November 2010)",
+      "wikipedia": {
+        "title": "Henryk Górecki",
+        "url": "https://en.wikipedia.org/wiki/Henryk_G%C3%B3recki",
+        "revision_url": "https://en.wikipedia.org/w/index.php?oldid=1380469933",
+        "attribution": "Wikipedia contributors",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "extract_modified": false
+      }
+    }
+  ]
+}

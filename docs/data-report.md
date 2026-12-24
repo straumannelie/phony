@@ -52,10 +52,10 @@ The code is under the MIT licence (`LICENSE`). The MIT licence covers the code o
 |---|---|---|
 | [Open Opus](https://openopus.org) | Composers, works, genres, portrait URLs | Public domain ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)): "API: GPL v3.0, Data: Public Domain" in the [official API repository](https://github.com/openopus-org/openopus_api), and "All Open Opus data is in the public domain and can be freely used" on openopus.org (checked on 2026-12-16). The GPL-3.0 API code is not used. No licence is stated for the portraits: they are linked, never copied. |
 | [MusicBrainz](https://musicbrainz.org) | Work identities, parts, catalogue series, composition dates, keys, aliases | Core data [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Annotations, tags, genres and ratings (CC BY-NC-SA 3.0) are never downloaded. |
-| [Wikipedia](https://www.wikipedia.org) | Composer biographies (export only, with their revision link and attribution) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| [Wikipedia](https://www.wikipedia.org) | Composer biographies (export only, with their revision link and attribution; in 27 of them, punctuation orphaned at the start of a parenthesis is removed and `modified` is true) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | [Wikidata](https://www.wikidata.org) | Composer identifiers, dates, citizenships, name variants | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 
-The source data and the generated export are not in this repository. It contains only small extracts used by the tests (`tests/fixtures/`: Open Opus and MusicBrainz records, and an extract of the export whose only Wikipedia text is Erik Satie's biography, with its revision link, attribution and CC BY-SA 4.0 licence) and versioned human decisions (`decisions/`) that cite Open Opus and MusicBrainz IDs and titles, Wikidata descriptions and one adjective per Wikipedia biography.
+The source data and the generated export are not in this repository. It contains only small extracts used by the tests (`tests/fixtures/`: Open Opus and MusicBrainz records, an extract of the export with Erik Satie's Wikipedia biography, and the openings of three other biographies, each with its revision link, attribution and CC BY-SA 4.0 licence) and versioned human decisions (`decisions/`) that cite Open Opus and MusicBrainz IDs and titles, Wikidata descriptions and one adjective per Wikipedia biography.
 
 ## V1 data report (2026-12-15)
 

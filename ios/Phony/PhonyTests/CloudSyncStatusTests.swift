@@ -13,7 +13,9 @@ struct CloudSyncStatusTests {
 
     private func summary(_ events: CloudSyncEvent...) -> CloudSyncStatus.Summary {
         var status = CloudSyncStatus()
-        events.forEach { status.record($0) }
+        for event in events {
+            status.record(event)
+        }
         return status.summary
     }
 

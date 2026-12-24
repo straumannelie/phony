@@ -108,8 +108,16 @@ struct ComposerWorksTests {
         let works = ComposerWorks.alphabetical(try Catalogue.bundled().works(composerID: "198"))
         #expect(works.count == 174)
         let titles = works.map(\.displayTitle.main)
-        #expect(titles == titles.sorted { $0.localizedStandardCompare($1) != .orderedDescending })
+        #expect(titles == titles.sorted { TitleSortKey.make($0) <= TitleSortKey.make($1) })
         #expect(works.firstIndex { $0.id == "24527" }! < works.firstIndex { $0.id == "24494" }!)
+    }
+
+    @Test func theSortKeyIgnoresCaseAndAccentsAndReadsNumbers() {
+        let titles = ["Symphony No. 10", "élégie", "Symphony No. 2", "Ecossaise", "fantasia", "Symphony no. 1"]
+        #expect(
+            titles.sorted { TitleSortKey.make($0) < TitleSortKey.make($1) } == [
+                "Ecossaise", "élégie", "fantasia", "Symphony no. 1", "Symphony No. 2", "Symphony No. 10",
+            ])
     }
 
     @Test func discoveriesAreMergedPerWorkAndLimitedToTheComposer() throws {

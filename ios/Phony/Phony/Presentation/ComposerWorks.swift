@@ -17,13 +17,11 @@ nonisolated enum ComposerWorks {
     }
 
     static func alphabetical(_ works: [WorkSummary]) -> [WorkSummary] {
-        works.sorted { left, right in
-            switch left.displayTitle.main.localizedStandardCompare(right.displayTitle.main) {
-            case .orderedAscending: true
-            case .orderedDescending: false
-            case .orderedSame: left.id < right.id
-            }
+        let keyed: [(work: WorkSummary, key: String)] = works.map { ($0, TitleSortKey.make($0.displayTitle.main)) }
+        let sorted = keyed.sorted { (left: (work: WorkSummary, key: String), right: (work: WorkSummary, key: String)) in
+            left.key == right.key ? left.work.id < right.work.id : left.key < right.key
         }
+        return sorted.map(\.work)
     }
 
     static func discovered(
@@ -32,6 +30,31 @@ nonisolated enum ComposerWorks {
         Dictionary(grouping: records.filter { workIDs.contains($0.workID) }, by: \.workID).values
             .compactMap { WorkRecordMerge.merge($0)?.kept }
             .filter(\.isDiscovered)
+    }
+}
+
+nonisolated enum TitleSortKey {
+    static let digitWidth = 10
+
+    static func make(_ text: String) -> String {
+        let folded = text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+        var key = ""
+        var digits = ""
+        for character in folded {
+            if character.isASCII, character.isNumber {
+                digits.append(character)
+                continue
+            }
+            if !digits.isEmpty {
+                key += String(repeating: "0", count: max(0, digitWidth - digits.count)) + digits
+                digits = ""
+            }
+            key.append(character)
+        }
+        if !digits.isEmpty {
+            key += String(repeating: "0", count: max(0, digitWidth - digits.count)) + digits
+        }
+        return key
     }
 }
 

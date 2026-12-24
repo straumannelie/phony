@@ -95,6 +95,15 @@ struct WorkTitleTests {
         #expect(WorkTitle.capitalisingNumbers("Piano. Piano no.") == "Piano. Piano No.")
         #expect(WorkTitle.capitalisingNumbers("Kanon") == "Kanon")
     }
+
+    @Test func theCapitalisationMatchesWordBoundariesOnEveryCatalogueTitle() throws {
+        let titles = try Catalogue.bundled().catalogueWorks(CatalogueFilter()).flatMap { [$0.title] + $0.references }
+        let different = titles.filter {
+            WorkTitle.capitalisingNumbers($0) != $0.replacing(/\bop\./, with: "Op.").replacing(/\bno\./, with: "No.")
+        }
+        #expect(titles.count > 25150)
+        #expect(different.isEmpty)
+    }
 }
 
 struct DailyArtworkTests {

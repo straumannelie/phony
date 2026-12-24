@@ -93,13 +93,17 @@ struct CatalogueFilterTests {
         let clock = ContinuousClock()
         var count = 0
         let filtered = try clock.measure { count = try Self.catalogue.catalogueWorks(wide).count }
-        var total = 0
-        let everything = try clock.measure { total = try Self.catalogue.catalogueWorks(CatalogueFilter()).count }
+        var all: [WorkSummary] = []
+        let everything = try clock.measure { all = try Self.catalogue.catalogueWorks(CatalogueFilter()) }
+        let total = all.count
+        var groups = 0
+        let grouped = clock.measure { groups = CatalogueResults.byComposer(all, isRanked: false).count }
+        let titled = clock.measure { _ = CatalogueResults.byTitle(all) }
         let searched = try clock.measure {
             _ = try Self.catalogue.catalogueWorks(Self.filter([(.genre, "Orchestral")], query: "concerto"))
         }
         print(
-            "catalogue timing: wide \(count) works in \(filtered), all \(total) works in \(everything), query in \(searched)"
+            "catalogue timing: wide \(count) works in \(filtered), all \(total) works in \(everything), query in \(searched), \(groups) groups in \(grouped), by title in \(titled)"
         )
         #expect(count > 0)
         #expect(filtered < .seconds(1))

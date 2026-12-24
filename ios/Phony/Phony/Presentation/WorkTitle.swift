@@ -39,6 +39,23 @@ nonisolated struct WorkTitle: Equatable, Sendable {
     }
 
     static func capitalisingNumbers(_ text: String) -> String {
-        text.replacing(/\bop\./, with: "Op.").replacing(/\bno\./, with: "No.")
+        guard text.contains("op.") || text.contains("no.") else { return text }
+        var result = ""
+        var previous: Character?
+        var index = text.startIndex
+        while index < text.endIndex {
+            let isAtBoundary = previous.map { !($0.isLetter || $0.isNumber || $0 == "_") } ?? true
+            let rest = text[index...]
+            if isAtBoundary, let word = ["op.", "no."].first(where: { rest.hasPrefix($0) }) {
+                result += word.prefix(1).uppercased() + word.dropFirst()
+                index = text.index(index, offsetBy: word.count)
+                previous = "."
+                continue
+            }
+            result.append(text[index])
+            previous = text[index]
+            index = text.index(after: index)
+        }
+        return result
     }
 }

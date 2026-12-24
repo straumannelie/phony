@@ -121,6 +121,32 @@ struct WorkTitleTests {
         )
     }
 
+    @Test func aMajorKeyNamedByItsTonicInTheTitleIsNotRepeated() throws {
+        let ravel = try #require(
+            try catalogue.works(composerID: "57").first { $0.title.hasPrefix("Piano Concerto in G") })
+        #expect(ravel.keyTonic == "G" && ravel.keyMode == "major")
+        #expect(ravel.displayTitle == WorkTitle(main: "Piano Concerto in G", key: nil, reference: nil))
+        #expect(try title("1631") == WorkTitle(main: "Symphony No. 1 in E", key: nil, reference: "Op. 26"))
+        #expect(try title("25209").key == nil)
+        #expect(try title("24527").key == "E minor")
+    }
+
+    @Test func onlyTheWholeTonicWithoutAnotherModeCountsAsNamed() {
+        #expect(WorkTitle.names(majorTonic: "E", in: "Rondo in E, for piano"))
+        #expect(!WorkTitle.names(majorTonic: "E", in: "Rondo in E flat"))
+        #expect(!WorkTitle.names(majorTonic: "E", in: "Rondo in E-flat"))
+        #expect(!WorkTitle.names(majorTonic: "E", in: "Rondo in E minor"))
+        #expect(!WorkTitle.names(majorTonic: "E", in: "Concerto in Eastern Style"))
+    }
+
+    @Test func noTitleOfTheCatalogueShowsItsTonicTwice() throws {
+        let repeated = try catalogue.catalogueWorks(CatalogueFilter()).filter { work in
+            guard work.keyMode == "major", let tonic = work.keyTonic, work.displayTitle.key != nil else { return false }
+            return WorkTitle.names(majorTonic: tonic, in: work.displayTitle.main)
+        }
+        #expect(repeated.isEmpty)
+    }
+
     @Test func aTitleWithoutStructuredFieldsIsKeptAsItIs() throws {
         #expect(
             try title("2797")

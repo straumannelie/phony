@@ -24,13 +24,16 @@ nonisolated struct WorkTitle: Equatable, Sendable {
                 nickname = named.nickname
             }
         }
-        let isKeyInTitle = Parts.spellings(of: key).contains { title.contains(" in \($0)") }
+        let isKeyInTitle =
+            Parts.spellings(of: key).contains { parts.main.contains(" in \($0)") }
+            || keyMode == "major"
+                && Parts.spellings(of: keyTonic).contains { Self.names(majorTonic: $0, in: parts.main) }
         let unmentioned = references.first.flatMap {
             title.localizedCaseInsensitiveContains($0.source) ? nil : $0.display
         }
         self.init(
             main: Self.capitalisingNumbers(Self.normalising(references, in: parts.main)),
-            key: parts.hasKey || !isKeyInTitle ? key : nil,
+            key: isKeyInTitle ? nil : key,
             reference: parts.references.isEmpty
                 ? unmentioned : parts.references.map(\.display).joined(separator: ", "),
             nickname: nickname
@@ -47,6 +50,13 @@ nonisolated struct WorkTitle: Equatable, Sendable {
         let rest = body[..<opening]
         guard !nickname.isEmpty, rest.hasSuffix(", "), rest.count > 2 else { return nil }
         return (String(rest.dropLast(2)), String(nickname))
+    }
+
+    static func names(majorTonic tonic: String, in title: String) -> Bool {
+        guard let range = title.range(of: " in \(tonic)") else { return false }
+        let rest = title[range.upperBound...].lowercased()
+        let isWhole = rest.first.map { !$0.isLetter && !$0.isNumber && $0 != "-" } ?? true
+        return isWhole && ![" flat", " sharp", " minor"].contains { rest.hasPrefix($0) }
     }
 
     static func normalising(_ references: [CatalogueReference], in text: String) -> String {

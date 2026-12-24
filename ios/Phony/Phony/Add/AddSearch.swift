@@ -73,7 +73,7 @@ struct SearchField: View {
             Image(systemName: "magnifyingglass")
                 .foregroundStyle(Palette.secondary)
                 .accessibilityHidden(true)
-            TextField(prompt, text: $text)
+            TextField(prompt, text: $text, prompt: Text(prompt).foregroundStyle(Palette.secondary))
                 .textStyle(.ui)
                 .foregroundStyle(Palette.ink)
                 .focused(isFocused)

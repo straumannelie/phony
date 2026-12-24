@@ -43,6 +43,15 @@ struct WorkDetailView: View {
                         .buttonStyle(.plain)
                         .padding(.top, Spacing.small)
                     }
+                    if !isDiscovered {
+                        FramedButton(title: "Mark as Discovered") { adding.present(.work(workID)) }
+                            .accessibilityIdentifier("mark-as-discovered")
+                            .padding(.top, Spacing.large)
+                        toListenButton(values, showsTitle: true)
+                            .buttonStyle(.plain)
+                            .frame(maxWidth: .infinity, minHeight: Layout.minimumHit)
+                            .padding(.top, Spacing.xSmall)
+                    }
                     WorkMovements(
                         movements: DiscoveryDraft.movements(of: work, values: values),
                         favourites: Set((values?.favouriteMovements ?? []).map(\.identity))
@@ -50,8 +59,6 @@ struct WorkDetailView: View {
                     if let values, isDiscovered {
                         DiscoveryNote(values: values)
                             .padding(.top, Spacing.large)
-                    } else {
-                        markAsDiscovered
                     }
                     ruleLine.padding(.top, Spacing.large)
                     ExternalSearchLinks(composer: work.summary.composerFullName, title: work.summary.title)
@@ -66,9 +73,9 @@ struct WorkDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) { Color.clear.frame(width: 1, height: 1) }
-            ToolbarItem(placement: .topBarTrailing) { toListenButton(values, showsTitle: !isDiscovered) }
-                .sharedBackgroundVisibility(.hidden)
             if isDiscovered {
+                ToolbarItem(placement: .topBarTrailing) { toListenButton(values, showsTitle: false) }
+                    .sharedBackgroundVisibility(.hidden)
                 ToolbarItem(placement: .topBarTrailing) { editButton }
                     .sharedBackgroundVisibility(.hidden)
             }
@@ -84,25 +91,6 @@ struct WorkDetailView: View {
 
     private var ruleLine: some View {
         Rectangle().fill(Palette.rule).frame(height: Layout.rule).accessibilityHidden(true)
-    }
-
-    private var markAsDiscovered: some View {
-        VStack(spacing: 0) {
-            Button {
-                adding.present(.work(workID))
-            } label: {
-                HStack(spacing: Spacing.small) {
-                    Image(.tabAddSanguine).accessibilityHidden(true)
-                    Text("Mark as Discovered").textStyle(.ui)
-                }
-                .foregroundStyle(Palette.blue)
-                .frame(maxWidth: .infinity, minHeight: Layout.minimumHit)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .padding(.top, Spacing.medium)
-            .accessibilityIdentifier("mark-as-discovered")
-        }
     }
 
     private func toListenButton(_ values: WorkRecordValues?, showsTitle: Bool) -> some View {

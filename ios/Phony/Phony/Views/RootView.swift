@@ -110,8 +110,8 @@ struct RootView: View {
                         case .work(let id): WorkDetailView(workID: id, services: services, adding: adding)
                         case .masterpieces: MasterpiecesView(services: services)
                         case .toListen: ToListenView(services: services) { selection = .catalogue }
-                        case .allDiscoveries: AllDiscoveriesView(services: services)
-                        case .journal: JournalView(services: services)
+                        case .allDiscoveries: AllDiscoveriesView(services: services, adding: adding)
+                        case .journal: JournalView(services: services, adding: adding)
                         case .journalDay(let day): JournalDayView(services: services, day: day)
                         case .statistics: StatisticsView(services: services, adding: adding)
                         case .about: AboutView(services: services)

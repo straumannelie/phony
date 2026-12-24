@@ -63,11 +63,15 @@ struct CatalogueView: View {
                 families
                 StatusPicker(status: $browser.status)
                     .padding(.top, Spacing.xLarge)
-                OpenCatalogueButton(action: open)
-                    .padding(.top, Spacing.xxLarge)
             }
             .padding(.horizontal, margin)
-            .padding(.bottom, Spacing.xHuge)
+            .padding(.bottom, Spacing.large)
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            OpenCatalogueButton(action: open)
+                .padding(.horizontal, margin)
+                .padding(.vertical, Spacing.small)
+                .background(Palette.paper)
         }
         .scrollDismissesKeyboard(.immediately)
         .background(Palette.paper)
@@ -217,6 +221,7 @@ struct OpenCatalogueButton: View {
 }
 
 struct FramedButton: View {
+    @Environment(\.isEnabled) private var isEnabled
     let title: String
     let action: () -> Void
 
@@ -227,6 +232,7 @@ struct FramedButton: View {
                     .font(.custom("Lora-Regular", size: 25, relativeTo: .title2))
                     .tracking(-0.5)
                     .padding(.horizontal, Spacing.xxLarge)
+                    .padding(.vertical, Spacing.small)
                 HStack {
                     Spacer()
                     Image(systemName: "arrow.right").font(.system(size: 22, weight: .light))
@@ -234,15 +240,21 @@ struct FramedButton: View {
                 }
                 .padding(.trailing, Spacing.large)
             }
-            .foregroundStyle(Palette.paper)
+            .foregroundStyle(isEnabled ? Palette.paper : Palette.secondary)
             .frame(maxWidth: .infinity, minHeight: 62)
-            .background(Palette.blue)
+            .background(isEnabled ? Palette.blue : Palette.control)
             .overlay {
                 Rectangle().strokeBorder(Palette.paper.opacity(0.7), lineWidth: Layout.rule).padding(5)
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(FramedButtonStyle())
+    }
+}
+
+private struct FramedButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
 
@@ -486,12 +498,7 @@ struct CatalogueResultsView: View {
                 .font(.custom("Lora-Italic", size: 21, relativeTo: .body))
                 .foregroundStyle(Palette.blue)
                 .multilineTextAlignment(.center)
-            Button("Review the filters") { dismiss() }
-                .textStyle(.ui)
-                .foregroundStyle(Palette.blue)
-                .frame(minHeight: Layout.minimumHit)
-                .padding(.horizontal, Spacing.large)
-                .overlay { Capsule().strokeBorder(Palette.blue, lineWidth: Layout.rule) }
+            UnderlinedAction(title: "Review the filters") { dismiss() }
                 .accessibilityIdentifier("results-review")
         }
         .frame(maxWidth: .infinity)

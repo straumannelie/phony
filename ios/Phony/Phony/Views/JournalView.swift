@@ -3,6 +3,7 @@ import SwiftUI
 
 struct JournalView: View {
     let services: AppServices
+    let adding: AddPresenter
     @Environment(\.pageMargin) private var margin
     @Query private var records: [WorkRecord]
     @State private var summaries: [String: WorkSummary] = [:]
@@ -45,7 +46,8 @@ struct JournalView: View {
                         title: journal.days.isEmpty ? "No dated discovery yet" : "Nothing this month",
                         message: "The discoveries you give a date to are kept here, day by day."
                     ) {
-                        EmptyView()
+                        UnderlinedAction(title: "Add a discovery") { adding.present(.search) }
+                            .accessibilityIdentifier("journal-add")
                     }
                     .padding(.top, Spacing.xHuge * 2)
                 }

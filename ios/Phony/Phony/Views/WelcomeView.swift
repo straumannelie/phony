@@ -149,7 +149,6 @@ struct WelcomeActions: View {
         VStack(spacing: Spacing.xxSmall) {
             FramedButton(title: "Continue", action: next)
                 .disabled(!canContinue)
-                .opacity(canContinue ? 1 : 0.5)
                 .accessibilityIdentifier("welcome-continue")
             Button(action: skip) {
                 Text("Skip")

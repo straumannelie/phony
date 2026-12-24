@@ -155,6 +155,7 @@ struct ToListenView: View {
 
 struct AllDiscoveriesView: View {
     let services: AppServices
+    let adding: AddPresenter
     @Environment(\.pageMargin) private var margin
     @Query private var records: [WorkRecord]
     @State private var summaries: [String: WorkSummary] = [:]
@@ -191,7 +192,8 @@ struct AllDiscoveriesView: View {
                         .accessibilityHidden(true)
                     if discoveries.isEmpty {
                         EmptyPage(title: "Nothing discovered yet", message: "Every work you add is listed here.") {
-                            EmptyView()
+                            UnderlinedAction(title: "Add a discovery") { adding.present(.search) }
+                                .accessibilityIdentifier("discoveries-add")
                         }
                         .padding(.top, Spacing.xHuge * 2)
                     } else if works.isEmpty && found != nil {

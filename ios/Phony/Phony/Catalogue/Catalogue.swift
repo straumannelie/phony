@@ -176,6 +176,82 @@ final class Catalogue {
         )
     }
 
+    func catalogueWorks(_ filter: CatalogueFilter) throws -> [WorkSummary] {
+        let (clauses, filterParameters) = filter.clauses()
+        let conditions = (["w.redirect_to IS NULL"] + clauses).joined(separator: " AND ")
+        guard let query = filter.trimmedQuery else {
+            return try database.rows(
+                "SELECT \(Self.summaryColumns) FROM \(Self.summarySource) WHERE \(conditions) ORDER BY w.num",
+                filterParameters,
+                read: Self.summary
+            )
+        }
+        let terms = SearchQuery.terms(query, prefixes: prefixes, stopWords: stopWords)
+        guard !terms.isEmpty else { return [] }
+        let (order, ranking) = SearchQuery.workOrder(terms)
+        let expression = SearchQuery.expression(terms)
+        return try database.rows(
+            """
+            \(SearchQuery.workMatches) SELECT \(Self.summaryColumns) FROM found JOIN works AS w ON w.num = found.num \
+            JOIN composers AS c ON c.id = w.composer_id WHERE \(conditions) ORDER BY \(order)
+            """,
+            SearchQuery.workWeights.map(SQLiteValue.real) + [.text(expression), .text(expression)] + filterParameters
+                + ranking.map(SQLiteValue.text),
+            read: Self.summary
+        )
+    }
+
+    func filterOptions(_ family: FilterFamily) throws -> [FilterOption] {
+        let option: (SQLiteRow) -> FilterOption = {
+            FilterOption(value: $0.requiredText(0), label: $0.requiredText(1), count: $0.integer(2) ?? 0)
+        }
+        let alphabetical: ([FilterOption]) -> [FilterOption] = {
+            $0.sorted { $0.label.localizedStandardCompare($1.label) == .orderedAscending }
+        }
+        switch family {
+        case .form, .genre:
+            let column = family == .form ? "form" : "genre"
+            return alphabetical(
+                try database.rows(
+                    """
+                    SELECT \(column), \(column), count(*) FROM works \
+                    WHERE redirect_to IS NULL AND \(column) IS NOT NULL GROUP BY \(column)
+                    """,
+                    read: option
+                )
+            )
+        case .instrument:
+            return alphabetical(
+                try database.rows(
+                    """
+                    SELECT i.name, i.name, count(DISTINCT i.work_id) FROM (SELECT work_id, name FROM work_instruments \
+                    UNION SELECT work_id, name FROM work_solo_instruments) AS i JOIN works AS w ON w.id = i.work_id \
+                    WHERE w.redirect_to IS NULL GROUP BY i.name
+                    """,
+                    read: option
+                )
+            )
+        case .era:
+            let order = Eras.ordered(try composers())
+            return try database.rows(
+                """
+                SELECT c.epoch, c.epoch, count(*) FROM works AS w JOIN composers AS c ON c.id = w.composer_id \
+                WHERE w.redirect_to IS NULL AND c.epoch IS NOT NULL GROUP BY c.epoch
+                """,
+                read: option
+            )
+            .sorted { (order.firstIndex(of: $0.value) ?? .max) < (order.firstIndex(of: $1.value) ?? .max) }
+        case .composer:
+            return try database.rows(
+                """
+                SELECT c.id, c.complete_name, count(w.id) FROM composers AS c LEFT JOIN works AS w \
+                ON w.composer_id = c.id AND w.redirect_to IS NULL GROUP BY c.id ORDER BY c.name COLLATE NOCASE, c.num
+                """,
+                read: option
+            )
+        }
+    }
+
     func searchComposers(_ text: String, limit: Int = 20) throws -> [Composer] {
         let terms = SearchQuery.terms(text, prefixes: prefixes, stopWords: stopWords)
         guard !terms.isEmpty else { return [] }

@@ -114,6 +114,7 @@ struct RootView: View {
                         }
                     }
                     .compactsMasthead()
+                    .opaqueNavigationBar()
                 }
         }
     }

@@ -47,6 +47,7 @@ struct AddSearch: View {
         .background(Palette.paper)
         .navigationTitle("Add a Discovery")
         .navigationBarTitleDisplayMode(.inline)
+        .opaqueNavigationBar()
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 CloseButton(action: close)

@@ -102,7 +102,7 @@ struct JournalDayRow: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(JournalLabel.day(day.day))
-            .accessibilityHint("Opens the programme of the day")
+            .accessibilityHint("Opens the program of the day")
             .accessibilityIdentifier("journal-day-\(day.day.iso)")
             Rectangle().fill(Palette.rule).frame(width: Layout.rule)
                 .padding(.vertical, Spacing.medium)

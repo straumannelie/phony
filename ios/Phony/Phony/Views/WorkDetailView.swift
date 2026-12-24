@@ -142,34 +142,25 @@ struct WorkDetailView: View {
 struct WorkTitlePage: View {
     let work: Work
     let rating: Rating?
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let title = work.summary.displayTitle
-        let heading =
-            typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xSmall))
-            : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.medium))
         VStack(alignment: .leading, spacing: Spacing.medium) {
-            heading {
-                NavigationLink(value: Route.composer(work.summary.composerID)) {
-                    Text(work.summary.composerFullName)
-                        .font(.custom("Lora-Italic", size: 23, relativeTo: .title3))
-                        .tracking(-0.5)
-                        .foregroundStyle(Palette.blue)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .buttonStyle(.plain)
-                .layoutPriority(1)
-                .accessibilityHint("Opens the composer")
-                if let rating {
-                    if !typeSize.isAccessibilitySize {
+            if let rating {
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .center, spacing: Spacing.medium) {
+                        composer.fixedSize()
                         Rectangle().fill(Palette.rule).frame(height: Layout.rule).frame(minWidth: 0)
                             .accessibilityHidden(true)
+                        RatingMark(rating: rating, scale: 1.3).fixedSize()
                     }
-                    RatingMark(rating: rating, scale: 1.3).fixedSize()
+                    VStack(alignment: .leading, spacing: Spacing.xSmall) {
+                        composer
+                        RatingMark(rating: rating, scale: 1.3).fixedSize()
+                    }
                 }
+            } else {
+                composer
             }
             Text(title.main)
                 .font(.custom("Lora-Regular", size: 44, relativeTo: .largeTitle))
@@ -188,6 +179,19 @@ struct WorkTitlePage: View {
                     .accessibilityIdentifier("work-nickname")
             }
         }
+    }
+
+    private var composer: some View {
+        NavigationLink(value: Route.composer(work.summary.composerID)) {
+            Text(work.summary.composerFullName)
+                .font(.custom("Lora-Italic", size: 23, relativeTo: .title3))
+                .tracking(-0.5)
+                .foregroundStyle(Palette.blue)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint("Opens the composer")
     }
 
     @ViewBuilder

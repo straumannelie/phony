@@ -211,9 +211,19 @@ struct OpenCatalogueButton: View {
     let action: () -> Void
 
     var body: some View {
+        FramedButton(title: "Open the Catalogue", action: action)
+            .accessibilityIdentifier("open-catalogue")
+    }
+}
+
+struct FramedButton: View {
+    let title: String
+    let action: () -> Void
+
+    var body: some View {
         Button(action: action) {
             ZStack {
-                Text("Open the Catalogue")
+                Text(title)
                     .font(.custom("Lora-Regular", size: 25, relativeTo: .title2))
                     .tracking(-0.5)
                     .padding(.horizontal, Spacing.xxLarge)
@@ -233,7 +243,6 @@ struct OpenCatalogueButton: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityIdentifier("open-catalogue")
     }
 }
 
@@ -414,41 +423,56 @@ struct CatalogueResultsView: View {
     }
 
     private var controls: some View {
-        HStack(alignment: .center) {
-            Menu {
-                Picker("Order", selection: $browser.order) {
-                    ForEach(CatalogueOrder.allCases, id: \.self) { order in
-                        Text(order.rawValue).tag(order)
-                    }
-                }
-            } label: {
-                HStack(alignment: .firstTextBaseline, spacing: Spacing.xSmall) {
-                    Text(browser.order.rawValue)
-                        .font(.custom("Lora-Italic", size: 23.5, relativeTo: .title3))
-                        .tracking(-0.5)
-                    Image(systemName: "chevron.down").font(.system(size: 15, weight: .medium))
-                }
-                .foregroundStyle(Palette.blue)
-                .frame(minHeight: Layout.minimumHit)
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .center) {
+                orderMenu.fixedSize()
+                Spacer(minLength: Spacing.small)
+                filtersButton.fixedSize()
             }
-            .accessibilityLabel("Order, \(browser.order.rawValue)")
-            .accessibilityIdentifier("results-order")
-            Spacer(minLength: Spacing.small)
-            Button {
-                dismiss()
-            } label: {
-                HStack(spacing: Spacing.xSmall) {
-                    Image(systemName: "slider.horizontal.3").font(.system(size: 18))
-                    Text(filtersLabel)
-                }
-                .textStyle(.ui)
-                .foregroundStyle(Palette.blue)
-                .frame(minHeight: Layout.minimumHit)
+            VStack(alignment: .leading, spacing: 0) {
+                orderMenu
+                filtersButton
             }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("results-filters")
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.vertical, Spacing.small)
+    }
+
+    private var orderMenu: some View {
+        Menu {
+            Picker("Order", selection: $browser.order) {
+                ForEach(CatalogueOrder.allCases, id: \.self) { order in
+                    Text(order.rawValue).tag(order)
+                }
+            }
+        } label: {
+            HStack(alignment: .firstTextBaseline, spacing: Spacing.xSmall) {
+                Text(browser.order.rawValue)
+                    .font(.custom("Lora-Italic", size: 23.5, relativeTo: .title3))
+                    .tracking(-0.5)
+                Image(systemName: "chevron.down").font(.system(size: 15, weight: .medium))
+            }
+            .foregroundStyle(Palette.blue)
+            .frame(minHeight: Layout.minimumHit)
+        }
+        .accessibilityLabel("Order, \(browser.order.rawValue)")
+        .accessibilityIdentifier("results-order")
+    }
+
+    private var filtersButton: some View {
+        Button {
+            dismiss()
+        } label: {
+            HStack(spacing: Spacing.xSmall) {
+                Image(systemName: "slider.horizontal.3").font(.system(size: 18))
+                Text(filtersLabel)
+            }
+            .textStyle(.ui)
+            .foregroundStyle(Palette.blue)
+            .frame(minHeight: Layout.minimumHit)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("results-filters")
     }
 
     private var filtersLabel: String {

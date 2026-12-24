@@ -85,7 +85,7 @@ struct ComposerNameBlock: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(
             [
-                composer.completeName, isFavourite ? "Favourite composer" : nil, composer.years, composer.nationality,
+                composer.completeName, isFavourite ? "Favorite composer" : nil, composer.years, composer.nationality,
                 composer.epoch,
             ]
             .compactMap(\.self).joined(separator: ", ")

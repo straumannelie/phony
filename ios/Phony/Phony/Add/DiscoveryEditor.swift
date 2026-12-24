@@ -44,6 +44,7 @@ struct DiscoveryEditor: View {
         .background(Palette.paper)
         .navigationTitle(isEditing ? "Edit Discovery" : "New Discovery")
         .navigationBarTitleDisplayMode(.inline)
+        .opaqueNavigationBar()
         .toolbar {
             if let close {
                 ToolbarItem(placement: .cancellationAction) {

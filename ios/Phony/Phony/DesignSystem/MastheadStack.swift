@@ -57,4 +57,9 @@ extension View {
     func compactsMasthead() -> some View {
         modifier(MastheadScroll())
     }
+
+    func opaqueNavigationBar() -> some View {
+        toolbarBackground(Palette.paper, for: .navigationBar)
+            .toolbarBackgroundVisibility(.visible, for: .navigationBar)
+    }
 }

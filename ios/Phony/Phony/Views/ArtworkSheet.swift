@@ -57,6 +57,7 @@ struct ArtworkSheet: View {
             .background(Palette.paper)
             .navigationTitle("Painting")
             .navigationBarTitleDisplayMode(.inline)
+            .opaqueNavigationBar()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button {

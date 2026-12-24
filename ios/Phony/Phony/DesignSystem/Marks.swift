@@ -20,7 +20,7 @@ struct FavoriteStar: View {
             .resizable()
             .frame(width: size, height: size)
             .foregroundStyle(Palette.sanguine)
-            .accessibilityLabel("Favourite composer")
+            .accessibilityLabel("Favorite composer")
     }
 }
 
@@ -57,7 +57,7 @@ struct MovementNumeral: View {
                         .accessibilityHidden(true)
                 }
             }
-            .accessibilityLabel(isFavourite ? "Movement \(numeral), favourite" : "Movement \(numeral)")
+            .accessibilityLabel(isFavourite ? "Movement \(numeral), favorite" : "Movement \(numeral)")
     }
 }
 

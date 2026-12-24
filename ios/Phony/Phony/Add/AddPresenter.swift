@@ -15,6 +15,8 @@ nonisolated enum AddEntry: Identifiable, Hashable, Sendable {
 @Observable
 final class AddPresenter {
     var entry: AddEntry?
+    private(set) var savedCount = 0
+    var isShowingSaved = false
 
     func present(_ entry: AddEntry) {
         if self.entry == nil {
@@ -24,5 +26,11 @@ final class AddPresenter {
 
     func close() {
         entry = nil
+    }
+
+    func closeAfterSaving() {
+        savedCount += 1
+        isShowingSaved = true
+        close()
     }
 }

@@ -97,4 +97,63 @@ struct DiscoveryDraftTests {
         #expect(movements.count == 4)
         #expect(movements.last == kept)
     }
+
+    private static func dated(_ iso: String) -> WorkRecordValues {
+        record {
+            $0.isDiscovered = true
+            $0.discoveryDay = LocalDay(iso: iso)
+        }
+    }
+
+    @Test func aFutureDateCannotBeChosen() {
+        var draft = DiscoveryDraft(values: nil, now: Self.now, timeZone: Self.paris)
+        draft.choose(Self.now + 3 * 86_400, now: Self.now)
+        #expect(draft.details(in: Self.paris).day == LocalDay(iso: "2026-12-22"))
+        draft.choose(Self.now - 3 * 86_400, now: Self.now)
+        #expect(draft.details(in: Self.paris).day == LocalDay(iso: "2026-12-19"))
+    }
+
+    @Test func aFutureDateAlreadyStoredIsKept() {
+        let initial = DiscoveryDraft(values: Self.dated("2027-03-05"), now: Self.now, timeZone: Self.paris)
+        var draft = initial
+        #expect(draft.details(in: Self.paris).day == LocalDay(iso: "2027-03-05"))
+        draft.choose(.lovedIt)
+        #expect(draft.details(in: Self.paris).day == LocalDay(iso: "2027-03-05"))
+        #expect(!initial.hasChanges(since: initial, in: Self.paris))
+    }
+
+    @Test(
+        arguments: [
+            { $0.choose(.lovedIt) }, { $0.removeDate() }, { $0.note = "Stormy." }, { $0.heardLive = true },
+            { $0.choose(Self.now - 86_400, now: Self.now) },
+            { $0.toggleFavourite(FavouriteMovement(musicbrainzID: nil, title: "Cadenza")) },
+        ] as [@Sendable (inout DiscoveryDraft) -> Void])
+    func everyFieldCountsAsAChange(change: @Sendable (inout DiscoveryDraft) -> Void) {
+        let initial = DiscoveryDraft(values: nil, now: Self.now, timeZone: Self.paris)
+        var draft = initial
+        #expect(!draft.hasChanges(since: initial, in: Self.paris))
+        change(&draft)
+        #expect(draft.hasChanges(since: initial, in: Self.paris))
+    }
+
+    @Test func aChangeTakenBackIsNoChange() {
+        let first = FavouriteMovement(musicbrainzID: nil, title: "I. Allegro")
+        let second = FavouriteMovement(musicbrainzID: nil, title: "II. Romanze")
+        let values = Self.record {
+            $0.isDiscovered = true
+            $0.discoveryDay = LocalDay(iso: "2026-12-22")
+            $0.note = "Stormy."
+            $0.favouriteMovements = [first, second]
+        }
+        let initial = DiscoveryDraft(values: values, now: Self.now, timeZone: Self.paris)
+        var draft = initial
+        draft.choose(.lovedIt)
+        draft.choose(.lovedIt)
+        draft.removeDate()
+        draft.addDate(now: Self.now)
+        draft.note = "Stormy.\n"
+        draft.toggleFavourite(first)
+        draft.toggleFavourite(first)
+        #expect(!draft.hasChanges(since: initial, in: Self.paris))
+    }
 }

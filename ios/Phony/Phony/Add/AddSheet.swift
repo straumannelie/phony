@@ -3,13 +3,14 @@ import SwiftUI
 struct AddSheet: View {
     let entry: AddEntry
     let close: () -> Void
+    let saved: () -> Void
     @State private var path: [String] = []
 
     var body: some View {
         NavigationStack(path: $path) {
             root
                 .navigationDestination(for: String.self) { workID in
-                    DiscoveryEditor(workID: workID, close: nil, finish: close)
+                    DiscoveryEditor(workID: workID, close: nil, finish: close, saved: saved)
                 }
         }
         .tint(Palette.blue)
@@ -24,7 +25,7 @@ struct AddSheet: View {
         case .search:
             AddSearch(close: close) { path.append($0) }
         case .work(let workID):
-            DiscoveryEditor(workID: workID, close: close, finish: close)
+            DiscoveryEditor(workID: workID, close: close, finish: close, saved: saved)
         }
     }
 }

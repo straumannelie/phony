@@ -22,6 +22,10 @@ nonisolated struct DiscoveryDraft: Equatable, Sendable {
         self.rating = self.rating == rating ? nil : rating
     }
 
+    mutating func choose(_ date: Date, now: Date) {
+        self.date = min(date, now)
+    }
+
     mutating func removeDate() {
         hasDate = false
     }
@@ -41,6 +45,17 @@ nonisolated struct DiscoveryDraft: Equatable, Sendable {
         } else {
             favouriteMovements.append(movement)
         }
+    }
+
+    func hasChanges(since initial: DiscoveryDraft, in timeZone: TimeZone) -> Bool {
+        comparable(in: timeZone) != initial.comparable(in: timeZone)
+    }
+
+    private func comparable(in timeZone: TimeZone) -> DiscoveryDetails {
+        var details = details(in: timeZone)
+        details.note = note.trimmingCharacters(in: .whitespacesAndNewlines)
+        details.favouriteMovements = favouriteMovements.sorted { $0.identity < $1.identity }
+        return details
     }
 
     func details(in timeZone: TimeZone) -> DiscoveryDetails {

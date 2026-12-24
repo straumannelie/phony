@@ -52,8 +52,10 @@ struct RootView: View {
             Tab("Library", image: "TabLibrary", value: .library) { stack { LibraryView() } }
         }
         .sheet(item: $adding.entry) { entry in
-            AddSheet(entry: entry, close: adding.close)
+            AddSheet(entry: entry, close: adding.close, saved: adding.closeAfterSaving)
         }
+        .overlay(alignment: .bottom) { SavedConfirmation(adding: adding) }
+        .sensoryFeedback(.success, trigger: adding.savedCount)
         .environment(adding)
         #if DEBUG
             .onAppear {

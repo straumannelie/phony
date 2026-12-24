@@ -6,9 +6,13 @@ struct DiscoveryEditor: View {
     let workID: String
     let close: (() -> Void)?
     let finish: () -> Void
+    let saved: () -> Void
+    @Environment(\.dismiss) private var dismiss
     @State private var work: Work?
     @State private var isEditing = false
     @State private var draft: DiscoveryDraft?
+    @State private var initial: DiscoveryDraft?
+    @State private var discard: (() -> Void)?
     @State private var isPickingDate = false
     @State private var isSaving = false
     @State private var failure: String?
@@ -48,7 +52,12 @@ struct DiscoveryEditor: View {
         .toolbar {
             if let close {
                 ToolbarItem(placement: .cancellationAction) {
-                    CloseButton(action: close)
+                    CloseButton { leave(close) }
+                }
+            } else if hasChanges {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Back", systemImage: "chevron.backward") { leave { dismiss() } }
+                        .labelStyle(.iconOnly)
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
@@ -56,6 +65,15 @@ struct DiscoveryEditor: View {
                     .buttonStyle(.borderedProminent)
                     .disabled(draft == nil || isSaving)
             }
+        }
+        .navigationBarBackButtonHidden(close == nil && hasChanges)
+        .interactiveDismissDisabled(hasChanges)
+        .background { SheetDismissAttempt { leave(finish) } }
+        .alert("Discard your changes?", isPresented: isConfirmingDiscard) {
+            Button("Discard", role: .destructive) { discard?() }
+            Button("Keep Editing", role: .cancel) {}
+        } message: {
+            Text("What you entered has not been saved.")
         }
         .alert("Could not save", isPresented: isShowingFailure) {
             Button("OK") {}
@@ -68,11 +86,29 @@ struct DiscoveryEditor: View {
             let values = services.recordValues(workID: workID)
             isEditing = values?.isDiscovered ?? false
             draft = DiscoveryDraft(values: values, now: .now, timeZone: .current)
+            initial = draft
         }
     }
 
     private var isShowingFailure: Binding<Bool> {
         Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })
+    }
+
+    private var isConfirmingDiscard: Binding<Bool> {
+        Binding(get: { discard != nil }, set: { if !$0 { discard = nil } })
+    }
+
+    private var hasChanges: Bool {
+        guard let draft, let initial else { return false }
+        return draft.hasChanges(since: initial, in: .current)
+    }
+
+    private func leave(_ exit: @escaping () -> Void) {
+        if hasChanges {
+            discard = exit
+        } else {
+            exit()
+        }
     }
 
     private func rule(_ colour: Color) -> some View {
@@ -109,10 +145,14 @@ struct DiscoveryEditor: View {
         .foregroundStyle(Palette.blue)
         .frame(minHeight: 56)
         if draft.wrappedValue.hasDate && isPickingDate {
-            DatePicker("Discovery date", selection: draft.date, displayedComponents: .date)
+            DatePicker("Discovery date", selection: chosenDate(draft), in: ...Date.now, displayedComponents: .date)
                 .datePickerStyle(.graphical)
                 .tint(Palette.sanguine)
         }
+    }
+
+    private func chosenDate(_ draft: Binding<DiscoveryDraft>) -> Binding<Date> {
+        Binding(get: { draft.wrappedValue.date }, set: { draft.wrappedValue.choose($0, now: .now) })
     }
 
     @ViewBuilder
@@ -194,7 +234,7 @@ struct DiscoveryEditor: View {
         let details = draft.details(in: .current)
         failure = services.save { try $0.saveDiscovery(workID: workID, details: details) }
         if failure == nil {
-            finish()
+            saved()
         } else {
             isSaving = false
         }

@@ -104,7 +104,8 @@ struct AddResultRow: View {
 
     private var title: String {
         let display = work.displayTitle
-        return display.key.map { "\(display.main) in \($0)" } ?? display.main
+        let named = display.key.map { "\(display.main) in \($0)" } ?? display.main
+        return [named, display.quotedNickname].compactMap(\.self).joined(separator: ", ")
     }
 
     var body: some View {

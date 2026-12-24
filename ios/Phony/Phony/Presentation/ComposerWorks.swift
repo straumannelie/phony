@@ -91,7 +91,8 @@ nonisolated enum DiscoveriesByDate {
 
 extension WorkTitle {
     nonisolated var detail: String? {
-        [key, reference].compactMap(\.self).joined(separator: ", ").nilIfEmpty
+        let fields = [key, reference].compactMap(\.self).joined(separator: ", ").nilIfEmpty
+        return [fields, quotedNickname].compactMap(\.self).joined(separator: " · ").nilIfEmpty
     }
 }
 

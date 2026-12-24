@@ -240,6 +240,10 @@ struct EditorHeader: View {
                 }
                 .foregroundStyle(Palette.blue)
             }
+            if let nickname = title.quotedNickname {
+                Text(nickname).textStyle(.byline).foregroundStyle(Palette.blue)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             Rectangle().fill(Palette.blue).frame(height: Layout.titleRule)
                 .padding(.top, Spacing.medium)
         }

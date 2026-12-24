@@ -44,26 +44,75 @@ struct WorkTitleTests {
         let work = try #require(try catalogue.work(id: workID))
         return WorkTitle(
             title: work.summary.title, keyTonic: work.keyTonic, keyMode: work.keyMode,
-            references: work.catalogueReferences
+            references: work.summary.references
         )
     }
 
     @Test func splitsTheKeyAndTheReferenceWhenTheEndOfTheTitleMatchesThem() throws {
         #expect(try title("24527") == WorkTitle(main: "Cello Concerto", key: "E minor", reference: "Op. 85"))
         #expect(try title("3787") == WorkTitle(main: "Cello Concerto No. 1", key: "A minor", reference: "Op. 33"))
-        #expect(try title("23310") == WorkTitle(main: "Piano Concerto No. 20", key: "D minor", reference: "K.466"))
-        #expect(try title("9231") == WorkTitle(main: "Cello Suite No. 1", key: "G major", reference: "BWV.1007"))
+        #expect(try title("23310") == WorkTitle(main: "Piano Concerto No. 20", key: "D minor", reference: "K. 466"))
+        #expect(try title("9231") == WorkTitle(main: "Cello Suite No. 1", key: "G major", reference: "BWV 1007"))
     }
 
     @Test func splitsOnlyTheReferenceWhenThereIsNoKey() throws {
         #expect(try title("24494") == WorkTitle(main: "Enigma Variations", key: nil, reference: "Op. 36"))
     }
 
-    @Test func keepsTheWholeTitleWhenItsEndDiffersFromTheFields() throws {
+    @Test func aNicknameInQuotesIsSplitWhenTheRestMatchesTheFields() throws {
+        #expect(
+            try title("16143")
+                == WorkTitle(main: "Symphony No. 3", key: "E-flat major", reference: "Op. 55", nickname: "Eroica"))
         #expect(
             try title("27")
-                == WorkTitle(main: "Symphony No. 4 in E flat major, WAB 104, \"Romantic\"", key: nil, reference: nil)
-        )
+                == WorkTitle(main: "Symphony No. 4", key: "E-flat major", reference: "WAB 104", nickname: "Romantic"))
+        #expect(
+            try title("10019")
+                == WorkTitle(main: "Prelude and Fugue", key: "D minor", reference: "BWV 539", nickname: "Fiddle"))
+        #expect(
+            try title("11137")
+                == WorkTitle(main: "Sonata", key: "C major", reference: "K. 159, L. 104", nickname: "La caccia"))
+        #expect(
+            try title("103")
+                == WorkTitle(main: "Le streghe", key: "D major", reference: "Op. 8, MS 19", nickname: "Witches' Dance"))
+        #expect(
+            try title("10437")
+                == WorkTitle(
+                    main: "Studio primo for oboe", key: "C", reference: nil, nickname: "Per l'amico Beginigni"))
+        #expect(
+            try #require(try catalogue.summary(id: "16143")).displayTitle.detail == "E-flat major, Op. 55 · “Eroica”")
+    }
+
+    @Test(arguments: ["101", "2511", "11608", "10717", "19262", "21195", "20814", "15485"])
+    func aNicknameStaysInATitleWhoseRestDoesNotMatch(workID: String) throws {
+        let split = try title(workID)
+        #expect(split.nickname == nil)
+        #expect(split.main.hasSuffix("\""))
+    }
+
+    @Test func everyNicknameSplitKeepsAllTheWordsOfItsTitle() throws {
+        let named = try catalogue.catalogueWorks(CatalogueFilter()).filter { $0.displayTitle.nickname != nil }
+        #expect(named.count == 880)
+        for work in named {
+            let title = work.displayTitle
+            #expect(work.title.hasSuffix("\"\(title.nickname ?? "")\""))
+            #expect(title.key != nil || title.reference != nil)
+            #expect(!title.main.contains("\"") || title.main.filter { $0 == "\"" }.count.isMultiple(of: 2))
+        }
+    }
+
+    @Test func aFlatOrSharpKeyIsSplitWhetherOrNotTheTitleHasAHyphen() throws {
+        for work in try catalogue.catalogueWorks(CatalogueFilter()).prefix(5000) {
+            guard let tonic = work.keyTonic, tonic.contains("-"), let mode = work.keyMode else { continue }
+            let spaced = "\(tonic.replacing("-", with: " ")) \(mode)"
+            if work.title.hasSuffix(" in \(spaced)") {
+                #expect(work.displayTitle.key == "\(tonic) \(mode)")
+                #expect(!work.displayTitle.main.contains(spaced))
+            }
+        }
+    }
+
+    @Test func keepsTheWholeTitleWhenItsEndDiffersFromTheFields() throws {
         #expect(
             try title("87")
                 == WorkTitle(
@@ -84,7 +133,7 @@ struct WorkTitleTests {
         let summary = try #require(try catalogue.summary(id: "87"))
         #expect(summary.keyTonic == "G")
         #expect(summary.keyMode == "major")
-        #expect(summary.references == ["op. 3, no. 2", "MS27"])
+        #expect(summary.references.map(\.source) == ["op. 3, no. 2", "MS27"])
         let elgar = try #require(try catalogue.searchWorks("elgar cello concerto").first { $0.id == "24527" })
         #expect(elgar.displayTitle == WorkTitle(main: "Cello Concerto", key: "E minor", reference: "Op. 85"))
         #expect(try catalogue.summary(id: "2797")?.references == [])
@@ -97,7 +146,9 @@ struct WorkTitleTests {
     }
 
     @Test func theCapitalisationMatchesWordBoundariesOnEveryCatalogueTitle() throws {
-        let titles = try Catalogue.bundled().catalogueWorks(CatalogueFilter()).flatMap { [$0.title] + $0.references }
+        let titles = try Catalogue.bundled().catalogueWorks(CatalogueFilter()).flatMap {
+            [$0.title] + $0.references.map(\.source)
+        }
         let different = titles.filter {
             WorkTitle.capitalisingNumbers($0) != $0.replacing(/\bop\./, with: "Op.").replacing(/\bno\./, with: "No.")
         }
@@ -183,5 +234,45 @@ struct ArtworksTests {
         let day = try #require(LocalDay(iso: "2026-12-23"))
         let index = try #require(DailyArtwork.index(on: day, count: 600))
         #expect((0..<600).contains(index))
+    }
+}
+
+struct ReferenceFormatterTests {
+    @Test(arguments: [
+        ("9231", "BWV 1007"), ("23310", "K. 466"), ("16143", "Op. 55"), ("27", "WAB 104"), ("13331", "L. 109"),
+        ("24527", "Op. 85"),
+    ])
+    func aReferenceTakesTheTypographyOfItsSystem(workID: String, display: String) throws {
+        let summary = try #require(try Catalogue.bundled().summary(id: workID))
+        #expect(summary.references.first?.display == display)
+    }
+
+    @Test func aKnownPrefixIsFollowedByOneSpace() {
+        let formatter = ReferenceFormatter(prefixes: ["bwv", "k", "rv", "op", "anh", "cw", "hob", "mwv"])
+        #expect(formatter.display("BWv184", label: "BWV") == "BWV 184")
+        #expect(formatter.display("RV.269", label: "RV") == "RV 269")
+        #expect(formatter.display("RV 799", label: "RV") == "RV 799")
+        #expect(formatter.display("op.68", label: "Op.") == "Op. 68")
+        #expect(formatter.display("K.Anh.5", label: "K.") == "K. Anh. 5")
+        #expect(formatter.display("ČW 94", label: "ČW") == "ČW 94")
+        #expect(formatter.display("Hob.XXXIb:9", label: "Hob.") == "Hob. XXXIb:9")
+        #expect(formatter.display("MWVQ26", label: "MWV") == "MWV Q26")
+    }
+
+    @Test func anUnknownPrefixIsLeftAsInTheSource() {
+        let formatter = ReferenceFormatter(prefixes: ["bwv"])
+        #expect(formatter.display("G.vi117", label: "G.") == "G.vi117")
+        #expect(formatter.display("K.466", label: "BWV") == "K.466")
+    }
+
+    @Test func everyReferenceOfTheCatalogueKeepsItsNumber() throws {
+        let compact: (String) -> String = { text in
+            text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+                .filter { $0 != " " && $0 != "." }
+        }
+        for reference in try Catalogue.bundled().catalogueWorks(CatalogueFilter()).flatMap(\.references) {
+            #expect(compact(reference.display) == compact(reference.source))
+            #expect(reference.display.contains(" "))
+        }
     }
 }

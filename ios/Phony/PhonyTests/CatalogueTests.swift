@@ -80,7 +80,7 @@ struct CatalogueTests {
         #expect(work.form == "Concerto")
         #expect(work.key == "D minor")
         #expect(work.composition == "1785")
-        #expect(work.catalogueReferences == ["K.466"])
+        #expect(work.summary.references == [CatalogueReference(source: "K.466", display: "K. 466")])
         #expect(work.instruments == ["Piano"])
         #expect(work.soloInstruments == ["Piano"])
         #expect(work.redirectTo == nil)

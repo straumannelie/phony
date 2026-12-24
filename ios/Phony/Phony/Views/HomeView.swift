@@ -189,7 +189,8 @@ struct DailyCard: View {
 
     private func details(_ work: WorkSummary) -> some View {
         let title = work.displayTitle
-        let subtitle = [title.key.map { "in \($0)" }, title.reference].compactMap(\.self).joined(separator: ", ")
+        let fields = [title.key.map { "in \($0)" }, title.reference].compactMap(\.self).joined(separator: ", ")
+        let subtitle = [fields.nilIfEmpty, title.quotedNickname].compactMap(\.self).joined(separator: " · ")
         return VStack(alignment: .leading, spacing: Spacing.xSmall) {
             HStack(alignment: .top) {
                 Text(work.composerFullName).textStyle(.ui)

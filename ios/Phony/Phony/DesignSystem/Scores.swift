@@ -184,7 +184,8 @@ struct ScoreSlip: View {
 extension WorkSummary {
     var spokenLabel: String {
         let title = displayTitle
-        return [title.main, composerFullName, title.key, title.reference].compactMap(\.self).joined(separator: ", ")
+        return [title.main, composerFullName, title.key, title.reference, title.nickname].compactMap(\.self).joined(
+            separator: ", ")
     }
 }
 
@@ -193,7 +194,7 @@ extension WorkSummary {
         WorkSummary(
             id: "24527", composerID: "198", composerName: "Elgar", title: "Cello Concerto in E minor, op. 85",
             subtitle: nil, genre: "Orchestral", isPopular: true, isRecommended: true, keyTonic: "E", keyMode: "minor",
-            references: ["op. 85"], composerFullName: "Edward Elgar"),
+            references: [CatalogueReference(source: "op. 85", display: "Op. 85")], composerFullName: "Edward Elgar"),
         WorkSummary(
             id: "2797", composerID: "36", composerName: "Vaughan Williams",
             title: "Fantasia on a Theme by Thomas Tallis, for 2 string orchestras", subtitle: nil, genre: "Orchestral",

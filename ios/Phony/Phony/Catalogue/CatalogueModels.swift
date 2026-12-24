@@ -43,7 +43,7 @@ nonisolated struct WorkSummary: Identifiable, Hashable, Sendable {
     let isRecommended: Bool
     let keyTonic: String?
     let keyMode: String?
-    let references: [String]
+    let references: [CatalogueReference]
     let composerFullName: String
 
     var displayTitle: WorkTitle {
@@ -69,7 +69,6 @@ nonisolated struct Work: Identifiable, Hashable, Sendable {
     let musicbrainzID: String?
     let instruments: [String]
     let soloInstruments: [String]
-    let catalogueReferences: [String]
     let movements: [Movement]
 
     var id: String { summary.id }

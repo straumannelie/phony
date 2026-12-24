@@ -27,7 +27,7 @@ final class Catalogue {
         """
     private static let summaryColumns = """
         w.id, w.composer_id, c.name, w.title, w.subtitle, w.genre, w.popular, w.recommended, w.key_tonic, \
-        w.key_mode, (SELECT group_concat(r.display, char(31)) FROM work_catalogue_references AS r \
+        w.key_mode, (SELECT group_concat(r.label || char(30) || r.display, char(31)) FROM work_catalogue_references AS r \
         WHERE r.work_id = w.id), c.complete_name
         """
     private static let summarySource = "works AS w JOIN composers AS c ON c.id = w.composer_id"
@@ -38,6 +38,7 @@ final class Catalogue {
     private let database: SQLiteDatabase
     private let prefixes: [String: [String]]
     private let stopWords: Set<String>
+    private let formatter: ReferenceFormatter
 
     init(url: URL) throws {
         let database = try SQLiteDatabase(readOnlyFileAt: url)
@@ -60,6 +61,7 @@ final class Catalogue {
         schemaVersion = version
         contentDigest = digest
         prefixes = Dictionary(grouping: pairs, by: \.0).mapValues { $0.map(\.1) }
+        formatter = ReferenceFormatter(prefixes: Set(pairs.map(\.0)))
         stopWords = Set(try database.rows("SELECT word FROM search_stop_words") { $0.requiredText(0) })
     }
 
@@ -95,7 +97,7 @@ final class Catalogue {
             ORDER BY w.recommended DESC, w.popular DESC, w.title COLLATE NOCASE, w.num
             """,
             [.text(composerID)],
-            read: Self.summary
+            read: summary
         )
     }
 
@@ -107,7 +109,7 @@ final class Catalogue {
 
     func summary(id: String) throws -> WorkSummary? {
         try database.rows(
-            "SELECT \(Self.summaryColumns) FROM \(Self.summarySource) WHERE w.id = ?", [.text(id)], read: Self.summary
+            "SELECT \(Self.summaryColumns) FROM \(Self.summarySource) WHERE w.id = ?", [.text(id)], read: summary
         ).first
     }
 
@@ -119,7 +121,7 @@ final class Catalogue {
             WHERE w.id IN (SELECT value FROM json_each(?))
             """,
             [.text(try Self.json(ids))],
-            read: Self.summary
+            read: summary
         )
         return Dictionary(found.map { ($0.id, $0) }) { first, _ in first }
     }
@@ -154,9 +156,6 @@ final class Catalogue {
     func work(id: String) throws -> Work? {
         let instruments = try names("work_instruments", workID: id)
         let soloInstruments = try names("work_solo_instruments", workID: id)
-        let references = try database.rows(
-            "SELECT display FROM work_catalogue_references WHERE work_id = ? ORDER BY list_order", [.text(id)]
-        ) { $0.requiredText(0) }
         let movements = try movements(workID: id)
         return try database.rows(
             """
@@ -166,7 +165,7 @@ final class Catalogue {
             [.text(id)]
         ) { row in
             Work(
-                summary: Self.summary(row),
+                summary: summary(row),
                 redirectTo: row.text(12),
                 form: row.text(13),
                 compositionBegin: row.text(14),
@@ -174,7 +173,6 @@ final class Catalogue {
                 musicbrainzID: row.text(16),
                 instruments: instruments,
                 soloInstruments: soloInstruments,
-                catalogueReferences: references,
                 movements: movements
             )
         }.first
@@ -212,7 +210,7 @@ final class Catalogue {
             """,
             SearchQuery.workWeights.map(SQLiteValue.real) + [.text(expression), .text(expression)]
                 + ranking.map(SQLiteValue.text) + [.integer(Int64(limit))],
-            read: Self.summary
+            read: summary
         )
     }
 
@@ -223,7 +221,7 @@ final class Catalogue {
             return try database.rows(
                 "SELECT \(Self.summaryColumns) FROM \(Self.summarySource) WHERE \(conditions) ORDER BY w.num",
                 filterParameters,
-                read: Self.summary
+                read: summary
             )
         }
         let terms = SearchQuery.terms(query, prefixes: prefixes, stopWords: stopWords)
@@ -237,7 +235,7 @@ final class Catalogue {
             """,
             SearchQuery.workWeights.map(SQLiteValue.real) + [.text(expression), .text(expression)] + filterParameters
                 + ranking.map(SQLiteValue.text),
-            read: Self.summary
+            read: summary
         )
     }
 
@@ -351,7 +349,14 @@ final class Catalogue {
         )
     }
 
-    private nonisolated static func summary(_ row: SQLiteRow) -> WorkSummary {
+    private func references(_ text: String?) -> [CatalogueReference] {
+        (text?.split(separator: "\u{1F}") ?? []).compactMap { pair in
+            let parts = pair.split(separator: "\u{1E}", maxSplits: 1)
+            return parts.count == 2 ? formatter.reference(String(parts[1]), label: String(parts[0])) : nil
+        }
+    }
+
+    private func summary(_ row: SQLiteRow) -> WorkSummary {
         WorkSummary(
             id: row.requiredText(0),
             composerID: row.requiredText(1),
@@ -363,7 +368,7 @@ final class Catalogue {
             isRecommended: row.flag(7),
             keyTonic: row.text(8),
             keyMode: row.text(9),
-            references: row.text(10)?.split(separator: "\u{1F}").map(String.init) ?? [],
+            references: references(row.text(10)),
             composerFullName: row.requiredText(11)
         )
     }

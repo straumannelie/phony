@@ -142,11 +142,16 @@ struct WorkDetailView: View {
 struct WorkTitlePage: View {
     let work: Work
     let rating: Rating?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let title = work.summary.displayTitle
+        let heading =
+            typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xSmall))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: Spacing.medium))
         VStack(alignment: .leading, spacing: Spacing.medium) {
-            HStack(alignment: .center, spacing: Spacing.medium) {
+            heading {
                 NavigationLink(value: Route.composer(work.summary.composerID)) {
                     Text(work.summary.composerFullName)
                         .font(.custom("Lora-Italic", size: 23, relativeTo: .title3))
@@ -159,8 +164,10 @@ struct WorkTitlePage: View {
                 .layoutPriority(1)
                 .accessibilityHint("Opens the composer")
                 if let rating {
-                    Rectangle().fill(Palette.rule).frame(height: Layout.rule).frame(minWidth: 0)
-                        .accessibilityHidden(true)
+                    if !typeSize.isAccessibilitySize {
+                        Rectangle().fill(Palette.rule).frame(height: Layout.rule).frame(minWidth: 0)
+                            .accessibilityHidden(true)
+                    }
                     RatingMark(rating: rating, scale: 1.3).fixedSize()
                 }
             }
@@ -172,6 +179,14 @@ struct WorkTitlePage: View {
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("work-title")
             subtitleLine(title)
+            if let nickname = title.quotedNickname {
+                Text(nickname)
+                    .font(.custom("Lora-Italic", size: 22, relativeTo: .title3))
+                    .tracking(-0.5)
+                    .foregroundStyle(Palette.blue)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("work-nickname")
+            }
         }
     }
 

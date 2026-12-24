@@ -21,7 +21,7 @@ The design reference lives in `design/`: the guide, tokens, credits and assets a
 12. **Titles.** Split into title, key, reference and nickname (in double quotes at the end of the title; Elie, 2026-12-24) only when the end of the source title exactly matches the structured fields; otherwise the whole title is shown. A key already named in the displayed title is not repeated below it ("Piano Concerto in G" is not followed by "in G major"; Elie, 2026-12-24). "Op." and "No." are displayed with capitals. Catalogue references are displayed with one space after their prefix ("BWV 1007", "K. 466", "RV 269"), only for the prefixes of `catalogue_prefixes`; the data keep the source's spelling (Elie, 2026-12-24).
 13. **Essential works.** `recommended` or `popular`, both on the composer page and as the denominator in Statistics.
 14. **Favourite composers.** Manual Top 4 only; no Most Discovered mode.
-15. **First launch.** Two optional pages: the first name, then the four favourite composers. The first name can be changed by tapping it at the top of Library. New model type `Profile` (`givenName`, `onboardedAt`, `modifiedAt`; merge: the most recent wins). Without a first name, Library shows its title alone.
+15. **First launch.** Two optional pages: the first name, then the four favourite composers. The first name can be changed by tapping it at the top of Library. New model type `Profile` (fields and merge under Model changes). Without a first name, Library shows its title alone.
 16. **About.** At the foot of Library, with Your name, Your data (the JSON export moves there) and Credits & Licenses (Wikipedia, Open Opus, MusicBrainz, Wikidata, Cleveland Museum of Art, the OFL fonts, Bravura).
 17. **Appearance.** Light mode forced, even when the iPhone is in dark mode; iPhone locked to portrait; the app icon comes from the 1024 px PNG.
 18. **Already in place and kept.** iCloud sync, editing and removal with confirmation, the merge rules of the records.
@@ -30,17 +30,22 @@ The design reference lives in `design/`: the guide, tokens, credits and assets a
 20. **Work page of an undiscovered work.** "Mark as Discovered", as a real button, and "To Listen" sit just under the title block, before the movements. A deliberate deviation from view 23 (Elie, 2026-12-24).
 21. **Empty states and contrast.** Journal and All Discoveries offer the same "Add a discovery" action as Statistics, and the Catalogue's "Review the filters" takes the same style. The prompts of the search fields and the disabled "Continue" have a contrast of at least 4.5:1 (Elie, 2026-12-24).
 
+22. **Data arriving from iCloud while a sheet is open** (Elie, 2026-12-24). Saving a discovery writes only the fields changed since the sheet opened. A note changed on both sides keeps both texts, the one being saved first, as in the merge rule. A Top 4 that changed in the meantime is never replaced: the sheet or the welcome shows the new selection and stays open.
+23. **iCloud in About** (Elie, 2026-12-24). Under Your data, one line gives the date of the last successful send to iCloud, or says plainly that the last exchange failed or that iCloud is not available. Nothing elsewhere in the app.
+
 Also decided in the phase 0 brief (2026-12-23): the Wikipedia attribution (CC BY-SA 4.0) stays displayed as today, and the "Beethovenfest Bonn" link of the mock-ups is only an example; the design step absorbs the former "remaining features" step (Journal, Statistics, Catalogue filters, Spotify and YouTube links); the existing business rules prevail over the guide's suggestions.
 
 ## Model changes
 
 Only these, all in phase 1 so that the CloudKit production schema is redeployed once:
-- a new type `Profile`: `givenName`, `onboardedAt`, `modifiedAt`;
+- a new type `Profile`: `recordID`, `createdAt`, `givenName`, `onboardedAt`, `modifiedAt` (`recordID` and `createdAt` added on 2026-12-24, before any deployment);
 - in `WorkRecord`: `masterpieceAt`, `toListenAddedAt` and `discoveredAt`.
 
-`discoveredAt` (Elie, 2026-12-23) is the moment the work becomes discovered. It is cleared when the discovery is removed and set again by a later discovery; editing a discovered work leaves it unchanged. Existing records fall back to their discovery date when they have one (the start of that local day), otherwise to `createdAt`. When records are merged, the earliest `discoveredAt` is kept. Recent Discoveries on Home and the Date added sort of All Discoveries use it.
+`discoveredAt` (Elie, 2026-12-23) is the moment the work becomes discovered. It is cleared when the discovery is removed and set again by a later discovery; editing a discovered work leaves it unchanged. Existing records fall back to their discovery date when they have one (the start of that local day), otherwise to `createdAt`. When records are merged, the earliest `discoveredAt` is kept. Recent Discoveries on Home and the Date added sort of All Discoveries use it. When the discovery date of a record without `discoveredAt` changes, its fallback is stored first, so that the date added does not move (Elie, 2026-12-24).
 
-Every field is optional, as CloudKit requires. The daily painting needs no stored data.
+When several `Profile` records meet, every device keeps the same one, the oldest (`createdAt`, then `recordID`), with the most recently modified first name and the earliest `onboardedAt` (Elie, 2026-12-24). The export carries `record_id` and `created_at`. A profile whose name was never set has 1900-01-01 as `modifiedAt` (`ProfileValues.neverModified`), older than any other date the app writes.
+
+Every field is optional or has a default value, as CloudKit requires. The daily painting needs no stored data.
 
 ## Implementation rules proposed by Claude, not decided by Elie
 
@@ -95,7 +100,7 @@ Every field is optional, as CloudKit requires. The daily painting needs no store
   - Welcome: there is no mock-up; the two pages take the blue band, the paper and the framed button of the Catalogue. It is shown when there is no `Profile` at all, and nothing is written before its last page. "Continue" keeps the answer of the page, "Skip" leaves what exists as it is. The second page is the Top 4 editor itself, prefilled with the stored composers; if they arrive from iCloud while it is open, they replace the draft.
   - The welcome closes as soon as a `Profile` arrives from iCloud, and does not come back during that session. A name or a Top 4 chosen in the welcome when nothing was stored is dated a century earlier, so that an older choice arriving later from iCloud wins over it (`Welcome.yielding`).
   - Launch screen (view 16): a storyboard with the blue band, down to the bottom of the open masthead, and the paper. No delay is added.
-  - About: Your name opens the same sheet as the Library title; Your data holds the JSON export; Credits & Licenses links each source and its licence, and shows the full OFL text of the four fonts and of Bravura. The version and build are at the foot.
+  - About: Your name opens the same sheet as the Library title; Your data holds the iCloud line and the JSON export; until a first send succeeds, the line says that Phony is waiting for iCloud. The date of the last send stays on the device, in a small file outside the synchronised data. Credits & Licenses links each source and its licence, and shows the full OFL text of the four fonts and of Bravura. The version and build are at the foot.
   - Interface texts use American spelling ("Favorite", "Licenses", "program"). "Catalogue" stays, as the name of the tab.
   - Every launch argument is compiled in debug builds only. With the in-memory store: `-phony-welcome` shows the welcome (skipped otherwise), `-phony-welcome-synced-profile` adds a profile after six seconds, `-phony-daily-work <id>` and `-phony-artwork <id>` choose the day's work and painting.
 - Corrections before the upload of 0.2 (2026-12-24):

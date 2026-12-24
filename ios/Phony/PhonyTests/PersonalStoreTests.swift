@@ -300,7 +300,8 @@ struct DailyDiscoveryTests {
             var generator = SeededGenerator(state: UInt64(seed))
             let pick = try #require(
                 DailyDiscoveryPicker.pick(
-                    composerIDs: composers, undiscoveredWorkIDs: { works[$0] ?? [] }, using: &generator)
+                    composerIDs: composers, undiscoveredWorkIDs: { works[$0] ?? [] }, essentialWorkIDs: { _ in [] },
+                    using: &generator)
             )
             drawn[pick.composerID, default: 0] += 1
         }
@@ -312,7 +313,8 @@ struct DailyDiscoveryTests {
         for seed in 1...20 {
             var generator = SeededGenerator(state: UInt64(seed))
             let pick = DailyDiscoveryPicker.pick(
-                composerIDs: ["196", "57"], undiscoveredWorkIDs: { $0 == "57" ? ["5113"] : [] }, using: &generator
+                composerIDs: ["196", "57"], undiscoveredWorkIDs: { $0 == "57" ? ["5113"] : [] },
+                essentialWorkIDs: { _ in [] }, using: &generator
             )
             #expect(pick == DailyPick(composerID: "57", workID: "5113"))
         }
@@ -341,9 +343,68 @@ struct DailyDiscoveryTests {
         let discovered = Set(ravel.dropLast())
         let pick = DailyDiscoveryPicker.pick(
             composerIDs: ["57"], undiscoveredWorkIDs: { _ in ravel.filter { !discovered.contains($0) } },
-            using: &generator
+            essentialWorkIDs: { _ in [] }, using: &generator
         )
         #expect(pick == DailyPick(composerID: "57", workID: try #require(ravel.last)))
+    }
+
+    private func draws(_ composerID: String, undiscovered: [String], count: Int) throws -> [String] {
+        let essential = try fixture.catalogue.essentialWorkIDs(composerID: composerID)
+        return try (1...count).map { seed in
+            var generator = SeededGenerator(state: UInt64(seed))
+            let pick = DailyDiscoveryPicker.pick(
+                composerIDs: [composerID], undiscoveredWorkIDs: { _ in undiscovered },
+                essentialWorkIDs: { _ in essential }, using: &generator)
+            return try #require(pick).workID
+        }
+    }
+
+    @Test func drawsAnEssentialWorkFourDaysOutOfFiveAndAnyWorkOtherwise() throws {
+        let works = try fixture.catalogue.workIDs(composerID: "196")
+        let essential = try fixture.catalogue.essentialWorkIDs(composerID: "196")
+        #expect(!essential.isEmpty && essential.isSubset(of: works))
+        let drawn = try draws("196", undiscovered: works, count: 2000)
+        let share = Double(drawn.count(where: essential.contains)) / 2000
+        let expected = 0.8 + 0.2 * Double(essential.count) / Double(works.count)
+        #expect(abs(share - expected) < 0.03)
+    }
+
+    @Test func drawsAmongTheEssentialWorksStillUndiscovered() throws {
+        let works = try fixture.catalogue.workIDs(composerID: "57")
+        let essential = try fixture.catalogue.essentialWorkIDs(composerID: "57")
+        let last = try #require(essential.min())
+        let undiscovered = works.filter { !essential.contains($0) || $0 == last }
+        let drawn = try draws("57", undiscovered: undiscovered, count: 300)
+        #expect(drawn.count { $0 == last } > 210)
+        #expect(Set(drawn).isSubset(of: undiscovered))
+    }
+
+    @Test func drawsAnyWorkOnceTheEssentialOnesAreDiscovered() throws {
+        let essential = try fixture.catalogue.essentialWorkIDs(composerID: "57")
+        let others = try fixture.catalogue.workIDs(composerID: "57").filter { !essential.contains($0) }
+        let drawn = try draws("57", undiscovered: others, count: 300)
+        #expect(Set(drawn).isSubset(of: others))
+        #expect(Set(drawn).count > 30)
+    }
+
+    @Test func essentialWorksAreTheRecommendedOrPopularOnes() throws {
+        let works = try fixture.catalogue.works(composerID: "57")
+        #expect(
+            try fixture.catalogue.essentialWorkIDs(composerID: "57")
+                == Set(works.filter { $0.isPopular || $0.isRecommended }.map(\.id)))
+    }
+
+    @Test func aDrawAlreadyStoredIsKeptEvenWhenItIsNotEssential() throws {
+        let essential = try fixture.catalogue.essentialWorkIDs(composerID: "57")
+        let other = try #require(try fixture.catalogue.workIDs(composerID: "57").first { !essential.contains($0) })
+        fixture.context.insert(
+            DailyDiscovery(
+                recordID: "stored", day: Self.today, workID: other, composerID: "57", createdAt: fixture.clock.now))
+        try fixture.context.save()
+        for seed in 1...20 {
+            #expect(
+                try pick(on: Self.today, seed: UInt64(seed)) == DailyPick(composerID: "57", workID: other))
+        }
     }
 
     @Test func keepsTheEarliestRecordOfADayAfterASync() throws {

@@ -257,6 +257,7 @@ final class PersonalStore {
         let pick = try DailyDiscoveryPicker.pick(
             composerIDs: try catalogue.priorityComposerIDs(),
             undiscoveredWorkIDs: { try catalogue.workIDs(composerID: $0).filter { !discovered.contains($0) } },
+            essentialWorkIDs: { try catalogue.essentialWorkIDs(composerID: $0) },
             using: &generator
         )
         guard let pick else { return nil }

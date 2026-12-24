@@ -107,6 +107,14 @@ final class Catalogue {
         ) { $0.requiredText(0) }
     }
 
+    func essentialWorkIDs(composerID: String) throws -> Set<String> {
+        Set(
+            try database.rows(
+                "SELECT id FROM works WHERE composer_id = ? AND redirect_to IS NULL AND (popular OR recommended)",
+                [.text(composerID)]
+            ) { $0.requiredText(0) })
+    }
+
     func summary(id: String) throws -> WorkSummary? {
         try database.rows(
             "SELECT \(Self.summaryColumns) FROM \(Self.summarySource) WHERE w.id = ?", [.text(id)], read: summary

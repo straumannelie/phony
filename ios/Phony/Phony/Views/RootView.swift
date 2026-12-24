@@ -12,6 +12,9 @@ enum Route: Hashable {
     case journal
     case journalDay(LocalDay)
     case statistics
+    case about
+    case credits
+    case license(String)
     case catalogueResults
     case catalogueOptions(FilterFamily)
 }
@@ -109,6 +112,9 @@ struct RootView: View {
                         case .journal: JournalView(services: services)
                         case .journalDay(let day): JournalDayView(services: services, day: day)
                         case .statistics: StatisticsView(services: services, adding: adding)
+                        case .about: AboutView(services: services)
+                        case .credits: CreditsView()
+                        case .license(let name): LicenseView(name: name)
                         case .catalogueResults: CatalogueResultsView(services: services, browser: catalogue)
                         case .catalogueOptions(let family): FilterOptionsView(browser: catalogue, family: family)
                         }

@@ -49,7 +49,7 @@ struct LibraryView: View {
                 }
                 LibraryContents()
                     .padding(.top, Spacing.xLarge)
-                DataExport()
+                AboutEntry()
                     .padding(.top, Spacing.xLarge)
             }
             .padding(.horizontal, margin)
@@ -417,38 +417,23 @@ struct LibraryContents: View {
     }
 }
 
-struct DataExport: View {
-    @Environment(AppServices.self) private var services
-    @State private var file: URL?
-
+struct AboutEntry: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Rectangle().fill(Palette.rule).frame(height: Layout.rule).accessibilityHidden(true)
-            Group {
-                if let file {
-                    ShareLink(item: file) { label("Share \(file.lastPathComponent)", symbol: "square.and.arrow.up") }
-                } else {
-                    Button {
-                        file = services.exportFile()
-                    } label: {
-                        label("Export my data", symbol: "doc.badge.arrow.up")
-                    }
+            NavigationLink(value: Route.about) {
+                HStack(spacing: Spacing.xSmall) {
+                    Text("About")
+                    Spacer(minLength: Spacing.small)
+                    Image(systemName: "chevron.right").accessibilityHidden(true)
                 }
+                .textStyle(.ui)
+                .foregroundStyle(Palette.secondary)
+                .frame(minHeight: Layout.minimumHit)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityIdentifier("library-export")
+            .accessibilityIdentifier("library-about")
         }
-        .onDisappear { file = nil }
-    }
-
-    private func label(_ title: String, symbol: String) -> some View {
-        HStack(spacing: Spacing.xSmall) {
-            Image(systemName: symbol).accessibilityHidden(true)
-            Text(title)
-        }
-        .textStyle(.meta)
-        .foregroundStyle(Palette.secondary)
-        .frame(minHeight: Layout.minimumHit)
-        .contentShape(Rectangle())
     }
 }

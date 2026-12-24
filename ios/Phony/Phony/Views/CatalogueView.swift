@@ -99,8 +99,8 @@ struct CatalogueView: View {
             }
         }
         .frame(minHeight: 60)
-        .padding(.top, Spacing.large)
-        .padding(.bottom, Spacing.small)
+        .padding(.top, Spacing.small)
+        .padding(.bottom, Spacing.xSmall)
     }
 
     private var families: some View {
@@ -159,7 +159,7 @@ struct FilterFamilyRow: View {
                         }
                     }
                 }
-                .padding(.vertical, Spacing.small)
+                .padding(.vertical, Spacing.xSmall)
                 .frame(minHeight: 75)
                 .contentShape(Rectangle())
             }

@@ -19,6 +19,8 @@ nonisolated struct FilterOption: Hashable, Sendable, Identifiable {
 }
 
 nonisolated struct CatalogueFilter: Hashable, Sendable {
+    static let soloistForm = "Concerto"
+
     var query = ""
     private(set) var selections: [FilterFamily: Set<String>] = [:]
 
@@ -63,12 +65,13 @@ nonisolated struct CatalogueFilter: Hashable, Sendable {
             case .era: sql.append("c.epoch IN (\(marks))")
             case .composer: sql.append("w.composer_id IN (\(marks))")
             case .instrument:
-                sql.append(
-                    """
-                    (EXISTS (SELECT 1 FROM work_instruments AS i WHERE i.work_id = w.id AND i.name IN (\(marks))) \
-                    OR EXISTS (SELECT 1 FROM work_solo_instruments AS s WHERE s.work_id = w.id AND s.name IN (\(marks))))
-                    """
-                )
+                let isSolo =
+                    "EXISTS (SELECT 1 FROM work_solo_instruments AS s WHERE s.work_id = w.id AND s.name IN (\(marks)))"
+                let isListed =
+                    "EXISTS (SELECT 1 FROM work_instruments AS i WHERE i.work_id = w.id AND i.name IN (\(marks)))"
+                let listedApplies =
+                    self.values(of: .form).contains(Self.soloistForm) ? "w.form <> '\(Self.soloistForm)' AND " : ""
+                sql.append("(\(isSolo) OR (\(listedApplies)\(isListed)))")
                 parameters += values.map(SQLiteValue.text)
             }
             parameters += values.map(SQLiteValue.text)

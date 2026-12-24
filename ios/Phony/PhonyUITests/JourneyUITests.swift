@@ -282,7 +282,7 @@ nonisolated final class JourneyUITests: XCTestCase {
         let title = app.staticTexts["results-title"]
         XCTAssertTrue(title.waitForExistence(timeout: 5))
         XCTAssertEqual(title.label, "Cello Concertos")
-        XCTAssertTrue(app.staticTexts["results-summary"].label.hasPrefix("182 works"))
+        XCTAssertTrue(app.staticTexts["results-summary"].label.hasPrefix("131 works"))
         XCTAssertTrue(app.buttons["results-filters"].label.hasSuffix("Filters (2)"))
         XCTAssertTrue(app.staticTexts["Tomaso Albinoni"].exists)
         capture("22-cello-concertos")
@@ -293,7 +293,7 @@ nonisolated final class JourneyUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Edward Elgar"].exists)
         capture("22a-cello-concertos-discovered")
         app.buttons["Undiscovered"].tap()
-        XCTAssertTrue(app.staticTexts["results-summary"].label.hasPrefix("181 works"))
+        XCTAssertTrue(app.staticTexts["results-summary"].label.hasPrefix("130 works"))
         app.buttons["All"].tap()
         app.buttons["results-order"].tap()
         app.buttons["By Title"].tap()

@@ -94,6 +94,41 @@ struct StoreMigrationTests {
         try context.save()
     }
 
+    @Test(arguments: [true, false])
+    func theWelcomeKeepsTheDiscoveriesAndTheTop4OfBuild01(isSkipped: Bool) throws {
+        let folder = URL.temporaryDirectory.appending(path: "phony-welcome-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let url = folder.appending(path: "Phony.store")
+        try Self.writeVersion1Store(at: url)
+
+        let container = try PersonalStore.container(.file(url))
+        let context = container.mainContext
+        let catalogue = try Catalogue.bundled()
+        let store = PersonalStore(context: context)
+        #expect(try context.fetchCount(FetchDescriptor<Profile>()) == 0)
+        let before = try store.export(catalogue: catalogue)
+
+        var welcome = Welcome()
+        welcome.receive(storedComposers: try store.topComposerIDs().compactMap { try catalogue.composer(id: $0) })
+        #expect(welcome.composers.map(\.id) == ["145", "79"])
+        welcome.givenName = "Elie"
+        welcome.leaveNamePage(keepingName: !isSkipped)
+        try store.completeWelcome(
+            givenName: welcome.keptName, topComposers: isSkipped ? nil : welcome.composers.map(\.id))
+
+        let after = try store.export(catalogue: catalogue)
+        #expect(after.works == before.works)
+        #expect(after.works.count == 2)
+        #expect(after.topComposers == before.topComposers)
+        #expect(after.dailyDiscoveries == before.dailyDiscoveries)
+        #expect(
+            try context.fetch(FetchDescriptor<TopComposerEntry>()).allSatisfy { $0.modifiedAt == Self.created })
+        #expect(try store.profile().givenName == (isSkipped ? nil : "Elie"))
+        #expect(try store.profile().onboardedAt != nil)
+        #expect(try context.fetchCount(FetchDescriptor<Profile>()) == 1)
+    }
+
     @Test func aStoreWrittenWithTheVersion1ModelKeepsEverythingAfterTheMigration() throws {
         let folder = URL.temporaryDirectory.appending(path: "phony-migration-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)

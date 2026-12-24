@@ -91,69 +91,17 @@ struct FavoriteComposersSheet: View {
     @Environment(AppServices.self) private var services
     @Environment(\.dismiss) private var dismiss
     @State var composers: [Composer]
-    @State private var path: [Int] = []
     @State private var failure: String?
 
     var body: some View {
-        NavigationStack(path: $path) {
-            List {
-                heading
-                ForEach(Array(composers.enumerated()), id: \.element.id) { index, composer in
-                    Button {
-                        path = [index]
-                    } label: {
-                        FavoriteComposerRow(composer: composer)
-                    }
-                    .accessibilityLabel(composer.completeName)
-                    .accessibilityValue("Position \(index + 1)")
-                    .accessibilityHint("Replaces this composer")
-                    .accessibilityIdentifier("top-\(index + 1)")
-                }
-                .onMove { composers.move(fromOffsets: $0, toOffset: $1) }
-                .favoriteListRow()
-                if composers.count < TopComposers.limit {
-                    Button {
-                        path = [composers.count]
-                    } label: {
-                        HStack(spacing: Spacing.medium) {
-                            Image(systemName: "plus").frame(width: 55, height: 55).overlay {
-                                Rectangle().strokeBorder(Palette.rule, lineWidth: Layout.rule)
-                            }
-                            .accessibilityHidden(true)
-                            Text("Add a composer").textStyle(.ui)
-                        }
-                        .foregroundStyle(Palette.blue)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
-                    }
-                    .accessibilityIdentifier("top-add")
-                    .favoriteListRow()
-                }
-                Text(composers.isEmpty ? "Choose up to four composers." : "Tap a name to replace it. Drag to reorder.")
-                    .textStyle(.meta)
-                    .foregroundStyle(Palette.secondary)
-                    .padding(.top, Spacing.xSmall)
-                    .favoriteListRow()
-                    .listRowSeparator(.hidden)
-            }
-            .buttonStyle(.plain)
-            .listStyle(.plain)
-            .scrollContentBackground(.hidden)
-            .environment(\.editMode, .constant(.active))
-            .background(Palette.paper)
-            .navigationTitle("Favorite Composers")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar { SheetToolbar(cancel: { dismiss() }, save: save) }
-            .navigationDestination(for: Int.self) { position in
-                ComposerPicker(
-                    replaced: composers.indices.contains(position) ? composers[position] : nil,
-                    excluded: Set(composers.map(\.id)),
-                    choose: { place($0, at: position) },
-                    remove: { remove(at: position) }
-                )
-            }
+        FavoriteComposersEditor(composers: $composers) {
+            heading
+        } decorate: { list in
+            list
+                .navigationTitle("Favorite Composers")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar { SheetToolbar(cancel: { dismiss() }, save: save) }
         }
-        .tint(Palette.blue)
         .presentationDetents([.fraction(0.7), .large])
         .presentationDragIndicator(.visible)
         .presentationBackground(Palette.paper)
@@ -170,8 +118,85 @@ struct FavoriteComposersSheet: View {
         }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
-        .favoriteListRow()
-        .listRowSeparator(.hidden)
+    }
+
+    private func save() {
+        failure = services.save { try $0.setTopComposers(composers.map(\.id)) }
+        if failure == nil {
+            dismiss()
+        }
+    }
+}
+
+struct FavoriteComposersEditor<Heading: View, Decorated: View>: View {
+    @Binding var composers: [Composer]
+    @ViewBuilder let heading: () -> Heading
+    @ViewBuilder let decorate: (AnyView) -> Decorated
+    @State private var path: [Int] = []
+
+    var body: some View {
+        NavigationStack(path: $path) {
+            decorate(AnyView(list))
+                .navigationDestination(for: Int.self) { position in
+                    ComposerPicker(
+                        replaced: composers.indices.contains(position) ? composers[position] : nil,
+                        excluded: Set(composers.map(\.id)),
+                        choose: { place($0, at: position) },
+                        remove: { remove(at: position) }
+                    )
+                }
+        }
+        .tint(Palette.blue)
+    }
+
+    private var list: some View {
+        List {
+            heading()
+                .favoriteListRow()
+                .listRowSeparator(.hidden)
+            ForEach(Array(composers.enumerated()), id: \.element.id) { index, composer in
+                Button {
+                    path = [index]
+                } label: {
+                    FavoriteComposerRow(composer: composer)
+                }
+                .accessibilityLabel(composer.completeName)
+                .accessibilityValue("Position \(index + 1)")
+                .accessibilityHint("Replaces this composer")
+                .accessibilityIdentifier("top-\(index + 1)")
+            }
+            .onMove { composers.move(fromOffsets: $0, toOffset: $1) }
+            .favoriteListRow()
+            if composers.count < TopComposers.limit {
+                Button {
+                    path = [composers.count]
+                } label: {
+                    HStack(spacing: Spacing.medium) {
+                        Image(systemName: "plus").frame(width: 55, height: 55).overlay {
+                            Rectangle().strokeBorder(Palette.rule, lineWidth: Layout.rule)
+                        }
+                        .accessibilityHidden(true)
+                        Text("Add a composer").textStyle(.ui)
+                    }
+                    .foregroundStyle(Palette.blue)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                }
+                .accessibilityIdentifier("top-add")
+                .favoriteListRow()
+            }
+            Text(composers.isEmpty ? "Choose up to four composers." : "Tap a name to replace it. Drag to reorder.")
+                .textStyle(.meta)
+                .foregroundStyle(Palette.secondary)
+                .padding(.top, Spacing.xSmall)
+                .favoriteListRow()
+                .listRowSeparator(.hidden)
+        }
+        .buttonStyle(.plain)
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .environment(\.editMode, .constant(.active))
+        .background(Palette.paper)
     }
 
     private func place(_ composer: Composer, at position: Int) {
@@ -187,13 +212,6 @@ struct FavoriteComposersSheet: View {
         path = []
         if composers.indices.contains(position) {
             composers.remove(at: position)
-        }
-    }
-
-    private func save() {
-        failure = services.save { try $0.setTopComposers(composers.map(\.id)) }
-        if failure == nil {
-            dismiss()
         }
     }
 }
@@ -221,9 +239,11 @@ struct FavoriteComposerRow: View {
                         .tracking(-0.3)
                         .foregroundStyle(Palette.blue)
                 }
-                Text(name.family).font(.custom("Lora-Regular", size: 22, relativeTo: .title3))
-                    .tracking(-0.7)
-                    .foregroundStyle(Palette.ink)
+                WordFittingText(
+                    text: name.family, fontName: "Lora-Regular", sizes: [22, 19, 17, 15], tracking: -0.032,
+                    relativeTo: .title3
+                )
+                .foregroundStyle(Palette.ink)
             }
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)

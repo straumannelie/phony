@@ -9,7 +9,7 @@ struct PhonyApp: App {
         WindowGroup {
             switch launch {
             case .ready(let services, let container):
-                RootView()
+                WelcomeGate()
                     .environment(services)
                     .modelContainer(container)
             case .failed(let message):
@@ -22,29 +22,16 @@ struct PhonyApp: App {
 }
 
 enum Launch {
-    static let memoryStoreArgument = "-phony-memory-store"
-    static let cloudKitSchemaArgument = "-phony-initialize-cloudkit-schema"
-
     case ready(AppServices, ModelContainer)
     case failed(String)
 
     static func start(arguments: [String] = ProcessInfo.processInfo.arguments) -> Launch {
         do {
-            #if DEBUG
-                if arguments.contains(cloudKitSchemaArgument) {
-                    try PersonalStore.initializeCloudKitSchema()
-                }
-            #endif
             let catalogue = try Catalogue.bundled()
-            let isInMemory = arguments.contains(memoryStoreArgument)
-            let container = try PersonalStore.container(isInMemory ? .memory : .device)
             #if DEBUG
-                if isInMemory && arguments.contains(SampleCollection.argument) {
-                    try SampleCollection.fill(container.mainContext)
-                }
-                if isInMemory && arguments.contains(SampleCollection.wideArgument) {
-                    try SampleCollection.fillWidely(container.mainContext, catalogue: catalogue)
-                }
+                let container = try DebugLaunch.container(arguments: arguments, catalogue: catalogue)
+            #else
+                let container = try PersonalStore.container(.device)
             #endif
             let services = AppServices(catalogue: catalogue, store: PersonalStore(context: container.mainContext))
             services.reconcile()

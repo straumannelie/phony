@@ -155,14 +155,17 @@ final class PersonalStore {
     }
 
     func setTopComposers(_ composerIDs: [String]) throws {
-        let moment = now()
+        try replaceTopComposers(composerIDs, at: now())
+        try context.save()
+    }
+
+    private func replaceTopComposers(_ composerIDs: [String], at moment: Date) throws {
         for entry in try context.fetch(FetchDescriptor<TopComposerEntry>()) {
             context.delete(entry)
         }
         for (position, composerID) in TopComposers.normalised(composerIDs).enumerated() {
             context.insert(TopComposerEntry(composerID: composerID, position: position, modifiedAt: moment))
         }
-        try context.save()
     }
 
     func profile() throws -> ProfileValues {
@@ -184,6 +187,22 @@ final class PersonalStore {
                 profile.onboardedAt = now()
             }
         }
+    }
+
+    func completeWelcome(givenName: String?, topComposers: [String]?) throws {
+        guard try context.fetchCount(FetchDescriptor<Profile>()) == 0 else { return }
+        let moment = now()
+        let stored = try topComposerIDs()
+        if let topComposers, TopComposers.normalised(topComposers) != stored {
+            try replaceTopComposers(topComposers, at: stored.isEmpty ? Welcome.yielding(moment) : moment)
+        }
+        let name = Self.cleaned(givenName)
+        context.insert(
+            Profile(
+                values: ProfileValues(
+                    givenName: name, onboardedAt: moment,
+                    modifiedAt: name == nil ? .distantPast : Welcome.yielding(moment))))
+        try context.save()
     }
 
     func reconcile(redirects: [String: String]) throws {

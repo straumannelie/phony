@@ -68,7 +68,7 @@
             try store.setGivenName("Elie")
         }
 
-        static func fill(_ context: ModelContext) throws {
+        static func fill(_ context: ModelContext, givenName: String? = "Elie") throws {
             var moment = Date(timeIntervalSince1970: 1_797_000_000)
             let store = PersonalStore(context: context) {
                 moment += 60
@@ -85,7 +85,7 @@
                 try store.setToListen(true, workID: workID)
             }
             try store.setTopComposers(["198", "87", "145", "189"])
-            try store.setGivenName("Elie")
+            try store.setGivenName(givenName)
         }
     }
 #endif
